@@ -35,6 +35,13 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Atalhos" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Painel" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Atalhos" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ Local do botão do painel" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                    "Escolha o canto superior esquerdo, superior direito ou Universal Mod Menu. O botão muda de posição assim que você altera esta opção."
+                },
+                { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Superior esquerdo + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Superior direito + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Painel viário - estilo do jogo" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Não (padrão):** painel preto minimalista.\n**Sim:** painel cinza-azulado, estilo do jogo." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Opacidade do painel viário" },
