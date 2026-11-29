@@ -243,6 +243,12 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>)}
             </div>
             {expanded && <div className={styles.settings}>
+                <SideTooltip tooltip="Hide extra hints and reduce label overlaps." side="right">
+                    <div className={styles.settingRow}><span>Clutter filter</span>
+                        {toggle("Clutter filter", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
+                    </div>
+                </SideTooltip>
+                <div className={styles.sectionDivider} />
                 <SideTooltip tooltip="Floating label background. Alpha 0% hides the background only." side="right">
                     <div className={styles.settingRow}><span>Background</span>
                         <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
@@ -302,12 +308,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         {choice("Bearing", quadrant, () => { if (!quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); })}
                     </div></div>
                 </SideTooltip>
-                <SideTooltip tooltip="Hide hints and reduce label overlap." side="right">
-                    <div className={styles.settingRow}><span>Clutter filter</span>
-                        {toggle("Clutter filter", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
-                    </div>
-                </SideTooltip>
-                <SideTooltip tooltip="Auto-open when drawing roads. HC gear opens manually." side="right">
+                <SideTooltip tooltip="Auto-open when drawing roads. Open manually with the protractor or HC gear." side="right">
                     <div className={styles.settingRow}><span>Auto show panel</span>
                         {toggle("Auto show panel", enabled, () => {
                             if (enabled) setConfirmOff(true);

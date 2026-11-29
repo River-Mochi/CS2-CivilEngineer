@@ -21,7 +21,7 @@ Both mods are designed to work together without competing over road labels.
 | Map Borders | ✅ | ✅ |
 | District and Area overlays | ✅ | ✅ |
 | World angle arc colors | ✅ | ✅ |
-| Basic road Clutter filter | ✅ | ✅ |
+| Clutter filter (ON by default) | — | ✅ |
 | Advanced collision avoidance and label positioning | — | ✅ |
 | Engineering measurement panel | — | ✅ |
 | Colored vanilla slope-limit warnings (including with Anarchy enabled) | — | ✅ |
@@ -40,13 +40,13 @@ Both mods are designed to work together without competing over road labels.
 
 RRE builds on HC's existing guideline and world angle color controls. Both mods share construction-tool controls rather than competing over the same labels. HC can be used independently; RRE requires a compatible version of HC.
 
-The engineering gear in HC appears only when RRE is active.
+HC's engineering gear and Clutter filter button appear only when RRE is active. RRE also has a protractor launcher: top right + Universal (default), top left + Universal, or Universal only.
 
-> Development comparison: describes the current migration design. The standalone HC Clutter filter policy is under review; combined in-game compatibility testing is pending.
+> Development comparison: describes the current migration design. Combined in-game compatibility testing is pending.
 
 ## Ownership
 
-RRE owns measurements, native slope validation colors, turn/radius estimates, floating label appearance and positioning, the eye toggle, presets and engineering settings. HC retains highlights, guides, world arc colors, overlays and map borders. HC also retains its released basic clutter filter when RRE is absent.
+RRE owns measurements, native slope validation colors, turn/radius estimates, floating label appearance and positioning, the eye toggle, presets and engineering settings. HC retains highlights, guides, world arc colors, overlays and map borders. RRE is the only construction tooltip processor. HC does not run a separate Clutter filter; HC's Arc color and RRE's Arc color share the same live setting.
 
 Use RRE's `main` development branch with HC's `feat/rre-handoff` development branch. RRE claims HC's tooltip ownership through a small runtime bridge; an old or missing HC cannot activate RRE's filter. The existing HC gear opens RRE settings, and HC's clutter button/hotkey forward to RRE when it is active. RRE's additional keybindings are unbound by default.
 
@@ -64,4 +64,4 @@ Rail network support, optional realistic design guidance, final localization rev
 
 Copyright River-Mochi; GPL-3.0-or-later with the Cities: Skylines II Linking Exception. See LICENSE and LICENSE-EXCEPTION.
 
-Compass placeholder source: SVG Repo (https://www.svgrepo.com/). Original attribution retained; verify the specific icon license before distributing.
+Compass placeholder and protractor launcher source: SVG Repo (https://www.svgrepo.com/). Original attribution retained; verify the specific icon licenses before distributing.

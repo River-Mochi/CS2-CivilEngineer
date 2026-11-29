@@ -17,6 +17,8 @@ namespace RoadRailEngineer.UI
         private ToolSystem? m_RoadMeasurementToolSystem;
         private ValueBinding<bool> m_FilterBinding = null!;
         private ValueBinding<bool> m_StyleBinding = null!;
+        private ValueBinding<bool> m_ReadyBinding = null!;
+        private ValueBinding<int> m_LauncherLocationBinding = null!;
         private ProxyAction? m_OpenAction;
         private ProxyAction? m_FilterAction;
         private ProxyAction? m_EyeAction;
@@ -28,6 +30,9 @@ namespace RoadRailEngineer.UI
             RegisterRoadEngineerBindings();
             m_FilterBinding = AddValueBinding("RoadAngleTooltipsHidden", false);
             m_StyleBinding = AddValueBinding("RoadMeasurementStyleActive", false);
+            m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
+            m_LauncherLocationBinding = AddValueBinding("LauncherLocation", RoadRailEngineerSettings.kLauncherTopRight);
+            AddBinding(new TriggerBinding(Mod.ModId, "TogglePanel", TogglePanel));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadAngleTooltips", ToggleRoadAngleTooltips));
             AddBinding(new TriggerBinding<string>(Mod.ModId, "ReportUIStatus",
                 status => LogUtils.Info(() => $"{Mod.ModTag} UI: {status}")));
@@ -39,19 +44,30 @@ namespace RoadRailEngineer.UI
             if (Mod.Settings == null || (!Handoff.Acquired
                 && !Handoff.TryAcquire(IsClutterEnabled, ToggleRoadAngleTooltips, OpenRoadEngineerSettings)))
                 return;
+            UpdateIfChanged(m_ReadyBinding, true);
+            UpdateIfChanged(m_LauncherLocationBinding, Mod.Settings.LauncherLocation);
             UpdateIfChanged(m_FilterBinding, IsClutterEnabled());
             UpdateIfChanged(m_StyleBinding, RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem));
             UpdateRoadEngineer();
             m_OpenAction = EnsureActionEnabled(m_OpenAction, Mod.kTogglePanelActionName);
             m_FilterAction = EnsureActionEnabled(m_FilterAction, Mod.kToggleRoadAngleTooltipsActionName);
             m_EyeAction = EnsureActionEnabled(m_EyeAction, Mod.kToggleRoadLabelsActionName);
-            if (m_OpenAction?.WasReleasedThisFrame() == true)
-            {
-                if (m_RoadEngineerSettingsPinned || m_RoadEngineerActive.value) CloseRoadEngineer();
-                else OpenRoadEngineerSettings();
-            }
+            if (m_OpenAction?.WasReleasedThisFrame() == true) TogglePanel();
             if (m_FilterAction?.WasReleasedThisFrame() == true) ToggleRoadAngleTooltips();
             if (m_EyeAction?.WasReleasedThisFrame() == true) ToggleRoadLabels();
+        }
+
+        private void TogglePanel()
+        {
+            if (!Handoff.Acquired || Mod.Settings == null) return;
+            if (m_RoadEngineerSettingsPinned || m_RoadEngineerActive.value)
+            {
+                CloseRoadEngineer();
+                return;
+            }
+            m_RoadEngineerDismissed = false;
+            m_RoadEngineerSettingsPinned = true;
+            SetRoadEngineerSettingsOpen(false);
         }
 
         protected override void OnDestroy()

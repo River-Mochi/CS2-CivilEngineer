@@ -1,13 +1,28 @@
 // Copyright (C) 2026 River-Mochi.
 // GPL-3.0-or-later with the Cities: Skylines II Linking Exception.
 // See LICENSE and LICENSE-EXCEPTION.
-import { trigger } from "cs2/api";
+import { trigger, useValue } from "cs2/api";
+import { Button, Tooltip } from "cs2/ui";
 import { ModRegistrar } from "cs2/modding";
-import { CHANNEL } from "./panel/bindings/RoadEngineerBindings";
+import { CHANNEL, launcherLocation$, roadEngineerReady$ } from "./panel/bindings/RoadEngineerBindings";
+import protractorIcon from "../images/protractor.svg";
 import { VanillaComponentResolver } from "./utils/vanilla/VanillaComponentResolver";
 import { registerRoadMeasurementStyle } from "./entry/RoadMeasurementStyle";
 import { RoadEngineerEntry } from "./roadEngineer/RoadEngineerPanel";
 import "./roadEngineer/RoadMeasurementStyle.global.scss";
+
+const Launcher = ({ location }: { location: number }) => {
+  const ready = useValue(roadEngineerReady$);
+  const selected = useValue(launcherLocation$);
+  const corner = selected === 0 || selected === 2 ? selected : 1;
+  if (!ready || (location !== 2 && location !== corner)) return null;
+  return <Tooltip tooltip="Road & Rail Engineer">
+    <Button variant="floating" src={protractorIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
+  </Tooltip>;
+};
+const TopLeftLauncher = () => <Launcher location={0} />;
+const TopRightLauncher = () => <Launcher location={1} />;
+const UniversalLauncher = () => <Launcher location={2} />;
 
 const register: ModRegistrar = registry => {
   const status = (text: string) => {
@@ -22,5 +37,8 @@ const register: ModRegistrar = registry => {
   catch (error) { status("game-error: " + String(error)); }
   try { registry.append("Editor", RoadEngineerEntry); status("registered:Editor"); }
   catch (error) { status("editor-error: " + String(error)); }
+  try { registry.append("GameTopLeft", TopLeftLauncher); } catch (error) { status("GTL-error: " + String(error)); }
+  try { registry.append("GameTopRight", TopRightLauncher); } catch (error) { status("GTR-error: " + String(error)); }
+  try { registry.append("UniversalModMenu", UniversalLauncher); } catch (error) { status("UMM-error: " + String(error)); }
 };
 export default register;

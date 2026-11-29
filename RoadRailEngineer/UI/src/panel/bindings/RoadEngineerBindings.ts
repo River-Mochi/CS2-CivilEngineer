@@ -7,3 +7,6 @@ export const angleArcG$ = bindValue<number>("HoverColors", "AngleArcG", 1);
 export const angleArcB$ = bindValue<number>("HoverColors", "AngleArcB", 0.45);
 export const roadAngleTooltipsHidden$ = bindValue<boolean>(CHANNEL, "RoadAngleTooltipsHidden", false);
 export const roadMeasurementStyleActive$ = bindValue<boolean>(CHANNEL, "RoadMeasurementStyleActive", false);
+
+export const launcherLocation$ = bindValue<number>(CHANNEL, "LauncherLocation", 1);
+export const roadEngineerReady$ = bindValue<boolean>(CHANNEL, "RoadEngineerReady", false);
