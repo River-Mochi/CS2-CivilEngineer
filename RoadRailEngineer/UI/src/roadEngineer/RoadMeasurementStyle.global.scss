@@ -1,0 +1,49 @@
+// <copyright file="MochiColorPickerPanel.global.scss" company="River-Mochi">
+// Copyright (C) 2026 River-Mochi.
+// Licensed under the GNU General Public License v3.0 or later,
+// with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION in the project root.
+// Copyright and license notices MUST be preserved.
+// ================= </copyright> ======================
+
+:root {
+    --rre-road-badge-color: #082902;
+    --rre-road-text-color: #FFEB80;
+}
+.row-item_oHU.mochiRoadMeasurementCustomBackground {
+    background-color: var(--rre-road-badge-color);
+}
+.row-item_oHU.mochiRoadMeasurementBadge {
+    min-height: 24rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    border-top-left-radius: 5rem;
+    border-top-right-radius: 5rem;
+    border-bottom-left-radius: 5rem;
+    border-bottom-right-radius: 5rem;
+}
+
+.row-item_oHU.mochiRoadMeasurementBadge .value_uLz {
+    margin-left: 3rem;
+    margin-right: 3rem;
+}
+
+.row-item_oHU.mochiRoadMeasurementCustomText .value_uLz {
+    color: var(--rre-road-text-color);
+}
+
+// Relative to the native tooltip font, including its existing accessibility scale.
+// No change to the summary, icon size, camera projection or other tooltips.
+.row-item_oHU.mochiRoadMeasurementBadge.mochiRoadFont110 .value_uLz {
+    font-size: 110%;
+}
+.row-item_oHU.mochiRoadMeasurementBadge.mochiRoadFont120 .value_uLz {
+    font-size: 120%;
+}
+
+// Bold applies only to the floating measurement value, not its glyph.
+.row-item_oHU.mochiRoadMeasurementBadge.mochiRoadFontBold .value_uLz {
+    font-weight: 700;
+}

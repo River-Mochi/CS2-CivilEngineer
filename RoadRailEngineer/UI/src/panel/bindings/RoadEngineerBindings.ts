@@ -1,0 +1,9 @@
+// Copyright (C) 2026 River-Mochi. GPL-3.0-or-later with CS2 Linking Exception.
+import { bindValue } from "cs2/api";
+export const CHANNEL = "RoadRailEngineer";
+// HC owns the world guide/arc palette. RRE owns measurement appearance.
+export const angleArcR$ = bindValue<number>("HoverColors", "AngleArcR", 0.35);
+export const angleArcG$ = bindValue<number>("HoverColors", "AngleArcG", 1);
+export const angleArcB$ = bindValue<number>("HoverColors", "AngleArcB", 0.45);
+export const roadAngleTooltipsHidden$ = bindValue<boolean>(CHANNEL, "RoadAngleTooltipsHidden", false);
+export const roadMeasurementStyleActive$ = bindValue<boolean>(CHANNEL, "RoadMeasurementStyleActive", false);
