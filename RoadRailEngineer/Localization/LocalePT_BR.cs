@@ -1,0 +1,64 @@
+// <copyright file="LocalePT_BR.cs" company="River-Mochi">
+// Copyright (C) 2026 River-Mochi.
+// Licensed under the GNU General Public License v3.0 or later,
+// with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION in the project root.
+// Copyright and license notices MUST be preserved.
+// ================= </copyright> ======================
+
+// File: Localization/LocalePT_BR.cs
+// Purpose: Brazilian Portuguese (pt-BR) strings for the Options Menu.
+// Strings for the in-city cohtml panel live separately in L10n/lang/pt-BR.json.
+
+namespace RoadRailEngineer
+{
+    using System.Collections.Generic;
+    using Colossal;
+
+    public class LocalePT_BR : IDictionarySource
+    {
+        private readonly RoadRailEngineerSettings m_Settings;
+
+        public LocalePT_BR(RoadRailEngineerSettings settings)
+        {
+            m_Settings = settings;
+        }
+
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(
+            IList<IDictionaryEntryError> errors,
+            Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.Actions), "Ações" },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Atalhos" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Painel" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Atalhos" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Painel viário - estilo do jogo" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Não (padrão):** painel preto minimalista.\n**Sim:** painel cinza-azulado, estilo do jogo." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Opacidade do painel viário" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Altera só o fundo; texto e ícones continuam opacos." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Registrar limites de inclinação" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Relatório de desenvolvimento: verifica uma vez as vias, caminhos e trilhos carregados. Grava os limites em RoadRailEngineer.log." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Abrir painel viário automaticamente" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Abre ao desenhar vias ou caminhos. Desativado: abra pela engrenagem do HC." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Dicas de ângulo On/Off" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
+                    "Atalho para os quadros de ângulo e Colocar/Desfazer.\n" +
+                    "Funciona ao desenhar estradas ou caminhos novos.\n" +
+                    "Custo, comprimento e inclinação continuam visíveis."
+                },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Ângulos e dicas do mouse On/Off" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Mostrar/ocultar rótulos de vias" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Alterna medidas e dicas ao desenhar vias e caminhos.\nAlertas e estado do Anarchy continuam visíveis. Sem tecla padrão." },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Mostrar/ocultar rótulos de vias" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Abrir/fechar painel" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Abrir/fechar painel" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Abrir/fechar painel (HC)" },
+            };
+        }
+
+        public void Unload() { }
+    }
+}

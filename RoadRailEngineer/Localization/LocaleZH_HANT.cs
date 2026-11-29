@@ -1,0 +1,64 @@
+// <copyright file="LocaleZH_HANT.cs" company="River-Mochi">
+// Copyright (C) 2026 River-Mochi.
+// Licensed under the GNU General Public License v3.0 or later,
+// with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION in the project root.
+// Copyright and license notices MUST be preserved.
+// ================= </copyright> ======================
+
+// File: Localization/LocaleZH_HANT.cs
+// Purpose: Traditional Chinese (zh-HANT) strings for the Options Menu.
+// Strings for the in-city cohtml panel live separately in L10n/lang/zh-HANT.json.
+
+namespace RoadRailEngineer
+{
+    using System.Collections.Generic;
+    using Colossal;
+
+    public class LocaleZH_HANT : IDictionarySource
+    {
+        private readonly RoadRailEngineerSettings m_Settings;
+
+        public LocaleZH_HANT(RoadRailEngineerSettings settings)
+        {
+            m_Settings = settings;
+        }
+
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(
+            IList<IDictionaryEntryError> errors,
+            Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.Actions), "操作" },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "快捷鍵" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "面板" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "快捷鍵" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "道路工程面板 - 原版風格" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**關閉（預設）：** 極簡黑色面板。\n**開啟：** 原版風格藍灰色面板。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "道路工程面板不透明度" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "僅調整背景，文字和圖示保持不透明。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "記錄路網坡度上限" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "開發報告：掃描一次已載入的道路、小徑及軌道預製件。將坡度上限寫入 RoadRailEngineer.log。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "自動顯示道路工程面板" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "繪製道路或小徑時自動開啟。關閉後可透過 HC 齒輪手動開啟。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "角度提示 開/關" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
+                    "角度框和放置/復原框的快捷鍵。\n" +
+                    "繪製新道路或路徑時可用。\n" +
+                    "費用、長度和坡度仍會顯示。"
+                },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "角度與滑鼠提示 開/關" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "顯示/隱藏道路測量標籤" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "繪製道路或小徑時切換測量標籤和操作提示。\n保留警告和 Anarchy 狀態。預設未綁定快捷鍵。" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "顯示/隱藏道路測量標籤" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "開啟/關閉工程面板" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "開啟/關閉工程面板" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "開啟/關閉工程面板 (HC)" },
+            };
+        }
+
+        public void Unload() { }
+    }
+}
