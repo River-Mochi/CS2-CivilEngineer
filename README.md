@@ -4,17 +4,59 @@ Development repository for the engineering tools extracted from [Hover Colors](h
 
 **Migration candidate — not a public release.** Source baseline: [4c4d9e1](https://github.com/River-Mochi/CS2-Mochi-HoverColors/commit/4c4d9e14639ea79086d5a86916e93a73fbde7e05) on HC's preserved `feat/info-panel-precise` branch.
 
+### 📐 Want more advanced road-building tools?
+
+**Hover Colors + Road & Rail Engineer — Better Together!**
+
+[Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors) works on its own. Add Road & Rail Engineer (RRE) for advanced measurements, smarter label positioning, customizable measurement labels, colored slope warnings, compass directions, turn angles and curve radius.
+
+Both mods are designed to work together without competing over road labels.
+
+## Player-facing feature comparison
+
+| Feature | HC only | HC + RRE |
+| --- | :---: | :---: |
+| Highlight colors, fill and outline thickness | ✅ | ✅ |
+| Guideline customization | ✅ | ✅ |
+| Map Borders | ✅ | ✅ |
+| District and Area overlays | ✅ | ✅ |
+| World angle arc colors | ✅ | ✅ |
+| Basic road Clutter filter | ✅ | ✅ |
+| Advanced collision avoidance and label positioning | — | ✅ |
+| Engineering measurement panel | — | ✅ |
+| Colored vanilla slope-limit warnings (including with Anarchy enabled) | — | ✅ |
+| Uphill and downhill slope icons | — | ✅ |
+| Turn angle and approximate curve radius | — | ✅ |
+| Compass direction, Azimuth and Bearing | — | ✅ |
+| Custom floating label colors and opacity | — | ✅ |
+| Label font size and Bold | — | ✅ |
+| Additional measurement precision | — | ✅ |
+| Hide construction measurements with an eye button or hotkey | — | ✅ |
+| Custom label presets | — | ✅ |
+| Railway measurements | — | Planned |
+| Realistic slope and curve guidance | — | Future release |
+
+### Why is Hover Colors required?
+
+RRE builds on HC's existing guideline and world angle color controls. Both mods share construction-tool controls rather than competing over the same labels. HC can be used independently; RRE requires a compatible version of HC.
+
+The engineering gear in HC appears only when RRE is active.
+
+> Development comparison: describes the current migration design. The standalone HC Clutter filter policy is under review; combined in-game compatibility testing is pending.
+
 ## Ownership
 
 RRE owns measurements, native slope validation colors, turn/radius estimates, floating label appearance and positioning, the eye toggle, presets and engineering settings. HC retains highlights, guides, world arc colors, overlays and map borders. HC also retains its released basic clutter filter when RRE is absent.
 
-Use this branch (`feat/extract-road-engineer`) with HC's `feat/rre-handoff` development branch. RRE claims HC's tooltip ownership through a small runtime bridge; an old or missing HC cannot activate RRE's filter. The existing HC gear opens RRE settings, and HC's clutter button/hotkey forward to RRE when it is active. RRE's additional keybindings are unbound by default.
+Use RRE's `main` development branch with HC's `feat/rre-handoff` development branch. RRE claims HC's tooltip ownership through a small runtime bridge; an old or missing HC cannot activate RRE's filter. The existing HC gear opens RRE settings, and HC's clutter button/hotkey forward to RRE when it is active. RRE's additional keybindings are unbound by default.
 
 RRE uses its own assembly, UI binding channel, settings and log. This candidate does not automatically transfer private development settings from HC. Preserve the original settings file if you want to recover your colors.
 
 ## Local test
 
-Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Do not publish or merge either branch until both builds and the paired game test pass.
+Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Both Release builds passed (HC `c6e0dc0`, RRE `fa91009`). The paired game test is still pending. Do not publish or merge HC's handoff branch into its public main until testing passes.
+
+The network prefab slope-limit report is a development diagnostic, available in Release builds during testing. It is not a player-facing feature. Review whether to hide it in public builds.
 
 Rail network support, optional realistic design guidance, final localization review, preset backup policy, Slope text alignment and further curve layout refinements are follow-up work. No changes to network construction or simulation are intended.
 
