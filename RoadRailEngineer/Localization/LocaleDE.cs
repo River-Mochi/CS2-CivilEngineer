@@ -1,0 +1,64 @@
+// <copyright file="LocaleDE.cs" company="River-Mochi">
+// Copyright (C) 2026 River-Mochi.
+// Licensed under the GNU General Public License v3.0 or later,
+// with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION in the project root.
+// Copyright and license notices MUST be preserved.
+// ================= </copyright> ======================
+
+// File: Localization/LocaleDE.cs
+// Purpose: German (de-DE) strings for the Options Menu.
+// Strings for the in-city cohtml panel live separately in L10n/lang/de-DE.json.
+
+namespace RoadRailEngineer
+{
+    using System.Collections.Generic;
+    using Colossal;
+
+    public class LocaleDE : IDictionarySource
+    {
+        private readonly RoadRailEngineerSettings m_Settings;
+
+        public LocaleDE(RoadRailEngineerSettings settings)
+        {
+            m_Settings = settings;
+        }
+
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(
+            IList<IDictionaryEntryError> errors,
+            Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.Actions), "Aktionen" },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Tastenkürzel" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Panel" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Tastenkürzel" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Straßenbau-Info – Vanilla-Stil" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Aus (Standard):** schlichtes schwarzes Panel.\n**Ein:** blaugraues Panel im Spielstil." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Deckkraft der Straßenbau-Info" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Nur der Hintergrund wird transparenter; Text und Symbole bleiben sichtbar." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Netz-Steigungsgrenzen protokollieren" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Entwicklungsbericht: Geladene Straßen-, Wege- und Gleis-Prefabs einmal prüfen. Laufzeit- und Asset-Grenzen in RoadRailEngineer.log schreiben." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Straßenbau-Info automatisch öffnen" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Beim Straßen- oder Wegebau automatisch öffnen. Aus: über das HC-Zahnrad öffnen." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Straßenhinweise filtern" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
+                    "Hotkey für weniger Hinweise beim Bau neuer Straßen oder Wege.\n" +
+                    "Blendet Kosten, Platzieren/Rückgängig und Straßenmodus aus.\n" +
+                    "Winkel und Längen bleiben sichtbar. Die Steigung steht am Mauszeiger, ohne Überlappung."
+                },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Straßenhinweise filtern" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Straßen-Labels ein/aus" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Baumaße und Hinweise beim Straßen- oder Wegebau ein-/ausblenden.\nWarnungen und Anarchy-Status bleiben sichtbar. Standardmäßig unbelegt." },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Straßen-Labels ein/aus" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Technikfenster öffnen/schließen" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Technikfenster öffnen/schließen" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Technikfenster öffnen/schließen. (HC gear / hotkey)" },
+            };
+        }
+
+        public void Unload() { }
+    }
+}

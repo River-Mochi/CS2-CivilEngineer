@@ -1,0 +1,64 @@
+// <copyright file="LocaleEN.cs" company="River-Mochi">
+// Copyright (C) 2026 River-Mochi.
+// Licensed under the GNU General Public License v3.0 or later,
+// with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION in the project root.
+// Copyright and license notices MUST be preserved.
+// ================= </copyright> ======================
+
+// File: Localization/LocaleEN.cs
+// Purpose: English (en-US) strings for the Options Menu.
+// Strings for the in-city cohtml panel live separately in L10n/lang/en-US.json.
+
+namespace RoadRailEngineer
+{
+    using System.Collections.Generic;
+    using Colossal;
+
+    public class LocaleEN : IDictionarySource
+    {
+        private readonly RoadRailEngineerSettings m_Settings;
+
+        public LocaleEN(RoadRailEngineerSettings settings)
+        {
+            m_Settings = settings;
+        }
+
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(
+            IList<IDictionaryEntryError> errors,
+            Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.Actions), "Actions" },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Key Bindings" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Panel" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Key bindings" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Road Engineer panel - Vanilla-like style" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Off (default):** Minimalist black panel.\n**On:** Vanilla-like blue-gray panel." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Road Engineer panel opacity" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Adjust only the panel background; text and icons stay opaque." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Log network slope limits" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Development report: scan loaded road, path and track prefabs once. Write their runtime and asset slope limits to RoadRailEngineer.log." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Auto show Road Engineer" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Automatically open when drawing roads or paths. Off: open manually from the HC gear. Clutter Filter is independent." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Road Clutter Filter" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
+                    "Hotkey to reduce clutter while drawing new roads or paths.\n" +
+                    "Hides Cost, Place/Undo, and road mode hints.\n" +
+                    "Angles and lengths stay visible. Slope and total length stay near the cursor."
+                },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Road Clutter Filter" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Show/hide road labels" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Toggle construction measurements and hints while drawing roads or paths.\nWarnings and Anarchy status stay visible. Unbound by default." },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Show/hide road labels" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Open/close engineering panel" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Open/close engineering panel" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Open/close engineering panel. (HC gear / hotkey)" },
+            };
+        }
+
+        public void Unload() { }
+    }
+}

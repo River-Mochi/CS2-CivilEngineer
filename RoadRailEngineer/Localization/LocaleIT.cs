@@ -1,0 +1,64 @@
+// <copyright file="LocaleIT.cs" company="River-Mochi">
+// Copyright (C) 2026 River-Mochi.
+// Licensed under the GNU General Public License v3.0 or later,
+// with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION in the project root.
+// Copyright and license notices MUST be preserved.
+// ================= </copyright> ======================
+
+// File: Localization/LocaleIT.cs
+// Purpose: Italian (it-IT) strings for the Options Menu.
+// Strings for the in-city cohtml panel live separately in L10n/lang/it-IT.json.
+
+namespace RoadRailEngineer
+{
+    using System.Collections.Generic;
+    using Colossal;
+
+    public class LocaleIT : IDictionarySource
+    {
+        private readonly RoadRailEngineerSettings m_Settings;
+
+        public LocaleIT(RoadRailEngineerSettings settings)
+        {
+            m_Settings = settings;
+        }
+
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(
+            IList<IDictionaryEntryError> errors,
+            Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.Actions), "Azioni" },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Tasti rapidi" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Pannello" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Tasti rapidi" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Pannello stradale - stile del gioco" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**No (predefinito):** pannello nero minimalista.\n**Sì:** pannello grigio-blu, stile del gioco." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Opacità del pannello stradale" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Cambia solo lo sfondo; testo e icone restano opachi." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Registra limiti di pendenza" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Rapporto di sviluppo: analizza una volta strade, sentieri e binari caricati. Scrive i limiti in RoadRailEngineer.log." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Apri automaticamente il pannello stradale" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Apri mentre tracci strade o percorsi. Disattivato: apri dall'ingranaggio HC." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Filtro avvisi stradali" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
+                    "Scorciatoia per ridurre gli avvisi quando tracci strade o percorsi.\n" +
+                    "Nasconde costo, Piazza/Annulla e modalità.\n" +
+                    "Angoli e lunghezze restano visibili. La pendenza appare vicino al cursore, senza sovrapporsi."
+                },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Filtro avvisi stradali" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Mostra/nascondi misure stradali" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Mostra o nasconde misure e suggerimenti di costruzione.\nAvvisi e stato Anarchy restano visibili. Tasto non assegnato." },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Mostra/nascondi misure stradali" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Apri/chiudi pannello" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Apri/chiudi pannello" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Apri/chiudi pannello. (HC gear / hotkey)" },
+            };
+        }
+
+        public void Unload() { }
+    }
+}

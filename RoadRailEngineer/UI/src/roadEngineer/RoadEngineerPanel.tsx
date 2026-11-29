@@ -131,10 +131,10 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const distance = (v: number) => (units ? v / 8 : imperial ? v / 0.9144 : v).toFixed(distanceDecimals) + (units ? " U" : imperial ? " yd" : " m");
     const vertical = (v: number) => (imperial ? v / 0.3048 : v).toFixed(distanceDecimals) + (imperial ? " ft" : " m");
     const signed = (v: number) => (v > 0 ? "+" : "") + vertical(v);
-    const compassPoints = ["HoverColors.UI.RoadEngineer.Compass.N", "HoverColors.UI.RoadEngineer.Compass.NE",
-        "HoverColors.UI.RoadEngineer.Compass.E", "HoverColors.UI.RoadEngineer.Compass.SE",
-        "HoverColors.UI.RoadEngineer.Compass.S", "HoverColors.UI.RoadEngineer.Compass.SW",
-        "HoverColors.UI.RoadEngineer.Compass.W", "HoverColors.UI.RoadEngineer.Compass.NW"] as const;
+    const compassPoints = ["RoadRailEngineer.UI.RoadEngineer.Compass.N", "RoadRailEngineer.UI.RoadEngineer.Compass.NE",
+        "RoadRailEngineer.UI.RoadEngineer.Compass.E", "RoadRailEngineer.UI.RoadEngineer.Compass.SE",
+        "RoadRailEngineer.UI.RoadEngineer.Compass.S", "RoadRailEngineer.UI.RoadEngineer.Compass.SW",
+        "RoadRailEngineer.UI.RoadEngineer.Compass.W", "RoadRailEngineer.UI.RoadEngineer.Compass.NW"] as const;
     const bearing = valid && Number.isFinite(values[6])
         ? quadrant ? quadrantBearing(values[6]) : (Number(values[6].toFixed(angleDecimals)) % 360).toFixed(angleDecimals) + "°"
         : "—";

@@ -35,6 +35,12 @@ namespace RoadRailEngineer.Systems
 
         protected override void OnUpdate()
         {
+            if (!Handoff.Acquired || Mod.Settings == null)
+            {
+                ResetMeasurementLayout();
+                return;
+            }
+
             if (m_TooltipUISystem != null && Mod.Settings?.RoadLabelsHidden == true && IsEligibleTool(m_ToolSystem))
             {
                 HideRoadLabels(m_TooltipUISystem);

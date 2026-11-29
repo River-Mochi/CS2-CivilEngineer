@@ -10,10 +10,10 @@
     --rre-road-badge-color: #082902;
     --rre-road-text-color: #FFEB80;
 }
-.row-item_oHU.mochiRoadMeasurementCustomBackground {
+.row-item_oHU.rreRoadMeasurementCustomBackground {
     background-color: var(--rre-road-badge-color);
 }
-.row-item_oHU.mochiRoadMeasurementBadge {
+.row-item_oHU.rreRoadMeasurementBadge {
     min-height: 24rem;
     padding-top: 2rem;
     padding-bottom: 2rem;
@@ -25,25 +25,25 @@
     border-bottom-right-radius: 5rem;
 }
 
-.row-item_oHU.mochiRoadMeasurementBadge .value_uLz {
+.row-item_oHU.rreRoadMeasurementBadge .value_uLz {
     margin-left: 3rem;
     margin-right: 3rem;
 }
 
-.row-item_oHU.mochiRoadMeasurementCustomText .value_uLz {
+.row-item_oHU.rreRoadMeasurementCustomText .value_uLz {
     color: var(--rre-road-text-color);
 }
 
 // Relative to the native tooltip font, including its existing accessibility scale.
 // No change to the summary, icon size, camera projection or other tooltips.
-.row-item_oHU.mochiRoadMeasurementBadge.mochiRoadFont110 .value_uLz {
+.row-item_oHU.rreRoadMeasurementBadge.rreRoadFont110 .value_uLz {
     font-size: 110%;
 }
-.row-item_oHU.mochiRoadMeasurementBadge.mochiRoadFont120 .value_uLz {
+.row-item_oHU.rreRoadMeasurementBadge.rreRoadFont120 .value_uLz {
     font-size: 120%;
 }
 
 // Bold applies only to the floating measurement value, not its glyph.
-.row-item_oHU.mochiRoadMeasurementBadge.mochiRoadFontBold .value_uLz {
+.row-item_oHU.rreRoadMeasurementBadge.rreRoadFontBold .value_uLz {
     font-weight: 700;
 }
