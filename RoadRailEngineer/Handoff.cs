@@ -1,0 +1,64 @@
+// Copyright (C) 2026 River-Mochi.
+// GPL-3.0-or-later with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION.
+namespace RoadRailEngineer
+{
+    using System;
+    using System.Reflection;
+    using CS2Shared.RiverMochi;
+    using UnityEngine;
+
+    // Explicit ownership handshake with the matching HC build, outside tooltip hot paths.
+    // No compile-time HC reference. An older HC cannot accidentally run two filters.
+    internal static class Handoff
+    {
+        private static MethodInfo? s_Release;
+        private static float s_NextAttempt;
+        public static bool Acquired { get; private set; }
+
+        internal static bool TryAcquire(Func<bool> isClutterEnabled, Action toggleClutter, Action openSettings)
+        {
+            if (Acquired) return true;
+            float now = Time.unscaledTime;
+            if (now < s_NextAttempt) return false;
+            s_NextAttempt = now + 2f;
+            try
+            {
+                foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    if (assembly.GetName().Name != "HoverColors") continue;
+                    Type? type = assembly.GetType("HoverColors.RoadEngineerBridge");
+                    MethodInfo? claim = type?.GetMethod("TryClaim", BindingFlags.Public | BindingFlags.Static);
+                    MethodInfo? release = type?.GetMethod("Release", BindingFlags.Public | BindingFlags.Static);
+                    if (claim == null || release == null) continue;
+                    if (claim.Invoke(null, new object[] { isClutterEnabled, toggleClutter, openSettings }) is true)
+                    {
+                        s_Release = release;
+                        Acquired = true;
+                        LogUtils.Info("[RRE] Acquired engineering tooltip ownership from HC.");
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogUtils.WarnOnce("handoff-failed", () => "[RRE] HC handoff unavailable: " + ex.Message, ex);
+                return false;
+            }
+            LogUtils.WarnOnce("handoff-wait", () => "[RRE] Waiting for compatible HC; engineering tooltip changes are disabled.");
+            return false;
+        }
+
+        internal static void Release()
+        {
+            try { s_Release?.Invoke(null, null); }
+            catch (Exception ex) { LogUtils.Warn("[RRE] HC handoff release failed.", ex); }
+            finally
+            {
+                Acquired = false;
+                s_Release = null;
+                s_NextAttempt = 0f;
+            }
+        }
+    }
+}

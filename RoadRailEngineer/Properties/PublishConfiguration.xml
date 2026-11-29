@@ -1,0 +1,11 @@
+<Publish>
+<DisplayName Value="Road &amp; Rail Engineer" />
+<ShortDescription Value="Development build: engineering measurements and configurable construction labels." />
+<LongDescription>Development only. Not ready for publication.</LongDescription>
+<ModVersion Value="0.1.0" />
+<GameVersion Value="1.6.*" />
+<Dependency Id="146044" />
+<ChangeLog>Initial extraction from Hover Colors. Not a public release.</ChangeLog>
+<ExternalLink Type="github" Url="https://github.com/River-Mochi/RoadRailEngineer" />
+<AccessLevel Value="Private" />
+</Publish>

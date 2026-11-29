@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="LICENSE" />
+    <File Path="LICENSE-EXCEPTION" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="RoadRailEngineer/RoadRailEngineer.csproj" />
+</Solution>
