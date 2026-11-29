@@ -10,7 +10,10 @@ import { RoadEngineerEntry } from "./roadEngineer/RoadEngineerPanel";
 import "./roadEngineer/RoadMeasurementStyle.global.scss";
 
 const register: ModRegistrar = registry => {
-  const status = (text: string) => trigger(CHANNEL, "ReportUIStatus", text);
+  const status = (text: string) => {
+    // Diagnostics must never interrupt UI registration if C# bindings are not ready.
+    try { trigger(CHANNEL, "ReportUIStatus", text); } catch { /* optional diagnostic */ }
+  };
   try { VanillaComponentResolver.setRegistry(registry); status("resolver-ready"); }
   catch (error) { status("resolver-error: " + String(error)); }
   try { registerRoadMeasurementStyle(registry); status("registered:RoadMeasurementStyle"); }
