@@ -35,6 +35,13 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Tastenkürzel" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Tastenkürzel" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ Position der Panel-Schaltfläche" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                    "Wähle oben links, oben rechts oder das Universal Mod Menu. Die Schaltfläche wechselt beim Ändern dieser Einstellung sofort den Ort."
+                },
+                { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Oben links + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Oben rechts + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Straßenbau-Info – Vanilla-Stil" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Aus (Standard):** schlichtes schwarzes Panel.\n**Ein:** blaugraues Panel im Spielstil." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Deckkraft der Straßenbau-Info" },

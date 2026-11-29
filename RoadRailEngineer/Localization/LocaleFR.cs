@@ -35,6 +35,13 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Raccourcis" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Panneau" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Raccourcis" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ Emplacement du bouton du panneau" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                    "Choisissez en haut à gauche, en haut à droite ou dans l’Universal Mod Menu. Le bouton change de place dès que vous modifiez ce réglage."
+                },
+                { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "En haut à gauche + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "En haut à droite + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Panneau routier - style du jeu" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Non (par défaut) :** panneau noir minimaliste.\n**Oui :** panneau bleu-gris, style du jeu." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Opacité du panneau routier" },
