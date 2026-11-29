@@ -35,6 +35,13 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "快捷鍵" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "面板" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "快捷鍵" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ 面板按鈕位置" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                    "選擇左上角、右上角或 Universal Mod Menu。變更此設定後，按鈕會立即移動到所選位置。"
+                },
+                { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "左上角 + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "右上角 + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "道路工程面板 - 原版風格" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**關閉（預設）：** 極簡黑色面板。\n**開啟：** 原版風格藍灰色面板。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "道路工程面板不透明度" },

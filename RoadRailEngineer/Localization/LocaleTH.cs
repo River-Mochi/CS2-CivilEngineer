@@ -35,6 +35,13 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "ปุ่มลัด" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "แผง" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "ปุ่มลัด" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ ตำแหน่งปุ่มแผง" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                    "เลือกซ้ายบน ขวาบน หรือ Universal Mod Menu ปุ่มจะย้ายตำแหน่งทันทีเมื่อเปลี่ยนการตั้งค่านี้"
+                },
+                { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "ซ้ายบน + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "ขวาบน + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "แผงวัดถนน - สไตล์เกม" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**ปิด (ค่าเริ่มต้น):** แผงสีดำแบบเรียบง่าย\n**เปิด:** แผงสีเทาอมฟ้าสไตล์เกม" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "ความทึบของแผงถนน" },

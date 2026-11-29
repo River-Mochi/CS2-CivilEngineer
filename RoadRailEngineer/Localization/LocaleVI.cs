@@ -35,6 +35,13 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Phím tắt" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Bảng" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Phím tắt" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ Vị trí nút bảng" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                    "Chọn góc trên trái, trên phải hoặc Universal Mod Menu. Nút chuyển vị trí ngay khi bạn thay đổi cài đặt này."
+                },
+                { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Trên trái + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Trên phải + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Bảng kỹ thuật đường - kiểu game" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Tắt (mặc định):** bảng đen tối giản.\n**Bật:** bảng xanh xám kiểu game." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Độ đục bảng đường" },

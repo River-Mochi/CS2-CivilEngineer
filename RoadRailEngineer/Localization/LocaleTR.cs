@@ -35,6 +35,13 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Kısayollar" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Kısayollar" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ Panel düğmesinin konumu" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                    "Sol üst, sağ üst veya Universal Mod Menu seç. Bu ayarı değiştirdiğinde düğme hemen yer değiştirir."
+                },
+                { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Sol üst + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Sağ üst + Universal" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Yol paneli - oyun tarzı" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Kapalı (varsayılan):** sade siyah panel.\n**Açık:** oyun tarzı mavi-gri panel." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Yol paneli opaklığı" },
