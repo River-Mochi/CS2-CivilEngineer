@@ -1,0 +1,10 @@
+{
+  "RoadRailEngineer.UI.RoadEngineer.Compass.N": "北",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NE": "东北",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.E": "东",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SE": "东南",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.S": "南",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "西南",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.W": "西",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "西北"
+}

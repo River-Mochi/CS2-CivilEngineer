@@ -1,0 +1,10 @@
+{
+  "RoadRailEngineer.UI.RoadEngineer.Compass.N": "เหนือ",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NE": "ตอ.เฉียงเหนือ",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.E": "ตะวันออก",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SE": "ตอ.เฉียงใต้",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.S": "ใต้",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "ตต.เฉียงใต้",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.W": "ตะวันตก",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "ตต.เฉียงเหนือ"
+}

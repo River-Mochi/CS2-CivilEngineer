@@ -1,0 +1,10 @@
+{
+  "RoadRailEngineer.UI.RoadEngineer.Compass.N": "Nord",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NE": "Nordost",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.E": "Ost",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SE": "Südost",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.S": "Süd",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "Südwest",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.W": "West",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Nordwest"
+}

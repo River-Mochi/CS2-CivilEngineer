@@ -1,0 +1,10 @@
+{
+  "RoadRailEngineer.UI.RoadEngineer.Compass.N": "북",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NE": "북동",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.E": "동",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SE": "남동",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.S": "남",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "남서",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.W": "서",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "북서"
+}

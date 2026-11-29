@@ -1,0 +1,10 @@
+{
+  "RoadRailEngineer.UI.RoadEngineer.Compass.N": "Kuzey",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NE": "Kuzeydoğu",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.E": "Doğu",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SE": "Güneydoğu",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.S": "Güney",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "Güneybatı",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.W": "Batı",
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Kuzeybatı"
+}
