@@ -18,7 +18,7 @@ import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$ }
 import closeIconSrc from "../../images/Close.svg";
 import dragGripIcon from "../../images/mochi-drag-grip.svg";
 import dragGripHoverIcon from "../../images/mochi-drag-grip-hover.svg";
-import hcStyles from "./RoadSwatches.module.scss";
+import swatchStyles from "./RoadSwatches.module.scss";
 import styles from "./RoadEngineerPanel.module.scss";
 import { usePanelLocalization } from "../localization";
 import { quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
@@ -169,8 +169,8 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     };
     // Use a separate body class so HC and RE cannot remove each other's picker state.
     useEffect(() => {
-        document.body.classList.toggle("mochiRoadCompactPickerOpen", picker !== null);
-        return () => { document.body.classList.remove("mochiRoadCompactPickerOpen"); };
+        document.body.classList.toggle("rreCompactPickerOpen", picker !== null);
+        return () => { document.body.classList.remove("rreCompactPickerOpen"); };
     }, [picker]);
     useEffect(() => { if (!expanded) { setPicker(null); } }, [expanded]);
     useEffect(() => { if (!enabled) setConfirmOff(false); }, [enabled]);
@@ -372,13 +372,13 @@ const RoadColorField = ({ value, alpha, onChange, onPicker }: {
         return next;
     };
     const colorStyle = compactSwatchStyle(value, hovered, true);
-    return <div ref={shell} className={`${hcStyles.guidelineColorShell} ${styles.swatch} ${hovered ? styles.swatchHovered : ""}`}
+    return <div ref={shell} className={`${swatchStyles.guidelineColorShell} ${styles.swatch} ${hovered ? styles.swatchHovered : ""}`}
         style={colorStyle} onMouseOver={() => { setHovered(true); updateDirection(); }}
         onMouseLeave={() => setHovered(false)} onMouseDown={updateDirection}>
-        <ColorField focusKey={resolver.FOCUS_DISABLED} className={hcStyles.guidelineColorField}
+        <ColorField focusKey={resolver.FOCUS_DISABLED} className={swatchStyles.guidelineColorField}
             value={value} alpha={alpha} popupDirection={direction} hexInput={true} hideHint={true}
             colorWheel={false} onChange={onChange} onOpenPicker={() => onPicker(updateDirection())}
             onClosePicker={() => onPicker(null)} />
-        <span className={hcStyles.guidelineColorPreview} style={colorStyle} aria-hidden="true" />
+        <span className={swatchStyles.guidelineColorPreview} style={colorStyle} aria-hidden="true" />
     </div>;
 };

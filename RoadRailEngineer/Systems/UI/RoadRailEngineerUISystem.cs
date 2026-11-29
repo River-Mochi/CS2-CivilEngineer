@@ -36,7 +36,8 @@ namespace RoadRailEngineer.UI
         protected override void OnUpdate()
         {
             // Fail closed when paired HC is absent or its ownership API is unavailable.
-            if (!Handoff.TryAcquire(IsClutterEnabled, ToggleRoadAngleTooltips, OpenRoadEngineerSettings))
+            if (Mod.Settings == null || (!Handoff.Acquired
+                && !Handoff.TryAcquire(IsClutterEnabled, ToggleRoadAngleTooltips, OpenRoadEngineerSettings)))
                 return;
             UpdateIfChanged(m_FilterBinding, IsClutterEnabled());
             UpdateIfChanged(m_StyleBinding, RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem));
@@ -51,6 +52,12 @@ namespace RoadRailEngineer.UI
             }
             if (m_FilterAction?.WasReleasedThisFrame() == true) ToggleRoadAngleTooltips();
             if (m_EyeAction?.WasReleasedThisFrame() == true) ToggleRoadLabels();
+        }
+
+        protected override void OnDestroy()
+        {
+            Handoff.Release();
+            base.OnDestroy();
         }
 
         private static bool IsClutterEnabled() => Mod.Settings?.RoadAngleTooltipsHidden ?? false;

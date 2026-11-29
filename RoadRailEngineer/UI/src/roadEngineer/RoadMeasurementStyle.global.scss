@@ -1,4 +1,4 @@
-// <copyright file="MochiColorPickerPanel.global.scss" company="River-Mochi">
+// <copyright file="RoadMeasurementStyle.global.scss" company="River-Mochi">
 // Copyright (C) 2026 River-Mochi.
 // Licensed under the GNU General Public License v3.0 or later,
 // with the Cities: Skylines II Linking Exception.
@@ -46,4 +46,9 @@
 // Bold applies only to the floating measurement value, not its glyph.
 .row-item_oHU.rreRoadMeasurementBadge.rreRoadFontBold .value_uLz {
     font-weight: 700;
+}
+
+// The native picker lives outside the panel DOM. Scope this to RRE's picker.
+body.rreCompactPickerOpen .color-picker-container_Sj5 .hex_c98 {
+    margin-top: 8rem !important;
 }
