@@ -266,7 +266,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>)}
             </div>
             {expanded && <div className={styles.settings}>
-                <SideTooltip tooltip="Avoid label collisions.\nSmarter placement, fewer overlaps, smooth movement." side="right">
+                <SideTooltip tooltip={<><div>Avoid label collisions.</div><div>Smarter placement, fewer overlaps, smooth movement.</div></>} side="right">
                     <div className={styles.settingRow}><span>Smart Drawing Labels</span>
                         {toggle("Smart Drawing Labels", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>

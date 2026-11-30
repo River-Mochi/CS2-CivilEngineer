@@ -10,6 +10,7 @@ namespace RoadRailEngineer
 
     // Explicit ownership handshake with the matching HC build, outside tooltip hot paths.
     // No compile-time HC reference. An older HC cannot accidentally run two filters.
+    // The third callback toggles the main panel; legacy bridge parameter names are retained.
     internal static class Handoff
     {
         private static MethodInfo? s_Release;
