@@ -8,13 +8,13 @@
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <!--LongDescription Value="This is a long description" /-->
 <LongDescription>
-    This is a long description
+This is a long description
 
-    Development only. Not ready for publication.
+Development only. Not ready for publication.
 
-    When two labels compete for space, RRE tries to move one away. It remembers that displacement temporarily. Once space becomes available again, it allows the label to return toward its preferred position.
-    Without smoothing, the return can appear as an abrupt jump. With smoothing, the movement is easier for the eye to follow.
-    Hysteresis is the short waiting period that prevents labels from repeatedly changing positions when an obstacle is only briefly present or absent
+When two labels compete for space, RRE tries to move one away. It remembers that displacement temporarily. Once space becomes available again, it allows the label to return toward its preferred position.
+Without smoothing, the return can appear as an abrupt jump. With smoothing, the movement is easier for the eye to follow.
+Hysteresis is the short waiting period that prevents labels from repeatedly changing positions when an obstacle is only briefly present or absent
 
 
 tags:
