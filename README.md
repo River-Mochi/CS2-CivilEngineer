@@ -1,4 +1,4 @@
-# Road & Rail Engineer (RRE)
+# Road + Rail Engineer (RRE)
 
 Development repository for the engineering tools extracted from [Hover Colors](https://github.com/River-Mochi/CS2-Mochi-HoverColors).
 
@@ -6,9 +6,9 @@ Development repository for the engineering tools extracted from [Hover Colors](h
 
 ### 📐 Want more advanced road-building tools?
 
-**Hover Colors + Road & Rail Engineer — Better Together!**
+**Hover Colors + Road + Rail Engineer — Better Together!**
 
-[Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors) works on its own. Add Road & Rail Engineer (RRE) for advanced measurements, smarter label positioning, customizable measurement labels, colored slope warnings, compass directions, turn angles and curve radius.
+[Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors) works on its own. Add Road + Rail Engineer (RRE) for advanced measurements, smarter label positioning, customizable measurement labels, colored slope warnings, compass directions, turn angles and curve radius.
 
 Both mods are designed to work together without competing over road labels.
 
@@ -21,7 +21,7 @@ Both mods are designed to work together without competing over road labels.
 | Map Borders | ✅ | ✅ |
 | District and Area overlays | ✅ | ✅ |
 | World angle arc colors | ✅ | ✅ |
-| Clutter filter (ON by default) | — | ✅ |
+| Smart Drawing Labels (ON by default) | — | ✅ |
 | Advanced collision avoidance and label positioning | — | ✅ |
 | Engineering measurement panel | — | ✅ |
 | Colored vanilla slope-limit warnings (including with Anarchy enabled) | — | ✅ |
@@ -33,32 +33,38 @@ Both mods are designed to work together without competing over road labels.
 | Additional measurement precision | — | ✅ |
 | Hide construction measurements with an eye button or hotkey | — | ✅ |
 | Custom label presets | — | ✅ |
-| Railway measurements | — | In testing |
+| Railway measurements | — | ✅ |
+| Native track lane curvature advisory | — | In testing |
+| Measurement system override | — | In testing |
 | Realistic slope and curve guidance | — | Future release |
 
 ### Why is Hover Colors required?
 
 RRE builds on HC's existing guideline and world angle color controls. Both mods share construction-tool controls rather than competing over the same labels. HC can be used independently; RRE requires a compatible version of HC.
 
-HC's engineering gear and Clutter filter button appear only when RRE is active. RRE also has a protractor launcher: top right + Universal (default), top left + Universal, or Universal only.
+HC's engineering gear and Smart Drawing Labels button appear only when RRE is active. RRE also has a protractor launcher: top right + Universal (default), top left + Universal, or Universal only.
 
-> Development comparison: describes the current migration design. Combined in-game compatibility testing is pending.
+> Development comparison. Roads and railway measurements, launcher locations and Editor road construction passed initial paired testing; new curvature and units changes still need validation.
+
+## Smart Drawing Labels
+
+Advanced axis-aligned bounding box (AABB) collision detection and bounded position search reduce label overlaps. Gradual offset recovery lets displaced labels glide back into position as space becomes available. This is best effort, not a guarantee of zero overlap.
 
 ## Ownership
 
-RRE owns measurements, native slope validation colors, turn/radius estimates, floating label appearance and positioning, the eye toggle, presets and engineering settings. HC retains highlights, guides, world arc colors, overlays and map borders. RRE is the only construction tooltip processor. HC does not run a separate Clutter filter; HC's Arc color and RRE's Arc color share the same live setting.
+RRE owns measurements, native slope validation colors, turn/radius estimates, floating label appearance and positioning, the eye toggle, presets and engineering settings. HC retains highlights, guides, world arc colors, overlays and map borders. RRE is the only construction tooltip processor. HC does not run a separate Smart Drawing Labels; HC's Arc color and RRE's Arc color share the same live setting.
 
-Use RRE's `main` development branch with HC's `feat/rre-handoff` development branch. RRE claims HC's tooltip ownership through a small runtime bridge; an old or missing HC cannot activate RRE's filter. The existing HC gear opens RRE settings, and HC's clutter button/hotkey forward to RRE when it is active. RRE's additional keybindings are unbound by default.
+Use RRE's `main` development branch with HC's `feat/rre-handoff` development branch. RRE claims HC's tooltip ownership through a small runtime bridge; an old or missing HC cannot activate RRE's filter. The existing HC gear opens RRE settings, and HC's protractor button forwards to RRE when it is active. The Smart Drawing Labels shortcut is owned by RRE (L by default); other RRE hotkeys are unbound by default.
 
 RRE uses its own assembly, UI binding channel, settings and log. This candidate does not automatically transfer private development settings from HC. Preserve the original settings file if you want to recover your colors.
 
 ## Local test
 
-Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Initial paired city test passed for the HC gear, Clutter controls and both RRE panel styles. Release builds passed at HC `ec26d47` and RRE `eb8bae5`; newer code and track previews need testing. Do not publish or merge HC's handoff branch into its public main until testing passes.
+Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Paired city and Editor tests passed for the HC gear, launcher locations, road/path/rail measurements and both RRE panel styles. Latest tested baselines: HC `7065eb6`, RRE `581f432` (user-reported successful build and tests). New curvature, hotkey and unit changes still need testing. Do not publish or merge HC's handoff branch into its public main until testing passes.
 
 The network prefab slope-limit report is a development diagnostic, available in Release builds during testing. It is not a player-facing feature. Review whether to hide it in public builds.
 
-Train, tram and subway track eligibility is implemented, pending live validation. Realistic design guidance, final localization review, preset backup policy and further curve layout refinements remain follow-up work. No changes to network construction or simulation are intended.
+Train, standalone tram and subway measurements passed initial live testing. The lane-curvature advisory checks the native blocking TightCurve comparison; connection-related node warnings are separate. Realistic design guidance, final localization review, preset backup policy and further curve layout refinements remain follow-up work. No changes to network construction or simulation are intended.
 
 ## License and credits
 
