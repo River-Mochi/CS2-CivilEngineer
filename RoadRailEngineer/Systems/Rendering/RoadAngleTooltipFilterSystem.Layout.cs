@@ -30,7 +30,7 @@ namespace RoadRailEngineer.Systems
         internal static bool SmoothRecovery => Mod.Settings?.RoadSmoothRecovery ?? true;
 
         // Time-scaled recovery, capped after stalls to avoid a single large jump.
-        private static float RecoveryStep(float scale) => 600f * math.clamp(Time.unscaledDeltaTime, 0.001f, 0.05f) * scale;
+        private static float RecoveryStep(float scale) => 600f * math.clamp(UnityEngine.Time.unscaledDeltaTime, 0.001f, 0.05f) * scale;
 
         private const int kMaxMeasurements = 32;
         private const int kGuideReturnClearUpdates = 2;
