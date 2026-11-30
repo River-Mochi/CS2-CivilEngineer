@@ -19,6 +19,7 @@ namespace RoadRailEngineer.UI
         private ValueBinding<bool> m_StyleBinding = null!;
         private ValueBinding<bool> m_ReadyBinding = null!;
         private ValueBinding<int> m_LauncherLocationBinding = null!;
+        private ValueBinding<int> m_MeasurementSystemBinding = null!;
         private ProxyAction? m_OpenAction;
         private ProxyAction? m_FilterAction;
         private ProxyAction? m_EyeAction;
@@ -32,6 +33,7 @@ namespace RoadRailEngineer.UI
             m_StyleBinding = AddValueBinding("RoadMeasurementStyleActive", false);
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
             m_LauncherLocationBinding = AddValueBinding("LauncherLocation", RoadRailEngineerSettings.kLauncherTopRight);
+            m_MeasurementSystemBinding = AddValueBinding("MeasurementSystem", 0);
             AddBinding(new TriggerBinding(Mod.ModId, "TogglePanel", TogglePanel));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadAngleTooltips", ToggleRoadAngleTooltips));
             AddBinding(new TriggerBinding<string>(Mod.ModId, "ReportUIStatus",
@@ -46,6 +48,7 @@ namespace RoadRailEngineer.UI
                 return;
             UpdateIfChanged(m_ReadyBinding, true);
             UpdateIfChanged(m_LauncherLocationBinding, Mod.Settings.LauncherLocation);
+            UpdateIfChanged(m_MeasurementSystemBinding, Mod.Settings.MeasurementSystem);
             UpdateIfChanged(m_FilterBinding, IsClutterEnabled());
             UpdateIfChanged(m_StyleBinding, RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem));
             UpdateRoadEngineer();

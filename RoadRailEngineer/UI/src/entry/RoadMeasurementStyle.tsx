@@ -8,7 +8,7 @@
 
 import { bindValue, useValue } from "cs2/api";
 import { ModuleRegistry } from "cs2/modding";
-import { CHANNEL, roadMeasurementStyleActive$, roadAngleTooltipsHidden$ } from "../panel/bindings/RoadEngineerBindings";
+import { CHANNEL, roadMeasurementStyleActive$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
 import { slopeStatus } from "../roadEngineer/RoadEngineerFormat";
 
 const MODULE = "game-ui/common/tooltip/tooltip-renderer/tooltip-renderer.tsx";
@@ -63,7 +63,9 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
       const selectedAngleDecimals = useValue(angleDecimals$);
       const distanceDecimals = preciseFloating ? selectedDistanceDecimals : 0;
       const angleDecimals = preciseFloating ? selectedAngleDecimals : 0;
-      const imperial = useValue(unitSettings$)?.unitSystem === 1;
+      const gameUnit = useValue(unitSettings$)?.unitSystem ?? 0;
+      const measurementSystem = useValue(measurementSystem$);
+      const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === 1);
       const customText = useValue(customText$);
       const nativeBackground = useValue(nativeBackground$);
       if (!active) return <Original {...props} />;
@@ -85,8 +87,9 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
           const course = props.path === "tempNetEdgeStart" || props.path === "mouse" || props.path === "mochiRoadCursorMeasurements";
           if (styled.icon === "Media/Glyphs/Length.svg" && styled.unit === "length") {
             const recovered = guide && Math.abs(value * 2 - Math.round(value * 2)) > 0.00001;
-            if (units || (distanceDecimals > 0 && (course || recovered))) {
-              const decimals = distanceDecimals > 0 ? distanceDecimals : 2;
+            if (units || measurementSystem !== 0 || (distanceDecimals > 0 && (course || recovered))) {
+              const decimals = units ? (distanceDecimals > 0 ? distanceDecimals : 2)
+                : course || recovered ? distanceDecimals : 0;
               const converted = units ? value / 8 : imperial ? value / 0.9144 : value;
               // U is an explicit unit choice, independent of precision.
               // Compact U retains useful fractional grid units without trailing zeros.

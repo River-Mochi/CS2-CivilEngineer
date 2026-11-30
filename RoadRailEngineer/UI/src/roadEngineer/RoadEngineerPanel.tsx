@@ -9,12 +9,13 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
 import { Button } from "cs2/ui";
+import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
 import { Color } from "cs2/bindings";
 import { usePanelDrag } from "../panel/hooks/usePanelDrag";
 import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
 import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/MochiPanelColorUtils";
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
-import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$ } from "../panel/bindings/RoadEngineerBindings";
+import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
 import closeIconSrc from "../../images/Close.svg";
 import dragGripIcon from "../../images/mochi-drag-grip.svg";
 import dragGripHoverIcon from "../../images/mochi-drag-grip-hover.svg";
@@ -65,6 +66,8 @@ const cssColor = (r: number, g: number, b: number, a: number) => "rgba(" + byte(
 
 const nativeBackground$ = bindValue<boolean>(CHANNEL, "RoadBadgeNativeBackground", false);
 const PANEL_WIDTH = 190;
+// Temporary development diagnostic: one native formatter sample per unit mode.
+const loggedNativeUnitModes = new Set<number>();
 type PickerDirection = "up" | "down";
 
 export const RoadEngineerEntry = () => {
@@ -121,7 +124,21 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const angleDecimals = useValue(angleDecimals$);
     const preciseFloating = useValue(preciseFloating$);
     const labelFontPercent = useValue(labelFontPercent$);
-    const imperial = useValue(unitSettings$)?.unitSystem === 1;
+    const gameUnit = useValue(unitSettings$)?.unitSystem ?? 0;
+    const measurementSystem = useValue(measurementSystem$);
+    const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === 1);
+    const nativeLocalization = useLocalization();
+    useEffect(() => {
+        if (nativeLocalization.unitSettings?.unitSystem !== gameUnit || loggedNativeUnitModes.has(gameUnit)) return;
+        loggedNativeUnitModes.add(gameUnit);
+        try {
+            const sample = LocalizedNumber.renderString(nativeLocalization, {value: 100, unit: Unit.Length});
+            trigger(CHANNEL, "ReportUIStatus", "Native Unit.Length: 100 m, mode=" + gameUnit + ", result=" + sample);
+        } catch (error) {
+            // The diagnostic must not interrupt the panel.
+            console.log("[RRE] native unit diagnostic unavailable: " + String(error));
+        }
+    }, [gameUnit, nativeLocalization]);
     const filtered = useValue(roadAngleTooltipsHidden$);
     const arcR = useValue(angleArcR$);
     const arcG = useValue(angleArcG$);
@@ -316,7 +333,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         })}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip="Game measurement system or 8 m construction units." side="right">
+                <SideTooltip tooltip="Preferred measurement system or 8 m construction units." side="right">
                     <div className={styles.settingRow}><span>Distance units</span><div className={styles.buttons}>
                         {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
                         {choice("U", units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", true))}

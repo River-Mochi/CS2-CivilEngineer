@@ -78,6 +78,29 @@ namespace RoadRailEngineer
             return "Options[" + id + ".LauncherLocation." + valueName + "]";
         }
 
+        private int m_MeasurementSystem;
+        // 0 = game preference, 1 = metric, 2 = US customary.
+        [SettingsUIDropdown(typeof(RoadRailEngineerSettings), nameof(GetMeasurementSystemItems))]
+        [SettingsUISection(Actions, kPanel)]
+        public int MeasurementSystem
+        {
+            get => m_MeasurementSystem;
+            set => m_MeasurementSystem = value == 1 || value == 2 ? value : 0;
+        }
+
+        public DropdownItem<int>[] GetMeasurementSystemItems()
+        {
+            return new[]
+            {
+                new DropdownItem<int> { value = 0, displayName = GetMeasurementSystemLocaleID("Game") },
+                new DropdownItem<int> { value = 1, displayName = GetMeasurementSystemLocaleID("Metric") },
+                new DropdownItem<int> { value = 2, displayName = GetMeasurementSystemLocaleID("Imperial") },
+            };
+        }
+
+        public string GetMeasurementSystemLocaleID(string valueName)
+            => "Options[" + id + ".MeasurementSystem." + valueName + "]";
+
         [SettingsUIHidden]
         public bool RoadAngleTooltipsHidden { get; set; }
 
@@ -103,6 +126,7 @@ namespace RoadRailEngineer
         {
             RoadAngleTooltipsHidden = true;
             LauncherLocation = kLauncherTopRight;
+            MeasurementSystem = 0;
             ResetRoadEngineerAppearance();
         }
     }

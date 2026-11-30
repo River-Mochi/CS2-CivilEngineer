@@ -10,3 +10,5 @@ export const roadMeasurementStyleActive$ = bindValue<boolean>(CHANNEL, "RoadMeas
 
 export const launcherLocation$ = bindValue<number>(CHANNEL, "LauncherLocation", 1);
 export const roadEngineerReady$ = bindValue<boolean>(CHANNEL, "RoadEngineerReady", false);
+
+export const measurementSystem$ = bindValue<number>(CHANNEL, "MeasurementSystem", 0);
