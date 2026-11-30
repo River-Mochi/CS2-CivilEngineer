@@ -182,9 +182,6 @@ namespace RoadRailEngineer
         [SettingsUIHidden]
         public bool RoadEngineerMatchHC { get; set; }
 
-        [SettingsUISection(Actions, kPanel)]
-        public bool RoadEngineerEnabled { get; set; } = true;
-
         [SettingsUIHidden]
         public bool RoadEngineerPositionSet { get; set; }
 

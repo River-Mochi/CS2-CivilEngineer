@@ -131,6 +131,9 @@ namespace RoadRailEngineer
         public string GetMeasurementSystemLocaleID(string valueName)
             => "Options[" + id + ".MeasurementSystem." + valueName + "]";
 
+        [SettingsUISection(Actions, kPanel)]
+        public bool RoadEngineerEnabled { get; set; } = true;
+
         [SettingsUIHidden]
         public bool RoadAngleTooltipsHidden { get; set; }
 
