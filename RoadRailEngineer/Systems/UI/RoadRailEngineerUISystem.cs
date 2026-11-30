@@ -44,7 +44,7 @@ namespace RoadRailEngineer.UI
         {
             // Fail closed when paired HC is absent or its ownership API is unavailable.
             if (Mod.Settings == null || (!Handoff.Acquired
-                && !Handoff.TryAcquire(IsClutterEnabled, ToggleRoadAngleTooltips, OpenRoadEngineerSettings)))
+                && !Handoff.TryAcquire(IsClutterEnabled, ToggleRoadAngleTooltips, TogglePanel)))
                 return;
             UpdateIfChanged(m_ReadyBinding, true);
             UpdateIfChanged(m_LauncherLocationBinding, Mod.Settings.LauncherLocation);

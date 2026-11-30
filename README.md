@@ -42,7 +42,7 @@ Both mods are designed to work together without competing over road labels.
 
 RRE builds on HC's existing guideline and world angle color controls. Both mods share construction-tool controls rather than competing over the same labels. HC can be used independently; RRE requires a compatible version of HC.
 
-HC's engineering gear and Smart Drawing Labels button appear only when RRE is active. RRE also has a protractor launcher: top right + Universal (default), top left + Universal, or Universal only.
+HC's engineering protractor and Smart Drawing Labels button appear only when RRE is active. RRE also has a protractor launcher: top right + Universal (default), top left + Universal, or Universal only.
 
 > Development comparison. Roads and railway measurements, launcher locations and Editor road construction passed initial paired testing; new curvature and units changes still need validation.
 
@@ -54,13 +54,13 @@ Advanced axis-aligned bounding box (AABB) collision detection and bounded positi
 
 RRE owns measurements, native slope validation colors, turn/radius estimates, floating label appearance and positioning, the eye toggle, presets and engineering settings. HC retains highlights, guides, world arc colors, overlays and map borders. RRE is the only construction tooltip processor. HC does not run a separate Smart Drawing Labels; HC's Arc color and RRE's Arc color share the same live setting.
 
-Use RRE's `main` development branch with HC's `feat/rre-handoff` development branch. RRE claims HC's tooltip ownership through a small runtime bridge; an old or missing HC cannot activate RRE's filter. The existing HC gear opens RRE settings, and HC's protractor button forwards to RRE when it is active. The Smart Drawing Labels shortcut is owned by RRE (L by default); other RRE hotkeys are unbound by default.
+Use RRE's `main` development branch with HC's `feat/rre-handoff` development branch. RRE claims HC's tooltip ownership through a small runtime bridge; an old or missing HC cannot activate RRE's filter. The HC protractor opens or closes the RRE panel, and HC's separate angle button forwards the Smart Drawing Labels toggle to RRE when it is active. The Smart Drawing Labels shortcut is owned by RRE (L by default); Shift + L toggles the Engineering panel; the eye hotkey is unbound by default. All are configurable.
 
 RRE uses its own assembly, UI binding channel, settings and log. This candidate does not automatically transfer private development settings from HC. Preserve the original settings file if you want to recover your colors.
 
 ## Local test
 
-Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Paired city and Editor tests passed for the HC gear, launcher locations, road/path/rail measurements and both RRE panel styles. Latest tested baselines: HC `7065eb6`, RRE `581f432` (user-reported successful build and tests). New curvature, hotkey and unit changes still need testing. Do not publish or merge HC's handoff branch into its public main until testing passes.
+Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Paired city and Editor tests passed for the previous HC gear, launcher locations, road/path/rail measurements and both RRE panel styles. Latest tested baselines: HC `7065eb6`, RRE `581f432` (user-reported successful build and tests). New curvature, hotkey and unit changes still need testing. Do not publish or merge HC's handoff branch into its public main until testing passes.
 
 The network prefab slope-limit report is a development diagnostic, available in Release builds during testing. It is not a player-facing feature. Review whether to hide it in public builds.
 

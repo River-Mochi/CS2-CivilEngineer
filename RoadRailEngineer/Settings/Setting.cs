@@ -105,7 +105,7 @@ namespace RoadRailEngineer
         public bool RoadAngleTooltipsHidden { get; set; }
 
         [SettingsUISection(KeyBindings, kKeyBindings)]
-        [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kTogglePanelActionName)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kTogglePanelActionName, shift: true)]
         public ProxyBinding TogglePanelBinding { get; set; }
 
         // RRE is the sole owner of the drawing-label shortcut.

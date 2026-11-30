@@ -179,7 +179,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         ["Length", valid ? distance(values[0]) : "—", "Total length including curves."],
         ["Distance", valid ? distance(values[1]) : "—", "Straight distance between endpoints."],
         ["Slope", valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Elevation", valid ? vertical(values[2]) : "—", "Elevation at end point, not an average."],
+        ["Elevation", valid ? vertical(values[2]) : "—", "Map height at the end of the preview, not an average."],
         ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "End point above (+) or below (−) ground."],
         ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "Difference between start and end heights. + uphill; − downhill."],
         ["Turn / R", turn, "Turn angle / approximate tightest radius." + curveHint],
@@ -266,17 +266,18 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>)}
             </div>
             {expanded && <div className={styles.settings}>
-                <SideTooltip tooltip="Avoid label collisions. Smarter positioning, fewer overlaps, smoother movement." side="right">
+                <SideTooltip tooltip="Avoid label collisions.\nSmarter placement, fewer overlaps, smooth movement." side="right">
                     <div className={styles.settingRow}><span>Smart Drawing Labels</span>
                         {toggle("Smart Drawing Labels", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
-                <SideTooltip tooltip="Angle arc and right-angle guide color." side="right">
-                    <div className={styles.settingRow}><span>Arc color</span>
+                <SideTooltip tooltip="Angle arc and right-angle guide color. Green restores the default." side="right">
+                    <div className={styles.settingRow}><span>Arc color</span><div className={styles.buttons}>
+                        {choice("Green", Math.abs(arcR - 89 / 255) < 0.001 && Math.abs(arcG - 1) < 0.001 && Math.abs(arcB - 115 / 255) < 0.001, () => trigger("HoverColors", "ResetAngleArcColor"))}
                         <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                             onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    </div>
+                    </div></div>
                 </SideTooltip>
                 <SideTooltip tooltip="Floating label background. Alpha 0% hides the background only." side="right">
                     <div className={styles.settingRow}><span>Background</span>
@@ -333,7 +334,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         })}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip="Preferred measurement system or 8 m construction units." side="right">
+                <SideTooltip tooltip="U = 8 m per zoning cell. Useful for laying out roads in zone-cell lengths." side="right">
                     <div className={styles.settingRow}><span>Distance units</span><div className={styles.buttons}>
                         {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
                         {choice("U", units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", true))}

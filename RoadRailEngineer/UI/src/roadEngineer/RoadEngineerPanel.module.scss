@@ -236,7 +236,13 @@
     border-left-color: rgba(205,239,255,0.85) !important;
 }
 .toggle {
-    min-width: 48rem;
+    width: 45rem;
+    min-width: 45rem;
+    max-width: 45rem;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
 .toggleDot {
     width: 7rem;
@@ -500,5 +506,6 @@
 }
 
 .slopeLabel {
-    transform: translateY(1rem);
+    position: relative;
+    top: 3rem;
 }
