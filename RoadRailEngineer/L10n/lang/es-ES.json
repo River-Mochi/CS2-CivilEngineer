@@ -6,5 +6,16 @@
   "RoadRailEngineer.UI.RoadEngineer.Compass.S": "Sur",
   "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "Sudoeste",
   "RoadRailEngineer.UI.RoadEngineer.Compass.W": "Oeste",
-  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Noroeste"
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Noroeste",
+  "RoadRailEngineer.UI.RoadEngineer.SmartLabels": "Etiquetas inteligentes",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint1": "Evita que se superpongan.",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Mejor ubicación, menos solapamientos, movimiento suave.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Movimiento suave",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Deslizar al quedar espacio libre.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "OFF = retorno instantáneo.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Restablecer el color predeterminado.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetText": "Restablecer a blanco (valor del juego).",
+  "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Altura del punto final que estás dibujando.",
+  "RoadRailEngineer.UI.RoadEngineer.LoadPresetHint": "Cargar colores (incluido el arco) y formato. Guarda tus ajustes.",
+  "RoadRailEngineer.UI.RoadEngineer.SavePresetHint": "Guardar colores de etiquetas, arco y formato en 1."
 }

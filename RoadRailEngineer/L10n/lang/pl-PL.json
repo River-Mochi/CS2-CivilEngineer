@@ -6,5 +6,16 @@
   "RoadRailEngineer.UI.RoadEngineer.Compass.S": "Południe",
   "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "Płd.-zach.",
   "RoadRailEngineer.UI.RoadEngineer.Compass.W": "Zachód",
-  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Płn.-zach."
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Płn.-zach.",
+  "RoadRailEngineer.UI.RoadEngineer.SmartLabels": "Inteligentne etykiety",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint1": "Unikaj nakładania etykiet.",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Lepsze rozmieszczenie, mniej kolizji, płynny ruch.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Płynny ruch",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Płynny powrót, gdy zwolni się miejsce.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "OFF = natychmiastowy powrót.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Przywróć kolor domyślny.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetText": "Przywróć biały (domyślny w grze).",
+  "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Wysokość właśnie rysowanego punktu końcowego.",
+  "RoadRailEngineer.UI.RoadEngineer.LoadPresetHint": "Wczytaj kolory (także łuku) i format. Zachowuje własne ustawienia.",
+  "RoadRailEngineer.UI.RoadEngineer.SavePresetHint": "Zapisz kolory etykiet, łuku i format w slocie 1."
 }

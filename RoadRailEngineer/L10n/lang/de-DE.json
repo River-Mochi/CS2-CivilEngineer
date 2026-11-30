@@ -6,5 +6,16 @@
   "RoadRailEngineer.UI.RoadEngineer.Compass.S": "Süd",
   "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "Südwest",
   "RoadRailEngineer.UI.RoadEngineer.Compass.W": "West",
-  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Nordwest"
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Nordwest",
+  "RoadRailEngineer.UI.RoadEngineer.SmartLabels": "Intelligente Labels",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint1": "Überlappungen vermeiden.",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Bessere Platzierung, weniger Überlappung, sanfte Bewegung.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Sanfte Bewegung",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Bei freiem Platz sanft zurückgleiten.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "AUS = sofort zurück.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Standardfarbe wiederherstellen.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetText": "Auf Weiß zurücksetzen (Spielstandard).",
+  "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Höhe am gerade gezeichneten Endpunkt.",
+  "RoadRailEngineer.UI.RoadEngineer.LoadPresetHint": "Gespeicherte Farben (inklusive Bogen) und Format laden. Sichert eigene Einstellungen.",
+  "RoadRailEngineer.UI.RoadEngineer.SavePresetHint": "Labelfarben, Bogenfarbe und Format in Platz 1 speichern."
 }
