@@ -1,10 +1,44 @@
 <Publish>
+<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
+<ModId Value="" />
+<!--Name of the mod to display to players-->
 <DisplayName Value="Road + Rail Engineer" />
+<!--Short description of the mod-->
 <ShortDescription Value="Development build: engineering measurements and configurable construction labels." />
-<LongDescription>Development only. Not ready for publication.</LongDescription>
+<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
+<!--LongDescription Value="This is a long description" /-->
+<LongDescription>
+    This is a long description
+
+    Development only. Not ready for publication.
+
+    When two labels compete for space, RRE tries to move one away. It remembers that displacement temporarily. Once space becomes available again, it allows the label to return toward its preferred position.
+    Without smoothing, the return can appear as an abrupt jump. With smoothing, the movement is easier for the eye to follow.
+    Hysteresis is the short waiting period that prevents labels from repeatedly changing positions when an obstacle is only briefly present or absent
+
+
+tags:
+</LongDescription>
+<!--Thumbnail-->
+<Thumbnail Value="Properties/Thumbnail.png" />
+<!--Screenshot, can be set multiple times-->
+<Screenshot Value="" />
+<!--Tag, can be set multiple times-->
+<Tag Value="" />
+<!--Link to the forum post where the mod can be discussed-->
+<ForumLink Value="" />
+<!--Version of the mod-->
 <ModVersion Value="0.5.0" />
+<!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.6.*" />
+<!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="146044" />
-<ChangeLog>Initial extraction from Hover Colors. Not a public release.</ChangeLog>
-<AccessLevel Value="Private" />
+<!--Required DLC, can be set multiple times. Supported values are "Landmark Buildings", "San Fransisco Set", "Beach Properties", "Urban Promenades", "Modern Architecture"-->
+<RequiredDLC Value="" />
+<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
+<ChangeLog Value="" />
+<!--<ChangeLog>
+</ChangeLog>-->
+<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
+<ExternalLink Type="" Url="" />
 </Publish>
