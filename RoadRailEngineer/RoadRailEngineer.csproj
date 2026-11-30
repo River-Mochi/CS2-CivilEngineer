@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <!--
-    RoadRailEngineer.csproj   CS2 mod: "Road &amp; Rail Engineer" [HC]
+    RoadRailEngineer.csproj   CS2 mod: "Road &amp; Rail Engineer" [RRE]
     - CS2 toolchain (Mod.props / Mod.targets) supplies TargetFramework, game ref resolution, analyzers.
     - UI build (under UI/) runs after C# build; webpack writes directly into the CS2 Mods folder.
       Release fails hard on npm errors; Debug warns and continues.
@@ -23,7 +23,7 @@
         <Nullable>enable</Nullable>
 
         <!-- Versioning: single source of truth -->
-        <Version>0.1.0</Version>
+        <Version>0.5.0</Version>
 		<GameVersion>1.6.*</GameVersion>
 
         <AssemblyVersion>$(Version).0</AssemblyVersion>
