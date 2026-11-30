@@ -103,6 +103,8 @@ namespace RoadRailEngineer
         [SettingsUIHidden]
         public bool RoadLabelBold { get; set; }
         [SettingsUIHidden]
+        public bool RoadSmoothRecovery { get; set; } = true;
+        [SettingsUIHidden]
         public bool RoadQuadrantBearing { get; set; }
         [SettingsUIHidden]
         public bool RoadLabelsHidden { get; set; }
@@ -115,7 +117,7 @@ namespace RoadRailEngineer
 
         internal string CaptureRoadLabelPreset()
         {
-            return string.Join("|", new[]
+            string snapshot = string.Join("|", new[]
             {
                 RoadBadgeR.ToString("R", CultureInfo.InvariantCulture),
                 RoadBadgeG.ToString("R", CultureInfo.InvariantCulture),
@@ -133,14 +135,20 @@ namespace RoadRailEngineer
                 RoadLabelFontPercent.ToString(CultureInfo.InvariantCulture),
                 RoadLabelBold ? "1" : "0",
             });
+            float[]? arc = Handoff.GetArcColor();
+            if (arc == null || arc.Length != 3) return snapshot;
+            return snapshot + "|" + arc[0].ToString("R", CultureInfo.InvariantCulture)
+                + "|" + arc[1].ToString("R", CultureInfo.InvariantCulture)
+                + "|" + arc[2].ToString("R", CultureInfo.InvariantCulture);
         }
 
         internal bool RestoreRoadLabelPreset(string snapshot)
         {
             if (string.IsNullOrEmpty(snapshot)) return false;
             string[] parts = snapshot.Split('|');
-            if (parts.Length != 15) return false;
-            float[] values = new float[15];
+            // Legacy 15-field snapshots remain valid and leave the current arc unchanged.
+            if (parts.Length != 15 && parts.Length != 18) return false;
+            float[] values = new float[parts.Length];
             for (int i = 0; i < values.Length; i++)
             {
                 if (!float.TryParse(parts[i], NumberStyles.Float, CultureInfo.InvariantCulture, out values[i])
@@ -161,6 +169,7 @@ namespace RoadRailEngineer
             RoadPreciseFloatingLabels = values[12] == 1f;
             RoadLabelFontPercent = NormalizeRoadLabelFontPercent((int)math.clamp(values[13], 100f, 120f));
             RoadLabelBold = values[14] == 1f;
+            if (values.Length == 18) Handoff.SetArcColor(math.saturate(values[15]), math.saturate(values[16]), math.saturate(values[17]));
             return true;
         }
 
@@ -204,6 +213,7 @@ namespace RoadRailEngineer
             RoadPreciseFloatingLabels = false;
             RoadLabelFontPercent = 100;
             RoadLabelBold = false;
+            RoadSmoothRecovery = true;
             RoadQuadrantBearing = false;
             RoadLabelsHidden = false;
             RoadCustomPreset = string.Empty;

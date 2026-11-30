@@ -133,7 +133,10 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadSmoothRecovery(bool enabled)
         {
-            RoadAngleTooltipFilterSystem.SmoothRecovery = enabled;
+            RoadRailEngineerSettings? settings = Mod.Settings;
+            if (settings == null || settings.RoadSmoothRecovery == enabled) return;
+            settings.RoadSmoothRecovery = enabled;
+            settings.ApplyAndSave();
             UpdateIfChanged(m_RoadSmoothRecovery, enabled);
             CS2Shared.RiverMochi.LogUtils.Info($"[RRE] Smooth recovery: {(enabled ? "ON" : "OFF")}");
         }
@@ -246,7 +249,7 @@ namespace RoadRailEngineer.UI
             // Preserve a custom appearance before selecting either built-in.
             // Switching built-in to built-in must not overwrite the saved slot.
             string current = settings.CaptureRoadLabelPreset();
-            if (current != settings.RoadLastBuiltinPreset) settings.RoadAutomaticPresetBackup = current;
+            if (current != settings.RoadLastBuiltinPreset && current != settings.RoadCustomPreset) settings.RoadAutomaticPresetBackup = current;
             settings.RoadBadgeNativeBackground = native;
             // Native mode leaves background painting to the game's tooltip style.
             // Store a representative dark swatch for the next custom edit.
@@ -263,8 +266,9 @@ namespace RoadRailEngineer.UI
             settings.RoadPreciseFloatingLabels = false;
             settings.RoadLabelFontPercent = 100;
             settings.RoadLabelBold = false;
+            if (!native) Handoff.SetArcColor(89f / 255f, 1f, 115f / 255f);
             settings.RoadLastBuiltinPreset = settings.CaptureRoadLabelPreset();
-            // Arc color, filter, visibility and position are independent choices.
+            // Filter, smooth movement, visibility and position are independent choices.
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
         }
@@ -381,6 +385,7 @@ namespace RoadRailEngineer.UI
         private void SyncRoadEngineerSettings()
         {
             RoadRailEngineerSettings? settings = Mod.Settings;
+            UpdateIfChanged(m_RoadSmoothRecovery, settings?.RoadSmoothRecovery ?? true);
             UpdateIfChanged(m_RoadLabelBold, settings?.RoadLabelBold ?? false);
             UpdateIfChanged(m_RoadQuadrantBearing, settings?.RoadQuadrantBearing ?? false);
             UpdateIfChanged(m_RoadLabelsHidden, settings?.RoadLabelsHidden ?? false);

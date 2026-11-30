@@ -49,7 +49,7 @@ namespace RoadRailEngineer.UI
         {
             // Fail closed when paired HC is absent or its ownership API is unavailable.
             if (Mod.Settings == null || (!Handoff.Acquired
-                && !Handoff.TryAcquire(IsClutterEnabled, ToggleRoadAngleTooltips, TogglePanel)))
+                && !Handoff.TryAcquire(IsClutterEnabled, ToggleRoadAngleTooltips, ToggleEngineeringSettings, IsPanelVisible)))
                 return;
             UpdateIfChanged(m_ReadyBinding, true);
             UpdateIfChanged(m_LauncherLocationBinding, Mod.Settings.LauncherLocation);
@@ -63,6 +63,15 @@ namespace RoadRailEngineer.UI
             if (m_OpenAction?.WasReleasedThisFrame() == true) TogglePanel();
             if (m_FilterAction?.WasReleasedThisFrame() == true) ToggleRoadAngleTooltips();
             if (m_EyeAction?.WasReleasedThisFrame() == true) ToggleRoadLabels();
+        }
+
+        private bool IsPanelVisible() => m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;
+
+        private void ToggleEngineeringSettings()
+        {
+            if (!Handoff.Acquired || Mod.Settings == null) return;
+            if (IsPanelVisible() && m_RoadEngineerSettingsOpen) CloseRoadEngineer();
+            else OpenRoadEngineerSettings();
         }
 
         private void TogglePanel()

@@ -19,10 +19,12 @@ namespace RoadRailEngineer
     internal static class Handoff
     {
         private static MethodInfo? s_Release;
+        private static MethodInfo? s_GetArcColor;
+        private static MethodInfo? s_SetArcColor;
         private static float s_NextAttempt;
         public static bool Acquired { get; private set; }
 
-        internal static bool TryAcquire(Func<bool> isClutterEnabled, Action toggleClutter, Action openSettings)
+        internal static bool TryAcquire(Func<bool> isClutterEnabled, Action toggleClutter, Action openSettings, Func<bool> panelVisible)
         {
             if (Acquired) return true;
             float now = Time.unscaledTime;
@@ -34,12 +36,19 @@ namespace RoadRailEngineer
                 {
                     if (assembly.GetName().Name != "HoverColors") continue;
                     Type? type = assembly.GetType("HoverColors.RoadEngineerBridge");
-                    MethodInfo? claim = type?.GetMethod("TryClaim", BindingFlags.Public | BindingFlags.Static);
+                    MethodInfo? claim = type?.GetMethod("TryClaimWithPanelState", BindingFlags.Public | BindingFlags.Static);
+                    bool hasPanelState = claim != null;
+                    claim ??= type?.GetMethod("TryClaim", BindingFlags.Public | BindingFlags.Static);
                     MethodInfo? release = type?.GetMethod("Release", BindingFlags.Public | BindingFlags.Static);
                     if (claim == null || release == null) continue;
-                    if (claim.Invoke(null, new object[] { isClutterEnabled, toggleClutter, openSettings }) is true)
+                    object[] args = hasPanelState
+                        ? new object[] { isClutterEnabled, toggleClutter, openSettings, panelVisible }
+                        : new object[] { isClutterEnabled, toggleClutter, openSettings };
+                    if (claim.Invoke(null, args) is true)
                     {
                         s_Release = release;
+                        s_GetArcColor = type?.GetMethod("GetArcColor", BindingFlags.Public | BindingFlags.Static);
+                        s_SetArcColor = type?.GetMethod("SetArcColor", BindingFlags.Public | BindingFlags.Static);
                         Acquired = true;
                         LogUtils.Info("[RRE] Acquired engineering tooltip ownership from HC.");
                         return true;
@@ -55,6 +64,18 @@ namespace RoadRailEngineer
             return false;
         }
 
+        internal static float[]? GetArcColor()
+        {
+            try { return s_GetArcColor?.Invoke(null, null) as float[]; }
+            catch (Exception ex) { LogUtils.WarnOnce("arc-read", () => "[RRE] Arc preset read failed: " + ex.Message, ex); return null; }
+        }
+
+        internal static void SetArcColor(float r, float g, float b)
+        {
+            try { s_SetArcColor?.Invoke(null, new object[] { r, g, b }); }
+            catch (Exception ex) { LogUtils.WarnOnce("arc-write", () => "[RRE] Arc preset restore failed: " + ex.Message, ex); }
+        }
+
         internal static void Release()
         {
             try { s_Release?.Invoke(null, null); }
@@ -63,6 +84,8 @@ namespace RoadRailEngineer
             {
                 Acquired = false;
                 s_Release = null;
+                s_GetArcColor = null;
+                s_SetArcColor = null;
                 s_NextAttempt = 0f;
             }
         }

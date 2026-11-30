@@ -27,16 +27,16 @@ namespace RoadRailEngineer.Systems
 
     public partial class RoadAngleTooltipFilterSystem
     {
-        // Session-only A/B test: preserve collision handling, bypass gradual return.
-        internal static bool SmoothRecovery { get; set; } = true;
+        internal static bool SmoothRecovery => Mod.Settings?.RoadSmoothRecovery ?? true;
+
+        // Time-scaled recovery, capped after stalls to avoid a single large jump.
+        private static float RecoveryStep(float scale) => 600f * math.clamp(Time.unscaledDeltaTime, 0.001f, 0.05f) * scale;
 
         private const int kMaxMeasurements = 32;
-        private const int kGuideReturnClearUpdates = 5;
-        private const float kGuideReturnStep = 5f;
+        private const int kGuideReturnClearUpdates = 2;
         private const float kMovingGuideMaxOffset = 60f;
-        private const int kFixedGuideClearUpdates = 8;
+        private const int kFixedGuideClearUpdates = 3;
         private const int kFixedGuideBlockedUpdates = 4;
-        private const float kFixedGuideReturnStep = 5f;
 
         private const float kFixedGuideCorrectionLimit = 48f;
         private const float kPiRadiusScale = 1.1f / 1.5f;
@@ -552,7 +552,7 @@ namespace RoadRailEngineer.Systems
                 }
 
                 float2 next = ClampToScreen(position + delta / distance
-                    * math.min(distance, kFixedGuideReturnStep * scale), false, scale);
+                    * math.min(distance, RecoveryStep(scale)), false, scale);
                 if (GetOverlap(MeasurementRect(next, false, scale)) == 0f) return next;
                 m_FixedGuideClearUpdates[index] = 0;
                 return position;
@@ -627,7 +627,7 @@ namespace RoadRailEngineer.Systems
             }
 
             float2 candidate = ClampToScreen(desired + delta / distance
-                * math.min(distance, kGuideReturnStep * scale), false, scale);
+                * math.min(distance, RecoveryStep(scale)), false, scale);
             if (GetOverlap(MeasurementRect(candidate, false, scale)) == 0f)
             {
                 return candidate;
@@ -731,7 +731,7 @@ namespace RoadRailEngineer.Systems
                     m_CursorClearUpdates = math.min(m_CursorClearUpdates + 1, kGuideReturnClearUpdates);
                     if (m_CursorClearUpdates >= kGuideReturnClearUpdates)
                     {
-                        float step = 7f * scale;
+                        float step = RecoveryStep(scale);
                         float2 next = desired + delta * math.min(1f, step / distance);
                         if (GetOverlap(Bounds(next)) == 0f) best = next;
                         else
