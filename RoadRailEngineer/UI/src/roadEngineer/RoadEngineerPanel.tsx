@@ -206,13 +206,13 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     }}><img src="Media/Glyphs/Angle.svg" alt="" className={styles.previewIcon} /><span style={{ fontSize: labelFontPercent + "%", fontWeight: bold ? 700 : 400 }}>{(82.347).toFixed(filtered && preciseFloating ? angleDecimals : 0)}°</span></span>;
 
     const toggle = (label: string, checked: boolean, action: () => void, disabled = false) =>
-        <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""}`} variant="icon" focusKey={focus}
+        <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
             aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
             <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
             <span>{checked ? "ON" : "OFF"}</span>
         </Button>;
     const iconToggle = (label: string, src: string, checked: boolean, action: () => void, disabled = false) =>
-        <Button className={`${styles.choice} ${styles.iconChoice} ${checked ? styles.choiceOn : ""}`} variant="icon" focusKey={focus}
+        <Button className={`${styles.choice} ${styles.iconChoice} ${checked ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
             aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
             <img src={src} className={styles.settingIcon} alt="" />
         </Button>;
@@ -220,7 +220,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         <SideTooltip tooltip={label} side="right"><Button className={`${styles.choice} ${styles.iconChoice}`} variant="icon" focusKey={focus}
             aria-label={label} onSelect={action}><img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" /></Button></SideTooltip>;
     const choice = (label: string, selected: boolean, action: () => void, disabled = false) =>
-        <Button className={`${styles.choice} ${label.length > 2 ? styles.wideChoice : ""} ${selected ? styles.choiceOn : ""}`} variant="icon"
+        <Button className={`${styles.choice} ${label.length > 2 ? styles.wideChoice : ""} ${selected ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon"
             focusKey={focus} disabled={disabled} aria-pressed={selected} onSelect={action}>{label}</Button>;
 
     return <div ref={panelElementRef} className={styles.panel}
