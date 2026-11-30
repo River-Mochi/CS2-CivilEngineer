@@ -27,6 +27,9 @@ namespace RoadRailEngineer.Systems
 
     public partial class RoadAngleTooltipFilterSystem
     {
+        // Session-only A/B test: preserve collision handling, bypass gradual return.
+        internal static bool SmoothRecovery { get; set; } = true;
+
         private const int kMaxMeasurements = 32;
         private const int kGuideReturnClearUpdates = 5;
         private const float kGuideReturnStep = 5f;
@@ -536,6 +539,12 @@ namespace RoadRailEngineer.Systems
                     return position;
                 }
 
+                if (!SmoothRecovery)
+                {
+                    m_FixedGuideClearUpdates[index] = 0;
+                    return anchor;
+                }
+
                 if (m_FixedGuideClearUpdates[index] < kFixedGuideClearUpdates)
                 {
                     m_FixedGuideClearUpdates[index]++;
@@ -603,6 +612,12 @@ namespace RoadRailEngineer.Systems
             {
                 m_GuideClearUpdates[index] = 0;
                 return desired;
+            }
+
+            if (!SmoothRecovery)
+            {
+                m_GuideClearUpdates[index] = 0;
+                return anchor;
             }
 
             if (m_GuideClearUpdates[index] < kGuideReturnClearUpdates)
@@ -699,7 +714,12 @@ namespace RoadRailEngineer.Systems
             Rect Bounds(float2 point) => new Rect(point.x, point.y, width, height);
             float2 best = desired;
             float bestOverlap = GetOverlap(Bounds(best));
-            if (bestOverlap == 0f)
+            if (!SmoothRecovery && GetOverlap(Bounds(anchor)) == 0f)
+            {
+                m_CursorClearUpdates = 0;
+                best = anchor;
+            }
+            else if (bestOverlap == 0f && SmoothRecovery)
             {
                 // The anchor need not be completely clear to recover part
                 // of a large offset. Ease toward it until an actual obstacle

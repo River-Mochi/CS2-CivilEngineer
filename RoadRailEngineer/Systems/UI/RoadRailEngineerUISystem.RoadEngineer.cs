@@ -57,6 +57,7 @@ namespace RoadRailEngineer.UI
         private ValueBinding<int> m_RoadEngineerOffsetX = null!;
         private ValueBinding<int> m_RoadEngineerOffsetY = null!;
         private float m_RoadEngineerNextRead;
+        private ValueBinding<bool> m_RoadSmoothRecovery = null!;
         private ValueBinding<bool> m_RoadLabelBold = null!;
         private ValueBinding<bool> m_RoadQuadrantBearing = null!;
         private ValueBinding<bool> m_RoadLabelsHidden = null!;
@@ -102,11 +103,13 @@ namespace RoadRailEngineer.UI
             m_RoadEngineerPositionSet = AddValueBinding("RoadEngineerPositionSet", false);
             m_RoadEngineerOffsetX = AddValueBinding("RoadEngineerOffsetX", 0);
             m_RoadEngineerOffsetY = AddValueBinding("RoadEngineerOffsetY", 0);
+            m_RoadSmoothRecovery = AddValueBinding("RoadSmoothRecovery", RoadAngleTooltipFilterSystem.SmoothRecovery);
             m_RoadLabelBold = AddValueBinding("RoadLabelBold", false);
             m_RoadQuadrantBearing = AddValueBinding("RoadQuadrantBearing", false);
             m_RoadLabelsHidden = AddValueBinding("RoadLabelsHidden", false);
             m_RoadCustomPresetAvailable = AddValueBinding("RoadCustomPresetAvailable", false);
             m_RoadAutomaticPresetBackupAvailable = AddValueBinding("RoadAutomaticPresetBackupAvailable", false);
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadSmoothRecovery", SetRoadSmoothRecovery));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadLabelBold", ToggleRoadLabelBold));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadQuadrantBearing", ToggleRoadQuadrantBearing));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadLabels", ToggleRoadLabels));
@@ -126,6 +129,13 @@ namespace RoadRailEngineer.UI
             AddBinding(new TriggerBinding<bool, int>(Mod.ModId, "SetRoadPrecision", SetRoadPrecision));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadPreciseFloatingLabels", SetRoadPreciseFloatingLabels));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "SetRoadLabelFontPercent", SetRoadLabelFontPercent));
+        }
+
+        private void SetRoadSmoothRecovery(bool enabled)
+        {
+            RoadAngleTooltipFilterSystem.SmoothRecovery = enabled;
+            UpdateIfChanged(m_RoadSmoothRecovery, enabled);
+            CS2Shared.RiverMochi.LogUtils.Info($"[RRE] Smooth recovery: {(enabled ? "ON" : "OFF")}");
         }
 
         private void OpenRoadEngineerSettings()

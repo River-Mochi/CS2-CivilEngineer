@@ -30,6 +30,7 @@ import curveGreen from "../../images/curve-green.svg";
 import curveYellow from "../../images/curve-yellow.svg";
 import curveRed from "../../images/curve-red.svg";
 
+const smoothRecovery$ = bindValue<boolean>(CHANNEL, "RoadSmoothRecovery", true);
 const bold$ = bindValue<boolean>(CHANNEL, "RoadLabelBold", false);
 const quadrant$ = bindValue<boolean>(CHANNEL, "RoadQuadrantBearing", false);
 const hidden$ = bindValue<boolean>(CHANNEL, "RoadLabelsHidden", false);
@@ -95,6 +96,7 @@ export const RoadEngineerEntry = () => {
 
 const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Color }) => {
     const localize = usePanelLocalization();
+    const smoothRecovery = useValue(smoothRecovery$);
     const bold = useValue(bold$);
     const quadrant = useValue(quadrant$);
     const hidden = useValue(hidden$);
@@ -179,7 +181,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         ["Length", valid ? distance(values[0]) : "—", "Total length including curves."],
         ["Distance", valid ? distance(values[1]) : "—", "Straight distance between endpoints."],
         ["Slope", valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Elevation", valid ? vertical(values[2]) : "—", "Map height at the end of the preview, not an average."],
+        ["Elevation", valid ? vertical(values[2]) : "—", "Height at the endpoint you are currently drawing. Not an average."],
         ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "End point above (+) or below (−) ground."],
         ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "Difference between start and end heights. + uphill; − downhill."],
         ["Turn / R", turn, "Turn angle / approximate tightest radius." + curveHint],
@@ -271,8 +273,13 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         {toggle("Smart Drawing Labels", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
+                <SideTooltip tooltip="Test only. OFF returns labels directly when space permits. Collision detection stays active." side="right">
+                    <div className={styles.settingRow}><span>Smooth recovery</span>
+                        {toggle("Smooth recovery", smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery))}
+                    </div>
+                </SideTooltip>
                 <div className={styles.sectionDivider} />
-                <SideTooltip tooltip="Angle arc and right-angle guide color. Green restores the default." side="right">
+                <SideTooltip tooltip={<><div>Angle arc and right-angle color.</div><div>Green = default.</div></>} side="right">
                     <div className={styles.settingRow}><span>Arc color</span><div className={styles.buttons}>
                         {choice("Green", Math.abs(arcR - 89 / 255) < 0.001 && Math.abs(arcG - 1) < 0.001 && Math.abs(arcB - 115 / 255) < 0.001, () => trigger("HoverColors", "ResetAngleArcColor"))}
                         <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
@@ -356,9 +363,9 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     </SideTooltip>
                 </div>
                 <div className={styles.resetRow}>
-                    <SideTooltip tooltip="Mod colors and format. Backs up custom appearance." side="right">
+                    <SideTooltip tooltip="Mod colors and format. Restores green arcs. Backs up custom label appearance." side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", false)}>Mod default</Button>
+                            onSelect={() => { trigger(CHANNEL, "ResetRoadAppearance", false); trigger("HoverColors", "ResetAngleArcColor"); }}>Mod default</Button>
                     </SideTooltip>
                     <SideTooltip tooltip="Vanilla colors and format. Backs up custom appearance." side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}
