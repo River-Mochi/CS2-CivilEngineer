@@ -6,6 +6,7 @@ import { Button, Tooltip } from "cs2/ui";
 import { ModRegistrar } from "cs2/modding";
 import { CHANNEL, launcherLocation$, roadEngineerReady$ } from "./panel/bindings/RoadEngineerBindings";
 import protractorIcon from "../images/protractor.svg";
+import launcherStyles from "./entry/ModIconButton.module.scss";
 import { VanillaComponentResolver } from "./utils/vanilla/VanillaComponentResolver";
 import { registerRoadMeasurementStyle } from "./entry/RoadMeasurementStyle";
 import { RoadEngineerEntry } from "./roadEngineer/RoadEngineerPanel";
@@ -16,9 +17,11 @@ const Launcher = ({ location }: { location: number }) => {
   const selected = useValue(launcherLocation$);
   const corner = selected === 0 || selected === 2 ? selected : 1;
   if (!ready || (location !== 2 && location !== corner)) return null;
-  return <Tooltip tooltip="Road & Rail Engineer">
-    <Button variant="floating" src={protractorIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
-  </Tooltip>;
+  return <div className={launcherStyles.anchor}>
+    <Tooltip tooltip="Road + Rail Engineer">
+      <Button variant="floating" src={protractorIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
+    </Tooltip>
+  </div>;
 };
 const TopLeftLauncher = () => <Launcher location={0} />;
 const TopRightLauncher = () => <Launcher location={1} />;

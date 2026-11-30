@@ -25,6 +25,9 @@ import { quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
 import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
+import curveGreen from "../../images/curve-green.svg";
+import curveYellow from "../../images/curve-yellow.svg";
+import curveRed from "../../images/curve-red.svg";
 
 const bold$ = bindValue<boolean>(CHANNEL, "RoadLabelBold", false);
 const quadrant$ = bindValue<boolean>(CHANNEL, "RoadQuadrantBearing", false);
@@ -127,7 +130,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const focus = resolver.FOCUS_DISABLED;
     const roundButton = resolver.roundHighlightButtonTheme["button"] ?? "";
     const values = course.split("|").map(Number);
-    const valid = course.length > 0 && values.length === 12 && values.slice(0, 5).every(Number.isFinite);
+    const valid = course.length > 0 && values.length === 13 && values.slice(0, 5).every(Number.isFinite);
     const distance = (v: number) => (units ? v / 8 : imperial ? v / 0.9144 : v).toFixed(distanceDecimals) + (units ? " U" : imperial ? " yd" : " m");
     const vertical = (v: number) => (imperial ? v / 0.3048 : v).toFixed(distanceDecimals) + (imperial ? " ft" : " m");
     const signed = (v: number) => (v > 0 ? "+" : "") + vertical(v);
@@ -153,6 +156,8 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             ? (imperial ? values[10] / 0.3048 : values[10]).toFixed(0) + (imperial ? " ft" : " m")
             : "—")
         : "—";
+    const curveIcon = valid && values[12] === 3 ? curveRed : valid && values[12] === 2 ? curveYellow : valid && values[12] === 1 ? curveGreen : null;
+    const curveHint = values[12] === 3 ? " Too tight for vanilla." : values[12] === 2 ? " Near track curve limit." : values[12] === 1 ? " Track curvature within limit." : "";
     const rows = [
         ["Length", valid ? distance(values[0]) : "—", "Total length including curves."],
         ["Distance", valid ? distance(values[1]) : "—", "Straight distance between endpoints."],
@@ -160,7 +165,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         ["Elevation", valid ? vertical(values[2]) : "—", "Elevation at end point, not an average."],
         ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "End point above (+) or below (−) ground."],
         ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "Difference between start and end heights. + uphill; − downhill."],
-        ["Turn / R", turn, "Total turn angle / tightest sampled radius. Best-effort estimate."],
+        ["Turn / R", turn, "Turn angle / approximate tightest radius." + curveHint],
         ["Direction", bearing, "Compass, map-relative North."],
     ];
     const setBadge = (value: Color) => {
@@ -236,6 +241,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     <div className={styles.row}>
                         <span className={`${styles.label} ${label === "Direction" ? styles.compass : ""}`}>
                             {label === "Slope" && <img className={styles.gradeIcon} src={gradeIcon} alt="" />}
+                            {label === "Turn / R" && curveIcon && <img className={styles.gradeIcon} src={curveIcon} alt="" />}
                             {label === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt="Compass" />) : label === "Slope" ? <span className={styles.slopeLabel}>Slope</span> : label}
                         </span>
                         <span className={styles.value}>{value}</span>
@@ -243,9 +249,9 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>)}
             </div>
             {expanded && <div className={styles.settings}>
-                <SideTooltip tooltip="Hide extra hints and reduce label overlaps." side="right">
-                    <div className={styles.settingRow}><span>Clutter filter</span>
-                        {toggle("Clutter filter", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
+                <SideTooltip tooltip="Avoid label collisions. Smarter positioning, fewer overlaps, smoother movement." side="right">
+                    <div className={styles.settingRow}><span>Smart Drawing Labels</span>
+                        {toggle("Smart Drawing Labels", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
@@ -277,7 +283,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         <Button className={`${styles.choice} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label="Bold floating labels" onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
                     </SideTooltip>
                 </div></div>
-                <SideTooltip tooltip="Extra decimals on drawing labels. Requires Clutter Filter ON." side="right">
+                <SideTooltip tooltip="Extra decimals on drawing labels. Requires Smart Drawing Labels ON." side="right">
                     <div className={styles.settingRow}><span>Show decimals</span>
                         {toggle("Precise floating labels", filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
                     </div>
@@ -286,12 +292,6 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     <div className={`${styles.settingRow} ${styles.previewRow}`}>{preview}<span>Label preview</span></div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
-                <SideTooltip tooltip="Metres or 8 m construction units." side="right">
-                    <div className={styles.settingRow}><span>Distance units</span><div className={styles.buttons}>
-                        {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
-                        {choice("U", units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", true))}
-                    </div></div>
-                </SideTooltip>
                 <SideTooltip tooltip="Length, height and slope decimals." side="right">
                     <div className={styles.settingRow}><span>Length decimals</span><div className={styles.buttons}>
                         {[0,1,2].map(n => <React.Fragment key={n}>{choice(String(n), distanceDecimals === n, () => trigger(CHANNEL, "SetRoadPrecision", false, n))}</React.Fragment>)}
@@ -315,6 +315,12 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                             else trigger(CHANNEL, "SetRoadEngineerEnabled", true);
                         })}
                     </div>
+                </SideTooltip>
+                <SideTooltip tooltip="Game measurement system or 8 m construction units." side="right">
+                    <div className={styles.settingRow}><span>Distance units</span><div className={styles.buttons}>
+                        {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
+                        {choice("U", units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", true))}
+                    </div></div>
                 </SideTooltip>
                 <div className={styles.presetHeading}>Label presets</div>
                 <div className={styles.customPresetRow}>

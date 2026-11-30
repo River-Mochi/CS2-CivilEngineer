@@ -37,10 +37,10 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Key bindings" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ Panel button location" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
-                    "Choose a corner plus the Universal Mod Menu, or the Universal Mod Menu alone. The corner button moves immediately." },
+                    "Choose the top right or left corner, or Universal Mod Menu only.\n\n**Universal Mod Menu** = Paradox icon at the bottom right.\nThe corner button moves immediately." },
                 { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Top left + Universal" },
-                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Top right + Universal" },
-                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
+                { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Top right + Universal (default)" },
+                { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu only" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "Panel vanilla blue-gray style" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**Off (default)** = Minimalist black panel.\n\n**On** = Vanilla-like blue-gray panel." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Panel opacity" },
@@ -48,14 +48,12 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Log network slope limits" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Development report: scan loaded road, path and track prefabs once. Write their runtime and asset slope limits to RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Auto show panel" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (recommended)** = Open while drawing roads or tracks.\n\n**Off** = Open with the protractor, HC gear or hotkey.\n\nClutter filter works whether the panel is open or closed.\n\nDrag the panel anywhere; its position is saved. Close it anytime with X. It reopens next time you enter a drawing tool." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Road Clutter Filter" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (recommended)** = Open while drawing roads or tracks.\n\n**Off** = Open with the protractor, HC gear or hotkey.\n\nSmart Drawing Labels work whether the panel is open or closed.\n\nDrag the panel anywhere; its position is saved. Close it anytime with X. It reopens next time you enter a drawing tool." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Smart Drawing Labels" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
-                    "Hotkey to reduce clutter while drawing new roads or paths.\n" +
-                    "Hides Cost, Place/Undo, and road mode hints.\n" +
-                    "Angles and lengths stay visible. Slope and total length stay near the cursor."
+                    "Toggle Smart Drawing Labels while drawing roads, paths or tracks.\n\nSmarter positioning, fewer overlaps, smoother movement.\nHides extra hints but keeps measurements."
                 },
-                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Road Clutter Filter" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smart Drawing Labels" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Show/hide road labels" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Toggle construction measurements and hints while drawing roads or paths.\nWarnings and Anarchy status stay visible. Unbound by default." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Show/hide road labels" },

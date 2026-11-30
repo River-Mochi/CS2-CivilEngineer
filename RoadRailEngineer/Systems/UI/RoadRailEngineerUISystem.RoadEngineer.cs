@@ -24,6 +24,7 @@ namespace RoadRailEngineer.UI
     {
         private EntityQuery m_RoadEngineerQuery;
         private EntityQuery m_RoadEngineerSlopeEdgeQuery;
+        private EntityQuery m_RoadEngineerTrackLaneQuery;
         private TerrainSystem? m_RoadEngineerTerrain;
         private PrefabSystem? m_RoadEngineerPrefabs;
         private ValueBinding<bool> m_RoadEngineerMatchHC = null!;
@@ -74,6 +75,10 @@ namespace RoadRailEngineer.UI
                 ComponentType.ReadOnly<Game.Net.Edge>(), ComponentType.ReadOnly<Game.Net.EdgeGeometry>(),
                 ComponentType.ReadOnly<Game.Net.Curve>(), ComponentType.ReadOnly<PrefabRef>(),
                 ComponentType.Exclude<Game.Common.Deleted>());
+            m_RoadEngineerTrackLaneQuery = GetEntityQuery(ComponentType.ReadOnly<Temp>(),
+                ComponentType.ReadOnly<Game.Common.Owner>(), ComponentType.ReadOnly<Game.Net.Lane>(),
+                ComponentType.ReadOnly<Game.Net.TrackLane>(), ComponentType.ReadOnly<Game.Net.Curve>(),
+                ComponentType.ReadOnly<PrefabRef>(), ComponentType.Exclude<Game.Common.Deleted>());
             m_RoadEngineerActive = AddValueBinding("RoadEngineerActive", false);
             m_RoadSelectedSlopeLimit = AddValueBinding("RoadSelectedSlopeLimit", -1f);
             m_RoadEngineerCourse = AddValueBinding("RoadEngineerCourse", string.Empty);
@@ -489,7 +494,9 @@ namespace RoadRailEngineer.UI
                 slopeLimit.ToString("R", CultureInfo.InvariantCulture),
                 result.TurnAngle.ToString("R", CultureInfo.InvariantCulture),
                 result.MinSampledRadius.ToString("R", CultureInfo.InvariantCulture),
-                ReadNativeSlopeStatus(selectedEntity, slopeLimit).ToString(CultureInfo.InvariantCulture));
+                ReadNativeSlopeStatus(selectedEntity, slopeLimit).ToString(CultureInfo.InvariantCulture),
+                (visible && netTool.GetPrefab() is TrackPrefab
+                    ? ReadNativeTrackCurveStatus(selectedEntity) : 0).ToString(CultureInfo.InvariantCulture));
             UpdateIfChanged(m_RoadEngineerCourse, snapshot);
         }
 
@@ -551,6 +558,54 @@ namespace RoadRailEngineer.UI
                     || edgeGrade >= limit + 0.0005f) return 3;
 
                 if (math.max(edgeGrade, math.max(startGrade, endGrade)) >= 0.15f) yellow = true;
+            }
+            return !found || uncertain ? 0 : yellow ? 2 : 1;
+        }
+
+        // Match the blocking edge-lane TightCurve comparison in vanilla ValidateLane.
+        // Node connection warnings are a separate native test and are not inferred here.
+        // 0 unavailable, 1 below advisory threshold, 2 approaching limit, 3 exceeds limit.
+        private int ReadNativeTrackCurveStatus(Entity selectedPrefab)
+        {
+            if (selectedPrefab == Entity.Null) return 0;
+            int count = m_RoadEngineerTrackLaneQuery.CalculateEntityCount();
+            if (count <= 0 || count > 512) return 0;
+
+            using NativeArray<Entity> lanes = m_RoadEngineerTrackLaneQuery.ToEntityArray(Allocator.Temp);
+            const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate;
+            bool found = false;
+            bool uncertain = false;
+            bool yellow = false;
+            for (int i = 0; i < lanes.Length; i++)
+            {
+                Entity entity = lanes[i];
+                if ((EntityManager.GetComponentData<Temp>(entity).m_Flags & kExcluded) != 0) continue;
+                Entity owner = EntityManager.GetComponentData<Game.Common.Owner>(entity).m_Owner;
+                if (!EntityManager.HasComponent<Game.Net.Edge>(owner)
+                    || !EntityManager.HasComponent<Temp>(owner)
+                    || !EntityManager.HasComponent<PrefabRef>(owner)
+                    || EntityManager.HasComponent<Game.Common.Deleted>(owner)) continue;
+                Temp temp = EntityManager.GetComponentData<Temp>(owner);
+                if ((temp.m_Flags & TempFlags.Essential) == 0 || (temp.m_Flags & kExcluded) != 0
+                    || EntityManager.GetComponentData<PrefabRef>(owner).m_Prefab != selectedPrefab) continue;
+
+                Entity prefab = EntityManager.GetComponentData<PrefabRef>(entity).m_Prefab;
+                if (!EntityManager.HasComponent<TrackLaneData>(prefab))
+                {
+                    uncertain = true;
+                    continue;
+                }
+                float curviness = EntityManager.GetComponentData<Game.Net.TrackLane>(entity).m_Curviness;
+                float limit = EntityManager.GetComponentData<TrackLaneData>(prefab).m_MaxCurviness;
+                if (!math.isfinite(curviness) || !math.isfinite(limit) || limit <= 0f)
+                {
+                    uncertain = true;
+                    continue;
+                }
+                found = true;
+                if (curviness > limit) return 3;
+                // RRE advisory, not a second vanilla limit.
+                if (curviness >= 0.85f * limit) yellow = true;
             }
             return !found || uncertain ? 0 : yellow ? 2 : 1;
         }

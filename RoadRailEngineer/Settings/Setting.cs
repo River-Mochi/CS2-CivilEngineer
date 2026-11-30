@@ -85,9 +85,9 @@ namespace RoadRailEngineer
         [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kTogglePanelActionName)]
         public ProxyBinding TogglePanelBinding { get; set; }
 
-        // HC's existing L shortcut is forwarded while RRE owns the filter.
+        // RRE is the sole owner of the drawing-label shortcut.
         [SettingsUISection(KeyBindings, kKeyBindings)]
-        [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadAngleTooltipsActionName)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kToggleRoadAngleTooltipsActionName)]
         public ProxyBinding ToggleRoadAngleTooltipsBinding { get; set; }
 
         [SettingsUISection(KeyBindings, kKeyBindings)]
