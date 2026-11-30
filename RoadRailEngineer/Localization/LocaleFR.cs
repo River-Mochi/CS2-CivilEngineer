@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Journaliser les limites de pente" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Rapport de développement : analyse unique des routes, chemins et voies ferrées chargés. Écrit les limites dans RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Afficher automatiquement" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Oui (par défaut)** = Ouvrir au tracé des routes ou rails.\n\n**Non** = Ouvrir via le rapporteur, l'engrenage HC ou le raccourci.\n\nLe filtre fonctionne même si le panneau est fermé." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Oui (recommandé)** = Ouvrir au tracé des routes ou rails.\n\n**Non** = Ouvrir via le rapporteur, l'engrenage HC ou le raccourci.\n\nLe filtre fonctionne même si le panneau est fermé.\n\nDéplacez le panneau : sa position est mémorisée. Fermez-le avec X ; il se rouvre au prochain tracé." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Filtre des infos routières" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Raccourci pour alléger l'affichage lors du tracé de routes ou chemins.\n" +

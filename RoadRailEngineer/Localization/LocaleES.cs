@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Registrar límites de pendiente" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Informe de desarrollo: revisa una vez las vías, caminos y vías férreas cargadas. Guarda sus límites en RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Mostrar panel automáticamente" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Sí (por defecto)** = Abrir al dibujar vías o carreteras.\n\n**No** = Abrir con el transportador, engranaje HC o tecla.\n\nEl filtro funciona incluso con el panel cerrado." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Sí (recomendado)** = Abrir al dibujar vías o carreteras.\n\n**No** = Abrir con el transportador, engranaje HC o tecla.\n\nEl filtro funciona incluso con el panel cerrado.\n\nArrastra el panel: su posición se guarda. Ciérralo con X; se abrirá al volver a la herramienta." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Filtro de avisos viales" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Atajo para reducir avisos al trazar carreteras o caminos.\n" +

@@ -170,14 +170,14 @@ namespace RoadRailEngineer
         }
 
         [SettingsUISection(Actions, kPanel)]
-        public bool RoadEngineerEnabled { get; set; } = true;
-
-        [SettingsUISection(Actions, kPanel)]
         public bool RoadEngineerMatchHC { get; set; }
 
         [SettingsUISection(Actions, kPanel)]
         [SettingsUISlider(min = 60, max = 100, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
         public int RoadEngineerPanelOpacity { get; set; } = 80;
+
+        [SettingsUISection(Actions, kPanel)]
+        public bool RoadEngineerEnabled { get; set; } = true;
 
         [SettingsUIHidden]
         public bool RoadEngineerPositionSet { get; set; }

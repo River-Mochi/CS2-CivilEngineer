@@ -48,7 +48,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Log network slope limits" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Development report: scan loaded road, path and track prefabs once. Write their runtime and asset slope limits to RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Auto show panel" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (default)** = Open while drawing roads or tracks.\n\n**Off** = Open with the protractor, HC gear or hotkey.\n\nClutter filter works whether the panel is open or closed." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (recommended)** = Open while drawing roads or tracks.\n\n**Off** = Open with the protractor, HC gear or hotkey.\n\nClutter filter works whether the panel is open or closed.\n\nDrag the panel anywhere; its position is saved. Close it anytime with X. It reopens next time you enter a drawing tool." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Road Clutter Filter" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Hotkey to reduce clutter while drawing new roads or paths.\n" +

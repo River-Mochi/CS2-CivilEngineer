@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Netz-Steigungsgrenzen protokollieren" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Entwicklungsbericht: Geladene Straßen-, Wege- und Gleis-Prefabs einmal prüfen. Laufzeit- und Asset-Grenzen in RoadRailEngineer.log schreiben." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Panel automatisch öffnen" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Ein (Standard)** = Beim Straßen- oder Gleisbau öffnen.\n\n**Aus** = Über Winkelmesser, HC-Zahnrad oder Hotkey öffnen.\n\nDer Filter funktioniert auch bei geschlossenem Panel." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Ein (empfohlen)** = Beim Straßen- oder Gleisbau öffnen.\n\n**Aus** = Über Winkelmesser, HC-Zahnrad oder Hotkey öffnen.\n\nDer Filter funktioniert auch bei geschlossenem Panel.\n\nPanel frei verschieben; die Position wird gespeichert. Mit X schließen; beim nächsten Werkzeugstart öffnet es sich wieder." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Straßenhinweise filtern" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Hotkey für weniger Hinweise beim Bau neuer Straßen oder Wege.\n" +

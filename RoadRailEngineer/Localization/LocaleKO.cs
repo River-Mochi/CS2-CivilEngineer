@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "네트워크 경사 제한 기록" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "개발용: 로드된 도로, 길, 선로의 경사 제한을 한 번 조사해 RoadRailEngineer.log에 기록합니다." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "패널 자동 표시" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**켬(기본값)** = 도로나 선로를 그릴 때 열기.\n\n**끔** = 각도기, HC 톱니바퀴 또는 단축키로 열기.\n\n패널을 닫아도 필터는 작동합니다." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**켬(권장)** = 도로나 선로를 그릴 때 열기.\n\n**끔** = 각도기, HC 톱니바퀴 또는 단축키로 열기.\n\n패널을 닫아도 필터는 작동합니다.\n\n패널 위치는 저장됩니다. X로 닫아도 다음에 그리기 도구를 열면 다시 표시됩니다." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "도로 안내 정리" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "새 도로나 길을 그릴 때 안내 표시를 줄이는 단축키입니다.\n" +

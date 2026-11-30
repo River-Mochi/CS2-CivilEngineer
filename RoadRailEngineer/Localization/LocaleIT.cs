@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Registra limiti di pendenza" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Rapporto di sviluppo: analizza una volta strade, sentieri e binari caricati. Scrive i limiti in RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Mostra pannello automaticamente" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (predefinito)** = Apri durante il tracciamento di strade o binari.\n\n**Off** = Apri con goniometro, ingranaggio HC o tasto.\n\nIl filtro funziona anche a pannello chiuso." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (consigliato)** = Apri durante il tracciamento di strade o binari.\n\n**Off** = Apri con goniometro, ingranaggio HC o tasto.\n\nIl filtro funziona anche a pannello chiuso.\n\nSposta il pannello: la posizione viene salvata. Chiudilo con X; si riapre al prossimo uso dello strumento." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Filtro avvisi stradali" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Scorciatoia per ridurre gli avvisi quando tracci strade o percorsi.\n" +

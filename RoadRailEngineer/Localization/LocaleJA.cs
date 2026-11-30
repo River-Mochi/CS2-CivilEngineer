@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "ネットワーク勾配制限をログ出力" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "開発用：読み込まれた道路・歩道・線路の勾配制限を1回調べ、RoadRailEngineer.logに出力します。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "パネルを自動表示" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**オン（既定）** = 道路や線路の作成時に表示。\n\n**オフ** = 分度器、HCの歯車、またはショートカットで開く。\n\nパネルを閉じてもフィルターは動作します。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**オン（推奨）** = 道路や線路の作成時に表示。\n\n**オフ** = 分度器、HCの歯車、またはショートカットで開く。\n\nパネルを閉じてもフィルターは動作します。\n\nパネルの位置は保存されます。Xで閉じても、次に作図ツールを開くと再表示されます。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "道路ヒント整理" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "新しい道路や歩道を引くときの表示を減らすショートカット。\n" +
