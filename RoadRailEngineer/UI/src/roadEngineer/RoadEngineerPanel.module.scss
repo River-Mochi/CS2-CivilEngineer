@@ -10,9 +10,9 @@
     position: fixed;
     top: 72rem;
     right: 18rem;
-    width: calc(192rem + 300rem * var(--fontScaleChange));
-    min-width: calc(192rem + 300rem * var(--fontScaleChange));
-    max-width: calc(192rem + 300rem * var(--fontScaleChange));
+    width: calc(190rem + 300rem * var(--fontScaleChange));
+    min-width: calc(190rem + 300rem * var(--fontScaleChange));
+    max-width: calc(190rem + 300rem * var(--fontScaleChange));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -32,8 +32,8 @@
     flex-direction: row;
     align-items: center;
     height: 28rem;
-    padding-left: 8rem;
-    padding-right: 4rem;
+    padding-left: 5rem;
+    padding-right: 2rem;
     background-color: #141b22;
     border-top-left-radius: 6rem;
     border-top-right-radius: 6rem;
@@ -45,7 +45,8 @@
     font-weight: 600;
     color: #d7e5ed;
     white-space: nowrap;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: hidden;
     text-overflow: ellipsis;
     cursor: grab;
     user-select: none;
