@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Ghi giới hạn độ dốc" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Báo cáo phát triển: quét một lần các đường, lối đi và đường ray đã tải. Ghi giới hạn vào RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Tự hiện bảng" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Bật (mặc định)** = Mở khi vẽ đường hoặc đường ray.\n\n**Tắt** = Mở bằng thước đo góc, bánh răng HC hoặc phím tắt.\n\nBộ lọc vẫn hoạt động khi bảng đóng." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Bật (khuyên dùng)** = Mở khi vẽ đường hoặc đường ray.\n\n**Tắt** = Mở bằng thước đo góc, bánh răng HC hoặc phím tắt.\n\nBộ lọc vẫn hoạt động khi bảng đóng.\n\nKéo bảng đến vị trí tùy ý; vị trí được lưu. Đóng bằng X; bảng sẽ mở lại khi dùng công cụ vẽ lần sau." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Lọc gợi ý đường" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Phím tắt giảm rối khi vẽ đường hoặc lối đi mới.\n" +

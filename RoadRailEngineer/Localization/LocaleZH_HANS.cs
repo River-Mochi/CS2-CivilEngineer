@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "记录路网坡度上限" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "开发报告：扫描一次已加载的道路、小径和轨道预制件。将坡度上限写入 RoadRailEngineer.log。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "自动显示面板" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**开启（默认）** = 绘制道路或轨道时自动打开。\n\n**关闭** = 通过量角器按钮、HC 齿轮或快捷键打开。\n\n无论面板是否打开，标签优化功能都会继续工作。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**开启（推荐）** = 绘制道路或轨道时自动打开。\n\n**关闭** = 通过量角器按钮、HC 齿轮或快捷键打开。\n\n无论面板是否打开，标签优化功能都会继续工作。\n\n面板可自由拖动并记住位置。点击 X 关闭，下次使用绘制工具时自动打开。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "角度提示 开/关" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "角度框和放置/撤销框的快捷键。\n" +

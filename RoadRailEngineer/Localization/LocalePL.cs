@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Zapisz limity nachylenia" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Raport deweloperski: jednorazowo sprawdza wczytane drogi, ścieżki i tory. Zapisuje limity w RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Automatycznie pokazuj panel" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Wł. (domyślnie)** = Otwórz przy rysowaniu dróg lub torów.\n\n**Wył.** = Otwórz kątomierzem, zębatką HC lub skrótem.\n\nFiltr działa również przy zamkniętym panelu." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Wł. (zalecane)** = Otwórz przy rysowaniu dróg lub torów.\n\n**Wył.** = Otwórz kątomierzem, zębatką HC lub skrótem.\n\nFiltr działa również przy zamkniętym panelu.\n\nPrzesuń panel w dowolne miejsce; pozycja zostanie zapisana. Zamknij X; panel wróci po ponownym otwarciu narzędzia." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Filtr wskazówek drogowych" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Skrót ograniczający podpowiedzi podczas rysowania dróg i ścieżek.\n" +

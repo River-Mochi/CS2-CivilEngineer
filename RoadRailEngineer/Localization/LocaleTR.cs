@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Eğim sınırlarını günlüğe yaz" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Geliştirme raporu: yüklü yolları, patikaları ve rayları bir kez tarar. Sınırları RoadRailEngineer.log dosyasına yazar." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Paneli otomatik göster" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Açık (varsayılan)** = Yol veya ray çizerken aç.\n\n**Kapalı** = İletki, HC dişlisi veya kısayolla aç.\n\nPanel kapalıyken de filtre çalışır." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Açık (önerilen)** = Yol veya ray çizerken aç.\n\n**Kapalı** = İletki, HC dişlisi veya kısayolla aç.\n\nPanel kapalıyken de filtre çalışır.\n\nPaneli sürükleyin; konumu kaydedilir. X ile kapatın; çizim aracını yeniden açınca panel geri gelir." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Yol ipucu filtresi" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Yeni yol veya patika çizerken kalabalığı azaltan kısayol.\n" +

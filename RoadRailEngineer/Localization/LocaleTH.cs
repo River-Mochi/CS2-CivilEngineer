@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "บันทึกขีดจำกัดความลาดชัน" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "รายงานสำหรับการพัฒนา: ตรวจสอบถนน ทางเดิน และรางที่โหลดหนึ่งครั้ง บันทึกขีดจำกัดลงใน RoadRailEngineer.log" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "แสดงแผงอัตโนมัติ" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**เปิด (ค่าเริ่มต้น)** = แสดงเมื่อวาดถนนหรือราง\n\n**ปิด** = เปิดจากไอคอนมุม เฟือง HC หรือปุ่มลัด\n\nตัวกรองยังทำงานเมื่อปิดแผง" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**เปิด (แนะนำ)** = แสดงเมื่อวาดถนนหรือราง\n\n**ปิด** = เปิดจากไอคอนมุม เฟือง HC หรือปุ่มลัด\n\nตัวกรองยังทำงานเมื่อปิดแผง\n\nลากแผงไปที่ใดก็ได้ ระบบจะจำตำแหน่ง ปิดด้วย X แล้วแผงจะเปิดอีกครั้งเมื่อใช้เครื่องมือวาด" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "ตัวกรองข้อความถนน" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "ปุ่มลัดเพื่อลดข้อความขณะวาดถนนหรือทางเดินใหม่\n" +

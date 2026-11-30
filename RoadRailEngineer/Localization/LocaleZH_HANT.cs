@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "記錄路網坡度上限" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "開發報告：掃描一次已載入的道路、小徑及軌道預製件。將坡度上限寫入 RoadRailEngineer.log。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "自動顯示面板" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**開啟（預設）** = 繪製道路或軌道時自動開啟。\n\n**關閉** = 透過量角器按鈕、HC 齒輪或快速鍵開啟。\n\n無論面板是否開啟，標籤最佳化功能都會繼續運作。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**開啟（推薦）** = 繪製道路或軌道時自動開啟。\n\n**關閉** = 透過量角器按鈕、HC 齒輪或快速鍵開啟。\n\n無論面板是否開啟，標籤最佳化功能都會繼續運作。\n\n面板可自由拖動並記住位置。點擊 X 關閉，下次使用繪製工具時自動開啟。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "角度提示 開/關" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "角度框和放置/復原框的快捷鍵。\n" +

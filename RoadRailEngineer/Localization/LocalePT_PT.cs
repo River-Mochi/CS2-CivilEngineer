@@ -49,7 +49,7 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Registar limites de inclinação" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Relatório de desenvolvimento: verifica uma vez as vias, caminhos e carris carregados. Guarda os limites em RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "Mostrar painel automaticamente" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Ligado (predefinição)** = Abrir ao traçar estradas ou carris.\n\n**Desligado** = Abrir pelo transferidor, engrenagem HC ou atalho.\n\nO filtro funciona mesmo com o painel fechado." },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Ligado (recomendado)** = Abrir ao traçar estradas ou carris.\n\n**Desligado** = Abrir pelo transferidor, engrenagem HC ou atalho.\n\nO filtro funciona mesmo com o painel fechado.\n\nArraste o painel; a posição é guardada. Feche com X; volta a abrir ao usar a ferramenta." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Dicas de ângulo On/Off" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "Atalho para as caixas de ângulo e Colocar/Anular.\n" +
