@@ -61,7 +61,7 @@ const byte = (v: number) => Math.round(Math.max(0, Math.min(1, Number.isFinite(v
 const cssColor = (r: number, g: number, b: number, a: number) => "rgba(" + byte(r) + "," + byte(g) + "," + byte(b) + "," + Math.max(0, Math.min(1, Number.isFinite(a) ? a : 1)) + ")";
 
 const nativeBackground$ = bindValue<boolean>(CHANNEL, "RoadBadgeNativeBackground", false);
-const PANEL_WIDTH = 184;
+const PANEL_WIDTH = 192;
 type PickerDirection = "up" | "down";
 
 export const RoadEngineerEntry = () => {

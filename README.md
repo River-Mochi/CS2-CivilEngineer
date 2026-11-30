@@ -33,7 +33,7 @@ Both mods are designed to work together without competing over road labels.
 | Additional measurement precision | — | ✅ |
 | Hide construction measurements with an eye button or hotkey | — | ✅ |
 | Custom label presets | — | ✅ |
-| Railway measurements | — | Planned |
+| Railway measurements | — | In testing |
 | Realistic slope and curve guidance | — | Future release |
 
 ### Why is Hover Colors required?
@@ -54,11 +54,11 @@ RRE uses its own assembly, UI binding channel, settings and log. This candidate 
 
 ## Local test
 
-Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Both Release builds passed (HC `c6e0dc0`, RRE `fa91009`). The paired game test is still pending. Do not publish or merge HC's handoff branch into its public main until testing passes.
+Build both projects with the installed CS2 SDK, Release configuration. Check both logs and verify the HC handoff before testing roads. Initial paired city test passed for the HC gear, Clutter controls and both RRE panel styles. Release builds passed at HC `ec26d47` and RRE `eb8bae5`; newer code and track previews need testing. Do not publish or merge HC's handoff branch into its public main until testing passes.
 
 The network prefab slope-limit report is a development diagnostic, available in Release builds during testing. It is not a player-facing feature. Review whether to hide it in public builds.
 
-Rail network support, optional realistic design guidance, final localization review, preset backup policy, Slope text alignment and further curve layout refinements are follow-up work. No changes to network construction or simulation are intended.
+Train, tram and subway track eligibility is implemented, pending live validation. Realistic design guidance, final localization review, preset backup policy and further curve layout refinements remain follow-up work. No changes to network construction or simulation are intended.
 
 ## License and credits
 
