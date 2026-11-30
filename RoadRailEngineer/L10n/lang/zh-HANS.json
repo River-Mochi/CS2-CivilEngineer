@@ -6,5 +6,16 @@
   "RoadRailEngineer.UI.RoadEngineer.Compass.S": "南",
   "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "西南",
   "RoadRailEngineer.UI.RoadEngineer.Compass.W": "西",
-  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "西北"
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "西北",
+  "RoadRailEngineer.UI.RoadEngineer.SmartLabels": "智能绘制标签",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint1": "避免标签重叠。",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "优化布局，减少重叠，平滑移动。",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "平滑移动",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "有空位时平滑移回。",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "关闭 = 立即移回。",
+  "RoadRailEngineer.UI.RoadEngineer.ResetArc": "恢复默认颜色。",
+  "RoadRailEngineer.UI.RoadEngineer.ResetText": "恢复白色（游戏默认）。",
+  "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "当前绘制终点的高度。",
+  "RoadRailEngineer.UI.RoadEngineer.LoadPresetHint": "加载已保存的颜色（含圆弧）和格式。备份自定义设置。",
+  "RoadRailEngineer.UI.RoadEngineer.SavePresetHint": "将标签颜色、圆弧颜色和格式保存到 1 号预设。"
 }

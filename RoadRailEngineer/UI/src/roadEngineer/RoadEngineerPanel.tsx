@@ -183,7 +183,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         ["Length", valid ? distance(values[0]) : "—", "Total length including curves."],
         ["Distance", valid ? distance(values[1]) : "—", "Straight distance between endpoints."],
         ["Slope", valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Elevation", valid ? vertical(values[2]) : "—", "Height at the endpoint you are currently drawing."],
+        ["Elevation", valid ? vertical(values[2]) : "—", localize("RoadRailEngineer.UI.RoadEngineer.ElevationHint")],
         ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "End point above (+) or below (−) ground."],
         ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "Difference between start and end heights. + uphill; − downhill."],
         ["Turn / R", turn, "Turn angle / approximate tightest radius." + curveHint],
@@ -278,21 +278,21 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>)}
             </div>
             {expanded && <div className={styles.settings}>
-                <SideTooltip tooltip={<><div>Avoid label collisions.</div><div>Smarter placement, fewer overlaps, smooth movement.</div></>} side="right">
-                    <div className={styles.settingRow}><span>Smart Drawing Labels</span>
-                        {iconToggle("Smart Drawing Labels", smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
+                <SideTooltip tooltip={<><div>{localize("RoadRailEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("RoadRailEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
+                    <div className={styles.settingRow}><span>{localize("RoadRailEngineer.UI.RoadEngineer.SmartLabels")}</span>
+                        {iconToggle(localize("RoadRailEngineer.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip={<><div>Glide back into place when space clears.</div><div>OFF = instant return.</div></>} side="right">
-                    <div className={styles.settingRow}><span>Smooth Label Movement</span>
-                        {iconToggle("Smooth Label Movement", smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
+                <SideTooltip tooltip={<><div>{localize("RoadRailEngineer.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("RoadRailEngineer.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
+                    <div className={styles.settingRow}><span>{localize("RoadRailEngineer.UI.RoadEngineer.SmoothMovement")}</span>
+                        {iconToggle(localize("RoadRailEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
                 <div className={styles.settingRow}><span>Arc color</span><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    {resetColor("Reset to default color.", () => trigger("HoverColors", "ResetAngleArcColor"))}
+                    {resetColor(localize("RoadRailEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
                 </div></div>
                 <SideTooltip tooltip="Floating label background. Alpha 0% hides the background only." side="right">
                     <div className={styles.settingRow}><span>Background</span>
@@ -302,7 +302,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 <div className={styles.settingRow}><span>Label text</span><div className={styles.buttons}>
                     <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
                         onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    {resetColor("Reset to White (game default).", () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
+                    {resetColor(localize("RoadRailEngineer.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
                 </div></div>
                 <div className={styles.settingRow}><span>Label Font</span><div className={styles.buttons}>
                     <SideTooltip tooltip="Floating label size." side="right"><div className={styles.buttons}>
@@ -355,11 +355,11 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>
                 <div className={styles.presetHeading}>Label presets</div>
                 <div className={styles.customPresetRow}>
-                    <SideTooltip tooltip="Load saved colors (including arc) and format. Backs up current custom settings." side="right">
+                    <SideTooltip tooltip={localize("RoadRailEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
                         <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
                             disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>Load 1</Button>
                     </SideTooltip>
-                    <SideTooltip tooltip="Save current label colors, arc color and format to slot 1." side="right">
+                    <SideTooltip tooltip={localize("RoadRailEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
                         <Button className={`${styles.resetButton} ${styles.presetSave}`} variant="icon" focusKey={focus}
                             onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>Save 1</Button>
                     </SideTooltip>

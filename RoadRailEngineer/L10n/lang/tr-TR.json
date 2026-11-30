@@ -6,5 +6,16 @@
   "RoadRailEngineer.UI.RoadEngineer.Compass.S": "Güney",
   "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "Güneybatı",
   "RoadRailEngineer.UI.RoadEngineer.Compass.W": "Batı",
-  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Kuzeybatı"
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Kuzeybatı",
+  "RoadRailEngineer.UI.RoadEngineer.SmartLabels": "Akıllı çizim etiketleri",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint1": "Etiket çakışmalarını önle.",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Daha iyi yerleşim, daha az çakışma, akıcı hareket.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Akıcı hareket",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Yer açıldığında kayarak geri dön.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "OFF = anında dönüş.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Varsayılan rengi geri yükle.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetText": "Beyaza döndür (oyun varsayılanı).",
+  "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Çizmekte olduğun uç noktanın yüksekliği.",
+  "RoadRailEngineer.UI.RoadEngineer.LoadPresetHint": "Kayıtlı renkleri (yay dahil) ve biçimi yükle. Özel ayarları yedekler.",
+  "RoadRailEngineer.UI.RoadEngineer.SavePresetHint": "Etiket renklerini, yay rengini ve biçimi 1. yuvaya kaydet."
 }

@@ -6,5 +6,16 @@
   "RoadRailEngineer.UI.RoadEngineer.Compass.S": "ใต้",
   "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "ตต.เฉียงใต้",
   "RoadRailEngineer.UI.RoadEngineer.Compass.W": "ตะวันตก",
-  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "ตต.เฉียงเหนือ"
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "ตต.เฉียงเหนือ",
+  "RoadRailEngineer.UI.RoadEngineer.SmartLabels": "ป้ายวัดอัจฉริยะ",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint1": "ลดการซ้อนทับของป้าย",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "จัดตำแหน่งดีขึ้น ซ้อนทับน้อยลง เคลื่อนที่ลื่นไหล",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "เคลื่อนที่ลื่นไหล",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "เลื่อนกลับอย่างนุ่มนวลเมื่อมีพื้นที่ว่าง",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "OFF = กลับทันที",
+  "RoadRailEngineer.UI.RoadEngineer.ResetArc": "คืนค่าสีเริ่มต้น",
+  "RoadRailEngineer.UI.RoadEngineer.ResetText": "คืนเป็นสีขาว (ค่าเริ่มต้นของเกม)",
+  "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "ความสูงที่จุดปลายที่กำลังวาด",
+  "RoadRailEngineer.UI.RoadEngineer.LoadPresetHint": "โหลดสี (รวมสีส่วนโค้ง) และรูปแบบที่บันทึกไว้ สำรองการตั้งค่าปัจจุบัน",
+  "RoadRailEngineer.UI.RoadEngineer.SavePresetHint": "บันทึกสีป้าย สีส่วนโค้ง และรูปแบบในช่อง 1"
 }

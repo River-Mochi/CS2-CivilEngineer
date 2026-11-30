@@ -6,5 +6,16 @@
   "RoadRailEngineer.UI.RoadEngineer.Compass.S": "Nam",
   "RoadRailEngineer.UI.RoadEngineer.Compass.SW": "Tây Nam",
   "RoadRailEngineer.UI.RoadEngineer.Compass.W": "Tây",
-  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Tây Bắc"
+  "RoadRailEngineer.UI.RoadEngineer.Compass.NW": "Tây Bắc",
+  "RoadRailEngineer.UI.RoadEngineer.SmartLabels": "Nhãn thông minh",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint1": "Tránh nhãn chồng lên nhau.",
+  "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Bố trí tốt hơn, ít chồng lấn, chuyển động mượt.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Chuyển động mượt",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Trượt về vị trí khi có chỗ trống.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "OFF = trở về ngay.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Khôi phục màu mặc định.",
+  "RoadRailEngineer.UI.RoadEngineer.ResetText": "Khôi phục màu trắng (mặc định của trò chơi).",
+  "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Độ cao tại điểm cuối đang vẽ.",
+  "RoadRailEngineer.UI.RoadEngineer.LoadPresetHint": "Tải màu đã lưu (gồm cung) và định dạng. Sao lưu cài đặt tùy chỉnh.",
+  "RoadRailEngineer.UI.RoadEngineer.SavePresetHint": "Lưu màu nhãn, màu cung và định dạng vào ô 1."
 }
