@@ -16,7 +16,9 @@ import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
 import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/MochiPanelColorUtils";
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
-import closeIconSrc from "../../images/Close.svg";
+import gearIconSrc from "../../images/GearLargeHole.svg";
+import smartDrawingIcon from "../../images/smart-drawing.svg";
+import smoothMovementIcon from "../../images/smooth-movement.svg";
 import dragGripIcon from "../../images/mochi-drag-grip.svg";
 import dragGripHoverIcon from "../../images/mochi-drag-grip-hover.svg";
 import swatchStyles from "./RoadSwatches.module.scss";
@@ -168,7 +170,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const slopeHint = values[11] === 3 ? "Red = too steep for vanilla."
         : values[11] === 2 ? "Yellow = steep, but allowed."
         : values[11] === 1 ? "Green = below 15%, allowed."
-        : "White = idle or unavailable.";
+        : "Gray = idle or unavailable.";
     const gradeHint = "Average grade. " + (gradeKnown ? "Slope limit " + Number(selectedSlopeLimit.toFixed(2)) + "%. " : "") + slopeHint;
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
@@ -181,7 +183,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         ["Length", valid ? distance(values[0]) : "—", "Total length including curves."],
         ["Distance", valid ? distance(values[1]) : "—", "Straight distance between endpoints."],
         ["Slope", valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Elevation", valid ? vertical(values[2]) : "—", "Height at the endpoint you are currently drawing. Not an average."],
+        ["Elevation", valid ? vertical(values[2]) : "—", "Height at the endpoint you are currently drawing."],
         ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "End point above (+) or below (−) ground."],
         ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "Difference between start and end heights. + uphill; − downhill."],
         ["Turn / R", turn, "Turn angle / approximate tightest radius." + curveHint],
@@ -209,6 +211,14 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
             <span>{checked ? "ON" : "OFF"}</span>
         </Button>;
+    const iconToggle = (label: string, src: string, checked: boolean, action: () => void, disabled = false) =>
+        <Button className={`${styles.choice} ${styles.iconChoice} ${checked ? styles.choiceOn : ""}`} variant="icon" focusKey={focus}
+            aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
+            <img src={src} className={styles.settingIcon} alt="" />
+        </Button>;
+    const resetColor = (label: string, action: () => void) =>
+        <SideTooltip tooltip={label} side="right"><Button className={`${styles.choice} ${styles.iconChoice}`} variant="icon" focusKey={focus}
+            aria-label={label} onSelect={action}><img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" /></Button></SideTooltip>;
     const choice = (label: string, selected: boolean, action: () => void, disabled = false) =>
         <Button className={`${styles.choice} ${label.length > 2 ? styles.wideChoice : ""} ${selected ? styles.choiceOn : ""}`} variant="icon"
             focusKey={focus} disabled={disabled} aria-pressed={selected} onSelect={action}>{label}</Button>;
@@ -232,16 +242,16 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     </Button>
                 </SideTooltip>
                 <SideTooltip tooltip={expanded ? "Hide settings" : "Show settings"} side="above">
-                    <Button className={`${roundButton} ${styles.iconButton} ${expanded ? styles.iconActive : ""}`}
+                    <Button className={`${roundButton} ${styles.iconButton} ${expanded ? styles.gearActive : ""}`}
                         variant="icon" focusKey={focus} onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", !expanded)}
                         aria-label="Road Engineer settings" aria-pressed={expanded}>
-                        <img src="Media/Glyphs/Gear.svg" className={`${styles.icon} ${styles.whiteIcon} ${styles.gearIcon}`} alt="" />
+                        <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
                 <SideTooltip tooltip="Close for now. Reopens next road-tool session if Auto show is ON." side="above">
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
                         onSelect={() => trigger(CHANNEL, "CloseRoadEngineer")} aria-label="Close Road & Rail Engineer">
-                        <img src={closeIconSrc} className={styles.icon} alt="" />
+                        <img src="Media/Glyphs/Close.svg" className={styles.icon} alt="" />
                     </Button>
                 </SideTooltip>
             </div>
@@ -259,7 +269,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 {rows.map(([label, value, hint]) => <SideTooltip key={label} tooltip={hint} side="left">
                     <div className={styles.row}>
                         <span className={`${styles.label} ${label === "Direction" ? styles.compass : ""}`}>
-                            {label === "Slope" && <img className={styles.gradeIcon} src={gradeIcon} alt="" />}
+                            {label === "Slope" && <img className={`${styles.gradeIcon} ${!valid || ![1, 2, 3].includes(values[11]) ? styles.gradeIdle : ""}`} src={gradeIcon} alt="" />}
                             {label === "Turn / R" && curveIcon && <img className={styles.gradeIcon} src={curveIcon} alt="" />}
                             {label === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt="Compass" />) : label === "Slope" ? <span className={styles.slopeLabel}>Slope</span> : label}
                         </span>
@@ -270,34 +280,30 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             {expanded && <div className={styles.settings}>
                 <SideTooltip tooltip={<><div>Avoid label collisions.</div><div>Smarter placement, fewer overlaps, smooth movement.</div></>} side="right">
                     <div className={styles.settingRow}><span>Smart Drawing Labels</span>
-                        {toggle("Smart Drawing Labels", filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
+                        {iconToggle("Smart Drawing Labels", smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip="Test only. OFF returns labels directly when space permits. Collision detection stays active." side="right">
-                    <div className={styles.settingRow}><span>Smooth recovery</span>
-                        {toggle("Smooth recovery", smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery))}
+                <SideTooltip tooltip={<><div>Glide back into place when space clears.</div><div>OFF = instant return.</div></>} side="right">
+                    <div className={styles.settingRow}><span>Smooth Label Movement</span>
+                        {iconToggle("Smooth Label Movement", smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
-                <SideTooltip tooltip={<><div>Angle arc and right-angle color.</div><div>Green = default.</div></>} side="right">
-                    <div className={styles.settingRow}><span>Arc color</span><div className={styles.buttons}>
-                        {choice("Green", Math.abs(arcR - 89 / 255) < 0.001 && Math.abs(arcG - 1) < 0.001 && Math.abs(arcB - 115 / 255) < 0.001, () => trigger("HoverColors", "ResetAngleArcColor"))}
-                        <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
-                            onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    </div></div>
-                </SideTooltip>
+                <div className={styles.settingRow}><span>Arc color</span><div className={styles.buttons}>
+                    <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
+                        onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
+                    {resetColor("Reset to default color.", () => trigger("HoverColors", "ResetAngleArcColor"))}
+                </div></div>
                 <SideTooltip tooltip="Floating label background. Alpha 0% hides the background only." side="right">
                     <div className={styles.settingRow}><span>Background</span>
                         <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip="Label text color. White restores vanilla." side="right">
-                    <div className={styles.settingRow}><span>Label text</span><div className={styles.buttons}>
-                        {choice("White", !customText, () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
-                        <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
-                            onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    </div></div>
-                </SideTooltip>
+                <div className={styles.settingRow}><span>Label text</span><div className={styles.buttons}>
+                    <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
+                        onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
+                    {resetColor("Reset to White (game default).", () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
+                </div></div>
                 <div className={styles.settingRow}><span>Label Font</span><div className={styles.buttons}>
                     <SideTooltip tooltip="Floating label size." side="right"><div className={styles.buttons}>
                         {choice("−", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent - 10), labelFontPercent <= 100)}
@@ -349,11 +355,11 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>
                 <div className={styles.presetHeading}>Label presets</div>
                 <div className={styles.customPresetRow}>
-                    <SideTooltip tooltip="Load saved colors and format. Backs up current custom settings." side="right">
+                    <SideTooltip tooltip="Load saved colors (including arc) and format. Backs up current custom settings." side="right">
                         <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
                             disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>Load 1</Button>
                     </SideTooltip>
-                    <SideTooltip tooltip="Save current settings to Load 1." side="right">
+                    <SideTooltip tooltip="Save current label colors, arc color and format to slot 1." side="right">
                         <Button className={`${styles.resetButton} ${styles.presetSave}`} variant="icon" focusKey={focus}
                             onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>Save 1</Button>
                     </SideTooltip>
@@ -365,7 +371,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 <div className={styles.resetRow}>
                     <SideTooltip tooltip="Mod colors and format. Restores green arcs. Backs up custom label appearance." side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}
-                            onSelect={() => { trigger(CHANNEL, "ResetRoadAppearance", false); trigger("HoverColors", "ResetAngleArcColor"); }}>Mod default</Button>
+                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", false)}>Mod default</Button>
                     </SideTooltip>
                     <SideTooltip tooltip="Vanilla colors and format. Backs up custom appearance." side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}
