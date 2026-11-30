@@ -16,6 +16,16 @@ When two labels compete for space, RRE tries to move one away. It remembers that
 Without smoothing, the return can appear as an abrupt jump. With smoothing, the movement is easier for the eye to follow.
 Hysteresis is the short waiting period that prevents labels from repeatedly changing positions when an obstacle is only briefly present or absent
 
+Hysteresis means that a system's current behavior depends partly on its previous state, rather than only its current input.
+In our case, it's a way to stop labels from constantly changing their minds and flipping spam.
+Imagine two labels nearly touching while you move the mouse.
+
+Without hysteresis, one label could move away, immediately return, collide again, then move away again. This produces distracting flipping.
+
+With hysteresis, we remember that a label was displaced and wait until the space remains clear for a few consecutive updates before allowing it to return.
+**Hysteresis controls when the label returns. Smoothing controls how it returns.**
+
+They're complementary but separate techniques
 
 tags:
 </LongDescription>
