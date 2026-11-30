@@ -10,9 +10,9 @@
     position: fixed;
     top: 72rem;
     right: 18rem;
-    width: calc(184rem + 300rem * var(--fontScaleChange));
-    min-width: calc(184rem + 300rem * var(--fontScaleChange));
-    max-width: calc(184rem + 300rem * var(--fontScaleChange));
+    width: calc(192rem + 300rem * var(--fontScaleChange));
+    min-width: calc(192rem + 300rem * var(--fontScaleChange));
+    max-width: calc(192rem + 300rem * var(--fontScaleChange));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -45,6 +45,8 @@
     font-weight: 600;
     color: #d7e5ed;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: grab;
     user-select: none;
 }
@@ -494,4 +496,8 @@
 }
 .toggle:disabled {
     opacity: 0.5;
+}
+
+.slopeLabel {
+    transform: translateY(1rem);
 }

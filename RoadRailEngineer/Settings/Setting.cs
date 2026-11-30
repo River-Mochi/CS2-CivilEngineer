@@ -10,13 +10,41 @@ namespace RoadRailEngineer
     using Game.UI.Widgets;
 
     [FileLocation("ModsSettings/RoadRailEngineer/RoadRailEngineer")]
-    [SettingsUITabOrder(Actions, KeyBindings)]
-    [SettingsUIGroupOrder(kPanel, kKeyBindings)]
-    [SettingsUIShowGroupName(kPanel, kKeyBindings)]
+    [SettingsUITabOrder(Actions, KeyBindings, About)]
+    [SettingsUIGroupOrder(kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
+    [SettingsUIShowGroupName(kPanel, kKeyBindings, kDebug)]
     public partial class RoadRailEngineerSettings : ModSetting
     {
         public const string Actions = "Actions";
         public const string KeyBindings = "KeyBindings";
+        public const string About = "About";
+        internal const string kAboutInfo = "kAboutInfo";
+        internal const string kAboutLinks = "kAboutLinks";
+        internal const string kDebug = "kDebug";
+
+        [SettingsUISection(About, kAboutInfo)]
+        public string NameText => Mod.ModName;
+
+        [SettingsUISection(About, kAboutInfo)]
+        public string VersionText => Mod.ModVersion + " " + Mod.BuildDisplayName;
+
+        [SettingsUIButton]
+        [SettingsUISection(About, kAboutLinks)]
+        public bool OpenParadox
+        {
+            set
+            {
+                if (!value) return;
+                try
+                {
+                    UnityEngine.Application.OpenURL("https://mods.paradoxplaza.com/authors/River-mochi/cities_skylines_2?games=cities_skylines_2&orderBy=desc&sortBy=best&time=alltime");
+                }
+                catch (System.Exception ex)
+                {
+                    CS2Shared.RiverMochi.LogUtils.WarnOnce("open-paradox", () => "Failed to open Paradox Mods: " + ex.Message, ex);
+                }
+            }
+        }
         internal const string kPanel = "kPanel";
         internal const string kKeyBindings = "kKeyBindings";
 

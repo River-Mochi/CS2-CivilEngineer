@@ -22,7 +22,7 @@ namespace RoadRailEngineer
     {
         // Development diagnostic: one read-only loaded-prefab scan per click.
         [SettingsUIButton]
-        [SettingsUISection(Actions, kPanel)]
+        [SettingsUISection(About, kDebug)]
         public bool DumpNetworkSlopeLimits
         {
             set
@@ -177,7 +177,7 @@ namespace RoadRailEngineer
 
         [SettingsUISection(Actions, kPanel)]
         [SettingsUISlider(min = 60, max = 100, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
-        public int RoadEngineerPanelOpacity { get; set; } = 100;
+        public int RoadEngineerPanelOpacity { get; set; } = 80;
 
         [SettingsUIHidden]
         public bool RoadEngineerPositionSet { get; set; }
@@ -211,7 +211,7 @@ namespace RoadRailEngineer
             RoadAutomaticPresetBackup = string.Empty;
             RoadEngineerEnabled = true;
             RoadEngineerMatchHC = false;
-            RoadEngineerPanelOpacity = 100;
+            RoadEngineerPanelOpacity = 80;
             RoadEngineerPositionSet = false;
             RoadEngineerOffsetX = 0;
             RoadEngineerOffsetY = 0;

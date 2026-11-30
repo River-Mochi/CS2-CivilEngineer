@@ -25,7 +25,7 @@ namespace RoadRailEngineer
 
     public sealed class Mod : IMod
     {
-        public const string ModName = "Road & Rail Engineer";
+        public const string ModName = "Road + Rail Engineer";
         public const string ModId = "RoadRailEngineer";
         public const string ModTag = "[RRE]";
 

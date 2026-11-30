@@ -146,6 +146,9 @@ namespace RoadRailEngineer.Systems
             return Mod.Settings?.RoadAngleTooltipsHidden == true && IsEligibleTool(toolSystem);
         }
 
+        internal static bool IsSupportedPrefab(PrefabBase? prefab)
+            => prefab is RoadPrefab || prefab is PathwayPrefab || prefab is TrackPrefab;
+
         internal static bool IsEligibleTool(ToolSystem? toolSystem)
         {
             if (toolSystem?.activeTool is not NetToolSystem netTool
@@ -155,7 +158,7 @@ namespace RoadRailEngineer.Systems
             }
 
             PrefabBase? selectedPrefab = netTool.GetPrefab();
-            return selectedPrefab is RoadPrefab || selectedPrefab is PathwayPrefab;
+            return IsSupportedPrefab(selectedPrefab);
         }
 
         // Remove only identified construction labels. Keep errors, warning icons,

@@ -67,7 +67,7 @@ namespace RoadRailEngineer.UI
             m_RoadEngineerTerrain = World.GetOrCreateSystemManaged<TerrainSystem>();
             m_RoadEngineerPrefabs = World.GetOrCreateSystemManaged<PrefabSystem>();
             m_RoadEngineerMatchHC = AddValueBinding("RoadEngineerMatchHC", false);
-            m_RoadEngineerPanelOpacity = AddValueBinding("RoadEngineerPanelOpacity", 100);
+            m_RoadEngineerPanelOpacity = AddValueBinding("RoadEngineerPanelOpacity", 80);
             m_RoadEngineerQuery = GetEntityQuery(ComponentType.ReadOnly<CreationDefinition>(),
                 ComponentType.ReadOnly<NetCourse>());
             m_RoadEngineerSlopeEdgeQuery = GetEntityQuery(ComponentType.ReadOnly<Temp>(),
@@ -381,7 +381,7 @@ namespace RoadRailEngineer.UI
             UpdateIfChanged(m_RoadBadgeTextG, settings?.RoadBadgeTextG ?? 235f / 255f);
             UpdateIfChanged(m_RoadBadgeTextB, settings?.RoadBadgeTextB ?? 128f / 255f);
             UpdateIfChanged(m_RoadEngineerMatchHC, settings?.RoadEngineerMatchHC ?? false);
-            UpdateIfChanged(m_RoadEngineerPanelOpacity, math.clamp(settings?.RoadEngineerPanelOpacity ?? 100, 60, 100));
+            UpdateIfChanged(m_RoadEngineerPanelOpacity, math.clamp(settings?.RoadEngineerPanelOpacity ?? 80, 60, 100));
             UpdateIfChanged(m_RoadEngineerEnabled, settings?.RoadEngineerEnabled ?? true);
             UpdateIfChanged(m_RoadEngineerUnits, settings?.RoadEngineerUseUnits ?? false);
             UpdateIfChanged(m_RoadDistanceDecimals, math.clamp(settings?.RoadDistanceDecimals ?? 2, 0, 2));
@@ -398,7 +398,7 @@ namespace RoadRailEngineer.UI
             SyncRoadEngineerSettings();
             if (m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool
                 || netTool.actualMode == NetToolSystem.Mode.Replace
-                || (netTool.GetPrefab() is not RoadPrefab && netTool.GetPrefab() is not PathwayPrefab))
+                || !RoadAngleTooltipFilterSystem.IsSupportedPrefab(netTool.GetPrefab()))
             {
                 if (m_RoadEngineerWasInRoadTool)
                 {

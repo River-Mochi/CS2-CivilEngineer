@@ -44,7 +44,7 @@ const textG$ = bindValue<number>(CHANNEL, "RoadBadgeTextG", 235 / 255);
 const textB$ = bindValue<number>(CHANNEL, "RoadBadgeTextB", 128 / 255);
 const enabled$ = bindValue<boolean>(CHANNEL, "RoadEngineerEnabled", true);
 const matchHC$ = bindValue<boolean>(CHANNEL, "RoadEngineerMatchHC", false);
-const panelOpacity$ = bindValue<number>(CHANNEL, "RoadEngineerPanelOpacity", 100);
+const panelOpacity$ = bindValue<number>(CHANNEL, "RoadEngineerPanelOpacity", 80);
 const settingsOpen$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsOpen", false);
 const settingsPinned$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsPinned", false);
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
@@ -143,25 +143,25 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         : "";
     const gradeKnown = Number.isFinite(selectedSlopeLimit) && selectedSlopeLimit > 0;
     const gradeIcon = slopeStatus(valid ? values : []);
-    const slopeHint = values[11] === 3 ? "Red: too steep for vanilla."
-        : values[11] === 2 ? "Yellow: steep but within slope limits."
-        : values[11] === 1 ? "Green: below 15% and within slope limits."
-        : "White: slope check unavailable.";
-    const gradeHint = (gradeKnown ? "Prefab limit: " + selectedSlopeLimit.toFixed(1) + "%. " : "") + slopeHint;
+    const slopeHint = values[11] === 3 ? "Red = too steep for vanilla."
+        : values[11] === 2 ? "Yellow = steep, but allowed."
+        : values[11] === 1 ? "Green = below 15%, allowed."
+        : "White = idle or unavailable.";
+    const gradeHint = "Average grade. " + (gradeKnown ? "Slope limit " + Number(selectedSlopeLimit.toFixed(2)) + "%. " : "") + slopeHint;
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
             ? (imperial ? values[10] / 0.3048 : values[10]).toFixed(0) + (imperial ? " ft" : " m")
             : "—")
         : "—";
     const rows = [
-        ["Length", valid ? distance(values[0]) : "—", "Horizontal length along the road."],
-        ["Distance", valid ? distance(values[1]) : "—", "Straight-line distance between endpoints."],
+        ["Length", valid ? distance(values[0]) : "—", "Total length including curves."],
+        ["Distance", valid ? distance(values[1]) : "—", "Straight distance between endpoints."],
         ["Slope", valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Elevation", valid ? vertical(values[2]) : "—", "Endpoint world height, not height above ground."],
-        ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "Endpoint height above (+) or below (−) terrain. Uses the cached terrain surface."],
-        ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "End height minus start height."],
+        ["Elevation", valid ? vertical(values[2]) : "—", "Elevation at end point, not an average."],
+        ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "End point above (+) or below (−) ground."],
+        ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "Difference between start and end heights. + uphill; − downhill."],
         ["Turn / R", turn, "Total turn angle / tightest sampled radius. Best-effort estimate."],
-        ["Direction", bearing, "Map-relative start-to-end bearing. Independent of camera rotation."],
+        ["Direction", bearing, "Compass, map-relative North."],
     ];
     const setBadge = (value: Color) => {
         const c = normalizeColorFieldValue(value);
@@ -198,12 +198,12 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
             <div className={styles.header}>
                 <SideTooltip tooltip="Drag panel" side="above" align="center">
-                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>Road &amp; Rail Engineer</div>
+                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>Road + Rail Engineer</div>
                 </SideTooltip>
-                <SideTooltip tooltip={hidden ? "Show construction labels" : "Hide construction labels. Keep warnings and Anarchy status."} side="above">
+                <SideTooltip tooltip="Show/hide drawing labels" side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}
                         variant="icon" focusKey={focus} aria-pressed={hidden}
-                        aria-label={hidden ? "Show construction labels" : "Hide construction labels"} onSelect={() => trigger(CHANNEL, "ToggleRoadLabels")}>
+                        aria-label="Show/hide drawing labels" onSelect={() => trigger(CHANNEL, "ToggleRoadLabels")}>
                         <img src={hidden ? eyeOff : eyeOn} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
@@ -236,7 +236,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     <div className={styles.row}>
                         <span className={`${styles.label} ${label === "Direction" ? styles.compass : ""}`}>
                             {label === "Slope" && <img className={styles.gradeIcon} src={gradeIcon} alt="" />}
-                            {label === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt="Compass" />) : label}
+                            {label === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt="Compass" />) : label === "Slope" ? <span className={styles.slopeLabel}>Slope</span> : label}
                         </span>
                         <span className={styles.value}>{value}</span>
                     </div>
@@ -249,6 +249,12 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
+                <SideTooltip tooltip="Angle arc and right-angle guide color." side="right">
+                    <div className={styles.settingRow}><span>Arc color</span>
+                        <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
+                            onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
+                    </div>
+                </SideTooltip>
                 <SideTooltip tooltip="Floating label background. Alpha 0% hides the background only." side="right">
                     <div className={styles.settingRow}><span>Background</span>
                         <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
@@ -261,12 +267,6 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                             onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     </div></div>
                 </SideTooltip>
-                <SideTooltip tooltip="Angle arc and right-angle guide color." side="right">
-                    <div className={styles.settingRow}><span>Arc color</span>
-                        <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
-                            onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    </div>
-                </SideTooltip>
                 <div className={styles.settingRow}><span>Label Font</span><div className={styles.buttons}>
                     <SideTooltip tooltip="Floating label size." side="right"><div className={styles.buttons}>
                         {choice("−", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent - 10), labelFontPercent <= 100)}
@@ -277,7 +277,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         <Button className={`${styles.choice} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label="Bold floating labels" onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
                     </SideTooltip>
                 </div></div>
-                <SideTooltip tooltip="Extra decimals on verified floating labels. Requires Clutter filter." side="right">
+                <SideTooltip tooltip="Extra decimals on drawing labels. Requires Clutter Filter ON." side="right">
                     <div className={styles.settingRow}><span>Show decimals</span>
                         {toggle("Precise floating labels", filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
                     </div>
@@ -308,7 +308,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         {choice("Bearing", quadrant, () => { if (!quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); })}
                     </div></div>
                 </SideTooltip>
-                <SideTooltip tooltip="Auto-open when drawing roads. Open manually with the protractor or HC gear." side="right">
+                <SideTooltip tooltip="Auto-open when drawing roads or tracks." side="right">
                     <div className={styles.settingRow}><span>Auto show panel</span>
                         {toggle("Auto show panel", enabled, () => {
                             if (enabled) setConfirmOff(true);
