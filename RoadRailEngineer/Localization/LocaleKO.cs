@@ -30,7 +30,7 @@ namespace RoadRailEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetSettingsLocaleID(), Mod.ModName + " (도로·철도)" },
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.Actions), "동작" },
                 { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "키 설정" },
                 { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "패널" },
@@ -42,14 +42,14 @@ namespace RoadRailEngineer
                 { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "왼쪽 위 + Universal" },
                 { m_Settings.GetLauncherLocationLocaleID("TopRight"), "오른쪽 위 + Universal" },
                 { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "도로 측정 패널 - 게임 스타일" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**끔 (기본값):** 심플한 검은색 패널.\n**켬:** 게임 스타일의 청회색 패널." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "도로 패널 불투명도" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "게임 스타일 청회색 패널" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerMatchHC)), "**끔(기본값)** = 미니멀한 검은색 패널.\n\n**켬** = 게임 스타일 청회색 패널." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "패널 불투명도" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "배경만 변경하며 글자와 아이콘은 불투명하게 유지합니다." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "네트워크 경사 제한 기록" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "개발용: 로드된 도로, 길, 선로의 경사 제한을 한 번 조사해 RoadRailEngineer.log에 기록합니다." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "도로 패널 자동 표시" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "도로 또는 길을 그릴 때 자동 표시. 끄면 HC 톱니바퀴에서 열 수 있습니다." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "패널 자동 표시" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**켬(기본값)** = 도로나 선로를 그릴 때 열기.\n\n**끔** = 각도기, HC 톱니바퀴 또는 단축키로 열기.\n\n패널을 닫아도 필터는 작동합니다." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "도로 안내 정리" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
                     "새 도로나 길을 그릴 때 안내 표시를 줄이는 단축키입니다.\n" +
@@ -63,6 +63,16 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "측정 패널 열기/닫기" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "측정 패널 열기/닫기" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "측정 패널 열기/닫기. (HC gear / hotkey)" },
+                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.About), "정보" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kAboutInfo), string.Empty },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kAboutLinks), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.NameText)), "모드" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.NameText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.VersionText)), "버전" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.VersionText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.OpenParadox)), "Mochi의 Paradox Mods" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.OpenParadox)), "**제작자의 Paradox Mods 페이지를 엽니다.**" },
+                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kDebug), "Debug" },
             };
         }
 
