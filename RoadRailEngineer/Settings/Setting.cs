@@ -13,6 +13,7 @@ namespace RoadRailEngineer
     using Game.Modding;
     using Game.Settings;
     using Game.UI.Widgets;
+    using Game.UI;
 
     [FileLocation("ModsSettings/RoadRailEngineer/RoadRailEngineer")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
@@ -56,6 +57,30 @@ namespace RoadRailEngineer
         internal const int kLauncherTopLeft = 0;
         internal const int kLauncherTopRight = 1;
         internal const int kLauncherUniversalMenu = 2;
+
+        [SettingsUISection(Actions, kPanel)]
+        [SettingsUISlider(min = 60, max = 100, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
+        public int RoadEngineerPanelOpacity { get; set; } = 80;
+
+        [SettingsUIDropdown(typeof(RoadRailEngineerSettings), nameof(GetPanelStyleItems))]
+        [SettingsUISection(Actions, kPanel)]
+        public int RoadEngineerPanelStyle
+        {
+            get => RoadEngineerMatchHC ? 1 : 0;
+            set => RoadEngineerMatchHC = value == 1;
+        }
+
+        public DropdownItem<int>[] GetPanelStyleItems()
+        {
+            return new[]
+            {
+                new DropdownItem<int> { value = 0, displayName = GetPanelStyleLocaleID("Black") },
+                new DropdownItem<int> { value = 1, displayName = GetPanelStyleLocaleID("BlueGray") },
+            };
+        }
+
+        public string GetPanelStyleLocaleID(string valueName)
+            => "Options[" + id + ".PanelStyle." + valueName + "]";
 
         private int m_LauncherLocation = kLauncherTopRight;
 

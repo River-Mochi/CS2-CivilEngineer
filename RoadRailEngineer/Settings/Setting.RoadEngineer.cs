@@ -178,12 +178,9 @@ namespace RoadRailEngineer
             return value >= 120 ? 120 : value >= 110 ? 110 : 100;
         }
 
-        [SettingsUISection(Actions, kPanel)]
+        // Retain the saved bool for existing .coc files; the Options dropdown wraps it.
+        [SettingsUIHidden]
         public bool RoadEngineerMatchHC { get; set; }
-
-        [SettingsUISection(Actions, kPanel)]
-        [SettingsUISlider(min = 60, max = 100, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
-        public int RoadEngineerPanelOpacity { get; set; } = 80;
 
         [SettingsUISection(Actions, kPanel)]
         public bool RoadEngineerEnabled { get; set; } = true;
