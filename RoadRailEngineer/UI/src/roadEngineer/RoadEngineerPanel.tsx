@@ -295,7 +295,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("RoadRailEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
                 </div></div>
-                <div className={styles.settingRow}><span>Background</span><div className={styles.buttons}>
+                <div className={styles.settingRow}><SideTooltip tooltip="Floating label background. Alpha 0% hides the background only." side="right"><span>Background</span></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
                     {resetColor(localize("RoadRailEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
