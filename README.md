@@ -22,7 +22,7 @@ Open the protractor in the top corner, Universal Mod Menu or HC panel. Expand se
 - **Shift + L:** toggle the engineering panel.
 - Shortcuts and launcher location are configurable in Options.
 
-**Tip:** If floating labels overlap too often, try fewer decimal places or turn off Show decimals. Shorter labels leave more room for Smart Labels.
+**Tips for crowded labels:** Zoom in a little or rotate the camera to give measurements more room. Try a smaller label font, fewer decimal places, or turn off Show decimals. Labels are wider than they are tall, so moving them up or down usually takes less screen space than moving them left or right. Different drawing orientations can therefore produce different overlaps.
 
 HC works independently. RRE requires HC and shares its live angle arc color. HC owns world highlights, guides, area overlays and map borders; RRE owns engineering measurements and construction-label positioning.
 
