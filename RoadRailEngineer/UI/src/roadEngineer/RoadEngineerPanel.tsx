@@ -242,7 +242,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         <img src={hidden ? eyeOff : eyeOn} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
-                <SideTooltip tooltip={expanded ? "Hide settings" : "Show settings"} side="above">
+                <SideTooltip tooltip={expanded ? "Click to hide settings" : "Click to show settings"} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${expanded ? styles.gearActive : ""}`}
                         variant="icon" focusKey={focus} onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", !expanded)}
                         aria-label="Road Engineer settings" aria-pressed={expanded}>
@@ -320,7 +320,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     </div>
                 </SideTooltip>
                 <SideTooltip tooltip="Floating label preview." side="right">
-                    <div className={`${styles.settingRow} ${styles.previewRow}`}>{preview}<span>Label preview</span></div>
+                    <div className={`${styles.settingRow} ${styles.previewRow}`}>{preview}<span>Preview</span></div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
                 <SideTooltip tooltip="Length, height and slope decimals." side="right">
@@ -383,7 +383,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             <div className={styles.footer}>
                 {expanded && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={focus}
                     onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", false)}>{localize("RoadRailEngineer.UI.RoadEngineer.HideSettings")}</Button>}
-                <SideTooltip tooltip={localize("RoadRailEngineer.UI.RoadEngineer.DragPanel")} side="above">
+                <SideTooltip tooltip={localize("RoadRailEngineer.UI.RoadEngineer.DragPanel")} side="right">
                     <div className={`${styles.dragGrip} ${panelDragging ? styles.dragging : ""}`} onMouseDown={handlePanelDragStart}>
                         <img src={dragGripIcon} className={styles.gripNormal} alt="" />
                         <img src={dragGripHoverIcon} className={styles.gripHover} alt="" />

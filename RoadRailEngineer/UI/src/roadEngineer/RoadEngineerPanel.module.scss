@@ -85,7 +85,7 @@
 }
 .iconButton:hover .closeIcon {
     opacity: 1;
-    transform: none;
+    transform: scale(1.10);
 }
 .eyeIcon {
     width: 18rem;
@@ -94,6 +94,8 @@
 .gearIcon {
     width: 18rem;
     height: 18rem;
+    position: relative;
+    top: -1rem;
 }
 .iconButton.iconActive {
     background-color: rgba(56, 130, 165, 0.45) !important;
@@ -255,6 +257,11 @@
 .boldChoice {
     font-size: 15rem;
     font-weight: 800;
+    color: rgba(255,255,255,0.66) !important;
+}
+.boldChoice.choiceOn,
+.boldChoice:hover {
+    color: #ffffff !important;
 }
 .wideChoice {
     width: 45rem;
@@ -393,22 +400,42 @@
     font-size: 11rem;
 }
 .footer {
+    position: relative;
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-end;
-    height: 22rem;
+    justify-content: center;
+    height: 24rem;
     padding-right: 7rem;
     padding-left: 7rem;
 }
 .hideSettingsButton {
     margin-left: 0;
     height: 19rem;
-    min-width: 72rem;
+    width: 84rem;
+    min-width: 84rem;
+    max-width: 84rem;
     font-size: 11rem;
+    background-color: rgba(42,92,110,0.40) !important;
+    border-top-color: rgba(117,219,231,0.42) !important;
+    border-right-color: rgba(117,219,231,0.42) !important;
+    border-bottom-color: rgba(117,219,231,0.42) !important;
+    border-left-color: rgba(117,219,231,0.42) !important;
+}
+.hideSettingsButton:hover {
+    background-color: rgba(42,92,110,0.80) !important;
+    border-top-color: rgba(117,219,231,0.85) !important;
+    border-right-color: rgba(117,219,231,0.85) !important;
+    border-bottom-color: rgba(117,219,231,0.85) !important;
+    border-left-color: rgba(117,219,231,0.85) !important;
 }
 .dragGrip {
-    flex-grow: 1;
+    position: absolute;
+    right: 7rem;
+    top: 1rem;
+    width: 30rem;
+    flex-grow: 0;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end;

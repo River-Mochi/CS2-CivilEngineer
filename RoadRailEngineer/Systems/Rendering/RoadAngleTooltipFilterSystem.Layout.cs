@@ -81,7 +81,6 @@ namespace RoadRailEngineer.Systems
             verticalAlignment = TooltipGroup.Alignment.Start,
         };
         private float2 m_CursorMeasurementOffset;
-        private int m_CursorClearUpdates;
 
         private void InitializeMeasurementLayout()
         {
@@ -96,7 +95,6 @@ namespace RoadRailEngineer.Systems
             m_SecondPiOffset = 0f;
             m_ValidOffsets = 0;
             m_CursorMeasurementOffset = default;
-            m_CursorClearUpdates = 0;
         }
 
         private void PrepareMeasurementLayout(NetToolSystem netTool, float3 start, int pointCount,
@@ -112,7 +110,6 @@ namespace RoadRailEngineer.Systems
                 m_ValidOffsets = 0;
                 m_SecondPiOffset = 0f;
                 m_CursorMeasurementOffset = default;
-                m_CursorClearUpdates = 0;
                 System.Array.Clear(m_FixedGuideClearUpdates, 0, kMaxMeasurements);
                 System.Array.Clear(m_FixedGuideBlockedUpdates, 0, kMaxMeasurements);
                 m_PreviewStart = start;
@@ -529,6 +526,8 @@ namespace RoadRailEngineer.Systems
         {
             Rect bounds = MeasurementRect(anchor, true, scale);
             float overlap = OverlapArea(bounds, first);
+            if (m_SecondPiOffset <= 0f && overlap <= bounds.width * bounds.height * 0.15f)
+                return anchor;
             float target = 0f;
             if (overlap > 0f && (m_SecondPiOffset > 0f || overlap > bounds.width * bounds.height * 0.15f))
             {
@@ -804,7 +803,6 @@ namespace RoadRailEngineer.Systems
             float bestOverlap = GetOverlap(Bounds(best));
             if (!SmoothRecovery && GetOverlap(Bounds(anchor)) == 0f)
             {
-                m_CursorClearUpdates = 0;
                 best = anchor;
             }
             else if (bestOverlap == 0f && SmoothRecovery)
@@ -816,30 +814,22 @@ namespace RoadRailEngineer.Systems
                 float distance = math.length(delta);
                 if (distance > 0.1f)
                 {
-                    // The cursor pair should respond on the first clear update.
-                    // Cached displacement and per-step collision tests still
-                    // provide stability without waiting for the mouse to stop.
-                    m_CursorClearUpdates = kGuideReturnClearUpdates;
-                    if (m_CursorClearUpdates >= kGuideReturnClearUpdates)
+                    // Return on the first clear update; validate every step.
+                    float step = RecoveryStep(distance, scale);
+                    float2 next = desired + delta * math.min(1f, step / distance);
+                    if (GetOverlap(Bounds(next)) == 0f) best = next;
+                    else
                     {
-                        float step = RecoveryStep(distance, scale);
-                        float2 next = desired + delta * math.min(1f, step / distance);
-                        if (GetOverlap(Bounds(next)) == 0f) best = next;
-                        else
-                        {
-                            float2 xStep = desired + new float2(math.sign(delta.x) * math.min(math.abs(delta.x), step), 0f);
-                            float2 yStep = desired + new float2(0f, math.sign(delta.y) * math.min(math.abs(delta.y), step));
-                            if (GetOverlap(Bounds(xStep)) == 0f) best = xStep;
-                            if (math.distancesq(yStep, anchor) < math.distancesq(best, anchor)
-                                && GetOverlap(Bounds(yStep)) == 0f) best = yStep;
-                        }
+                        float2 xStep = desired + new float2(math.sign(delta.x) * math.min(math.abs(delta.x), step), 0f);
+                        float2 yStep = desired + new float2(0f, math.sign(delta.y) * math.min(math.abs(delta.y), step));
+                        if (GetOverlap(Bounds(xStep)) == 0f) best = xStep;
+                        if (math.distancesq(yStep, anchor) < math.distancesq(best, anchor)
+                            && GetOverlap(Bounds(yStep)) == 0f) best = yStep;
                     }
                 }
-                else m_CursorClearUpdates = 0;
             }
             else
             {
-                m_CursorClearUpdates = 0;
                 float bestCost = math.distancesq(best, anchor);
                 // Prefer proximity to the cursor, not proximity to an old
                 // displaced offset. Test the exact edges of nearby boxes
