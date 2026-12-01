@@ -93,7 +93,8 @@ namespace RoadRailEngineer.UI
             m_RoadBadgeTextG = AddValueBinding("RoadBadgeTextG", 235f / 255f);
             m_RoadBadgeTextB = AddValueBinding("RoadBadgeTextB", 128f / 255f);
             m_RoadEngineerEnabled = AddValueBinding("RoadEngineerEnabled", Mod.Settings?.RoadEngineerEnabled ?? true);
-            m_RoadEngineerSettingsOpenBinding = AddValueBinding("RoadEngineerSettingsOpen", false);
+            m_RoadEngineerSettingsOpen = Mod.Settings?.RoadEngineerExpandSettings ?? true;
+            m_RoadEngineerSettingsOpenBinding = AddValueBinding("RoadEngineerSettingsOpen", m_RoadEngineerSettingsOpen);
             m_RoadEngineerSettingsPinnedBinding = AddValueBinding("RoadEngineerSettingsPinned", false);
             m_RoadEngineerUnits = AddValueBinding("RoadEngineerUseUnits", false);
             m_RoadDistanceDecimals = AddValueBinding("RoadDistanceDecimals", 2);
@@ -119,9 +120,10 @@ namespace RoadRailEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "CloseRoadEngineer", CloseRoadEngineer));
             AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetRoadBadgeTextColor", SetRoadBadgeTextColor));
             AddBinding(new TriggerBinding(Mod.ModId, "ResetRoadBadgeTextColor", ResetRoadBadgeTextColor));
+            AddBinding(new TriggerBinding(Mod.ModId, "ResetRoadBadgeBackground", ResetRoadBadgeBackground));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "ResetRoadAppearance", ResetRoadAppearance));
             AddBinding(new TriggerBinding(Mod.ModId, "OpenRoadEngineerSettings", OpenRoadEngineerSettings));
-            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerSettingsOpen", SetRoadEngineerSettingsOpen));
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerSettingsOpen", SetRoadEngineerSettingsPreference));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerEnabled", SetRoadEngineerEnabled));
             AddBinding(new TriggerBinding<int, int>(Mod.ModId, "SetRoadEngineerPosition", SetRoadEngineerPosition));
             AddBinding(new TriggerBinding<float, float, float, float>(Mod.ModId, "SetRoadBadgeColor", SetRoadBadgeColor));
@@ -150,9 +152,20 @@ namespace RoadRailEngineer.UI
             SetRoadEngineerSettingsOpen(true);
         }
 
+        private void SetRoadEngineerSettingsPreference(bool open)
+        {
+            RoadRailEngineerSettings? settings = Mod.Settings;
+            if (settings != null && settings.RoadEngineerExpandSettings != open)
+            {
+                settings.RoadEngineerExpandSettings = open;
+                settings.ApplyAndSave();
+            }
+            SetRoadEngineerSettingsOpen(open);
+        }
+
         private void SetRoadEngineerSettingsOpen(bool open)
         {
-            // The gear never changes visibility or a saved preference.
+            // Internal visibility changes do not overwrite the player's preference.
             m_RoadEngineerSettingsOpen = open;
             UpdateIfChanged(m_RoadEngineerSettingsOpenBinding, open);
             UpdateIfChanged(m_RoadEngineerSettingsPinnedBinding, m_RoadEngineerSettingsPinned);
@@ -286,6 +299,19 @@ namespace RoadRailEngineer.UI
             settings.RoadBadgeTextG = g;
             settings.RoadBadgeTextB = b;
             settings.RoadBadgeCustomText = true;
+            settings.ApplyAndSave();
+            SyncRoadEngineerSettings();
+        }
+
+        private void ResetRoadBadgeBackground()
+        {
+            RoadRailEngineerSettings? settings = Mod.Settings;
+            if (settings == null || settings.RoadBadgeNativeBackground) return;
+            settings.RoadBadgeNativeBackground = true;
+            settings.RoadBadgeR = 20f / 255f;
+            settings.RoadBadgeG = 27f / 255f;
+            settings.RoadBadgeB = 34f / 255f;
+            settings.RoadBadgeA = 1f;
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
         }
@@ -434,9 +460,12 @@ namespace RoadRailEngineer.UI
                 return;
             }
 
+            bool enteringRoadTool = !m_RoadEngineerWasInRoadTool;
             m_RoadEngineerWasInRoadTool = true;
             bool visible = !m_RoadEngineerDismissed
                 && (Mod.Settings?.RoadEngineerEnabled == true || m_RoadEngineerSettingsPinned);
+            if (visible && enteringRoadTool && !m_RoadEngineerSettingsPinned)
+                SetRoadEngineerSettingsOpen(Mod.Settings?.RoadEngineerExpandSettings ?? true);
             UpdateIfChanged(m_RoadEngineerActive, visible);
             if (!visible)
             {

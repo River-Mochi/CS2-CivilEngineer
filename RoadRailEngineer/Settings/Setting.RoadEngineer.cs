@@ -105,6 +105,8 @@ namespace RoadRailEngineer
         [SettingsUIHidden]
         public bool RoadSmoothRecovery { get; set; } = true;
         [SettingsUIHidden]
+        public bool RoadEngineerExpandSettings { get; set; } = true;
+        [SettingsUIHidden]
         public bool RoadQuadrantBearing { get; set; }
         [SettingsUIHidden]
         public bool RoadLabelsHidden { get; set; }

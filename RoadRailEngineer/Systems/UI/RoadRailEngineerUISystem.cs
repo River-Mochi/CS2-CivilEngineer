@@ -84,7 +84,7 @@ namespace RoadRailEngineer.UI
             }
             m_RoadEngineerDismissed = false;
             m_RoadEngineerSettingsPinned = true;
-            SetRoadEngineerSettingsOpen(false);
+            SetRoadEngineerSettingsOpen(Mod.Settings.RoadEngineerExpandSettings);
         }
 
         protected override void OnDestroy()

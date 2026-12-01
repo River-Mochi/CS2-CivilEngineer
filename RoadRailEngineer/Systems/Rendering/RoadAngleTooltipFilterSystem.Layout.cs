@@ -29,8 +29,15 @@ namespace RoadRailEngineer.Systems
     {
         internal static bool SmoothRecovery => Mod.Settings?.RoadSmoothRecovery ?? true;
 
-        // Time-scaled recovery, capped after stalls to avoid a single large jump.
-        private static float RecoveryStep(float scale) => 600f * math.clamp(UnityEngine.Time.unscaledDeltaTime, 0.001f, 0.05f) * scale;
+        // Exponential ease-out: approach the anchor quickly, then settle gently.
+        // Cap each rendered step so a slow frame cannot look like an instant jump.
+        private static float RecoveryStep(float distance, float scale)
+        {
+            float dt = math.clamp(UnityEngine.Time.unscaledDeltaTime, 0f, 0.05f);
+            float step = distance * (1f - math.exp(-dt / 0.14f));
+            if (distance <= scale) return distance;
+            return math.min(distance, math.clamp(step, 0.5f * scale, 9f * scale));
+        }
 
         private const int kMaxMeasurements = 32;
         private const int kGuideReturnClearUpdates = 2;
@@ -552,7 +559,7 @@ namespace RoadRailEngineer.Systems
                 }
 
                 float2 next = ClampToScreen(position + delta / distance
-                    * math.min(distance, RecoveryStep(scale)), false, scale);
+                    * math.min(distance, RecoveryStep(distance, scale)), false, scale);
                 if (GetOverlap(MeasurementRect(next, false, scale)) == 0f) return next;
                 m_FixedGuideClearUpdates[index] = 0;
                 return position;
@@ -627,7 +634,7 @@ namespace RoadRailEngineer.Systems
             }
 
             float2 candidate = ClampToScreen(desired + delta / distance
-                * math.min(distance, RecoveryStep(scale)), false, scale);
+                * math.min(distance, RecoveryStep(distance, scale)), false, scale);
             if (GetOverlap(MeasurementRect(candidate, false, scale)) == 0f)
             {
                 return candidate;
@@ -731,7 +738,7 @@ namespace RoadRailEngineer.Systems
                     m_CursorClearUpdates = math.min(m_CursorClearUpdates + 1, kGuideReturnClearUpdates);
                     if (m_CursorClearUpdates >= kGuideReturnClearUpdates)
                     {
-                        float step = RecoveryStep(scale);
+                        float step = RecoveryStep(distance, scale);
                         float2 next = desired + delta * math.min(1f, step / distance);
                         if (GetOverlap(Bounds(next)) == 0f) best = next;
                         else

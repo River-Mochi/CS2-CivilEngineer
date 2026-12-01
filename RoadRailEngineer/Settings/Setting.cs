@@ -160,6 +160,7 @@ namespace RoadRailEngineer
             RoadAngleTooltipsHidden = true;
             LauncherLocation = kLauncherTopRight;
             MeasurementSystem = 0;
+            RoadEngineerExpandSettings = true;
             ResetRoadEngineerAppearance();
         }
     }
