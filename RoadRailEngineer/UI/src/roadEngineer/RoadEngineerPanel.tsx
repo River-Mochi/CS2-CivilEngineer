@@ -17,8 +17,8 @@ import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/M
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
 import gearIconSrc from "../../images/GearLargeHole.svg";
-import smartDrawingIcon from "../../images/smart-drawing.svg";
-import smoothMovementIcon from "../../images/smooth-movement.svg";
+import smartDrawingIcon from "../../images/smart-label-left.svg";
+import smoothMovementIcon from "../../images/smooth-glide.svg";
 import dragGripIcon from "../../images/mochi-drag-grip.svg";
 import dragGripHoverIcon from "../../images/mochi-drag-grip-hover.svg";
 import swatchStyles from "./RoadSwatches.module.scss";
