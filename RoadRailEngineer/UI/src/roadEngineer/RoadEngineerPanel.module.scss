@@ -233,13 +233,16 @@
     width: 18rem;
     min-width: 18rem;
     max-width: 18rem;
+    height: 24rem;
+    min-height: 24rem;
+    max-height: 24rem;
 }
 .iconChoice {
     width: 24rem;
     min-width: 24rem;
     max-width: 24rem;
 }
-.colorReset {
+.squareControl {
     width: 24rem;
     min-width: 24rem;
     max-width: 24rem;
@@ -282,7 +285,7 @@
     font-size: 13rem;
     text-align: center;
     white-space: nowrap;
-    margin-left: 3rem;
+    margin-left: 0;
     margin-right: 0;
 }
 .choiceOn, .toggleOn {

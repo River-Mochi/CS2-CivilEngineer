@@ -2,7 +2,7 @@
 
 **Build with better measurements and fewer overlapping labels.** A companion mod for [Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors).
 
-> In development — not yet publicly released. Requires a compatible version of HC (1.5.0 development build).
+> In development — not yet publicly released. Requires HC 1.5.0 or a compatible newer version.
 
 ## Features
 
@@ -22,6 +22,8 @@ Open the protractor in the top corner, Universal Mod Menu or HC panel. Expand se
 - **Shift + L:** toggle the engineering panel.
 - Shortcuts and launcher location are configurable in Options.
 
+**Tip:** If floating labels overlap too often, try fewer decimal places or turn off Show decimals. Shorter labels leave more room for Smart Labels.
+
 HC works independently. RRE requires HC and shares its live angle arc color. HC owns world highlights, guides, area overlays and map borders; RRE owns engineering measurements and construction-label positioning.
 
 ## How Smart Labels works
@@ -32,7 +34,7 @@ No Harmony patches or changes to network geometry or simulation are intended. Re
 
 ## Development
 
-Use RRE `main` with HC `feat/rre-handoff` until the HC integration is merged. Build both projects in Release with the installed CS2 SDK. The current curve-layout refinement and UI changes require paired in-game testing; localization cleanup is pending. Native track-curvature advisories and slope-limit diagnostics remain development features under review.
+Use the `main` branches of RRE and HC. Build both projects in Release with the installed CS2 SDK. The current curve-layout refinement and UI changes require paired in-game testing; localization cleanup is pending. Native track-curvature advisories and slope-limit diagnostics remain development features under review.
 
 ## License and credits
 

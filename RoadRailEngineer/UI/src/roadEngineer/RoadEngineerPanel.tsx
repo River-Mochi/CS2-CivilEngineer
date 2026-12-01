@@ -218,7 +218,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             <img src={src} className={styles.settingIcon} alt="" />
         </Button>;
     const resetColor = (label: string, action: () => void) =>
-        <SideTooltip tooltip={label} side="right"><Button className={`${styles.choice} ${styles.iconChoice} ${styles.colorReset}`} variant="icon" focusKey={focus}
+        <SideTooltip tooltip={label} side="right"><Button className={`${styles.choice} ${styles.squareControl}`} variant="icon" focusKey={focus}
             aria-label={label} onSelect={action}><img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" /></Button></SideTooltip>;
     const choice = (label: string, selected: boolean, action: () => void, disabled = false, compact = false) =>
         <Button className={`${styles.choice} ${label.length > 2 ? styles.wideChoice : ""} ${compact ? styles.fontStep : ""} ${selected ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon"
@@ -311,10 +311,10 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         {choice("+", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent + 10), labelFontPercent >= 120, true)}
                     </div></SideTooltip>
                     <SideTooltip tooltip="Bold label text." side="right">
-                        <Button className={`${styles.choice} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label="Bold floating labels" onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
+                        <Button className={`${styles.choice} ${styles.squareControl} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label="Bold floating labels" onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
                     </SideTooltip>
                 </div></div>
-                <SideTooltip tooltip="Extra decimals on drawing labels. Requires Smart Drawing Labels ON." side="right">
+                <SideTooltip tooltip="Extra decimals on drawing labels. Requires Smart Labels." side="right">
                     <div className={styles.settingRow}><span>Show decimals</span>
                         {toggle("Precise floating labels", filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
                     </div>
