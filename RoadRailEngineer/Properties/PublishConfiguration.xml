@@ -34,6 +34,7 @@ Position interpolation	Make movement visually smoother
 Exponential easing	Gradually slow movement as an object approaches its destination
 Similar techniques are used for camera tracking, animated menus, map annotations, floating health bars and moving HUD elements.
 
+* custom collision-offset recovery mechanism
 
 tags:
 </LongDescription>
