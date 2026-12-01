@@ -27,6 +27,14 @@ With hysteresis, we remember that a label was displaced and wait until the space
 
 They're complementary but separate techniques
 
+AABB collision detection	Detect overlapping rectangular labels
+Bounded position search	Find nearby available space
+Hysteresis	Prevent repeated repositioning
+Position interpolation	Make movement visually smoother
+Exponential easing	Gradually slow movement as an object approaches its destination
+Similar techniques are used for camera tracking, animated menus, map annotations, floating health bars and moving HUD elements.
+
+
 tags:
 </LongDescription>
 <!--Thumbnail-->
