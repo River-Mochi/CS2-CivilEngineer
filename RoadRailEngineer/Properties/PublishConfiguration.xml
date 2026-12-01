@@ -35,6 +35,7 @@ Exponential easing	Gradually slow movement as an object approaches its destinati
 Similar techniques are used for camera tracking, animated menus, map annotations, floating health bars and moving HUD elements.
 
 * custom collision-offset recovery mechanism
+Bounded Constant-Speed Glide with Proximity Snap
 
 tags:
 </LongDescription>
