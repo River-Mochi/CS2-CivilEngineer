@@ -10,6 +10,7 @@
 
 namespace RoadRailEngineer.Systems
 {
+    using CS2Shared.RiverMochi;
     using Game.Rendering;
     using Game.Tools;
     using Unity.Collections;
@@ -18,6 +19,11 @@ namespace RoadRailEngineer.Systems
 
     public partial class RoadAngleTooltipFilterSystem
     {
+        private const float kGuideReturnProbeStep = 8f;
+        private const float kGuideReturnMinImprovement = 12f;
+        private bool m_GuidePartialReturnLogged;
+        private bool m_GuideReturnJumpLogged;
+
         private float2 AdjustFixedGuide(int index, float2 anchor, float2 position,
             bool stable, float scale)
         {
@@ -36,7 +42,8 @@ namespace RoadRailEngineer.Systems
             {
                 Rect bounds = MeasurementRect(position, false, scale);
                 float overlap = GetOverlap(bounds);
-                if (overlap > bounds.width * bounds.height * 0.15f)
+                if (overlap > bounds.width * bounds.height * 0.15f
+                    && GetOverlap(MeasurementRect(anchor, false, scale)) > 0f)
                 {
                     m_FixedGuideClearUpdates[index] = 0;
                     if (m_FixedGuideBlockedUpdates[index] < kFixedGuideBlockedUpdates)
@@ -61,32 +68,8 @@ namespace RoadRailEngineer.Systems
                 }
 
                 m_FixedGuideBlockedUpdates[index] = 0;
-                float2 delta = anchor - position;
-                float distance = math.length(delta);
-                if (overlap > 0f || distance <= 0.01f || !math.isfinite(distance)
-                    || GetOverlap(MeasurementRect(anchor, false, scale)) > 0f)
-                {
-                    m_FixedGuideClearUpdates[index] = 0;
-                    return position;
-                }
-
-                if (!SmoothRecovery)
-                {
-                    m_FixedGuideClearUpdates[index] = 0;
-                    return anchor;
-                }
-
-                if (m_FixedGuideClearUpdates[index] < kFixedGuideClearUpdates)
-                {
-                    m_FixedGuideClearUpdates[index]++;
-                    return position;
-                }
-
-                float2 next = ClampToScreen(position + delta / distance
-                    * math.min(distance, RecoveryStep(distance, scale)), false, scale);
-                if (GetOverlap(MeasurementRect(next, false, scale)) == 0f) return next;
-                m_FixedGuideClearUpdates[index] = 0;
-                return position;
+                return RecoverLocalGuide(anchor, position, false, scale,
+                    ref m_FixedGuideClearUpdates[index], kFixedGuideClearUpdates);
             }
             finally
             {
@@ -135,37 +118,81 @@ namespace RoadRailEngineer.Systems
 
         private float2 RecoverGuideOffset(int index, float2 anchor, float2 desired, bool angle, float scale)
         {
-            float2 delta = anchor - desired;
-            float distance = math.length(delta);
-            if (distance <= 0.01f || !math.isfinite(distance)
-                || GetOverlap(MeasurementRect(anchor, angle, scale)) > 0f
-                || GetOverlap(MeasurementRect(desired, angle, scale)) > 0f)
+            return RecoverLocalGuide(anchor, desired, angle, scale,
+                ref m_GuideClearUpdates[index], kGuideReturnClearUpdates);
+        }
+
+        // The native anchor can remain crowded even when a much closer
+        // position is available. Shorten the existing offset without side flips.
+        private bool TryGetGuideReturnTarget(float2 anchor, float2 position, bool angle,
+            float scale, out float2 target)
+        {
+            target = anchor;
+            float2 offset = position - anchor;
+            float distance = math.length(offset);
+            if (distance <= 0.01f || !math.isfinite(distance)) return false;
+            if (GetOverlap(MeasurementRect(anchor, angle, scale)) == 0f) return true;
+
+            // Probe from the anchor along the existing ray. Ignore small
+            // partial improvements so a moving obstacle cannot cause constant nudges.
+            float step = kGuideReturnProbeStep * scale;
+            float maxTargetDistance = distance - kGuideReturnMinImprovement * scale;
+            for (int i = 1; i <= 12; i++)
             {
-                m_GuideClearUpdates[index] = 0;
-                return desired;
+                float radius = i * step;
+                if (radius > maxTargetDistance) break;
+                float2 candidate = ClampToScreen(anchor + offset * (radius / distance), angle, scale);
+                if (GetOverlap(MeasurementRect(candidate, angle, scale)) != 0f) continue;
+                target = candidate;
+                return true;
+            }
+
+            return false;
+        }
+
+        private float2 RecoverLocalGuide(float2 anchor, float2 position, bool angle, float scale,
+            ref byte clearUpdates, int waitUpdates)
+        {
+            if (!TryGetGuideReturnTarget(anchor, position, angle, scale, out float2 target))
+            {
+                clearUpdates = 0;
+                return position;
+            }
+
+            // Both modes choose the same target. Only the return motion differs.
+            if (SmoothRecovery && clearUpdates < waitUpdates)
+            {
+                clearUpdates++;
+                return position;
+            }
+
+            if (!target.Equals(anchor) && !m_GuidePartialReturnLogged)
+            {
+                m_GuidePartialReturnLogged = true;
+                LogUtils.Info(() => $"{Mod.ModTag} Guide recovery: nearer clear position while anchor crowded ({(angle ? "angle" : "length")}, offset={math.distance(position, anchor) / scale:F1}->{math.distance(target, anchor) / scale:F1} scaled px)");
             }
 
             if (!SmoothRecovery)
             {
-                m_GuideClearUpdates[index] = 0;
-                return anchor;
+                clearUpdates = 0;
+                return target;
             }
 
-            if (m_GuideClearUpdates[index] < kGuideReturnClearUpdates)
+            float2 delta = target - position;
+            float distance = math.length(delta);
+            if (distance <= 0.01f) return target;
+            float2 next = ClampToScreen(position + delta / distance * RecoveryStep(distance, scale), angle, scale);
+            if (GetOverlap(MeasurementRect(next, angle, scale)) == 0f) return next;
+
+            // A clear destination must not be stranded behind an obstruction.
+            // Correct immediately rather than animate through an occupied box.
+            clearUpdates = 0;
+            if (!m_GuideReturnJumpLogged)
             {
-                m_GuideClearUpdates[index]++;
-                return desired;
+                m_GuideReturnJumpLogged = true;
+                LogUtils.Info(() => $"{Mod.ModTag} Guide recovery: clear target, intermediate box blocked; direct correction");
             }
-
-            float2 candidate = ClampToScreen(desired + delta / distance
-                * math.min(distance, RecoveryStep(distance, scale)), angle, scale);
-            if (GetOverlap(MeasurementRect(candidate, angle, scale)) == 0f)
-            {
-                return candidate;
-            }
-
-            m_GuideClearUpdates[index] = 0;
-            return desired;
+            return target;
         }
     }
 }

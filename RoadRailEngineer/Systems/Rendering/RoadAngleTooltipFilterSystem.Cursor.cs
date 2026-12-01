@@ -18,37 +18,39 @@ namespace RoadRailEngineer.Systems
 
     public partial class RoadAngleTooltipFilterSystem
     {
-        // The game's mouseGroup position is overwritten after UITooltip. Move
-        // only the identified length/slope widgets into our own reusable group;
-        // warnings, cost and other mod status remain at the native mouse anchor.
-        private void ArrangeCursorMeasurementPair(TooltipUISystem tooltipUI, float scale)
+        // Identify the pair before guide placement so only the remaining
+        // native rows are reserved as fixed obstacles.
+        private static bool TryGetCursorMeasurementPair(TooltipUISystem tooltipUI,
+            out FloatTooltip? slope, out FloatTooltip? length)
         {
-            FloatTooltip? slope = null;
-            FloatTooltip? length = null;
+            slope = null;
+            length = null;
             var children = tooltipUI.mouseGroup.children;
             for (int i = 0; i < children.Count; i++)
             {
                 if (children[i] is not FloatTooltip value) continue;
                 if (value.icon == "Media/Glyphs/Slope.svg")
                 {
-                    if (slope != null) return;
+                    if (slope != null) return false;
                     slope = value;
                 }
                 else if (value.icon == "Media/Glyphs/Length.svg")
                 {
-                    if (length != null) return;
+                    if (length != null) return false;
                     length = value;
                 }
             }
-            if (slope == null || length == null) return;
+            return slope != null && length != null;
+        }
 
-            // The first reserved rectangle was the old complete mouse group.
-            // Replace it with a rectangle for the remaining native tooltips.
-            m_OccupiedMeasurements.RemoveAt(0);
+        // The game's mouseGroup position is overwritten after UITooltip.
+        // Move only the identified measurements; keep native warning rows.
+        private void ArrangeCursorMeasurementPair(TooltipUISystem tooltipUI, float scale,
+            FloatTooltip slope, FloatTooltip length)
+        {
+            var children = tooltipUI.mouseGroup.children;
             children.Remove(slope);
             children.Remove(length);
-            if (TryGetCursorBounds(tooltipUI, scale, out Rect remaining))
-                m_OccupiedMeasurements.Add(remaining);
 
             Vector3 mouse = InputManager.instance.mousePosition;
             float font = GetRoadLabelFontScale();
@@ -190,10 +192,12 @@ namespace RoadRailEngineer.Systems
             tooltipUI.groups.Add(m_CursorMeasurements);
         }
 
-        private static bool TryGetCursorBounds(TooltipUISystem tooltipUI, float scale, out Rect bounds)
+        private static bool TryGetCursorBounds(TooltipUISystem tooltipUI, float scale, out Rect bounds,
+            int excludedRows = 0)
         {
             bounds = default;
-            if (tooltipUI.mouseGroup.children.Count == 0 || !InputManager.instance.mouseOnScreen)
+            int rowCount = tooltipUI.mouseGroup.children.Count - excludedRows;
+            if (rowCount <= 0 || !InputManager.instance.mouseOnScreen)
             {
                 return false;
             }
@@ -208,7 +212,7 @@ namespace RoadRailEngineer.Systems
             float fontScale = GetRoadLabelFontScale();
             bounds = new Rect(cursor.x - 8f * scale, cursor.y - 8f * scale,
                 132f * scale * fontScale * (Mod.Settings?.RoadLabelBold == true ? 1.12f : 1f),
-                (tooltipUI.mouseGroup.children.Count * 32f * fontScale + 16f) * scale);
+                (rowCount * 32f * fontScale + 16f) * scale);
             return true;
         }
     }

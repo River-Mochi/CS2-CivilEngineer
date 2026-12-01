@@ -223,6 +223,16 @@ namespace RoadRailEngineer.Systems
 
             m_OccupiedMeasurements.Clear();
             bool cursorReserved = TryGetCursorBounds(tooltipUI, scale, out Rect cursorBounds);
+            FloatTooltip? cursorSlope = null;
+            FloatTooltip? cursorLength = null;
+            bool separateCursorPair = cursorReserved
+                && TryGetCursorMeasurementPair(tooltipUI, out cursorSlope, out cursorLength);
+            // The movable pair is placed last. Do not let its old mouse
+            // rectangle displace higher-priority guide labels.
+            if (separateCursorPair)
+            {
+                cursorReserved = TryGetCursorBounds(tooltipUI, scale, out cursorBounds, 2);
+            }
             if (cursorReserved)
             {
                 m_OccupiedMeasurements.Add(cursorBounds);
@@ -412,7 +422,10 @@ namespace RoadRailEngineer.Systems
                 }
             }
             m_ValidOffsets = seen;
-            if (cursorReserved) ArrangeCursorMeasurementPair(tooltipUI, scale);
+            if (separateCursorPair && cursorSlope != null && cursorLength != null)
+            {
+                ArrangeCursorMeasurementPair(tooltipUI, scale, cursorSlope, cursorLength);
+            }
 
             // Recover values only AFTER all native identity and placement checks.
             ApplyGuidePrecision(netTool, tooltipUI, points, entries, ordinary);
