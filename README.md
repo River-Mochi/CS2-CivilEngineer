@@ -26,7 +26,7 @@ HC works independently. RRE requires HC and shares its live angle arc color. HC 
 
 ## How Smart Labels works
 
-Axis-aligned bounding box (AABB) collision detection and bounded position searches reduce label overlaps. Smooth Glide uses gradual offset recovery, time-scaled exponential easing, a minimum return speed and bounded movement steps. Clear-space hysteresis helps stabilize guide distances. The algorithm favors recognizable, stable positions near the measured geometry over guaranteed zero overlap.
+Axis-aligned bounding box (AABB) collision detection and bounded position searches reduce label overlaps. Smooth Glide uses time-scaled, bounded constant-speed offset recovery and a short final snap, without an easing tail. Clear-space hysteresis and placement continuity help stabilize labels. The algorithm favors recognizable, stable positions near the measured geometry over guaranteed zero overlap.
 
 No Harmony patches or changes to network geometry or simulation are intended. Realistic design advisories and angle snapping are planned follow-up work, separate from vanilla validation.
 
