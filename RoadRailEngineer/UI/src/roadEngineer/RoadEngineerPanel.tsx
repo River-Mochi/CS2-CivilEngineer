@@ -304,7 +304,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("RoadRailEngineer.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
                 </div></div>
-                <div className={styles.settingRow}><span>Label Font</span><div className={styles.buttons}>
+                <div className={styles.settingRow}><span>Label font</span><div className={styles.buttons}>
                     <SideTooltip tooltip="Floating label size." side="right"><div className={styles.buttons}>
                         {choice("−", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent - 10), labelFontPercent <= 100)}
                         <span className={styles.sizeValue}>{labelFontPercent}%</span>
