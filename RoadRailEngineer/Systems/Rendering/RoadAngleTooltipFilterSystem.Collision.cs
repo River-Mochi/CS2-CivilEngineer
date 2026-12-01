@@ -85,8 +85,9 @@ namespace RoadRailEngineer.Systems
             // Prefer the last clear local offset during this preview. Bound all
             // candidates relative to the native anchor, not the previous offset.
             // There is no separate outside/inside placement state to oscillate.
-            float maxDistance = (correctionLimit > 0f ? correctionLimit : angle ? 96f : movingGuide ? kMovingGuideMaxOffset : 144f) * scale;
-            float nativeLimitSq = 144f * scale * (144f * scale);
+            float maxDistance = (correctionLimit > 0f ? correctionLimit : angle ? 96f : movingGuide ? kMovingGuideMaxOffset : kFixedGuideMaxOffset) * scale;
+            float nativeLimit = kFixedGuideMaxOffset * scale;
+            float nativeLimitSq = nativeLimit * nativeLimit;
             float maxDistanceSq = maxDistance * maxDistance;
             preferred = ClampToScreen(preferred, angle, scale);
             if (math.distancesq(preferred, anchor) > maxDistanceSq)

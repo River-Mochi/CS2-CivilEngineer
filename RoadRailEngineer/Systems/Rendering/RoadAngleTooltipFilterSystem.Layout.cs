@@ -32,6 +32,7 @@ namespace RoadRailEngineer.Systems
         private const int kFixedGuideBlockedUpdates = 4;
 
         private const float kFixedGuideCorrectionLimit = 48f;
+        private const float kFixedGuideMaxOffset = 72f;
         private const float kPiRadiusScale = 1.1f / 1.5f;
         private const float kSecondPiMaxOffset = 72f;
         private float m_SecondPiOffset;
@@ -366,12 +367,11 @@ namespace RoadRailEngineer.Systems
                         // Reuse the offset, not the old screen position.
                         // The label continues tracking its live native anchor.
                         desired = anchor + m_LayoutOffsets[i] * scale;
-                        if (length && !fixedGuide)
+                        if ((length && !fixedGuide) || (angle && i < startCount))
                         {
-                            // Only a displaced, non-fixed distance may ease back
-                            // toward its own guide. Wait for sustained clear space
-                            // and never jump straight back after a brief opening.
-                            desired = EaseGuideOffset(i, anchor, desired, scale);
+                            // Return moving distances and verified start references
+                            // toward their live anchor. Don't leave a stale offset.
+                            desired = RecoverGuideOffset(i, anchor, desired, angle, scale);
                         }
                         else
                         {

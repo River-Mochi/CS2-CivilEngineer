@@ -50,7 +50,7 @@ namespace RoadRailEngineer.Systems
                     m_FixedGuideBlockedUpdates[index] = 0;
                     float2 candidate = FindClearPosition(position, position, false, true, scale, out _, kFixedGuideCorrectionLimit, anchor);
                     float limit = kFixedGuideCorrectionLimit * scale;
-                    float anchorLimit = 144f * scale;
+                    float anchorLimit = kFixedGuideMaxOffset * scale;
                     if (math.distancesq(candidate, position) <= limit * limit
                         && math.distancesq(candidate, anchor) <= anchorLimit * anchorLimit
                         && GetOverlap(MeasurementRect(candidate, false, scale)) <= overlap * 0.25f)
@@ -133,13 +133,13 @@ namespace RoadRailEngineer.Systems
             return mask;
         }
 
-        private float2 EaseGuideOffset(int index, float2 anchor, float2 desired, float scale)
+        private float2 RecoverGuideOffset(int index, float2 anchor, float2 desired, bool angle, float scale)
         {
             float2 delta = anchor - desired;
             float distance = math.length(delta);
             if (distance <= 0.01f || !math.isfinite(distance)
-                || GetOverlap(MeasurementRect(anchor, false, scale)) > 0f
-                || GetOverlap(MeasurementRect(desired, false, scale)) > 0f)
+                || GetOverlap(MeasurementRect(anchor, angle, scale)) > 0f
+                || GetOverlap(MeasurementRect(desired, angle, scale)) > 0f)
             {
                 m_GuideClearUpdates[index] = 0;
                 return desired;
@@ -158,8 +158,8 @@ namespace RoadRailEngineer.Systems
             }
 
             float2 candidate = ClampToScreen(desired + delta / distance
-                * math.min(distance, RecoveryStep(distance, scale)), false, scale);
-            if (GetOverlap(MeasurementRect(candidate, false, scale)) == 0f)
+                * math.min(distance, RecoveryStep(distance, scale)), angle, scale);
+            if (GetOverlap(MeasurementRect(candidate, angle, scale)) == 0f)
             {
                 return candidate;
             }
