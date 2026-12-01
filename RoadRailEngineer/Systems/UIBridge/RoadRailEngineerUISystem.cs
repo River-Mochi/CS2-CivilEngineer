@@ -6,6 +6,8 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
+// Purpose: Connect game tools, hotkeys and UI bindings.
+
 namespace RoadRailEngineer.UI
 {
     using System;

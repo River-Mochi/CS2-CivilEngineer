@@ -6,6 +6,8 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
+// Purpose: Publish engineering measurements and handle panel settings.
+
 namespace RoadRailEngineer.UI
 {
     using System.Globalization;
