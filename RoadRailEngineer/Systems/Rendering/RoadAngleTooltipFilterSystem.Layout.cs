@@ -29,24 +29,28 @@ namespace RoadRailEngineer.Systems
     {
         internal static bool SmoothRecovery => Mod.Settings?.RoadSmoothRecovery ?? true;
 
-        // Exponential ease-out: approach the anchor quickly, then settle gently.
-        // Cap each rendered step so a slow frame cannot look like an instant jump.
+        // Bounded exponential ease-out with a time-scaled minimum speed.
+        // A minimum speed avoids the long decelerating tail; the cap avoids
+        // teleport-like steps on a slow frame. Never overshoot the target.
         private static float RecoveryStep(float distance, float scale)
         {
             float dt = math.clamp(UnityEngine.Time.unscaledDeltaTime, 0f, 0.05f);
-            float step = distance * (1f - math.exp(-dt / 0.14f));
-            if (distance <= scale) return distance;
-            return math.min(distance, math.clamp(step, 0.5f * scale, 9f * scale));
+            if (dt <= 0f || distance <= 0f) return 0f;
+            float step = distance * (1f - math.exp(-dt / 0.10f));
+            float minimum = math.min(12f, 180f * dt) * scale;
+            return math.min(distance, math.clamp(step, minimum, 12f * scale));
         }
 
         private const int kMaxMeasurements = 32;
-        private const int kGuideReturnClearUpdates = 2;
+        private const int kGuideReturnClearUpdates = 1;
         private const float kMovingGuideMaxOffset = 60f;
-        private const int kFixedGuideClearUpdates = 3;
+        private const int kFixedGuideClearUpdates = 2;
         private const int kFixedGuideBlockedUpdates = 4;
 
         private const float kFixedGuideCorrectionLimit = 48f;
         private const float kPiRadiusScale = 1.1f / 1.5f;
+        private const float kSecondPiMaxOffset = 72f;
+        private float m_SecondPiOffset;
         private readonly List<Rect> m_OccupiedMeasurements = new(12);
         private readonly List<Rect> m_ProtectedPiBounds = new(2);
         private readonly float2[] m_ProtectedPiPositions = new float2[kMaxMeasurements];
@@ -89,6 +93,7 @@ namespace RoadRailEngineer.Systems
         {
             m_PreviewFrame = -1;
             m_PreviewPrefab = null;
+            m_SecondPiOffset = 0f;
             m_ValidOffsets = 0;
             m_CursorMeasurementOffset = default;
             m_CursorClearUpdates = 0;
@@ -105,6 +110,7 @@ namespace RoadRailEngineer.Systems
                 || math.distancesq(start, m_PreviewStart) > 0.0625f)
             {
                 m_ValidOffsets = 0;
+                m_SecondPiOffset = 0f;
                 m_CursorMeasurementOffset = default;
                 m_CursorClearUpdates = 0;
                 System.Array.Clear(m_FixedGuideClearUpdates, 0, kMaxMeasurements);
@@ -257,6 +263,8 @@ namespace RoadRailEngineer.Systems
             // bounds only for slow recovery or sustained severe obstruction.
             m_ProtectedPiBounds.Clear();
             uint protectedPiMask = 0;
+            bool previousPiVerified = false;
+            bool secondPiHandled = false;
             if (ordinary)
             {
                 for (int i = math.max(lastLength + 1, startCount); i < entries.Length; i++)
@@ -266,19 +274,31 @@ namespace RoadRailEngineer.Systems
                     TooltipGroup? group = FindMeasurement(tooltipUI, i, true);
                     if (group == null || !IsNearViewport(group.position, scale)) continue;
                     float2 position = GetProtectedPiPosition(group.position, entry, points,
-                        i - lastLength, completePiSuffix, camera);
+                        i - lastLength, completePiSuffix, camera, out float2 radial);
+                    bool verified = math.lengthsq(radial) > 0.5f;
+                    if (mode == NetToolSystem.Mode.ComplexCurve && points.Length == 4
+                        && i == lastLength + 2 && previousPiVerified && verified
+                        && m_ProtectedPiBounds.Count == 1)
+                    {
+                        position = AdjustSecondPi(position, radial, m_ProtectedPiBounds[0], scale);
+                        secondPiHandled = true;
+                    }
+                    previousPiVerified = verified;
                     m_ProtectedPiPositions[i] = position;
                     protectedPiMask |= 1u << i;
                     m_ProtectedPiBounds.Add(MeasurementRect(position, true, scale));
                 }
             }
 
+            if (!secondPiHandled) m_SecondPiOffset = 0f;
+
             int moved = 0;
             int crowded = 0;
             uint seen = 0;
             // Fixed leg distances first; reserve PI labels next, before
             // movable starting references and final leg. Use only the native
-            // radial direction for PI labels, never a collision-search offset.
+            // radial direction for PI labels; the second verified PI may
+            // receive a bounded outward correction in a complex curve.
             for (int pass = 0; pass < 4; pass++)
             {
                 for (int i = 0; i < entries.Length; i++)
@@ -308,8 +328,8 @@ namespace RoadRailEngineer.Systems
 
                     // Vanilla emits each PI at 1.5 times its indicator size.
                     // Shorten that exact world-space radius to 1.1 before
-                    // projection. No alternate ray, collision search, or cached
-                    // PI offset. Preserve native positions if identity is unclear.
+                    // projection. Only the verified second complex PI may
+                    // move outward along its existing ray. No alternate ray.
                     if (protectPi)
                     {
                         float2 piPosition = (protectedPiMask & bit) != 0
@@ -477,14 +497,22 @@ namespace RoadRailEngineer.Systems
 
         // Same native radial placement as the tested 1.1x implementation.
         private float2 GetProtectedPiPosition(float2 original, GuideLinesSystem.TooltipInfo entry,
-            NativeList<ControlPoint> points, int jointIndex, bool completePiSuffix, Camera? camera)
+            NativeList<ControlPoint> points, int jointIndex, bool completePiSuffix, Camera? camera,
+            out float2 radialDirection)
         {
-            if (!completePiSuffix || camera == null) return original;
+            radialDirection = default;
+            if (!completePiSuffix || camera == null || jointIndex <= 0 || jointIndex >= points.Length - 1) return original;
             float3 joint = points[jointIndex].m_Position;
             float3 target = math.lerp(joint, entry.m_Position, kPiRadiusScale);
             Vector3 projected = camera.WorldToScreenPoint(target);
             float2 candidate = new(projected.x, Screen.height - projected.y);
             if (!(projected.z > 0f) || !math.all(math.isfinite(candidate))) return original;
+
+            Vector3 projectedJoint = camera.WorldToScreenPoint(joint);
+            float2 ray = candidate - new float2(projectedJoint.x, Screen.height - projectedJoint.y);
+            float rayLength = math.length(ray);
+            if (projectedJoint.z > 0f && math.isfinite(rayLength) && rayLength > 0.01f)
+                radialDirection = ray / rayLength;
 
             if (!m_NativePiLogged)
             {
@@ -492,6 +520,59 @@ namespace RoadRailEngineer.Systems
                 LogUtils.Info(() => $"{Mod.ModTag} Road Clutter Phase 2: native PI radial scale 1.1/1.5 active");
             }
             return candidate;
+        }
+
+        // Two verified ordinary complex-curve PIs only. Keep PI1 anchored.
+        // Solve the minimum outward ray displacement needed to clear PI1's
+        // estimated box. Never change sides or use an unrestricted search.
+        private float2 AdjustSecondPi(float2 anchor, float2 radial, Rect first, float scale)
+        {
+            Rect bounds = MeasurementRect(anchor, true, scale);
+            float overlap = OverlapArea(bounds, first);
+            float target = 0f;
+            if (overlap > 0f && (m_SecondPiOffset > 0f || overlap > bounds.width * bounds.height * 0.15f))
+            {
+                float halfWidth = bounds.width * 0.5f;
+                float halfHeight = bounds.height * 0.5f;
+                float exitX = math.abs(radial.x) > 0.0001f
+                    ? (radial.x > 0f ? first.xMax + halfWidth + scale - anchor.x
+                        : first.xMin - halfWidth - scale - anchor.x) / radial.x
+                    : float.PositiveInfinity;
+                float exitY = math.abs(radial.y) > 0.0001f
+                    ? (radial.y > 0f ? first.yMax + halfHeight + scale - anchor.y
+                        : first.yMin - halfHeight - scale - anchor.y) / radial.y
+                    : float.PositiveInfinity;
+                target = math.clamp(math.min(exitX, exitY), 0f, kSecondPiMaxOffset * scale);
+                float2 candidate = anchor + radial * target;
+                if (!candidate.Equals(ClampToScreen(candidate, true, scale))
+                    || OverlapArea(MeasurementRect(candidate, true, scale), first) > overlap * 0.25f)
+                {
+                    m_SecondPiOffset = 0f;
+                    return anchor;
+                }
+            }
+
+            float previous = m_SecondPiOffset * scale;
+            float offset = target;
+            if (SmoothRecovery && previous > target)
+                offset = math.max(target, previous - RecoveryStep(previous - target, scale));
+            float2 position = anchor + radial * offset;
+            // Recovery must not introduce another overlap or leave the screen.
+            if (!position.Equals(ClampToScreen(position, true, scale))
+                || OverlapArea(MeasurementRect(position, true, scale), first) > OverlapArea(MeasurementRect(anchor + radial * target, true, scale), first))
+            {
+                float2 held = anchor + radial * previous;
+                if (previous > target && held.Equals(ClampToScreen(held, true, scale))
+                    && OverlapArea(MeasurementRect(held, true, scale), first) == 0f)
+                {
+                    return held;
+                }
+                offset = target;
+                position = anchor + radial * offset;
+            }
+
+            m_SecondPiOffset = offset / scale;
+            return position;
         }
 
         private float2 AdjustFixedGuide(int index, float2 anchor, float2 position,
@@ -735,7 +816,10 @@ namespace RoadRailEngineer.Systems
                 float distance = math.length(delta);
                 if (distance > 0.1f)
                 {
-                    m_CursorClearUpdates = math.min(m_CursorClearUpdates + 1, kGuideReturnClearUpdates);
+                    // The cursor pair should respond on the first clear update.
+                    // Cached displacement and per-step collision tests still
+                    // provide stability without waiting for the mouse to stop.
+                    m_CursorClearUpdates = kGuideReturnClearUpdates;
                     if (m_CursorClearUpdates >= kGuideReturnClearUpdates)
                     {
                         float step = RecoveryStep(distance, scale);
