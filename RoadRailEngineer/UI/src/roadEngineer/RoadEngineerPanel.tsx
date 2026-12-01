@@ -17,6 +17,7 @@ import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/M
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
 import gearIconSrc from "../../images/GearLargeHole.svg";
+import closeIconSrc from "../../images/Close.svg";
 import smartDrawingIcon from "../../images/smart-label-left.svg";
 import smoothMovementIcon from "../../images/smooth-glide.svg";
 import dragGripIcon from "../../images/mochi-drag-grip.svg";
@@ -217,7 +218,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             <img src={src} className={styles.settingIcon} alt="" />
         </Button>;
     const resetColor = (label: string, action: () => void) =>
-        <SideTooltip tooltip={label} side="right"><Button className={`${styles.choice} ${styles.iconChoice}`} variant="icon" focusKey={focus}
+        <SideTooltip tooltip={label} side="right"><Button className={`${styles.choice} ${styles.iconChoice} ${styles.colorReset}`} variant="icon" focusKey={focus}
             aria-label={label} onSelect={action}><img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" /></Button></SideTooltip>;
     const choice = (label: string, selected: boolean, action: () => void, disabled = false) =>
         <Button className={`${styles.choice} ${label.length > 2 ? styles.wideChoice : ""} ${selected ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon"
@@ -251,7 +252,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 <SideTooltip tooltip="Close for now. Reopens next road-tool session if Auto show is ON." side="above">
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
                         onSelect={() => trigger(CHANNEL, "CloseRoadEngineer")} aria-label="Close Road & Rail Engineer">
-                        <img src="Media/Glyphs/Close.svg" className={styles.icon} alt="" />
+                        <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
             </div>
@@ -294,11 +295,10 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("RoadRailEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
                 </div></div>
-                <SideTooltip tooltip="Floating label background. Alpha 0% hides the background only." side="right">
-                    <div className={styles.settingRow}><span>Background</span>
-                        <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
-                    </div>
-                </SideTooltip>
+                <div className={styles.settingRow}><span>Background</span><div className={styles.buttons}>
+                    <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
+                    {resetColor(localize("RoadRailEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
+                </div></div>
                 <div className={styles.settingRow}><span>Label text</span><div className={styles.buttons}>
                     <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
                         onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
@@ -381,10 +381,14 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
 
             </div>}
             <div className={styles.footer}>
-                <div className={`${styles.dragGrip} ${panelDragging ? styles.dragging : ""}`} onMouseDown={handlePanelDragStart}>
-                    <img src={dragGripIcon} className={styles.gripNormal} alt="" />
-                    <img src={dragGripHoverIcon} className={styles.gripHover} alt="" />
-                </div>
+                {expanded && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={focus}
+                    onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", false)}>{localize("RoadRailEngineer.UI.RoadEngineer.HideSettings")}</Button>}
+                <SideTooltip tooltip={localize("RoadRailEngineer.UI.RoadEngineer.DragPanel")} side="above">
+                    <div className={`${styles.dragGrip} ${panelDragging ? styles.dragging : ""}`} onMouseDown={handlePanelDragStart}>
+                        <img src={dragGripIcon} className={styles.gripNormal} alt="" />
+                        <img src={dragGripHoverIcon} className={styles.gripHover} alt="" />
+                    </div>
+                </SideTooltip>
             </div>
         </SideTooltipProvider>
     </div>;

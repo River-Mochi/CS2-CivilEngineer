@@ -78,6 +78,15 @@
     opacity: 1;
     transform: scale(1.12);
 }
+.closeIcon {
+    width: 15rem;
+    height: 15rem;
+    opacity: 0.70;
+}
+.iconButton:hover .closeIcon {
+    opacity: 1;
+    transform: none;
+}
 .eyeIcon {
     width: 18rem;
     height: 18rem;
@@ -223,6 +232,14 @@
     min-width: 24rem;
     max-width: 24rem;
 }
+.colorReset {
+    width: 24rem;
+    min-width: 24rem;
+    max-width: 24rem;
+    height: 24rem;
+    min-height: 24rem;
+    max-height: 24rem;
+}
 .settingIcon {
     width: 16rem;
     height: 16rem;
@@ -236,7 +253,8 @@
     opacity: 0.55;
 }
 .boldChoice {
-    font-weight: 700;
+    font-size: 15rem;
+    font-weight: 800;
 }
 .wideChoice {
     width: 45rem;
@@ -382,6 +400,12 @@
     height: 22rem;
     padding-right: 7rem;
     padding-left: 7rem;
+}
+.hideSettingsButton {
+    margin-left: 0;
+    height: 19rem;
+    min-width: 72rem;
+    font-size: 11rem;
 }
 .dragGrip {
     flex-grow: 1;
@@ -537,7 +561,19 @@
     background-color: #ba8535 !important;
 }
 .controlDisabled {
-    opacity: 0.5;
+    opacity: 1 !important;
+    color: rgba(255,255,255,0.52) !important;
+    cursor: default;
+}
+.controlDisabled .settingIcon {
+    opacity: 0.55;
+}
+.controlDisabled:hover {
+    background-color: rgba(24,32,39,0.78) !important;
+    border-top-color: rgba(205,223,232,0.30) !important;
+    border-right-color: rgba(205,223,232,0.30) !important;
+    border-bottom-color: rgba(205,223,232,0.30) !important;
+    border-left-color: rgba(205,223,232,0.30) !important;
 }
 
 .slopeLabel {

@@ -55,12 +55,12 @@ namespace RoadRailEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Log network slope limits" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Development report: scan loaded road, path and track prefabs once. Write their runtime and asset slope limits to RoadRailEngineer.log." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "▪ Auto show panel" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (recommended)** = Open while drawing roads or tracks.\n\n**Off** = Open with either protractor button or the hotkey.\n\nSmart Drawing Labels work whether the panel is open or closed.\n\nDrag the panel anywhere; its position is saved. Close it anytime with X. It reopens next time you enter a drawing tool." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Smart Drawing Labels" },
+                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**On (recommended)** = Open while drawing roads or tracks.\n\n**Off** = Open with either protractor button or the hotkey.\n\nSmart Labels work whether the panel is open or closed.\n\nDrag the panel anywhere; its position is saved. Close it anytime with X. It reopens next time you enter a drawing tool." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Smart Labels" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)),
-                    "Toggle Smart Drawing Labels while drawing roads, paths or tracks.\n\nSmarter positioning, fewer overlaps, smoother movement.\nHides extra hints but keeps measurements.\n\nDefault = L. Clear the shortcut if unwanted."
+                    "Toggle Smart Labels while drawing roads, paths or tracks.\n\nSmarter placement, fewer overlaps.\nHides cost and mouse hints, but keeps measurements and warnings.\n\nDefault = L. Clear the shortcut if unwanted."
                 },
-                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smart Drawing Labels" },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smart Labels" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Eyeball - Toggle road/rail drawing labels On/Off" },
                 { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Show/hide drawing labels on roads, paths or tracks.\n\nUnbound by default." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Eyeball - Toggle road/rail drawing labels On/Off" },
