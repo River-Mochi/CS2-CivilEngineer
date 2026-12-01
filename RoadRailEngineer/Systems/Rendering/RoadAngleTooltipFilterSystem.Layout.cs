@@ -36,6 +36,10 @@ namespace RoadRailEngineer.Systems
         private const float kGlideMaxStep = 12f;
         private const float kGlideSnapDistance = 6f;
         private const float kCursorClearance = 4f;
+        private const float kCursorGlideSpeed = 540f;
+        private const float kCursorGlideMaxStep = 18f;
+        private const float kCursorSnapDistance = 12f;
+        private bool m_CursorRecoveryBlockedLogged;
 
         private static float RecoveryStep(float distance, float scale)
         {
@@ -878,13 +882,14 @@ namespace RoadRailEngineer.Systems
                 width + 2f * padding, height + 2f * padding);
             float2 best = desired;
             float bestOverlap = GetOverlap(Bounds(best));
+            bool anchorClear = GetOverlap(Bounds(anchor)) == 0f;
             if (bestOverlap == 0f)
             {
                 if (!SmoothRecovery)
                 {
                     // OFF returns directly when clear, but retains a usable
                     // displaced position while the anchor is obstructed.
-                    if (GetOverlap(Bounds(anchor)) == 0f) best = anchor;
+                    if (anchorClear) best = anchor;
                 }
                 else
                 {
@@ -895,10 +900,17 @@ namespace RoadRailEngineer.Systems
                     float distance = math.length(delta);
                     if (distance > 0.01f)
                     {
-                        float step = RecoveryStep(distance, scale);
+                        // The cursor pair needs a quicker return than fixed guide labels.
+                        // Tiny clear moves finish immediately; no acceleration or easing.
+                        float dt = math.clamp(UnityEngine.Time.unscaledDeltaTime, 0f, 0.05f);
+                        float step = distance <= kCursorSnapDistance * scale
+                            ? distance
+                            : math.min(distance, math.min(kCursorGlideMaxStep, kCursorGlideSpeed * dt) * scale);
                         float currentMarginOverlap = GetOverlap(PaddedBounds(desired));
+                        // When the preferred box is clear, don't let extra padding
+                        // prevent progress. Actual estimated label boxes still cannot overlap.
                         bool CanRecover(float2 point) => GetOverlap(Bounds(point)) == 0f
-                            && GetOverlap(PaddedBounds(point)) <= currentMarginOverlap;
+                            && (anchorClear || GetOverlap(PaddedBounds(point)) <= currentMarginOverlap);
                         float2 next = desired + delta * math.min(1f, step / distance);
                         if (CanRecover(next)) best = next;
                         else
@@ -908,22 +920,31 @@ namespace RoadRailEngineer.Systems
                             if (CanRecover(xStep)) best = xStep;
                             if (math.distancesq(yStep, anchor) < math.distancesq(best, anchor)
                                 && CanRecover(yStep)) best = yStep;
+                            if (best.Equals(desired) && anchorClear && distance > 24f * scale && !m_CursorRecoveryBlockedLogged)
+                            {
+                                m_CursorRecoveryBlockedLogged = true;
+                                LogUtils.Info(() => $"{Mod.ModTag} Cursor recovery: clear anchor but intermediate boxes blocked; offset={distance / scale:F1} scaled px, dt={dt:F3}s");
+                            }
                         }
                     }
                 }
             }
+            else if (anchorClear)
+            {
+                // A new overlap with a free native anchor needs no detour.
+                best = anchor;
+            }
             else
             {
-                // A new obstruction requires correction. Prefer a clear
-                // local adjustment to the previous offset rather than jumping
-                // across the cursor to whichever side happens to be nearest.
+                // Prefer nearby clear space, with a modest continuity bias.
+                // Don't let a stale offset pull the pair far from the cursor.
                 float2 oldOffset = desired - anchor;
                 float Score(float2 point)
                 {
                     float2 offset = point - anchor;
-                    float cost = math.distancesq(point, desired) + 0.25f * math.distancesq(point, anchor);
+                    float cost = 0.5f * math.distancesq(point, desired) + math.distancesq(point, anchor);
                     float side = 12f * scale;
-                    float switchPenalty = 40f * scale;
+                    float switchPenalty = 24f * scale;
                     if (math.abs(oldOffset.x) > side && math.abs(offset.x) > side
                         && math.sign(oldOffset.x) != math.sign(offset.x)) cost += switchPenalty * switchPenalty;
                     if (math.abs(oldOffset.y) > side && math.abs(offset.y) > side

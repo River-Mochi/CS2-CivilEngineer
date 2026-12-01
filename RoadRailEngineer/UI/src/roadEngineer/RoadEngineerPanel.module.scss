@@ -229,6 +229,11 @@
     padding-left: 0;
     padding-right: 0;
 }
+.fontStep {
+    width: 18rem;
+    min-width: 18rem;
+    max-width: 18rem;
+}
 .iconChoice {
     width: 24rem;
     min-width: 24rem;
@@ -278,7 +283,7 @@
     text-align: center;
     white-space: nowrap;
     margin-left: 3rem;
-    margin-right: 1rem;
+    margin-right: 0;
 }
 .choiceOn, .toggleOn {
     color: #d8f6ff !important;
@@ -417,7 +422,7 @@
     min-width: 84rem;
     max-width: 84rem;
     font-size: 11rem;
-    background-color: rgba(42,92,110,0.40) !important;
+    background-color: rgba(42,92,110,0.24) !important;
     border-top-color: rgba(117,219,231,0.42) !important;
     border-right-color: rgba(117,219,231,0.42) !important;
     border-bottom-color: rgba(117,219,231,0.42) !important;
