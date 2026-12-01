@@ -29,16 +29,21 @@ namespace RoadRailEngineer.Systems
     {
         internal static bool SmoothRecovery => Mod.Settings?.RoadSmoothRecovery ?? true;
 
-        // Bounded exponential ease-out with a time-scaled minimum speed.
-        // A minimum speed avoids the long decelerating tail; the cap avoids
-        // teleport-like steps on a slow frame. Never overshoot the target.
+        // Smooth Glide is a responsive placement tool, not an animation.
+        // Constant velocity, bounded per-update travel, and a small final
+        // snap: no exponential tail or acceleration near the destination.
+        private const float kGlideSpeed = 420f;
+        private const float kGlideMaxStep = 12f;
+        private const float kGlideSnapDistance = 6f;
+        private const float kCursorClearance = 4f;
+
         private static float RecoveryStep(float distance, float scale)
         {
+            if (distance <= 0f) return 0f;
+            if (distance <= kGlideSnapDistance * scale) return distance;
             float dt = math.clamp(UnityEngine.Time.unscaledDeltaTime, 0f, 0.05f);
-            if (dt <= 0f || distance <= 0f) return 0f;
-            float step = distance * (1f - math.exp(-dt / 0.10f));
-            float minimum = math.min(12f, 180f * dt) * scale;
-            return math.min(distance, math.clamp(step, minimum, 12f * scale));
+            float step = math.min(kGlideMaxStep, kGlideSpeed * dt) * scale;
+            return math.min(distance, step);
         }
 
         private const int kMaxMeasurements = 32;
@@ -101,15 +106,18 @@ namespace RoadRailEngineer.Systems
             int entryCount, uint angleMask, bool generated)
         {
             int frame = UnityEngine.Time.frameCount;
-            if (m_PreviewFrame < 0 || frame - m_PreviewFrame > 3
+            bool newStage = m_PreviewFrame < 0 || frame - m_PreviewFrame > 3
                 || m_PreviewMode != netTool.actualMode || m_PreviewPrefab != netTool.prefab
-                || m_PreviewPointCount != pointCount || m_PreviewEntryCount != entryCount
-                || m_PreviewAngleMask != angleMask || m_PreviewGenerated != generated
-                || math.distancesq(start, m_PreviewStart) > 0.0625f)
+                || m_PreviewPointCount != pointCount || m_PreviewGenerated != generated
+                || math.distancesq(start, m_PreviewStart) > 0.0625f;
+            // Guide indices can change during the same drawing stage (for
+            // example when an angle appears or disappears). Invalidate indexed
+            // offsets, but do not forget the independent slope/length pair.
+            if (newStage) m_CursorMeasurementOffset = default;
+            if (newStage || m_PreviewEntryCount != entryCount || m_PreviewAngleMask != angleMask)
             {
                 m_ValidOffsets = 0;
                 m_SecondPiOffset = 0f;
-                m_CursorMeasurementOffset = default;
                 System.Array.Clear(m_FixedGuideClearUpdates, 0, kMaxMeasurements);
                 System.Array.Clear(m_FixedGuideBlockedUpdates, 0, kMaxMeasurements);
                 m_PreviewStart = start;
@@ -799,48 +807,72 @@ namespace RoadRailEngineer.Systems
             anchor = math.clamp(anchor, minimum, maximum);
             float2 desired = math.clamp(anchor + m_CursorMeasurementOffset * scale, minimum, maximum);
             Rect Bounds(float2 point) => new Rect(point.x, point.y, width, height);
+            float padding = kCursorClearance * scale;
+            Rect PaddedBounds(float2 point) => new Rect(point.x - padding, point.y - padding,
+                width + 2f * padding, height + 2f * padding);
             float2 best = desired;
             float bestOverlap = GetOverlap(Bounds(best));
-            if (!SmoothRecovery && GetOverlap(Bounds(anchor)) == 0f)
+            if (bestOverlap == 0f)
             {
-                best = anchor;
-            }
-            else if (bestOverlap == 0f && SmoothRecovery)
-            {
-                // The anchor need not be completely clear to recover part
-                // of a large offset. Ease toward it until an actual obstacle
-                // prevents the next step. Try an axis-aligned step too.
-                float2 delta = anchor - desired;
-                float distance = math.length(delta);
-                if (distance > 0.1f)
+                if (!SmoothRecovery)
                 {
-                    // Return on the first clear update; validate every step.
-                    float step = RecoveryStep(distance, scale);
-                    float2 next = desired + delta * math.min(1f, step / distance);
-                    if (GetOverlap(Bounds(next)) == 0f) best = next;
-                    else
+                    // OFF returns directly when clear, but retains a usable
+                    // displaced position while the anchor is obstructed.
+                    if (GetOverlap(Bounds(anchor)) == 0f) best = anchor;
+                }
+                else
+                {
+                    // Begin recovery on the first safe update, even while
+                    // drawing. A small clearance margin avoids repeatedly
+                    // gliding into a gap that is about to close.
+                    float2 delta = anchor - desired;
+                    float distance = math.length(delta);
+                    if (distance > 0.01f)
                     {
-                        float2 xStep = desired + new float2(math.sign(delta.x) * math.min(math.abs(delta.x), step), 0f);
-                        float2 yStep = desired + new float2(0f, math.sign(delta.y) * math.min(math.abs(delta.y), step));
-                        if (GetOverlap(Bounds(xStep)) == 0f) best = xStep;
-                        if (math.distancesq(yStep, anchor) < math.distancesq(best, anchor)
-                            && GetOverlap(Bounds(yStep)) == 0f) best = yStep;
+                        float step = RecoveryStep(distance, scale);
+                        float currentMarginOverlap = GetOverlap(PaddedBounds(desired));
+                        bool CanRecover(float2 point) => GetOverlap(Bounds(point)) == 0f
+                            && GetOverlap(PaddedBounds(point)) <= currentMarginOverlap;
+                        float2 next = desired + delta * math.min(1f, step / distance);
+                        if (CanRecover(next)) best = next;
+                        else
+                        {
+                            float2 xStep = desired + new float2(math.sign(delta.x) * math.min(math.abs(delta.x), step), 0f);
+                            float2 yStep = desired + new float2(0f, math.sign(delta.y) * math.min(math.abs(delta.y), step));
+                            if (CanRecover(xStep)) best = xStep;
+                            if (math.distancesq(yStep, anchor) < math.distancesq(best, anchor)
+                                && CanRecover(yStep)) best = yStep;
+                        }
                     }
                 }
             }
             else
             {
-                float bestCost = math.distancesq(best, anchor);
-                // Prefer proximity to the cursor, not proximity to an old
-                // displaced offset. Test the exact edges of nearby boxes
-                // before the coarse grid, to avoid unnecessary extra travel.
+                // A new obstruction requires correction. Prefer a clear
+                // local adjustment to the previous offset rather than jumping
+                // across the cursor to whichever side happens to be nearest.
+                float2 oldOffset = desired - anchor;
+                float Score(float2 point)
+                {
+                    float2 offset = point - anchor;
+                    float cost = math.distancesq(point, desired) + 0.25f * math.distancesq(point, anchor);
+                    float side = 12f * scale;
+                    float switchPenalty = 40f * scale;
+                    if (math.abs(oldOffset.x) > side && math.abs(offset.x) > side
+                        && math.sign(oldOffset.x) != math.sign(offset.x)) cost += switchPenalty * switchPenalty;
+                    if (math.abs(oldOffset.y) > side && math.abs(offset.y) > side
+                        && math.sign(oldOffset.y) != math.sign(offset.y)) cost += switchPenalty * switchPenalty;
+                    return cost + 2f * GetOverlap(PaddedBounds(point));
+                }
+                float bestCost = Score(best);
                 void Consider(float2 point)
                 {
                     float2 candidate = math.clamp(point, minimum, maximum);
                     if (math.distancesq(candidate, anchor) > 168f * scale * (168f * scale)) return;
                     float overlap = GetOverlap(Bounds(candidate));
-                    float cost = math.distancesq(candidate, anchor);
-                    if (overlap < bestOverlap || (overlap == bestOverlap && cost < bestCost))
+                    if (overlap > bestOverlap) return;
+                    float cost = Score(candidate);
+                    if (overlap < bestOverlap || cost < bestCost)
                     {
                         best = candidate;
                         bestOverlap = overlap;
@@ -848,13 +880,24 @@ namespace RoadRailEngineer.Systems
                     }
                 }
                 Consider(anchor);
+                // Test exact obstacle edges on both the old and preferred
+                // rows/columns before falling back to the bounded grid.
+                float gap = padding + scale;
                 for (int i = 0; i < m_OccupiedMeasurements.Count; i++)
                 {
                     Rect obstacle = m_OccupiedMeasurements[i];
-                    Consider(new float2(obstacle.xMin - width - scale, anchor.y));
-                    Consider(new float2(obstacle.xMax + scale, anchor.y));
-                    Consider(new float2(anchor.x, obstacle.yMin - height - scale));
-                    Consider(new float2(anchor.x, obstacle.yMax + scale));
+                    float left = obstacle.xMin - width - gap;
+                    float right = obstacle.xMax + gap;
+                    float top = obstacle.yMin - height - gap;
+                    float bottom = obstacle.yMax + gap;
+                    Consider(new float2(left, desired.y));
+                    Consider(new float2(right, desired.y));
+                    Consider(new float2(desired.x, top));
+                    Consider(new float2(desired.x, bottom));
+                    Consider(new float2(left, anchor.y));
+                    Consider(new float2(right, anchor.y));
+                    Consider(new float2(anchor.x, top));
+                    Consider(new float2(anchor.x, bottom));
                 }
                 for (int y = -6; y <= 6; y++)
                 {
