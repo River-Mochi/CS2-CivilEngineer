@@ -88,6 +88,25 @@ English Options strings live in `EngineerToolkit/Localization/LocaleEN.cs`; Engl
 - Phase 3: configurable angle snapping (e.g. 5°), point-to-point measuring tool, and optional Grid layout improvements.
 - These are planned features, not part of the current BETA. Preserve the tested curve solver.
 
+## Game compatibility — 1.7.0f1 prerelease
+
+Source review target: CS2 1.7.0f1 (1452.d68f) [6384.36357], not the final public 1.7 release.
+
+- [Game.dll decompile](https://github.com/River-Mochi/decomp-game/commit/1bb4b327e333a9864e60a341af91e34caa4dc85d) — SHA-256 `7E90CBAFECCCA140F70E91FD7F57C5C4BDA5C1A7797187EB01BC05F6593B2760`.
+- [Colossal/cohtml decompile](https://github.com/River-Mochi/CS2-researchCO/commit/356da5e3f9979c6a528739bee79923f1d20ae644).
+- [Unity verification](https://github.com/River-Mochi/researchUnit/commit/60c0c38d2358dfed09efbd5d59eaefe6186cce92).
+
+Compared with the 1.6.4f1 parent snapshot:
+
+- Native guide and net-course tooltip producers and the ordinary guide-angle drawing methods are unchanged.
+- Native slope and edge-lane curvature limit comparisons remain unchanged. ETK's indicators cover ordinary supported previews, not every native validation rule.
+- ControlPoint, NetGeometryData and PlaceableNetData have changed layouts; rebuild against the installed game assemblies. New native snap-source curve/transition handling needs an in-game check, especially beside existing curved roads.
+- Terrain internals and UI text transformation changed. Verify terrain-relative height, translated panel text, native tooltip styling and launcher/component resolution.
+- Settings load/save API implementation in AssetDatabase is unchanged. Verify settings persistence under the new ETK identity.
+- No matching declarations for the reported startup shorthand warnings were found in ETK's UI source. Use longhand CSS only in mod-owned code; the existing emitted-CSS check remains enabled. Startup UI.log does not identify the source stylesheet.
+
+Local Release build succeeded on the prerelease environment. Runtime validation and the final public-release comparison remain pending. Do not infer public 1.7 compatibility from this review alone. Publication GameVersion metadata is retained until the public-release target is verified.
+
 ## Local settings and log
 
 - Log: `EngineerToolkit.log`.
