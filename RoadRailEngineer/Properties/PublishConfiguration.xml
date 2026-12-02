@@ -7,63 +7,34 @@
 <ShortDescription Value="BETA: Engineering measurements and customizable drawing labels for roads and rails." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-## Road + Rail Engineer — BETA testing
+## Road + Rail Engineer — BETA
 
 **Better measurements. Fewer overlapping labels. Cleaner road guides.**
 
+- **Engineering panel:** length, slope, elevation, angles, curve radius and compass.
+- **Smart Labels:** collision solver, fewer overlaps, less clutter.
+- **Smooth Glide:** labels glide back when space clears. Fewer jumps.
+- **Custom labels:** colors, font size, decimals and presets.
+- Roads, paths and rails. Grid mode has limited collision handling.
+
+### Get started
+
+- Open with the **protractor button** or **Shift + L**.
+- **L** toggles Smart Labels. Hover over controls for help.
+
 ### Required mod
 
-- **Mochi's Hover Colors (HC) 1.5.0** or compatible newer version.
-- HC is a visual-only mod. Works independently of RRE.
-- Safe to uninstall HC at any time. Remove RRE too, since it requires HC.
+**Mochi's Hover Colors (HC) 1.5.0** or compatible newer version.
 
-### Key features
+- HC works independently of RRE.
+- Both are visual mods. No custom objects added to your city.
+- Designed for safe removal. If uninstalling HC, remove RRE too.
 
-- **Engineering panel:** total length, straight distance, average slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
-- **Smart Labels:** collision solver, fewer overlapping labels and cleaner placement.
-- Hides cost and mouse hints. Keeps measurements and construction warnings.
-- **Smooth Glide:** labels glide back when space clears. Fewer sudden jumps. Optional, ON by default.
-- **Slope indicators:** uphill/downhill icons and colors based on native slope limits.
-- **Custom labels:** background color, transparency, text and arc colors, font size, bold and decimals.
-- **Label presets:** save, load or restore a favorite appearance.
-- **Units:** metric, US customary or zoning units (1 U = 8 m for length and distance).
+### BETA testing
 
-### How to use
+**Please test on a copy of your saved city.**
 
-- **Protractor or Shift + L:** open the engineering panel.
-- **L:** toggle Smart Labels.
-- **Eye button:** show/hide drawing labels.
-- **Gear:** expand/collapse panel settings.
-- **Auto show:** open the panel while drawing.
-- Change shortcuts in Options.
-- Current settings should save automatically. Save 1 is a separate preset.
-
-### Too many overlapping labels?
-
-- Zoom in a little or rotate the camera.
-- Try a smaller font or fewer decimal places.
-- Some overlap is normal with tight curves, larger fonts or distant camera views.
-
-### BETA testing &amp; save safety
-
-- **Visual and measurement mod only.** No custom objects added to your city.
-- No intended changes to network geometry or simulation.
-- Should be safe for existing saved cities.
-- Designed for safe removal: drawing labels and measurements return to vanilla behavior.
-- HC settings stay active if HC remains installed.
-
-**BETA: please test on a copy of your saved city.** Keep your original save as a backup.
-
-### Tester feedback
-
-- Roads, paths and rails supported for testing.
-- Grid mode: limited collision handling.
-- **Feedback:** use the Discord link on this page.
-- GitHub is private during BETA; public access planned for release.
-- Please report unexpected behavior, including settings that reset after restarting.
-- Include tool mode, steps to reproduce, relevant mods and RoadRailEngineer.log.
-
-Thank you for helping test RRE!
+Feedback welcome! Use the Discord link on this page.
 </LongDescription>
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail.png" />
@@ -87,5 +58,4 @@ Thank you for helping test RRE!
 </ChangeLog>-->
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
-<ExternalLink Type="github" Url="https://github.com/River-Mochi/CS2-RoadRailEngineer" />
 </Publish>

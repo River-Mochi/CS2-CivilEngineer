@@ -36,6 +36,10 @@
 
 Current preferences should save automatically, including panel position and label appearance. Save 1 stores a separate favorite preset. The X closes the panel temporarily without disabling Auto show.
 
+- Hover over controls for short explanations.
+- Mod default and Game preset restore appearance settings; Restore last recovers the prior appearance.
+- Report settings that unexpectedly reset after a game restart.
+
 ### Tips for crowded labels
 
 - Zoom in a little with the mouse wheel or rotate the camera.
@@ -81,7 +85,6 @@ English Options strings live in `RoadRailEngineer/Localization/LocaleEN.cs`; Eng
 ## Feedback
 
 - [Discord](https://discord.gg/gwXgvtyhjc): tester feedback.
-- [GitHub](https://github.com/River-Mochi/CS2-RoadRailEngineer): private during BETA; public access planned for public release.
 - Include tool mode, steps to reproduce, relevant mods and `RoadRailEngineer.log`.
 
 ## License and credits
