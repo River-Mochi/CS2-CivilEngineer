@@ -168,27 +168,27 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         : "";
     const gradeKnown = Number.isFinite(selectedSlopeLimit) && selectedSlopeLimit > 0;
     const gradeIcon = slopeStatus(valid ? values : []);
-    const slopeHint = values[11] === 3 ? "Red = too steep for vanilla."
-        : values[11] === 2 ? "Yellow = steep, but allowed."
-        : values[11] === 1 ? "Green = below 15%, allowed."
-        : "Gray = idle or unavailable.";
-    const gradeHint = "Average grade. " + (gradeKnown ? "Slope limit " + Number(selectedSlopeLimit.toFixed(2)) + "%. " : "") + slopeHint;
+    const slopeHint = values[11] === 3 ? localize("RoadRailEngineer.UI.RoadEngineer.GradeRed")
+        : values[11] === 2 ? localize("RoadRailEngineer.UI.RoadEngineer.GradeYellow")
+        : values[11] === 1 ? localize("RoadRailEngineer.UI.RoadEngineer.GradeGreen")
+        : localize("RoadRailEngineer.UI.RoadEngineer.GradeUnknown");
+    const gradeHint = localize("RoadRailEngineer.UI.RoadEngineer.AverageGrade") + " " + (gradeKnown ? localize("RoadRailEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "") + slopeHint;
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
             ? (imperial ? values[10] / 0.3048 : values[10]).toFixed(0) + (imperial ? " ft" : " m")
             : "—")
         : "—";
     const curveIcon = valid && values[12] === 3 ? curveRed : valid && values[12] === 2 ? curveYellow : valid && values[12] === 1 ? curveGreen : null;
-    const curveHint = values[12] === 3 ? " Too tight for vanilla." : values[12] === 2 ? " Near track curve limit." : values[12] === 1 ? " Track curvature within limit." : "";
+    const curveHint = values[12] === 3 ? " " + localize("RoadRailEngineer.UI.RoadEngineer.CurveRed") : values[12] === 2 ? " " + localize("RoadRailEngineer.UI.RoadEngineer.CurveYellow") : values[12] === 1 ? " " + localize("RoadRailEngineer.UI.RoadEngineer.CurveGreen") : "";
     const rows = [
-        ["Length", valid ? distance(values[0]) : "—", "Total length including curves."],
-        ["Distance", valid ? distance(values[1]) : "—", "Straight distance between endpoints."],
-        ["Slope", valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Elevation", valid ? vertical(values[2]) : "—", localize("RoadRailEngineer.UI.RoadEngineer.ElevationHint")],
-        ["Height/depth", valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", "End point above (+) or below (−) ground."],
-        ["Relief", valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", "Difference between start and end heights. + uphill; − downhill."],
-        ["Turn / R", turn, "Turn angle / approximate tightest radius." + curveHint],
-        ["Direction", bearing, "Compass, map-relative North."],
+        ["Length", localize("RoadRailEngineer.UI.RoadEngineer.Length"), valid ? distance(values[0]) : "—", localize("RoadRailEngineer.UI.RoadEngineer.LengthHint")],
+        ["Distance", localize("RoadRailEngineer.UI.RoadEngineer.Distance"), valid ? distance(values[1]) : "—", localize("RoadRailEngineer.UI.RoadEngineer.DistanceHint")],
+        ["Slope", localize("RoadRailEngineer.UI.RoadEngineer.Slope"), valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
+        ["Elevation", localize("RoadRailEngineer.UI.RoadEngineer.Elevation"), valid ? vertical(values[2]) : "—", localize("RoadRailEngineer.UI.RoadEngineer.ElevationHint")],
+        ["Height/depth", localize("RoadRailEngineer.UI.RoadEngineer.HeightDepth"), valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", localize("RoadRailEngineer.UI.RoadEngineer.HeightDepthHint")],
+        ["Relief", localize("RoadRailEngineer.UI.RoadEngineer.Relief"), valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", localize("RoadRailEngineer.UI.RoadEngineer.ReliefHint")],
+        ["Turn / R", localize("RoadRailEngineer.UI.RoadEngineer.TurnRadius"), turn, localize("RoadRailEngineer.UI.RoadEngineer.TurnHint") + curveHint],
+        ["Direction", localize("RoadRailEngineer.UI.RoadEngineer.Compass"), bearing, localize("RoadRailEngineer.UI.RoadEngineer.CompassHint")],
     ];
     const setBadge = (value: Color) => {
         const c = normalizeColorFieldValue(value);
@@ -267,12 +267,12 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </div>
             </div>}
             <div className={styles.summary}>
-                {rows.map(([label, value, hint]) => <SideTooltip key={label} tooltip={hint} side="left">
+                {rows.map(([id, label, value, hint]) => <SideTooltip key={id} tooltip={hint} side="left">
                     <div className={styles.row}>
-                        <span className={`${styles.label} ${label === "Direction" ? styles.compass : ""}`}>
-                            {label === "Slope" && <img className={`${styles.gradeIcon} ${!valid || ![1, 2, 3].includes(values[11]) ? styles.gradeIdle : ""}`} src={gradeIcon} alt="" />}
-                            {label === "Turn / R" && curveIcon && <img className={styles.gradeIcon} src={curveIcon} alt="" />}
-                            {label === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt="Compass" />) : label === "Slope" ? <span className={styles.slopeLabel}>Slope</span> : label}
+                        <span className={`${styles.label} ${id === "Direction" ? styles.compass : ""}`}>
+                            {id === "Slope" && <img className={`${styles.gradeIcon} ${!valid || ![1, 2, 3].includes(values[11]) ? styles.gradeIdle : ""}`} src={gradeIcon} alt="" />}
+                            {id === "Turn / R" && curveIcon && <img className={styles.gradeIcon} src={curveIcon} alt="" />}
+                            {id === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt={localize("RoadRailEngineer.UI.RoadEngineer.Compass")} />) : id === "Slope" ? <span className={styles.slopeLabel}>{label}</span> : label}
                         </span>
                         <span className={styles.value}>{value}</span>
                     </div>
