@@ -12,7 +12,7 @@
   "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "配置を改善し、費用とマウス操作ヒントを隠します。",
   "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "スムーズ復帰",
   "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "空きができたら滑らかに戻ります。",
-  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "オフ = 即座に戻る。スマートラベルが必要。",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "オフ = アニメーションなしで戻る。スマートラベルが必要。",
   "RoadRailEngineer.UI.RoadEngineer.ResetArc": "緑色（Modの初期値）に戻す。",
   "RoadRailEngineer.UI.RoadEngineer.ResetText": "白に戻す（ゲーム既定値）。",
   "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "現在描いている終点の高さ。",

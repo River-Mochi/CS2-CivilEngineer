@@ -12,7 +12,7 @@
   "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Bessere Platzierung. Blendet Kosten und Maushinweise aus.",
   "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Sanftes Gleiten",
   "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Gleitet zurück, sobald Platz frei ist.",
-  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "Aus = sofort zurück. Benötigt smarte Labels.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "Aus = Rückkehr ohne Animation. Benötigt smarte Labels.",
   "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Auf Grün zurücksetzen (Mod-Standard).",
   "RoadRailEngineer.UI.RoadEngineer.ResetText": "Auf Weiß zurücksetzen (Spielstandard).",
   "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Höhe am gerade gezeichneten Endpunkt.",

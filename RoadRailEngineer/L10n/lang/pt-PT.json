@@ -12,7 +12,7 @@
   "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Melhora a posição. Oculta custos e dicas do rato.",
   "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Retorno suave",
   "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Regressa suavemente quando há espaço.",
-  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "Off = retorno imediato. Requer etiquetas inteligentes.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "Off = retorno sem animação. Requer etiquetas inteligentes.",
   "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Repor verde (predefinição do mod).",
   "RoadRailEngineer.UI.RoadEngineer.ResetText": "Repor branco (predefinição do jogo).",
   "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Altura do ponto final que estás a desenhar.",

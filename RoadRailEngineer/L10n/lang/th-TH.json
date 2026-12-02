@@ -12,7 +12,7 @@
   "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "จัดตำแหน่งดีขึ้น ซ่อนราคาและคำแนะนำเมาส์",
   "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "เลื่อนกลับนุ่มนวล",
   "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "เลื่อนกลับเมื่อมีพื้นที่ว่าง",
-  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "ปิด = กลับทันที ต้องเปิดป้ายอัจฉริยะ",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "ปิด = กลับโดยไม่มีแอนิเมชัน ต้องเปิดป้ายอัจฉริยะ",
   "RoadRailEngineer.UI.RoadEngineer.ResetArc": "คืนสีเขียว (ค่าเริ่มต้นม็อด)",
   "RoadRailEngineer.UI.RoadEngineer.ResetText": "คืนเป็นสีขาว (ค่าเริ่มต้นของเกม)",
   "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "ความสูงที่จุดปลายที่กำลังวาด",

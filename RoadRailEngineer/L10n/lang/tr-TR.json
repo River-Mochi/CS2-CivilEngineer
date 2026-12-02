@@ -12,7 +12,7 @@
   "RoadRailEngineer.UI.RoadEngineer.SmartHint2": "Daha iyi yerleşim. Maliyet ve fare ipuçlarını gizler.",
   "RoadRailEngineer.UI.RoadEngineer.SmoothMovement": "Yumuşak dönüş",
   "RoadRailEngineer.UI.RoadEngineer.SmoothHint1": "Yer açılınca yumuşakça geri döner.",
-  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "Kapalı = anında dönüş. Akıllı etiketler gerekir.",
+  "RoadRailEngineer.UI.RoadEngineer.SmoothHint2": "Kapalı = animasyonsuz dönüş. Akıllı etiketler gerekir.",
   "RoadRailEngineer.UI.RoadEngineer.ResetArc": "Yeşile dön (mod varsayılanı).",
   "RoadRailEngineer.UI.RoadEngineer.ResetText": "Beyaza döndür (oyun varsayılanı).",
   "RoadRailEngineer.UI.RoadEngineer.ElevationHint": "Çizmekte olduğun uç noktanın yüksekliği.",
