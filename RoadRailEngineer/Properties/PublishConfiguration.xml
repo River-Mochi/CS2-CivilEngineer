@@ -4,40 +4,42 @@
 <!--Name of the mod to display to players-->
 <DisplayName Value="Road + Rail Engineer" />
 <!--Short description of the mod-->
-<ShortDescription Value="Development build: engineering measurements and configurable construction labels." />
+<ShortDescription Value="BETA: Engineering measurements and customizable drawing labels for roads and rails." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <!--LongDescription Value="This is a long description" /-->
 <LongDescription>
-This is a long description
+## Road + Rail Engineer — BETA testing
 
-Development only. Not ready for publication.
+**Build with better measurements, fewer overlapping labels and cleaner road guides.**
 
-When two labels compete for space, RRE tries to move one away. It remembers that displacement temporarily. Once space becomes available again, it allows the label to return toward its preferred position.
-Without smoothing, the return can appear as an abrupt jump. With smoothing, the movement is easier for the eye to follow.
-Hysteresis is the short waiting period that prevents labels from repeatedly changing positions when an obstacle is only briefly present or absent
+This is an early BETA for invited testers. Requires **Mochi's Hover Colors (HC) 1.5.0 or a compatible newer version.**
 
-Hysteresis means that a system's current behavior depends partly on its previous state, rather than only its current input.
-In our case, it's a way to stop labels from constantly changing their minds and flipping spam.
-Imagine two labels nearly touching while you move the mouse.
+### Key features
 
-Without hysteresis, one label could move away, immediately return, collide again, then move away again. This produces distracting flipping.
+- **Engineering panel:** total length, straight distance, average slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
+- **Smart Labels:** reduces label collisions and hides unnecessary cost and mouse hints while retaining measurements and construction warnings.
+- **Smooth Glide:** displaced labels return smoothly toward their preferred position when space clears. Optional.
+- **Slope indicators:** colored uphill/downhill icons based on the game's network slope limits.
+- **Customize drawing labels:** background, transparency, text and arc colors, font size, bold text and decimal precision. Save and restore a favorite appearance.
+- **Units:** metric, US customary or zoning units (1 U = 8 m for distance).
 
-With hysteresis, we remember that a label was displaced and wait until the space remains clear for a few consecutive updates before allowing it to return.
-**Hysteresis controls when the label returns. Smoothing controls how it returns.**
+### How to use
 
-They're complementary but separate techniques
+Open the engineering panel using the protractor button or Shift + L. The panel can also open automatically while drawing. Press L to toggle Smart Labels. Use the eye button to show or hide drawing labels. Shortcuts can be changed in Options.
 
-AABB collision detection	Detect overlapping rectangular labels
-Bounded position search	Find nearby available space
-Hysteresis	Prevent repeated repositioning
-Position interpolation	Make movement visually smoother
-Exponential easing	Gradually slow movement as an object approaches its destination
-Similar techniques are used for camera tracking, animated menus, map annotations, floating health bars and moving HUD elements.
+Your current preferences are intended to save automatically; Save 1 is a separate appearance preset.
 
-* custom collision-offset recovery mechanism
-Bounded Constant-Speed Glide with Proximity Snap
+**Tip:** If labels overlap, zoom in a little, rotate the camera, reduce font size or use fewer decimal places. Some overlap is normal with tight curves or distant camera views.
 
-tags:
+### BETA and save safety
+
+RRE is a visual and measurement mod. It reads the game's construction previews and does not add custom objects to your city or intentionally change road geometry or simulation. It should be safe to use with existing saved cities and safe to remove. Removing RRE restores native drawing measurements and label placement; any separate Hover Colors settings remain in effect if HC is installed.
+
+**Because this is BETA software, please test on a copy of your saved city.** Keep a backup of your original save.
+
+Road, path and rail tools are supported for testing. Grid placement has limited collision handling. Please report any unexpected behavior, including the tool mode, steps to reproduce, other relevant mods and RoadRailEngineer.log.
+
+Thank you for helping test RRE!
 </LongDescription>
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail.png" />
