@@ -58,6 +58,8 @@
 
 - Roads, paths and rails supported for testing.
 - Grid mode: limited collision handling.
+- **Feedback:** use the Discord link on this page.
+- GitHub is private during BETA; public access planned for release.
 - Please report unexpected behavior, including settings that reset after restarting.
 - Include tool mode, steps to reproduce, relevant mods and RoadRailEngineer.log.
 
@@ -84,5 +86,6 @@ Thank you for helping test RRE!
 <!--<ChangeLog>
 </ChangeLog>-->
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
-<ExternalLink Type="" Url="" />
+<ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
+<ExternalLink Type="github" Url="https://github.com/River-Mochi/CS2-RoadRailEngineer" />
 </Publish>

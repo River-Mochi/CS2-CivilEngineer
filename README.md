@@ -1,43 +1,91 @@
 # Road + Rail Engineer (RRE)
 
-**Build with better measurements and fewer overlapping labels.** A companion mod for [Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors).
+**Better measurements. Fewer overlapping labels. Cleaner road guides.**
 
-> In development — not yet publicly released. Requires HC 1.5.0 or a compatible newer version.
+> v0.6.0 — preparing for Unlisted BETA testing; not publicly released.
+
+## Required mod
+
+- [Mochi's Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors) 1.5.0 or compatible newer version.
+- HC works independently of RRE. Both are visual mods, designed for safe removal.
+- RRE requires HC. Remove RRE too if uninstalling HC.
+- RRE and HC share the arc color. HC owns world highlights, guidelines, area overlays and map borders; RRE owns engineering measurements and construction-label placement.
 
 ## Features
 
-- **Engineering panel:** length, distance, slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass direction.
-- **Smart Labels:** smarter placement, fewer overlaps, and less clutter while drawing. Retains native construction warnings.
-- **Smooth Glide:** optional, ON by default. Displaced labels glide back into place instead of jumping directly when space becomes available.
-- **Slope indicators:** uphill/downhill icons and colors based on native slope-limit checks.
-- **Precise measurements:** selectable decimals for supported geometry, metric or US customary formatting, and zoning units (U).
-- **Custom labels:** colors, background opacity, font size, bold text, arc color and an appearance preset with automatic backup.
-- **Panel controls:** hide/show labels, drag the panel, choose a panel style and opacity, and remember whether settings are expanded.
+- **Engineering panel:** total length, straight distance, average grade, elevation, height/depth, relief, turn angle, approximate tightest curve radius and compass.
+- **Smart Labels:** label collision solver, smarter placement, fewer overlaps. Hides cost and mouse hints while retaining native construction warnings.
+- **Smooth Glide:** optional, ON by default. Labels glide back when space clears. Fewer sudden jumps.
+- **Slope indicators:** uphill/downhill icons and colors based on native network slope-limit checks.
+- **Rail curvature:** colored indicators based on supported native track curvature checks; still being tested.
+- **Precision:** selectable decimals where the underlying geometry supports them. Not all vanilla drawing angles provide extra precision.
+- **Units:** game preference, metric or US customary. U = 8 m per zoning cell for length and distance.
+- **Custom labels:** background color and opacity, text and arc colors, 100/110/120% font size and bold.
+- **Appearance presets:** Save 1 / Load 1, Restore last, Mod default and Game preset.
+- **Panel:** drag by title or grip; black or vanilla-like blue-gray style; adjustable opacity.
 
 ## Getting started
 
-Open the protractor in the top corner, Universal Mod Menu or HC panel. Expand settings using the gear, or hide settings with the button at the bottom.
-
+- **Protractor:** open the panel from the game corner, Universal Mod Menu or HC panel.
+- **Shift + L:** open/close the engineering panel.
 - **L:** toggle Smart Labels.
-- **Shift + L:** toggle the engineering panel.
-- Shortcuts and launcher location are configurable in Options.
+- **Eye:** show/hide drawing labels.
+- **Gear:** expand/collapse settings.
+- **Auto show:** open the panel when drawing supported roads, paths or tracks.
+- Change shortcuts and launcher location in Options.
 
-**Tips for crowded labels:** Zoom in a little or rotate the camera to give measurements more room. Try a smaller label font, fewer decimal places, or turn off Show decimals. Labels are wider than they are tall, so moving them up or down usually takes less screen space than moving them left or right. Different drawing orientations can therefore produce different overlaps.
+Current preferences should save automatically, including panel position and label appearance. Save 1 stores a separate favorite preset. The X closes the panel temporarily without disabling Auto show.
 
-HC works independently. RRE requires HC and shares its live angle arc color. HC owns world highlights, guides, area overlays and map borders; RRE owns engineering measurements and construction-label positioning.
+### Tips for crowded labels
+
+- Zoom in a little with the mouse wheel or rotate the camera.
+- Try a smaller label font, fewer decimals or turn off Show decimals.
+- Labels are wider than they are tall, so moving them up or down often takes less screen space than moving them left or right.
+- Camera zoom and drawing orientation affect the available space. Some overlap is normal, especially with tight curves and distant views.
+
+## BETA and save safety
+
+- Visual and measurement mod only; no custom objects added to your city.
+- No intended changes to network geometry or simulation.
+- Designed for safe removal; native drawing measurements and placement return. HC settings stay active if HC remains installed.
+- **Use a copy of your saved city for BETA testing.** Keep the original as a backup.
+
+Road, path and rail tools are supported for testing. Grid mode has limited collision handling. Replace mode is excluded from the engineering layout.
 
 ## How Smart Labels works
 
-Axis-aligned bounding box (AABB) collision detection and bounded position searches reduce label overlaps. Smooth Glide uses time-scaled, bounded constant-speed offset recovery and a short final snap, without an easing tail. Clear-space hysteresis and placement continuity help stabilize labels. The algorithm favors recognizable, stable positions near the measured geometry over guaranteed zero overlap.
+- Axis-aligned bounding box (AABB) collision detection uses estimated screen-space label bounds.
+- Bounded local searches keep labels near their measured geometry. Stable, recognizable positions take priority over guaranteed zero overlap.
+- Smooth Glide uses time-scaled, bounded constant-speed offset recovery with a short final snap, without an easing tail.
+- Clear-space hysteresis and placement continuity help reduce jitter. Guide recovery can use a nearer clear position even when the preferred anchor is crowded.
+- No Harmony patches or dependency on Anarchy are intended. Native construction warnings remain the game's responsibility.
 
-No Harmony patches or changes to network geometry or simulation are intended. Realistic design advisories and angle snapping are planned follow-up work, separate from vanilla validation.
+## Development and testing
 
-## Development
+Build RRE and HC in Release using the installed CS2 SDK. Keep compatible versions of both mods available for integration tests.
 
-Use the `main` branches of RRE and HC. Build both projects in Release with the installed CS2 SDK. The current curve-layout refinement and UI changes require paired in-game testing; localization cleanup is pending. Native track-curvature advisories and slope-limit diagnostics remain development features under review.
+```bash
+py -3 RoadRailEngineer/Scripts/add_gpl_headers.py --check
+py -3 RoadRailEngineer/Scripts/check_all_locales.py
+git diff --check
+dotnet build RoadRailEngineer/RoadRailEngineer.csproj -c Release -t:Rebuild
+```
+
+English Options strings live in `RoadRailEngineer/Localization/LocaleEN.cs`; English city UI strings live in `RoadRailEngineer/L10n/lang/en-US.json`. Keep the other languages aligned with their respective baseline.
+
+- Before Unlisted publication: verify settings persistence after restart (especially font size), rail/path and Editor smoke tests, removal with HC still installed, translated UI widths and publication assets.
+- Keep current Smart Labels and Smooth Glide behavior stable unless testing reveals a reproducible defect.
+- Keep the Debug slope-limit report during BETA. It scans loaded network prefabs only on request.
+- Future work: realistic design advisories, angle snapping and optional Grid layout improvements. Keep these separate from vanilla validation and the tested curve solver.
+
+## Feedback
+
+- [Discord](https://discord.gg/gwXgvtyhjc): tester feedback.
+- [GitHub](https://github.com/River-Mochi/CS2-RoadRailEngineer): private during BETA; public access planned for public release.
+- Include tool mode, steps to reproduce, relevant mods and `RoadRailEngineer.log`.
 
 ## License and credits
 
-Copyright River-Mochi; GPL-3.0-or-later with the Cities: Skylines II Linking Exception. See LICENSE and LICENSE-EXCEPTION.
+Copyright River-Mochi; GPL-3.0-or-later with the Cities: Skylines II Linking Exception. See [LICENSE](LICENSE) and [LICENSE-EXCEPTION](LICENSE-EXCEPTION).
 
-Compass placeholder and protractor launcher source: SVG Repo (https://www.svgrepo.com/). Original attribution retained; verify the specific icon licenses before distributing.
+Compass placeholder and protractor launcher source: [SVG Repo](https://www.svgrepo.com/). Original attribution retained; specific icon license verification remains a pre-distribution check.
