@@ -23,7 +23,7 @@ const Launcher = ({ location }: { location: number }) => {
   const corner = selected === 0 || selected === 2 ? selected : 1;
   if (!ready || (location !== 2 && location !== corner)) return null;
   return <div className={launcherStyles.anchor}>
-    <Tooltip tooltip="Road + Rail Engineer">
+    <Tooltip tooltip="Engineer Toolkit">
       <Button variant="floating" src={protractorIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
     </Tooltip>
   </div>;

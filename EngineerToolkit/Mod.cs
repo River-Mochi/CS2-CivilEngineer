@@ -25,9 +25,9 @@ namespace RoadRailEngineer
 
     public sealed class Mod : IMod
     {
-        public const string ModName = "Road + Rail Engineer";
+        public const string ModName = "Engineer Toolkit";
         public const string ModId = "RoadRailEngineer";
-        public const string ModTag = "[RRE]";
+        public const string ModTag = "[ETK]";
 
         internal const string kTogglePanelActionName = "TogglePanel";
         internal const string kToggleRoadAngleTooltipsActionName = "ToggleRoadAngleTooltips";

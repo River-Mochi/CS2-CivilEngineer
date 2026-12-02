@@ -12,8 +12,8 @@ namespace RoadRailEngineer
     using Game.Input;
     using Game.Modding;
     using Game.Settings;
-    using Game.UI.Widgets;
     using Game.UI;
+    using Game.UI.Widgets;
 
     [FileLocation("ModsSettings/RoadRailEngineer/RoadRailEngineer")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
@@ -141,7 +141,7 @@ namespace RoadRailEngineer
         [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kTogglePanelActionName, shift: true)]
         public ProxyBinding TogglePanelBinding { get; set; }
 
-        // RRE is the sole owner of the drawing-label shortcut.
+        // ETK is the sole owner of the drawing-label shortcut.
         [SettingsUISection(KeyBindings, kKeyBindings)]
         [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kToggleRoadAngleTooltipsActionName)]
         public ProxyBinding ToggleRoadAngleTooltipsBinding { get; set; }

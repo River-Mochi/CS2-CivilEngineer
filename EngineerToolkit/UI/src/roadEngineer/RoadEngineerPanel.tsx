@@ -218,7 +218,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
             <div className={styles.header}>
                 <SideTooltip tooltip={localize("RoadRailEngineer.UI.RoadEngineer.DragPanel")} side="above" align="center">
-                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>Road + Rail Engineer</div>
+                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>Engineer Toolkit</div>
                 </SideTooltip>
                 <SideTooltip tooltip={localize("RoadRailEngineer.UI.RoadEngineer.EyeHint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}

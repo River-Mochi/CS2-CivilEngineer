@@ -142,7 +142,7 @@ namespace RoadRailEngineer.UI
             settings.RoadSmoothRecovery = enabled;
             settings.ApplyAndSave();
             UpdateIfChanged(m_RoadSmoothRecovery, enabled);
-            CS2Shared.RiverMochi.LogUtils.Info($"[RRE] Smooth recovery: {(enabled ? "ON" : "OFF")}");
+            CS2Shared.RiverMochi.LogUtils.Info($"[ETK] Smooth recovery: {(enabled ? "ON" : "OFF")}");
         }
 
         private void OpenRoadEngineerSettings()
@@ -650,7 +650,7 @@ namespace RoadRailEngineer.UI
                 }
                 found = true;
                 if (curviness > limit) return 3;
-                // RRE advisory, not a second vanilla limit.
+                // ETK advisory, not a second vanilla limit.
                 if (curviness >= 0.85f * limit) yellow = true;
             }
             return !found || uncertain ? 0 : yellow ? 2 : 1;

@@ -2,39 +2,40 @@
 <!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
 <ModId Value="" />
 <!--Name of the mod to display to players-->
-<DisplayName Value="Road + Rail Engineer" />
+<DisplayName Value="Engineer Toolkit" />
 <!--Short description of the mod-->
-<ShortDescription Value="BETA: Engineering measurements and customizable drawing labels for roads and rails." />
+<ShortDescription Value="Engineer Info panel, measurements, label Collision Solver, and customize drawing labels for roads and rails." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-## Road + Rail Engineer — BETA
+## Engineer Toolkit [BETA]
 
-**Better measurements. Fewer overlapping labels. Cleaner road guides.**
+#### Precision tools for roads, rails and paths.
 
 - **Engineering panel:** length, slope, elevation, angles, curve radius and compass.
-- **Smart Labels:** collision solver, fewer overlaps, less clutter.
-- **Smooth Glide:** labels glide back when space clears. Fewer jumps.
+- **Smart Labels:** collision solver, fewer overlaps, less clutter (hide cost, mouse tooltips).
+- **Smooth Glide:** labels glide back when space clears. Fewer jarring visual label jumps.
 - **Custom labels:** colors, font size, decimals and presets.
-- Roads, paths and rails. Grid mode has limited collision handling.
+- Roads, paths and rails.
 
 ### Get started
 
-- Open with the **protractor button** or **Shift + L**.
-- **L** toggles Smart Labels. Hover over controls for help.
+- Open with the **Protractor button** or **Shift + L**.
+- **L** toggles Smart Labels On/off if you want to compare vanilla instantly. Hotkeys can be deleted in Options menu for ETK.
+- Hover over any row/button for hints. Check Options menu too.
 
 ### Required mod
 
-**Mochi's Hover Colors (HC) 1.5.0** or compatible newer version.
-
-- HC works independently of RRE.
-- Both are visual mods. No custom objects added to your city.
-- Designed for safe removal. If uninstalling HC, remove RRE too.
+**Mochi's Hover Colors (HC) 1.5.0** or newer.
+- HC can work independent of ETK, but ETK requires HC for all the custom color/formatting control in settings.
+- Safe to remove anytime. Both are visual mods. No custom objects added to your city. Uninstall returns to vanilla game behavior.
+- No Harmony patch used. If uninstalling HC, remove ETK too.
 
 ### BETA testing
 
 **Please test on a copy of your saved city.**
 
-Feedback welcome! Use the Discord link on this page.
+Feedback welcome!
+
 </LongDescription>
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail.png" />
