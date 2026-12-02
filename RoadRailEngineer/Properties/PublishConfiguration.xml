@@ -13,6 +13,8 @@
 
 This is an early BETA for invited testers. Requires **Mochi's Hover Colors (HC) 1.5.0 or a compatible newer version.**
 
+Hover Colors is also a visual-only mod. It works independently of RRE and can be safely uninstalled at any time. If you remove HC, remove RRE as well, since RRE requires HC.
+
 ### Key features
 
 - **Engineering panel:** total length, straight distance, average slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
