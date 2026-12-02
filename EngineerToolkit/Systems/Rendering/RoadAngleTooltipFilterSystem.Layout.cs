@@ -133,7 +133,8 @@ namespace EngineerToolkit.Systems
                 || (mode != NetToolSystem.Mode.Straight
                     && mode != NetToolSystem.Mode.SimpleCurve
                     && mode != NetToolSystem.Mode.ComplexCurve
-                    && mode != NetToolSystem.Mode.Continuous))
+                    && mode != NetToolSystem.Mode.Continuous
+                    && mode != NetToolSystem.Mode.Grid))
             {
                 ResetMeasurementLayout();
                 return;
@@ -153,6 +154,12 @@ namespace EngineerToolkit.Systems
             if (points.Length < 2 || !math.all(math.isfinite(points[0].m_Position)))
             {
                 ResetMeasurementLayout();
+                return;
+            }
+
+            if (mode == NetToolSystem.Mode.Grid)
+            {
+                ArrangeGridAngles(netTool, tooltipUI, points, entries);
                 return;
             }
 
