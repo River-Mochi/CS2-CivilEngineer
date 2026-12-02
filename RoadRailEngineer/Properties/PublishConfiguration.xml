@@ -9,42 +9,57 @@
 <LongDescription>
 ## Road + Rail Engineer — BETA testing
 
-**Build with better measurements, fewer overlapping labels and cleaner road guides.**
+**Better measurements. Fewer overlapping labels. Cleaner road guides.**
 
-This is an early BETA for invited testers. Requires **Mochi's Hover Colors (HC) 1.5.0 or a compatible newer version.**
+### Required mod
 
-Hover Colors is also a visual-only mod. It works independently of RRE and can be safely uninstalled at any time. If you remove HC, remove RRE as well, since RRE requires HC.
+- **Mochi's Hover Colors (HC) 1.5.0** or compatible newer version.
+- HC is a visual-only mod. Works independently of RRE.
+- Safe to uninstall HC at any time. Remove RRE too, since it requires HC.
 
 ### Key features
 
 - **Engineering panel:** total length, straight distance, average slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
-- **Smart Labels:** a label collision solver that reduces overlapping measurements, improves label placement and hides unnecessary cost and mouse hints while retaining measurements and construction warnings.
-- **Smooth Glide:** displaced labels glide back toward their preferred position when space clears. Optional, on by default.
-- **Slope indicators:** colored uphill/downhill icons based on the game's network slope limits.
-- **Customize drawing labels:** background, transparency, text and arc colors, font size, bold text and decimal precision. Save and restore a favorite appearance.
-- **Units:** metric, US customary or zoning units (1 U = 8 m for distance).
+- **Smart Labels:** collision solver, fewer overlapping labels and cleaner placement.
+- Hides cost and mouse hints. Keeps measurements and construction warnings.
+- **Smooth Glide:** labels glide back when space clears. Fewer sudden jumps. Optional, ON by default.
+- **Slope indicators:** uphill/downhill icons and colors based on native slope limits.
+- **Custom labels:** background color, transparency, text and arc colors, font size, bold and decimals.
+- **Label presets:** save, load or restore a favorite appearance.
+- **Units:** metric, US customary or zoning units (1 U = 8 m for length and distance).
 
 ### How to use
 
-Open the engineering panel using the protractor button or Shift + L. The panel can also open automatically while drawing. Press L to toggle Smart Labels. Use the eye button to show or hide drawing labels. Shortcuts can be changed in Options.
+- **Protractor or Shift + L:** open the engineering panel.
+- **L:** toggle Smart Labels.
+- **Eye button:** show/hide drawing labels.
+- **Gear:** expand/collapse panel settings.
+- **Auto show:** open the panel while drawing.
+- Change shortcuts in Options.
+- Current settings should save automatically. Save 1 is a separate preset.
 
-Your current preferences are intended to save automatically; Save 1 is a separate appearance preset. Please report any settings that do not survive a game restart.
+### Too many overlapping labels?
 
-**Tip:** If labels overlap, zoom in a little, rotate the camera, reduce font size or use fewer decimal places. Some overlap is normal with tight curves or distant camera views.
+- Zoom in a little or rotate the camera.
+- Try a smaller font or fewer decimal places.
+- Some overlap is normal with tight curves, larger fonts or distant camera views.
 
 ### BETA testing &amp; save safety
 
-RRE is a **visual and measurement mod**. It reads the game's construction previews and does not add custom objects to your city or intentionally modify road geometry or simulation.
+- **Visual and measurement mod only.** No custom objects added to your city.
+- No intended changes to network geometry or simulation.
+- Should be safe for existing saved cities.
+- Designed for safe removal: drawing labels and measurements return to vanilla behavior.
+- HC settings stay active if HC remains installed.
 
-- Should be safe to use with existing saved cities.
-- Designed to be safe to remove: drawing measurements and label placement return to native behavior.
-- Hover Colors settings remain active if HC is still installed.
+**BETA: please test on a copy of your saved city.** Keep your original save as a backup.
 
-**As this is BETA software, please test using a copy of your saved city.** Keep a backup of your original save.
+### Tester feedback
 
-Road, path and rail tools are supported for testing. Grid mode has limited collision handling. Some overlap is normal in tight curves, at larger font sizes or when zoomed out.
-
-Please report unexpected behavior, including tool mode, steps to reproduce, other relevant mods and RoadRailEngineer.log.
+- Roads, paths and rails supported for testing.
+- Grid mode: limited collision handling.
+- Please report unexpected behavior, including settings that reset after restarting.
+- Include tool mode, steps to reproduce, relevant mods and RoadRailEngineer.log.
 
 Thank you for helping test RRE!
 </LongDescription>
