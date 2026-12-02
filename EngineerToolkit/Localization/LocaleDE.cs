@@ -10,16 +10,16 @@
 // Purpose: German (de-DE) strings for the Options Menu.
 // Strings for the in-city cohtml panel live separately in L10n/lang/de-DE.json.
 
-namespace RoadRailEngineer
+namespace EngineerToolkit
 {
     using System.Collections.Generic;
     using Colossal;
 
     public class LocaleDE : IDictionarySource
     {
-        private readonly RoadRailEngineerSettings m_Settings;
+        private readonly EngineerToolkitSettings m_Settings;
 
-        public LocaleDE(RoadRailEngineerSettings settings)
+        public LocaleDE(EngineerToolkitSettings settings)
         {
             m_Settings = settings;
         }
@@ -31,51 +31,51 @@ namespace RoadRailEngineer
             return new Dictionary<string, string>
             {
                 { m_Settings.GetSettingsLocaleID(), Mod.ModName },
-                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.Actions), "Aktionen" },
-                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.KeyBindings), "Tastenkürzel" },
-                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kPanel), "Panel" },
-                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kKeyBindings), "Tastenkürzel" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)), "▪ Position der Panel-Schaltfläche" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.LauncherLocation)),
+                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.Actions), "Aktionen" },
+                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.KeyBindings), "Tastenkürzel" },
+                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kPanel), "Panel" },
+                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kKeyBindings), "Tastenkürzel" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.LauncherLocation)), "▪ Position der Panel-Schaltfläche" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.LauncherLocation)),
                     "Wähle eine obere Ecke + Universal Mod Menu oder nur das Menü.\n\n**Universal Mod Menu** = Paradox-Symbol unten rechts.\nDie Eckschaltfläche wechselt sofort die Position."
                 },
                 { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Oben links + Universal" },
                 { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Oben rechts + Universal (Standard)" },
                 { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Nur Universal Mod Menu" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.MeasurementSystem)), "▪ Einheitenformat" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.MeasurementSystem)), "**Wie im Spiel (Standard)** = Spieleinstellung.\n\n**Metrisch** = Meter.\n**US-Einheiten** = Yards für Länge und Distanz; Fuß für Höhen und Radien.\n\nU im Stadtpanel = 8 m pro Zonenzelle, nur für Länge und Distanz." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.MeasurementSystem)), "▪ Einheitenformat" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.MeasurementSystem)), "**Wie im Spiel (Standard)** = Spieleinstellung.\n\n**Metrisch** = Meter.\n**US-Einheiten** = Yards für Länge und Distanz; Fuß für Höhen und Radien.\n\nU im Stadtpanel = 8 m pro Zonenzelle, nur für Länge und Distanz." },
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Wie im Spiel (Standard)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metrisch" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "US-Einheiten" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelStyle)), "▪ Panelstil" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelStyle)), "Schwarzes oder blaugraues Panel. Die Deckkraft betrifft nur den Hintergrund." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelStyle)), "▪ Panelstil" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelStyle)), "Schwarzes oder blaugraues Panel. Die Deckkraft betrifft nur den Hintergrund." },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistisches Schwarz (Standard)" },
                 { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Blaugrau wie im Spiel" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel-Deckkraft" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerPanelOpacity)), "Nur der Hintergrund wird transparenter; Text und Symbole bleiben sichtbar." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Netz-Steigungsgrenzen protokollieren" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.DumpNetworkSlopeLimits)), "Entwicklungsbericht: Geladene Straßen-, Wege- und Gleis-Prefabs einmal prüfen. Laufzeit- und Asset-Grenzen in RoadRailEngineer.log schreiben." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "▪ Panel automatisch öffnen" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.RoadEngineerEnabled)), "**Ein (empfohlen)** = Beim Bau von Straßen, Wegen oder Gleisen öffnen.\n\n**Aus** = Mit einer Winkelmesser-Schaltfläche oder dem Panel-Tastenkürzel öffnen.\n\nSmarte Labels funktionieren auch bei geschlossenem Panel.\nZiehe das Panel; die Position wird automatisch gespeichert.\nX schließt es vorübergehend. Bei aktiver Automatik öffnet es sich beim nächsten Werkzeugstart." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Smarte Labels" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Schaltet smarte Labels beim Bau von Straßen, Wegen oder Gleisen um.\n\nBessere Platzierung, weniger Überlappungen. Blendet Kosten und Maushinweise aus; Maße und Warnungen bleiben sichtbar.\n\nStandard = L. Bei Bedarf die Belegung löschen." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelOpacity)), "▪ Panel-Deckkraft" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelOpacity)), "Nur der Hintergrund wird transparenter; Text und Symbole bleiben sichtbar." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.DumpNetworkSlopeLimits)), "Netz-Steigungsgrenzen protokollieren" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.DumpNetworkSlopeLimits)), "Entwicklungsbericht: Geladene Straßen-, Wege- und Gleis-Prefabs einmal prüfen. Laufzeit- und Asset-Grenzen in EngineerToolkit.log schreiben." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerEnabled)), "▪ Panel automatisch öffnen" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerEnabled)), "**Ein (empfohlen)** = Beim Bau von Straßen, Wegen oder Gleisen öffnen.\n\n**Aus** = Mit einer Winkelmesser-Schaltfläche oder dem Panel-Tastenkürzel öffnen.\n\nSmarte Labels funktionieren auch bei geschlossenem Panel.\nZiehe das Panel; die Position wird automatisch gespeichert.\nX schließt es vorübergehend. Bei aktiver Automatik öffnet es sich beim nächsten Werkzeugstart." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleRoadAngleTooltipsBinding)), "Smarte Labels" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleRoadAngleTooltipsBinding)), "Schaltet smarte Labels beim Bau von Straßen, Wegen oder Gleisen um.\n\nBessere Platzierung, weniger Überlappungen. Blendet Kosten und Maushinweise aus; Maße und Warnungen bleiben sichtbar.\n\nStandard = L. Bei Bedarf die Belegung löschen." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smarte Labels" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Zeichenlabels ein/aus (Auge)" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.ToggleRoadLabelsBinding)), "Maße beim Bau von Straßen, Wegen oder Gleisen ein-/ausblenden.\n\nStandardmäßig unbelegt." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleRoadLabelsBinding)), "Zeichenlabels ein/aus (Auge)" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleRoadLabelsBinding)), "Maße beim Bau von Straßen, Wegen oder Gleisen ein-/ausblenden.\n\nStandardmäßig unbelegt." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Zeichenlabels ein/aus (Auge)" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Technikpanel öffnen/schließen" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.TogglePanelBinding)), "Technikpanel öffnen/schließen" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Technikpanel öffnen/schließen" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.TogglePanelBinding)), "Technikpanel öffnen oder schließen.\n\nStandard = Umschalt + L. Auch im Editor. Bei Bedarf die Belegung löschen." },
-                { m_Settings.GetOptionTabLocaleID(RoadRailEngineerSettings.About), "Info" },
-                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kAboutInfo), string.Empty },
-                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kAboutLinks), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.NameText)), "Mod" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.NameText)), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.VersionText)), "Version" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.VersionText)), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(RoadRailEngineerSettings.OpenParadox)), "River-Mochis Paradox Mods" },
-                { m_Settings.GetOptionDescLocaleID(nameof(RoadRailEngineerSettings.OpenParadox)), "**Paradox-Mods-Seite des Autors öffnen.**" },
-                { m_Settings.GetOptionGroupLocaleID(RoadRailEngineerSettings.kDebug), "Debug" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.TogglePanelBinding)), "Technikpanel öffnen oder schließen.\n\nStandard = Umschalt + L. Auch im Editor. Bei Bedarf die Belegung löschen." },
+                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.About), "Info" },
+                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kAboutInfo), string.Empty },
+                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kAboutLinks), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.NameText)), "Mod" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.NameText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.VersionText)), "Version" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.VersionText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.OpenParadox)), "River-Mochis Paradox Mods" },
+                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.OpenParadox)), "**Paradox-Mods-Seite des Autors öffnen.**" },
+                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kDebug), "Debug" },
             };
         }
 

@@ -8,7 +8,7 @@
 
 // Purpose: Place verified angle labels and separate crowded PI pairs.
 
-namespace RoadRailEngineer.Systems
+namespace EngineerToolkit.Systems
 {
     using CS2Shared.RiverMochi;
     using Game.Rendering;

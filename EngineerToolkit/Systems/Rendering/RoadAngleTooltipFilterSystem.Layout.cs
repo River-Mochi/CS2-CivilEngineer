@@ -8,7 +8,7 @@
 
 // Purpose: Coordinate measurement placement and drawing-stage state.
 
-namespace RoadRailEngineer.Systems
+namespace EngineerToolkit.Systems
 {
     using System.Collections.Generic;
     using CS2Shared.RiverMochi;
@@ -457,7 +457,7 @@ namespace RoadRailEngineer.Systems
         private void ApplyGuidePrecision(NetToolSystem netTool, TooltipUISystem tooltipUI,
             NativeList<ControlPoint> points, NativeList<GuideLinesSystem.TooltipInfo> entries, bool ordinary)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (!ordinary || settings?.RoadPreciseFloatingLabels != true
                 || (settings.RoadDistanceDecimals <= 0 && settings.RoadAngleDecimals <= 0)) return;
 

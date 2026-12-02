@@ -8,7 +8,7 @@
 
 // Purpose: Keep the slope and length pair readable near the cursor.
 
-namespace RoadRailEngineer.Systems
+namespace EngineerToolkit.Systems
 {
     using CS2Shared.RiverMochi;
     using Game.Input;

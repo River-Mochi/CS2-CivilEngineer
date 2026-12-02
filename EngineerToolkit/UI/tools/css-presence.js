@@ -21,7 +21,7 @@ exports.CSSPresencePlugin = class CSSPresencePlugin {
             const shorthand = css.match(/(?:^|[;{])\s*(?:border(?:-(?:top|right|bottom|left|color|width|style|radius))?|margin|padding|background|flex|transition|overflow|gap|font|animation|inset|outline)\s*:/);
             if (unsupported || shorthand) {
               compilation.errors.push(new Error(
-                `RRE CSS compatibility: ${file} contains ${(unsupported || shorthand)[0].trim()}. Use explicit supported properties/selectors.`
+                `ETK CSS compatibility: ${file} contains ${(unsupported || shorthand)[0].trim()}. Use explicit supported properties/selectors.`
               ));
             }
           }

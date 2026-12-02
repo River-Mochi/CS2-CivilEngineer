@@ -1,15 +1,17 @@
-# Road + Rail Engineer (RRE)
+# Engineer Toolkit (ETK)
 
-**Better measurements. Fewer overlapping labels. Cleaner road guides.**
+**Precision tools for roads, rails and paths.**
+
+Better measurements. Fewer overlapping labels. Cleaner road guides.
 
 > v0.6.0 — preparing for Unlisted BETA testing; not publicly released.
 
 ## Required mod
 
 - [Mochi's Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors) 1.5.0 or compatible newer version.
-- HC works independently of RRE. Both are visual mods, designed for safe removal.
-- RRE requires HC. Remove RRE too if uninstalling HC.
-- RRE and HC share the arc color. HC owns world highlights, guidelines, area overlays and map borders; RRE owns engineering measurements and construction-label placement.
+- HC works independently of ETK. Both are visual mods, designed for safe removal.
+- ETK requires HC. Remove ETK too if uninstalling HC.
+- ETK and HC share the arc color. HC owns world highlights, guidelines, area overlays and map borders; ETK owns engineering measurements and construction-label placement.
 
 ## Features
 
@@ -66,26 +68,36 @@ Road, path and rail tools are supported for testing. Grid mode has limited colli
 
 ## Development and testing
 
-Build RRE and HC in Release using the installed CS2 SDK. Keep compatible versions of both mods available for integration tests.
+Build ETK and HC in Release using the installed CS2 SDK. Keep compatible versions of both mods available for integration tests.
 
 ```bash
-py -3 RoadRailEngineer/Scripts/add_gpl_headers.py --check
-py -3 RoadRailEngineer/Scripts/check_all_locales.py
+py -3 EngineerToolkit/Scripts/add_gpl_headers.py --check
+py -3 EngineerToolkit/Scripts/check_all_locales.py
 git diff --check
-dotnet build RoadRailEngineer/RoadRailEngineer.csproj -c Release -t:Rebuild
+dotnet build EngineerToolkit/EngineerToolkit.csproj -c Release -t:Rebuild
 ```
 
-English Options strings live in `RoadRailEngineer/Localization/LocaleEN.cs`; English city UI strings live in `RoadRailEngineer/L10n/lang/en-US.json`. Keep the other languages aligned with their respective baseline.
+English Options strings live in `EngineerToolkit/Localization/LocaleEN.cs`; English city UI strings live in `EngineerToolkit/L10n/lang/en-US.json`. Keep the other languages aligned with their respective baseline.
 
 - Before Unlisted publication: verify settings persistence after restart (especially font size), rail/path and Editor smoke tests, removal with HC still installed, translated UI widths and publication assets.
 - Keep current Smart Labels and Smooth Glide behavior stable unless testing reveals a reproducible defect.
 - Keep the Debug slope-limit report during BETA. It scans loaded network prefabs only on request.
-- Future work: realistic design advisories, angle snapping and optional Grid layout improvements. Keep these separate from vanilla validation and the tested curve solver.
+### Planned development
+
+- Phase 2: invisible-network drawing compatibility and native marker visibility toggle; realistic grade and curve-radius advisors separate from vanilla validation.
+- Phase 3: configurable angle snapping (e.g. 5°), point-to-point measuring tool, and optional Grid layout improvements.
+- These are planned features, not part of the current BETA. Preserve the tested curve solver.
+
+## Local settings and log
+
+- Log: `EngineerToolkit.log`.
+- Settings: `ModsSettings/EngineerToolkit/EngineerToolkit.coc`.
+- The pre-release rename changes the mod identity. Old development settings are not migrated automatically.
 
 ## Feedback
 
 - [Discord](https://discord.gg/gwXgvtyhjc): tester feedback.
-- Include tool mode, steps to reproduce, relevant mods and `RoadRailEngineer.log`.
+- Include tool mode, steps to reproduce, relevant mods and `EngineerToolkit.log`.
 
 ## License and credits
 

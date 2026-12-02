@@ -7,13 +7,13 @@
 // ================= </copyright> ======================
 
 :root {
-    --rre-road-badge-color: #082902;
-    --rre-road-text-color: #FFEB80;
+    --etk-road-badge-color: #082902;
+    --etk-road-text-color: #FFEB80;
 }
-.row-item_oHU.rreRoadMeasurementCustomBackground {
-    background-color: var(--rre-road-badge-color);
+.row-item_oHU.etkRoadMeasurementCustomBackground {
+    background-color: var(--etk-road-badge-color);
 }
-.row-item_oHU.rreRoadMeasurementBadge {
+.row-item_oHU.etkRoadMeasurementBadge {
     min-height: 24rem;
     padding-top: 2rem;
     padding-bottom: 2rem;
@@ -25,30 +25,30 @@
     border-bottom-right-radius: 5rem;
 }
 
-.row-item_oHU.rreRoadMeasurementBadge .value_uLz {
+.row-item_oHU.etkRoadMeasurementBadge .value_uLz {
     margin-left: 3rem;
     margin-right: 3rem;
 }
 
-.row-item_oHU.rreRoadMeasurementCustomText .value_uLz {
-    color: var(--rre-road-text-color);
+.row-item_oHU.etkRoadMeasurementCustomText .value_uLz {
+    color: var(--etk-road-text-color);
 }
 
 // Relative to the native tooltip font, including its existing accessibility scale.
 // No change to the summary, icon size, camera projection or other tooltips.
-.row-item_oHU.rreRoadMeasurementBadge.rreRoadFont110 .value_uLz {
+.row-item_oHU.etkRoadMeasurementBadge.etkRoadFont110 .value_uLz {
     font-size: 110%;
 }
-.row-item_oHU.rreRoadMeasurementBadge.rreRoadFont120 .value_uLz {
+.row-item_oHU.etkRoadMeasurementBadge.etkRoadFont120 .value_uLz {
     font-size: 120%;
 }
 
 // Bold applies only to the floating measurement value, not its glyph.
-.row-item_oHU.rreRoadMeasurementBadge.rreRoadFontBold .value_uLz {
+.row-item_oHU.etkRoadMeasurementBadge.etkRoadFontBold .value_uLz {
     font-weight: 700;
 }
 
-// The native picker lives outside the panel DOM. Scope this to RRE's picker.
-body.rreCompactPickerOpen .color-picker-container_Sj5 .hex_c98 {
+// The native picker lives outside the panel DOM. Scope this to ETK's picker.
+body.etkCompactPickerOpen .color-picker-container_Sj5 .hex_c98 {
     margin-top: 8rem !important;
 }

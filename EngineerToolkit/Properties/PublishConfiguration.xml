@@ -4,7 +4,7 @@
 <!--Name of the mod to display to players-->
 <DisplayName Value="Engineer Toolkit" />
 <!--Short description of the mod-->
-<ShortDescription Value="Engineer Info panel, measurements, label Collision Solver, and customize drawing labels for roads and rails." />
+<ShortDescription Value="Precision tools for roads, rails and paths. Measurements, Smart Labels and Smooth Glide." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
 ## Engineer Toolkit [BETA]
@@ -34,7 +34,7 @@
 
 **Please test on a copy of your saved city.**
 
-Feedback welcome!
+Feedback welcome! Use the Discord link on this page.
 
 </LongDescription>
 <!--Thumbnail-->

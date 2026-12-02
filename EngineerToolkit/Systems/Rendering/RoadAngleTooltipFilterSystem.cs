@@ -9,7 +9,7 @@
 // File: Systems/Rendering/RoadAngleTooltipFilterSystem.cs
 // Purpose: Reduce road/path clutter: keep angles and segment guides, move slope and total length to cursor; hide cost and hints.
 
-namespace RoadRailEngineer.Systems
+namespace EngineerToolkit.Systems
 {
     using System;
     using CS2Shared.RiverMochi;
@@ -126,7 +126,7 @@ namespace RoadRailEngineer.Systems
                 ArrangeCurveMeasurements(netTool, m_TooltipUISystem);
             }
 
-            // Only once per city/world: proof in RoadRailEngineer.log that the filter ran.
+            // Only once per city/world: proof in EngineerToolkit.log that the filter ran.
             // No frame-by-frame logging.
             if (!m_FilterLogged &&
                 (removedHints != 0 || removedModes != 0 ||

@@ -7,9 +7,9 @@
 // ================= </copyright> ======================
 
 // File: Settings/Setting.Save.cs
-// Purpose: Queued/retried settings save helpers for RoadRailEngineerSettings.
+// Purpose: Queued/retried settings save helpers for EngineerToolkitSettings.
 
-namespace RoadRailEngineer
+namespace EngineerToolkit
 {
     using System; // Exception handling for failed settings saves.
     using System.IO; // IOException detection for busy .coc save files.
@@ -19,7 +19,7 @@ namespace RoadRailEngineer
 
     using CS2Shared.RiverMochi; // Popup-safe LogUtils warnings/errors.
 
-    public partial class RoadRailEngineerSettings
+    public partial class EngineerToolkitSettings
     {
         private readonly object m_SaveGate = new();
         private bool m_SaveInProgress;

@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-namespace RoadRailEngineer
+namespace EngineerToolkit
 {
     using System.Globalization;
     using System.Collections.Generic;
@@ -18,7 +18,7 @@ namespace RoadRailEngineer
     using Unity.Mathematics;
     using Game.UI;
 
-    public partial class RoadRailEngineerSettings
+    public partial class EngineerToolkitSettings
     {
         // Development diagnostic: one read-only loaded-prefab scan per click.
         [SettingsUIButton]

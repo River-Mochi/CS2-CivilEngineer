@@ -8,7 +8,7 @@
 
 // Purpose: Bound movement when displaced labels return.
 
-namespace RoadRailEngineer.Systems
+namespace EngineerToolkit.Systems
 {
     using Unity.Mathematics;
 

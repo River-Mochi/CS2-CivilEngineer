@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-namespace RoadRailEngineer
+namespace EngineerToolkit
 {
     using System;
     using System.Reflection;

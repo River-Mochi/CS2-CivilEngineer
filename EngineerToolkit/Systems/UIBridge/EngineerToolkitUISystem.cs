@@ -1,4 +1,4 @@
-// <copyright file="RoadRailEngineerUISystem.cs" company="River-Mochi">
+// <copyright file="EngineerToolkitUISystem.cs" company="River-Mochi">
 // Copyright (C) 2026 River-Mochi.
 // Licensed under the GNU General Public License v3.0 or later,
 // with the Cities: Skylines II Linking Exception.
@@ -8,7 +8,7 @@
 
 // Purpose: Connect game tools, hotkeys and UI bindings.
 
-namespace RoadRailEngineer.UI
+namespace EngineerToolkit.UI
 {
     using System;
     using System.Collections.Generic;
@@ -17,9 +17,9 @@ namespace RoadRailEngineer.UI
     using Game.Input;
     using Game.Tools;
     using Game.UI;
-    using RoadRailEngineer.Systems;
+    using EngineerToolkit.Systems;
 
-    public partial class RoadRailEngineerUISystem : UISystemBase
+    public partial class EngineerToolkitUISystem : UISystemBase
     {
         private ToolSystem? m_RoadMeasurementToolSystem;
         private ValueBinding<bool> m_FilterBinding = null!;
@@ -39,7 +39,7 @@ namespace RoadRailEngineer.UI
             m_FilterBinding = AddValueBinding("RoadAngleTooltipsHidden", false);
             m_StyleBinding = AddValueBinding("RoadMeasurementStyleActive", false);
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
-            m_LauncherLocationBinding = AddValueBinding("LauncherLocation", RoadRailEngineerSettings.kLauncherTopRight);
+            m_LauncherLocationBinding = AddValueBinding("LauncherLocation", EngineerToolkitSettings.kLauncherTopRight);
             m_MeasurementSystemBinding = AddValueBinding("MeasurementSystem", 0);
             AddBinding(new TriggerBinding(Mod.ModId, "TogglePanel", TogglePanel));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadAngleTooltips", ToggleRoadAngleTooltips));
@@ -99,7 +99,7 @@ namespace RoadRailEngineer.UI
 
         private void ToggleRoadAngleTooltips()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || !Handoff.Acquired) return;
             settings.RoadAngleTooltipsHidden = !settings.RoadAngleTooltipsHidden;
             settings.ApplyAndSave();

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <!--
-    RoadRailEngineer.csproj   CS2 mod: "Road &amp; Rail Engineer" [ETK]
+    EngineerToolkit.csproj   CS2 mod: "Engineer Toolkit" [ETK]
     - CS2 toolchain (Mod.props / Mod.targets) supplies TargetFramework, game ref resolution, analyzers.
     - UI build (under UI/) runs after C# build; webpack writes directly into the CS2 Mods folder.
       Release fails hard on npm errors; Debug warns and continues.
@@ -30,9 +30,9 @@
         <FileVersion>$(Version).0</FileVersion>
 
         <!-- Assembly identity -->
-        <RootNamespace>RoadRailEngineer</RootNamespace>
-        <AssemblyName>RoadRailEngineer</AssemblyName>
-        <AssemblyTitle>Road &amp; Rail Engineer</AssemblyTitle>
+        <RootNamespace>EngineerToolkit</RootNamespace>
+        <AssemblyName>EngineerToolkit</AssemblyName>
+        <AssemblyTitle>Engineer Toolkit</AssemblyTitle>
         <Copyright>Copyright © 2026 River-Mochi</Copyright>
 
 
@@ -90,7 +90,7 @@
     </ItemGroup>
 
     <!-- Repo-root files (LICENSE, README, .editorconfig, .gitignore, .gitattributes) are exposed via
-         a "Solution Items" solution folder in RoadRailEngineer.sln — NOT linked under this project. -->
+         a "Solution Items" solution folder in EngineerToolkit.slnx — NOT linked under this project. -->
 
  <!-- AUTO UPDATE PublishConfiguration.xml GameVersion + ModVersion + nested mod.json "version" from $(Version). -->
     <Target Name="UpdatePublishConfigVersion" BeforeTargets="PrepareForBuild" Condition="Exists('$(PublishConfigScript)') AND Exists('$(MSBuildProjectDirectory)\$(PublishConfigurationPath)')">

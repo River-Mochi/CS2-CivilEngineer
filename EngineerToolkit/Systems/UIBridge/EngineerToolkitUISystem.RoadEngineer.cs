@@ -1,4 +1,4 @@
-// <copyright file="RoadRailEngineerUISystem.RoadEngineer.cs" company="River-Mochi">
+// <copyright file="EngineerToolkitUISystem.RoadEngineer.cs" company="River-Mochi">
 // Copyright (C) 2026 River-Mochi.
 // Licensed under the GNU General Public License v3.0 or later,
 // with the Cities: Skylines II Linking Exception.
@@ -8,7 +8,7 @@
 
 // Purpose: Publish engineering measurements and handle panel settings.
 
-namespace RoadRailEngineer.UI
+namespace EngineerToolkit.UI
 {
     using System.Globalization;
     using Colossal.Mathematics;
@@ -17,12 +17,12 @@ namespace RoadRailEngineer.UI
     using Game.Prefabs;
     using Game.Simulation;
     using Game.Tools;
-    using RoadRailEngineer.Systems;
+    using EngineerToolkit.Systems;
     using Unity.Collections;
     using Unity.Entities;
     using Unity.Mathematics;
 
-    public partial class RoadRailEngineerUISystem
+    public partial class EngineerToolkitUISystem
     {
         private EntityQuery m_RoadEngineerQuery;
         private EntityQuery m_RoadEngineerSlopeEdgeQuery;
@@ -85,9 +85,9 @@ namespace RoadRailEngineer.UI
             m_RoadEngineerActive = AddValueBinding("RoadEngineerActive", false);
             m_RoadSelectedSlopeLimit = AddValueBinding("RoadSelectedSlopeLimit", -1f);
             m_RoadEngineerCourse = AddValueBinding("RoadEngineerCourse", string.Empty);
-            m_RoadBadgeR = AddValueBinding("RoadBadgeR", RoadRailEngineerSettings.kDefaultRoadBadgeR);
-            m_RoadBadgeG = AddValueBinding("RoadBadgeG", RoadRailEngineerSettings.kDefaultRoadBadgeG);
-            m_RoadBadgeB = AddValueBinding("RoadBadgeB", RoadRailEngineerSettings.kDefaultRoadBadgeB);
+            m_RoadBadgeR = AddValueBinding("RoadBadgeR", EngineerToolkitSettings.kDefaultRoadBadgeR);
+            m_RoadBadgeG = AddValueBinding("RoadBadgeG", EngineerToolkitSettings.kDefaultRoadBadgeG);
+            m_RoadBadgeB = AddValueBinding("RoadBadgeB", EngineerToolkitSettings.kDefaultRoadBadgeB);
             m_RoadBadgeA = AddValueBinding("RoadBadgeA", 1f);
             m_RoadBadgeNativeBackground = AddValueBinding("RoadBadgeNativeBackground", false);
             m_RoadBadgeCustomText = AddValueBinding("RoadBadgeCustomText", true);
@@ -137,7 +137,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadSmoothRecovery(bool enabled)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || settings.RoadSmoothRecovery == enabled) return;
             settings.RoadSmoothRecovery = enabled;
             settings.ApplyAndSave();
@@ -156,7 +156,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadEngineerSettingsPreference(bool open)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings != null && settings.RoadEngineerExpandSettings != open)
             {
                 settings.RoadEngineerExpandSettings = open;
@@ -175,7 +175,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadEngineerEnabled(bool enabled)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || settings.RoadEngineerEnabled == enabled) return;
             settings.RoadEngineerEnabled = enabled;
             settings.ApplyAndSave();
@@ -200,7 +200,7 @@ namespace RoadRailEngineer.UI
 
         private void ToggleRoadLabelBold()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             settings.RoadLabelBold = !settings.RoadLabelBold;
             settings.ApplyAndSave();
@@ -209,7 +209,7 @@ namespace RoadRailEngineer.UI
 
         private void ToggleRoadQuadrantBearing()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             settings.RoadQuadrantBearing = !settings.RoadQuadrantBearing;
             settings.ApplyAndSave();
@@ -218,7 +218,7 @@ namespace RoadRailEngineer.UI
 
         private void ToggleRoadLabels()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             settings.RoadLabelsHidden = !settings.RoadLabelsHidden;
             settings.ApplyAndSave();
@@ -227,7 +227,7 @@ namespace RoadRailEngineer.UI
 
         private void SaveRoadCustomPreset()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             settings.RoadCustomPreset = settings.CaptureRoadLabelPreset();
             settings.ApplyAndSave();
@@ -236,7 +236,7 @@ namespace RoadRailEngineer.UI
 
         private void RestoreRoadCustomPreset()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             string current = settings.CaptureRoadLabelPreset();
             if (current == settings.RoadCustomPreset
@@ -251,7 +251,7 @@ namespace RoadRailEngineer.UI
 
         private void RestoreRoadAutomaticPresetBackup()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || !settings.RestoreRoadLabelPreset(settings.RoadAutomaticPresetBackup)) return;
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
@@ -259,7 +259,7 @@ namespace RoadRailEngineer.UI
 
         private void ResetRoadAppearance(bool native)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             // Preserve a custom appearance before selecting either built-in.
             // Switching built-in to built-in must not overwrite the saved slot.
@@ -268,9 +268,9 @@ namespace RoadRailEngineer.UI
             settings.RoadBadgeNativeBackground = native;
             // Native mode leaves background painting to the game's tooltip style.
             // Store a representative dark swatch for the next custom edit.
-            settings.RoadBadgeR = native ? 20f / 255f : RoadRailEngineerSettings.kDefaultRoadBadgeR;
-            settings.RoadBadgeG = native ? 27f / 255f : RoadRailEngineerSettings.kDefaultRoadBadgeG;
-            settings.RoadBadgeB = native ? 34f / 255f : RoadRailEngineerSettings.kDefaultRoadBadgeB;
+            settings.RoadBadgeR = native ? 20f / 255f : EngineerToolkitSettings.kDefaultRoadBadgeR;
+            settings.RoadBadgeG = native ? 27f / 255f : EngineerToolkitSettings.kDefaultRoadBadgeG;
+            settings.RoadBadgeB = native ? 34f / 255f : EngineerToolkitSettings.kDefaultRoadBadgeB;
             settings.RoadBadgeA = 1f;
             settings.RoadBadgeCustomText = !native;
             settings.RoadBadgeTextR = 1f;
@@ -290,7 +290,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadBadgeTextColor(float r, float g, float b)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || !math.isfinite(r) || !math.isfinite(g) || !math.isfinite(b)) return;
             r = Clamp01(r);
             g = Clamp01(g);
@@ -307,7 +307,7 @@ namespace RoadRailEngineer.UI
 
         private void ResetRoadBadgeBackground()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || settings.RoadBadgeNativeBackground) return;
             settings.RoadBadgeNativeBackground = true;
             settings.RoadBadgeR = 20f / 255f;
@@ -320,7 +320,7 @@ namespace RoadRailEngineer.UI
 
         private void ResetRoadBadgeTextColor()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || !settings.RoadBadgeCustomText) return;
             settings.RoadBadgeCustomText = false;
             settings.ApplyAndSave();
@@ -329,7 +329,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadEngineerPosition(int x, int y)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             x = System.Math.Max(-16384, System.Math.Min(16384, x));
             y = System.Math.Max(-16384, System.Math.Min(16384, y));
@@ -344,7 +344,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadBadgeColor(float r, float g, float b, float a)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || !math.isfinite(r) || !math.isfinite(g) || !math.isfinite(b) || !math.isfinite(a)) return;
             r = Clamp01(r);
             g = Clamp01(g);
@@ -363,7 +363,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadEngineerUnits(bool units)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || settings.RoadEngineerUseUnits == units) return;
             settings.RoadEngineerUseUnits = units;
             settings.ApplyAndSave();
@@ -372,9 +372,9 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadLabelFontPercent(int percent)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
-            percent = RoadRailEngineerSettings.NormalizeRoadLabelFontPercent(percent);
+            percent = EngineerToolkitSettings.NormalizeRoadLabelFontPercent(percent);
             if (settings.RoadLabelFontPercent == percent) return;
             settings.RoadLabelFontPercent = percent;
             settings.ApplyAndSave();
@@ -383,7 +383,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadPreciseFloatingLabels(bool enabled)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null || settings.RoadPreciseFloatingLabels == enabled
                 || !settings.RoadAngleTooltipsHidden) return;
             settings.RoadPreciseFloatingLabels = enabled;
@@ -393,7 +393,7 @@ namespace RoadRailEngineer.UI
 
         private void SetRoadPrecision(bool angle, int decimals)
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             if (settings == null) return;
             decimals = math.clamp(decimals, 0, 2);
             if (angle)
@@ -412,16 +412,16 @@ namespace RoadRailEngineer.UI
 
         private void SyncRoadEngineerSettings()
         {
-            RoadRailEngineerSettings? settings = Mod.Settings;
+            EngineerToolkitSettings? settings = Mod.Settings;
             UpdateIfChanged(m_RoadSmoothRecovery, settings?.RoadSmoothRecovery ?? true);
             UpdateIfChanged(m_RoadLabelBold, settings?.RoadLabelBold ?? false);
             UpdateIfChanged(m_RoadQuadrantBearing, settings?.RoadQuadrantBearing ?? false);
             UpdateIfChanged(m_RoadLabelsHidden, settings?.RoadLabelsHidden ?? false);
             UpdateIfChanged(m_RoadCustomPresetAvailable, !string.IsNullOrEmpty(settings?.RoadCustomPreset));
             UpdateIfChanged(m_RoadAutomaticPresetBackupAvailable, !string.IsNullOrEmpty(settings?.RoadAutomaticPresetBackup));
-            UpdateIfChanged(m_RoadBadgeR, settings?.RoadBadgeR ?? RoadRailEngineerSettings.kDefaultRoadBadgeR);
-            UpdateIfChanged(m_RoadBadgeG, settings?.RoadBadgeG ?? RoadRailEngineerSettings.kDefaultRoadBadgeG);
-            UpdateIfChanged(m_RoadBadgeB, settings?.RoadBadgeB ?? RoadRailEngineerSettings.kDefaultRoadBadgeB);
+            UpdateIfChanged(m_RoadBadgeR, settings?.RoadBadgeR ?? EngineerToolkitSettings.kDefaultRoadBadgeR);
+            UpdateIfChanged(m_RoadBadgeG, settings?.RoadBadgeG ?? EngineerToolkitSettings.kDefaultRoadBadgeG);
+            UpdateIfChanged(m_RoadBadgeB, settings?.RoadBadgeB ?? EngineerToolkitSettings.kDefaultRoadBadgeB);
             UpdateIfChanged(m_RoadBadgeA, settings?.RoadBadgeA ?? 1f);
             UpdateIfChanged(m_RoadBadgeNativeBackground, settings?.RoadBadgeNativeBackground ?? false);
             UpdateIfChanged(m_RoadBadgeCustomText, settings?.RoadBadgeCustomText ?? true);
@@ -435,7 +435,7 @@ namespace RoadRailEngineer.UI
             UpdateIfChanged(m_RoadDistanceDecimals, math.clamp(settings?.RoadDistanceDecimals ?? 2, 0, 2));
             UpdateIfChanged(m_RoadAngleDecimals, math.clamp(settings?.RoadAngleDecimals ?? 2, 0, 2));
             UpdateIfChanged(m_RoadPreciseFloatingLabels, settings?.RoadPreciseFloatingLabels ?? false);
-            UpdateIfChanged(m_RoadLabelFontPercent, RoadRailEngineerSettings.NormalizeRoadLabelFontPercent(settings?.RoadLabelFontPercent ?? 100));
+            UpdateIfChanged(m_RoadLabelFontPercent, EngineerToolkitSettings.NormalizeRoadLabelFontPercent(settings?.RoadLabelFontPercent ?? 100));
             UpdateIfChanged(m_RoadEngineerPositionSet, settings?.RoadEngineerPositionSet ?? false);
             UpdateIfChanged(m_RoadEngineerOffsetX, settings?.RoadEngineerOffsetX ?? 0);
             UpdateIfChanged(m_RoadEngineerOffsetY, settings?.RoadEngineerOffsetY ?? 0);

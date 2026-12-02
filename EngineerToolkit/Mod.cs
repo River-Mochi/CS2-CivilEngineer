@@ -9,7 +9,7 @@
 // File: Mod.cs
 // Purpose: Mod entrypoint; registers settings, localization, systems, keybindings, and the dedicated mod log.
 
-namespace RoadRailEngineer
+namespace EngineerToolkit
 {
     using System.Reflection;
     using Colossal.IO.AssetDatabase;
@@ -19,14 +19,14 @@ namespace RoadRailEngineer
     using Game;
     using Game.Modding;
     using Game.SceneFlow;
-    using RoadRailEngineer.Systems;
-    using RoadRailEngineer.UI;
+    using EngineerToolkit.Systems;
+    using EngineerToolkit.UI;
     using Unity.Entities;
 
     public sealed class Mod : IMod
     {
         public const string ModName = "Engineer Toolkit";
-        public const string ModId = "RoadRailEngineer";
+        public const string ModId = "EngineerToolkit";
         public const string ModTag = "[ETK]";
 
         internal const string kTogglePanelActionName = "TogglePanel";
@@ -47,7 +47,7 @@ namespace RoadRailEngineer
         public static readonly ILog s_Log =
             LogManager.GetLogger(ModId).SetShowsErrorsInUI(false);
 
-        public static RoadRailEngineerSettings? Settings { get; private set; }
+        public static EngineerToolkitSettings? Settings { get; private set; }
 
         public void OnLoad(UpdateSystem updateSystem)
         {
@@ -64,7 +64,7 @@ namespace RoadRailEngineer
 #endif
             }
 
-            RoadRailEngineerSettings setting = new(this);
+            EngineerToolkitSettings setting = new(this);
             Settings = setting;
 
             // Register localization before Options UI reads its labels.
@@ -92,7 +92,7 @@ namespace RoadRailEngineer
             AssetDatabase.global.LoadSettings(
                 ModId,
                 setting,
-                new RoadRailEngineerSettings(this));
+                new EngineerToolkitSettings(this));
 
             setting.RegisterInOptionsUI();
             setting.RegisterKeyBindings();
@@ -109,8 +109,8 @@ namespace RoadRailEngineer
             // own first conditional handles the setting without toggling ECS Enabled.
             world.GetOrCreateSystemManaged<RoadAngleTooltipFilterSystem>().Enabled = true;
 
-            world.GetOrCreateSystemManaged<RoadRailEngineerUISystem>();
-            updateSystem.UpdateAt<RoadRailEngineerUISystem>(
+            world.GetOrCreateSystemManaged<EngineerToolkitUISystem>();
+            updateSystem.UpdateAt<EngineerToolkitUISystem>(
                 SystemUpdatePhase.UIUpdate);
         }
 

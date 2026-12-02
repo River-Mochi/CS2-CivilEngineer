@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-namespace RoadRailEngineer
+namespace EngineerToolkit
 {
     using Colossal.IO.AssetDatabase;
     using Game.Input;
@@ -15,11 +15,11 @@ namespace RoadRailEngineer
     using Game.UI;
     using Game.UI.Widgets;
 
-    [FileLocation("ModsSettings/RoadRailEngineer/RoadRailEngineer")]
+    [FileLocation("ModsSettings/EngineerToolkit/EngineerToolkit")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
     [SettingsUIGroupOrder(kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
     [SettingsUIShowGroupName(kPanel, kKeyBindings, kDebug)]
-    public partial class RoadRailEngineerSettings : ModSetting
+    public partial class EngineerToolkitSettings : ModSetting
     {
         public const string Actions = "Actions";
         public const string KeyBindings = "KeyBindings";
@@ -62,7 +62,7 @@ namespace RoadRailEngineer
         [SettingsUISlider(min = 60, max = 100, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
         public int RoadEngineerPanelOpacity { get; set; } = 80;
 
-        [SettingsUIDropdown(typeof(RoadRailEngineerSettings), nameof(GetPanelStyleItems))]
+        [SettingsUIDropdown(typeof(EngineerToolkitSettings), nameof(GetPanelStyleItems))]
         [SettingsUISection(Actions, kPanel)]
         public int RoadEngineerPanelStyle
         {
@@ -84,7 +84,7 @@ namespace RoadRailEngineer
 
         private int m_LauncherLocation = kLauncherTopRight;
 
-        [SettingsUIDropdown(typeof(RoadRailEngineerSettings), nameof(GetLauncherLocationItems))]
+        [SettingsUIDropdown(typeof(EngineerToolkitSettings), nameof(GetLauncherLocationItems))]
         [SettingsUISection(Actions, kPanel)]
         public int LauncherLocation
         {
@@ -110,7 +110,7 @@ namespace RoadRailEngineer
 
         private int m_MeasurementSystem;
         // 0 = game preference, 1 = metric, 2 = US customary.
-        [SettingsUIDropdown(typeof(RoadRailEngineerSettings), nameof(GetMeasurementSystemItems))]
+        [SettingsUIDropdown(typeof(EngineerToolkitSettings), nameof(GetMeasurementSystemItems))]
         [SettingsUISection(Actions, kPanel)]
         public int MeasurementSystem
         {
@@ -150,7 +150,7 @@ namespace RoadRailEngineer
         [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadLabelsActionName)]
         public ProxyBinding ToggleRoadLabelsBinding { get; set; }
 
-        public RoadRailEngineerSettings(IMod mod) : base(mod)
+        public EngineerToolkitSettings(IMod mod) : base(mod)
         {
             SetDefaults();
         }
