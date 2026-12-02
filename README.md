@@ -50,6 +50,15 @@ Your current settings should save automatically. Use Save 1 / Load 1 for a favor
 
 Feedback welcome on [Discord](https://discord.gg/gwXgvtyhjc). Include steps to reproduce and `EngineerToolkit.log` when reporting a problem.
 
+## Future plans
+
+- Invisible network visibility and drawing support.
+- Realistic slope and curve-radius advice.
+- Custom angle snapping.
+- Point-to-point measuring tool.
+
+Planned features, not included in the current BETA.
+
 ## License and credits
 
 Copyright River-Mochi. GPL-3.0-or-later with the Cities: Skylines II Linking Exception. See [LICENSE](LICENSE) and [LICENSE-EXCEPTION](LICENSE-EXCEPTION).
