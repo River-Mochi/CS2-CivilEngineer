@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "Benötigt smarte Labels.",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "Auf Grün zurücksetzen (Mod-Standard).",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "Auf Weiß zurücksetzen (Spielstandard).",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Höhe am gerade gezeichneten Endpunkt.",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Absolute Höhe am Endpunkt.",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "Gespeicherte Farben (inklusive Bogen) und Format laden. Sichert eigene Einstellungen.",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "Labelfarben, Bogenfarbe und Format in Platz 1 speichern.",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "Auf Spielhintergrund zurücksetzen.",

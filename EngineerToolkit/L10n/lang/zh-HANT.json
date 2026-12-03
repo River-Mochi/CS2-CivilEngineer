@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "需開啟智慧標籤。",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "恢復綠色（模組預設）。",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "恢復白色（遊戲預設）。",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "目前繪製終點的高度。",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "終點的絕對高度。",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "載入已儲存的顏色（含圓弧）和格式。備份自訂設定。",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "將標籤顏色、圓弧顏色和格式儲存到 1 號預設。",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "恢復遊戲預設背景。",

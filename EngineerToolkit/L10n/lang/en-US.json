@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "Requires Smart Labels.",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "Reset to Green - mod default.",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "Reset to White - game default.",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Height at the endpoint you are currently drawing.",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Absolute endpoint height.",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "Load saved colors (including arc) and format. Backs up custom settings.",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "Save label colors, arc color and format to slot 1.",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "Restore game default background.",

@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "스마트 라벨 필요.",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "초록색(Mod 기본값)으로 복원.",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "흰색으로 복원 (게임 기본값).",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "현재 그리고 있는 끝점의 높이.",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "끝점의 절대 고도.",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "저장한 색상(호 포함)과 형식을 불러옵니다. 사용자 설정을 백업합니다.",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "라벨 색상, 호 색상, 형식을 슬롯 1에 저장.",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "게임 기본 배경으로 복원.",

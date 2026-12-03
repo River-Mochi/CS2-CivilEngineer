@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "Requer etiquetas inteligentes.",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "Repor verde (predefinição do mod).",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "Repor branco (predefinição do jogo).",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Altura do ponto final que estás a desenhar.",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Altitude absoluta do ponto final.",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "Carregar cores (incluindo arco) e formato. Guarda as tuas definições.",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "Guardar cores dos rótulos, arco e formato na posição 1.",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "Repor fundo do jogo.",

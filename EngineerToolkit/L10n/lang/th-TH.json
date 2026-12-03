@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "ต้องเปิดป้ายอัจฉริยะ",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "คืนสีเขียว (ค่าเริ่มต้นม็อด)",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "คืนเป็นสีขาว (ค่าเริ่มต้นของเกม)",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "ความสูงที่จุดปลายที่กำลังวาด",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "ระดับความสูงสัมบูรณ์ของจุดปลาย",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "โหลดสี (รวมสีส่วนโค้ง) และรูปแบบที่บันทึกไว้ สำรองการตั้งค่าปัจจุบัน",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "บันทึกสีป้าย สีส่วนโค้ง และรูปแบบในช่อง 1",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "คืนพื้นหลังเกม",

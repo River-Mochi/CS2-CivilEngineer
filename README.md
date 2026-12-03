@@ -32,7 +32,8 @@ Your current settings should save automatically. Use Save 1 / Load 1 for a favor
 - Zoom in a little or rotate the camera.
 - Try a smaller label font or fewer decimal places.
 - Some overlap is normal in tight curves or when zoomed out.
-- Grid mode has limited collision handling. Replace mode is not supported.
+- Smart Labels also help separate Grid angles. Replace mode is not supported.
+- In Parallel Mode, measurements refer to the main drawn network, not the combined length of both copies.
 
 ## Required mod
 

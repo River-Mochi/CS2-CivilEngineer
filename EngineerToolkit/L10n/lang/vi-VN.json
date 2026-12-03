@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "Cần nhãn thông minh.",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "Đặt lại màu xanh lá mặc định của mod.",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "Khôi phục màu trắng (mặc định của trò chơi).",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Độ cao tại điểm cuối đang vẽ.",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Độ cao tuyệt đối của điểm cuối.",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "Tải màu đã lưu (gồm cung) và định dạng. Sao lưu cài đặt tùy chỉnh.",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "Lưu màu nhãn, màu cung và định dạng vào ô 1.",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "Đặt lại nền của game.",

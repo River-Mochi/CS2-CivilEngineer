@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "Akıllı etiketler gerekir.",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "Yeşile dön (mod varsayılanı).",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "Beyaza döndür (oyun varsayılanı).",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Çizmekte olduğun uç noktanın yüksekliği.",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Bitiş noktasının mutlak yüksekliği.",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "Kayıtlı renkleri (yay dahil) ve biçimi yükle. Özel ayarları yedekler.",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "Etiket renklerini, yay rengini ve biçimi 1. yuvaya kaydet.",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "Oyun arka planını geri yükle.",

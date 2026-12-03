@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "スマートラベルが必要。",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "緑色（Modの初期値）に戻す。",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "白に戻す（ゲーム既定値）。",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "現在描いている終点の高さ。",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "終点の絶対高度。",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "保存した色（円弧を含む）と形式を読み込む。現在の設定を保存します。",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "ラベル色、円弧色、形式をスロット1に保存。",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "ゲーム標準の背景に戻す。",

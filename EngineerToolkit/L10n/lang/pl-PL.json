@@ -15,7 +15,7 @@
   "EngineerToolkit.UI.RoadEngineer.SmoothHint2": "Wymaga sprytnych etykiet.",
   "EngineerToolkit.UI.RoadEngineer.ResetArc": "Przywróć zielony (domyślny mod).",
   "EngineerToolkit.UI.RoadEngineer.ResetText": "Przywróć biały (domyślny w grze).",
-  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Wysokość właśnie rysowanego punktu końcowego.",
+  "EngineerToolkit.UI.RoadEngineer.ElevationHint": "Bezwzględna wysokość punktu końcowego.",
   "EngineerToolkit.UI.RoadEngineer.LoadPresetHint": "Wczytaj kolory (także łuku) i format. Zachowuje własne ustawienia.",
   "EngineerToolkit.UI.RoadEngineer.SavePresetHint": "Zapisz kolory etykiet, łuku i format w slocie 1.",
   "EngineerToolkit.UI.RoadEngineer.ResetBackground": "Przywróć tło gry.",
