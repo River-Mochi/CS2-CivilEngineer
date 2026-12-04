@@ -1,4 +1,4 @@
-// <copyright file="EngineerToolkitUISystem.cs" company="River-Mochi">
+// <copyright file="CivilEngineerUISystem.cs" company="River-Mochi">
 // Copyright (C) 2026 River-Mochi.
 // Licensed under the GNU General Public License v3.0 or later,
 // with the Cities: Skylines II Linking Exception.
@@ -14,10 +14,10 @@ namespace EngineerToolkit.UI
     using System.Collections.Generic;
     using Colossal.UI.Binding;
     using CS2Shared.RiverMochi;
+    using EngineerToolkit.Systems;
     using Game.Input;
     using Game.Tools;
     using Game.UI;
-    using EngineerToolkit.Systems;
 
     public partial class EngineerToolkitUISystem : UISystemBase
     {

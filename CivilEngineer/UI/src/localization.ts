@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: UI/src/localization.ts
-// Purpose: Engineer Toolkit in-city panel localization.
+// Purpose: Civil Engineer in-city panel localization.
 // CS2 exposes the active game locale through the built-in app.activeLocale binding.
 // The C# LocaleXX classes localize Options UI; these JSON files localize the Cohtml panel/tooltips.
 

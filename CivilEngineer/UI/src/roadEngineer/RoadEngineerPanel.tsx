@@ -141,10 +141,10 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const distance = (v: number) => (units ? v / 8 : imperial ? v / 0.9144 : v).toFixed(distanceDecimals) + (units ? " U" : imperial ? " yd" : " m");
     const vertical = (v: number) => (imperial ? v / 0.3048 : v).toFixed(distanceDecimals) + (imperial ? " ft" : " m");
     const signed = (v: number) => (v > 0 ? "+" : "") + vertical(v);
-    const compassPoints = ["EngineerToolkit.UI.RoadEngineer.Compass.N", "EngineerToolkit.UI.RoadEngineer.Compass.NE",
-        "EngineerToolkit.UI.RoadEngineer.Compass.E", "EngineerToolkit.UI.RoadEngineer.Compass.SE",
-        "EngineerToolkit.UI.RoadEngineer.Compass.S", "EngineerToolkit.UI.RoadEngineer.Compass.SW",
-        "EngineerToolkit.UI.RoadEngineer.Compass.W", "EngineerToolkit.UI.RoadEngineer.Compass.NW"] as const;
+    const compassPoints = ["CivilEngineer.UI.RoadEngineer.Compass.N", "CivilEngineer.UI.RoadEngineer.Compass.NE",
+        "CivilEngineer.UI.RoadEngineer.Compass.E", "CivilEngineer.UI.RoadEngineer.Compass.SE",
+        "CivilEngineer.UI.RoadEngineer.Compass.S", "CivilEngineer.UI.RoadEngineer.Compass.SW",
+        "CivilEngineer.UI.RoadEngineer.Compass.W", "CivilEngineer.UI.RoadEngineer.Compass.NW"] as const;
     const bearing = valid && Number.isFinite(values[6])
         ? quadrant ? quadrantBearing(values[6]) : (Number(values[6].toFixed(angleDecimals)) % 360).toFixed(angleDecimals) + "°"
         : "—";
@@ -153,27 +153,27 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         : "";
     const gradeKnown = Number.isFinite(selectedSlopeLimit) && selectedSlopeLimit > 0;
     const gradeIcon = slopeStatus(valid ? values : []);
-    const slopeHint = values[11] === 3 ? localize("EngineerToolkit.UI.RoadEngineer.GradeRed")
-        : values[11] === 2 ? localize("EngineerToolkit.UI.RoadEngineer.GradeYellow")
-        : values[11] === 1 ? localize("EngineerToolkit.UI.RoadEngineer.GradeGreen")
-        : localize("EngineerToolkit.UI.RoadEngineer.GradeUnknown");
-    const gradeHint = localize("EngineerToolkit.UI.RoadEngineer.AverageGrade") + " " + (gradeKnown ? localize("EngineerToolkit.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "") + slopeHint;
+    const slopeHint = values[11] === 3 ? localize("CivilEngineer.UI.RoadEngineer.GradeRed")
+        : values[11] === 2 ? localize("CivilEngineer.UI.RoadEngineer.GradeYellow")
+        : values[11] === 1 ? localize("CivilEngineer.UI.RoadEngineer.GradeGreen")
+        : localize("CivilEngineer.UI.RoadEngineer.GradeUnknown");
+    const gradeHint = localize("CivilEngineer.UI.RoadEngineer.AverageGrade") + " " + (gradeKnown ? localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "") + slopeHint;
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
             ? (imperial ? values[10] / 0.3048 : values[10]).toFixed(0) + (imperial ? " ft" : " m")
             : "—")
         : "—";
     const curveIcon = valid && values[12] === 3 ? curveRed : valid && values[12] === 2 ? curveYellow : valid && values[12] === 1 ? curveGreen : null;
-    const curveHint = values[12] === 3 ? " " + localize("EngineerToolkit.UI.RoadEngineer.CurveRed") : values[12] === 2 ? " " + localize("EngineerToolkit.UI.RoadEngineer.CurveYellow") : values[12] === 1 ? " " + localize("EngineerToolkit.UI.RoadEngineer.CurveGreen") : "";
+    const curveHint = values[12] === 3 ? " " + localize("CivilEngineer.UI.RoadEngineer.CurveRed") : values[12] === 2 ? " " + localize("CivilEngineer.UI.RoadEngineer.CurveYellow") : values[12] === 1 ? " " + localize("CivilEngineer.UI.RoadEngineer.CurveGreen") : "";
     const rows = [
-        ["Length", localize("EngineerToolkit.UI.RoadEngineer.Length"), valid ? distance(values[0]) : "—", localize("EngineerToolkit.UI.RoadEngineer.LengthHint")],
-        ["Distance", localize("EngineerToolkit.UI.RoadEngineer.Distance"), valid ? distance(values[1]) : "—", localize("EngineerToolkit.UI.RoadEngineer.DistanceHint")],
-        ["Slope", localize("EngineerToolkit.UI.RoadEngineer.Slope"), valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Elevation", localize("EngineerToolkit.UI.RoadEngineer.Elevation"), valid ? vertical(values[2]) : "—", localize("EngineerToolkit.UI.RoadEngineer.ElevationHint")],
-        ["Height/depth", localize("EngineerToolkit.UI.RoadEngineer.HeightDepth"), valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", localize("EngineerToolkit.UI.RoadEngineer.HeightDepthHint")],
-        ["Relief", localize("EngineerToolkit.UI.RoadEngineer.Relief"), valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", localize("EngineerToolkit.UI.RoadEngineer.ReliefHint")],
-        ["Turn / R", localize("EngineerToolkit.UI.RoadEngineer.TurnRadius"), turn, localize("EngineerToolkit.UI.RoadEngineer.TurnHint") + curveHint],
-        ["Direction", localize("EngineerToolkit.UI.RoadEngineer.Compass"), bearing, localize("EngineerToolkit.UI.RoadEngineer.CompassHint")],
+        ["Length", localize("CivilEngineer.UI.RoadEngineer.Length"), valid ? distance(values[0]) : "—", localize("CivilEngineer.UI.RoadEngineer.LengthHint")],
+        ["Distance", localize("CivilEngineer.UI.RoadEngineer.Distance"), valid ? distance(values[1]) : "—", localize("CivilEngineer.UI.RoadEngineer.DistanceHint")],
+        ["Slope", localize("CivilEngineer.UI.RoadEngineer.Slope"), valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
+        ["Elevation", localize("CivilEngineer.UI.RoadEngineer.Elevation"), valid ? vertical(values[2]) : "—", localize("CivilEngineer.UI.RoadEngineer.ElevationHint")],
+        ["Height/depth", localize("CivilEngineer.UI.RoadEngineer.HeightDepth"), valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", localize("CivilEngineer.UI.RoadEngineer.HeightDepthHint")],
+        ["Relief", localize("CivilEngineer.UI.RoadEngineer.Relief"), valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", localize("CivilEngineer.UI.RoadEngineer.ReliefHint")],
+        ["Turn / R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius"), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + curveHint],
+        ["Direction", localize("CivilEngineer.UI.RoadEngineer.Compass"), bearing, localize("CivilEngineer.UI.RoadEngineer.CompassHint")],
     ];
     const setBadge = (value: Color) => {
         const c = normalizeColorFieldValue(value);
@@ -195,7 +195,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
             aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
             <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
-            <span>{checked ? localize("EngineerToolkit.UI.RoadEngineer.On") : localize("EngineerToolkit.UI.RoadEngineer.Off")}</span>
+            <span>{checked ? localize("CivilEngineer.UI.RoadEngineer.On") : localize("CivilEngineer.UI.RoadEngineer.Off")}</span>
         </Button>;
     const iconToggle = (label: string, src: string, checked: boolean, action: () => void, disabled = false) =>
         <Button className={`${styles.choice} ${styles.iconChoice} ${checked ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
@@ -217,38 +217,38 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         <SideTooltipProvider anchorRef={panelElementRef} panelRef={panelElementRef} panelWidthRem={PANEL_WIDTH}
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
             <div className={styles.header}>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.DragPanel")} side="above" align="center">
-                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>Engineer Toolkit</div>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="above" align="center">
+                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>Civil Engineer</div>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.EyeHint")} side="above">
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}
                         variant="icon" focusKey={focus} aria-pressed={hidden}
-                        aria-label={localize("EngineerToolkit.UI.RoadEngineer.EyeHint")} onSelect={() => trigger(CHANNEL, "ToggleRoadLabels")}>
+                        aria-label={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} onSelect={() => trigger(CHANNEL, "ToggleRoadLabels")}>
                         <img src={hidden ? eyeOff : eyeOn} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
-                <SideTooltip tooltip={expanded ? localize("EngineerToolkit.UI.RoadEngineer.HideSettings") : localize("EngineerToolkit.UI.RoadEngineer.ShowSettings")} side="above">
+                <SideTooltip tooltip={expanded ? localize("CivilEngineer.UI.RoadEngineer.HideSettings") : localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${expanded ? styles.gearActive : ""}`}
                         variant="icon" focusKey={focus} onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", !expanded)}
-                        aria-label={localize("EngineerToolkit.UI.RoadEngineer.ShowSettings")} aria-pressed={expanded}>
+                        aria-label={localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} aria-pressed={expanded}>
                         <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.ClosePanelHint")} side="above">
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
-                        onSelect={() => trigger(CHANNEL, "CloseRoadEngineer")} aria-label={localize("EngineerToolkit.UI.RoadEngineer.ClosePanel")}>
+                        onSelect={() => trigger(CHANNEL, "CloseRoadEngineer")} aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}>
                         <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
             </div>
             {confirmOff && enabled && <div className={styles.confirmBox}>
-                <span className={styles.confirmTitle}>{localize("EngineerToolkit.UI.RoadEngineer.ConfirmTitle")}</span>
-                <span className={styles.confirmHint}>{localize("EngineerToolkit.UI.RoadEngineer.ConfirmAutoOff")}</span>
+                <span className={styles.confirmTitle}>{localize("CivilEngineer.UI.RoadEngineer.ConfirmTitle")}</span>
+                <span className={styles.confirmHint}>{localize("CivilEngineer.UI.RoadEngineer.ConfirmAutoOff")}</span>
                 <div className={styles.confirmActions}>
                     <Button className={styles.confirmButton} variant="icon" focusKey={focus}
-                        onSelect={() => setConfirmOff(false)}>{localize("EngineerToolkit.UI.RoadEngineer.No")}</Button>
+                        onSelect={() => setConfirmOff(false)}>{localize("CivilEngineer.UI.RoadEngineer.No")}</Button>
                     <Button className={`${styles.confirmButton} ${styles.confirmYes}`} variant="icon" focusKey={focus}
-                        onSelect={() => { setConfirmOff(false); trigger(CHANNEL, "SetRoadEngineerEnabled", false); }}>{localize("EngineerToolkit.UI.RoadEngineer.Yes")}</Button>
+                        onSelect={() => { setConfirmOff(false); trigger(CHANNEL, "SetRoadEngineerEnabled", false); }}>{localize("CivilEngineer.UI.RoadEngineer.Yes")}</Button>
                 </div>
             </div>}
             <div className={styles.summary}>
@@ -257,118 +257,118 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         <span className={`${styles.label} ${id === "Direction" ? styles.compass : ""}`}>
                             {id === "Slope" && <img className={`${styles.gradeIcon} ${!valid || ![1, 2, 3].includes(values[11]) ? styles.gradeIdle : ""}`} src={gradeIcon} alt="" />}
                             {id === "Turn / R" && curveIcon && <img className={styles.gradeIcon} src={curveIcon} alt="" />}
-                            {id === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt={localize("EngineerToolkit.UI.RoadEngineer.Compass")} />) : id === "Slope" ? <span className={styles.slopeLabel}>{label}</span> : label}
+                            {id === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt={localize("CivilEngineer.UI.RoadEngineer.Compass")} />) : id === "Slope" ? <span className={styles.slopeLabel}>{label}</span> : label}
                         </span>
                         <span className={styles.value}>{value}</span>
                     </div>
                 </SideTooltip>)}
             </div>
             {expanded && <div className={styles.settings}>
-                <SideTooltip tooltip={<><div>{localize("EngineerToolkit.UI.RoadEngineer.SmartHint1")}</div><div>{localize("EngineerToolkit.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.SmartLabels")}</span>
-                        {iconToggle(localize("EngineerToolkit.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
+                <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.SmartLabels")}</span>
+                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip={<><div>{localize("EngineerToolkit.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("EngineerToolkit.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.SmoothMovement")}</span>
-                        {iconToggle(localize("EngineerToolkit.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
+                <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>
+                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
-                <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.ArcColor")}</span><div className={styles.buttons}>
+                <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ArcColor")}</span><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    {resetColor(localize("EngineerToolkit.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
+                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
                 </div></div>
-                <div className={styles.settingRow}><SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("EngineerToolkit.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("CivilEngineer.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
-                    {resetColor(localize("EngineerToolkit.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
+                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
-                <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.LabelText")}</span><div className={styles.buttons}>
+                <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelText")}</span><div className={styles.buttons}>
                     <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
                         onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    {resetColor(localize("EngineerToolkit.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
+                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
                 </div></div>
-                <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.LabelFont")}</span><div className={styles.buttons}>
-                    <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.FontHint")} side="right"><div className={styles.buttons}>
+                <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelFont")}</span><div className={styles.buttons}>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.FontHint")} side="right"><div className={styles.buttons}>
                         {choice("−", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent - 10), labelFontPercent <= 100, true)}
                         <span className={styles.sizeValue}>{labelFontPercent}%</span>
                         {choice("+", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent + 10), labelFontPercent >= 120, true)}
                     </div></SideTooltip>
-                    <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.BoldHint")} side="right">
-                        <Button className={`${styles.choice} ${styles.squareControl} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label={localize("EngineerToolkit.UI.RoadEngineer.BoldHint")} onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BoldHint")} side="right">
+                        <Button className={`${styles.choice} ${styles.squareControl} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label={localize("CivilEngineer.UI.RoadEngineer.BoldHint")} onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
                     </SideTooltip>
                 </div></div>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.ShowDecimalsHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.ShowDecimals")}</span>
-                        {toggle(localize("EngineerToolkit.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.PreviewHint")} side="right">
-                    <div className={`${styles.settingRow} ${styles.previewRow}`}>{preview}<span>{localize("EngineerToolkit.UI.RoadEngineer.Preview")}</span></div>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.PreviewHint")} side="right">
+                    <div className={`${styles.settingRow} ${styles.previewRow}`}>{preview}<span>{localize("CivilEngineer.UI.RoadEngineer.Preview")}</span></div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.LengthDecimalsHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.LengthDecimals")}</span><div className={styles.buttons}>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LengthDecimalsHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LengthDecimals")}</span><div className={styles.buttons}>
                         {[0,1,2].map(n => <React.Fragment key={n}>{choice(String(n), distanceDecimals === n, () => trigger(CHANNEL, "SetRoadPrecision", false, n))}</React.Fragment>)}
                     </div></div>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.AngleDecimalsHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.AngleDecimals")}</span><div className={styles.buttons}>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.AngleDecimalsHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.AngleDecimals")}</span><div className={styles.buttons}>
                         {[0,1,2].map(n => <React.Fragment key={n}>{choice(String(n), angleDecimals === n, () => trigger(CHANNEL, "SetRoadPrecision", true, n))}</React.Fragment>)}
                     </div></div>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.CompassFormatHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.Compass")}</span><div className={styles.buttons}>
-                        {choice(localize("EngineerToolkit.UI.RoadEngineer.Azimuth"), !quadrant, () => { if (quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, false, false, true)}
-                        {choice(localize("EngineerToolkit.UI.RoadEngineer.Bearing"), quadrant, () => { if (!quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, false, false, true)}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.CompassFormatHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.Compass")}</span><div className={styles.buttons}>
+                        {choice(localize("CivilEngineer.UI.RoadEngineer.Azimuth"), !quadrant, () => { if (quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, false, false, true)}
+                        {choice(localize("CivilEngineer.UI.RoadEngineer.Bearing"), quadrant, () => { if (!quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, false, false, true)}
                     </div></div>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.AutoShowHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.AutoShowPanel")}</span>
-                        {toggle(localize("EngineerToolkit.UI.RoadEngineer.AutoShowPanel"), enabled, () => {
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.AutoShowHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel"), enabled, () => {
                             if (enabled) setConfirmOff(true);
                             else trigger(CHANNEL, "SetRoadEngineerEnabled", true);
                         })}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.DistanceUnitsHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("EngineerToolkit.UI.RoadEngineer.DistanceUnits")}</span><div className={styles.buttons}>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DistanceUnitsHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.DistanceUnits")}</span><div className={styles.buttons}>
                         {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
                         {choice("U", units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", true))}
                     </div></div>
                 </SideTooltip>
-                <div className={styles.presetHeading}>{localize("EngineerToolkit.UI.RoadEngineer.LabelPresets")}</div>
+                <div className={styles.presetHeading}>{localize("CivilEngineer.UI.RoadEngineer.LabelPresets")}</div>
                 <div className={styles.customPresetRow}>
-                    <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.LoadPresetHint")} side="right">
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
                         <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
-                            disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>{localize("EngineerToolkit.UI.RoadEngineer.LoadPreset")}</Button>
+                            disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.LoadPreset")}</Button>
                     </SideTooltip>
-                    <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.SavePresetHint")} side="right">
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
                         <Button className={`${styles.resetButton} ${styles.presetSave}`} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>{localize("EngineerToolkit.UI.RoadEngineer.SavePreset")}</Button>
+                            onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.SavePreset")}</Button>
                     </SideTooltip>
-                    <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.RestoreLastHint")} side="right">
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.RestoreLastHint")} side="right">
                         <Button className={`${styles.resetButton} ${styles.backupButton}`} variant="icon" focusKey={focus}
-                            disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("EngineerToolkit.UI.RoadEngineer.RestoreLast")}</Button>
+                            disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("CivilEngineer.UI.RoadEngineer.RestoreLast")}</Button>
                     </SideTooltip>
                 </div>
                 <div className={styles.resetRow}>
-                    <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.ModDefaultHint")} side="right">
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ModDefaultHint")} side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", false)}>{localize("EngineerToolkit.UI.RoadEngineer.ModDefault")}</Button>
+                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", false)}>{localize("CivilEngineer.UI.RoadEngineer.ModDefault")}</Button>
                     </SideTooltip>
-                    <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.GamePresetHint")} side="right">
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.GamePresetHint")} side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", true)}>{localize("EngineerToolkit.UI.RoadEngineer.GamePreset")}</Button>
+                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", true)}>{localize("CivilEngineer.UI.RoadEngineer.GamePreset")}</Button>
                     </SideTooltip>
                 </div>
 
             </div>}
             <div className={styles.footer}>
                 {expanded && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={focus}
-                    onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", false)}>{localize("EngineerToolkit.UI.RoadEngineer.HideSettings")}</Button>}
-                <SideTooltip tooltip={localize("EngineerToolkit.UI.RoadEngineer.DragPanel")} side="right">
+                    onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", false)}>{localize("CivilEngineer.UI.RoadEngineer.HideSettings")}</Button>}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="right">
                     <div className={`${styles.dragGrip} ${panelDragging ? styles.dragging : ""}`} onMouseDown={handlePanelDragStart}>
                         <img src={dragGripIcon} className={styles.gripNormal} alt="" />
                         <img src={dragGripHoverIcon} className={styles.gripHover} alt="" />

@@ -9,9 +9,11 @@
 // File: Mod.cs
 // Purpose: Mod entrypoint; registers settings, localization, systems, keybindings, and the dedicated mod log.
 
-namespace EngineerToolkit
+namespace CivilEngineer
 {
     using System.Reflection;
+    using CivilEngineer.Systems;
+    using CivilEngineer.UI;
     using Colossal.IO.AssetDatabase;
     using Colossal.Localization;
     using Colossal.Logging;
@@ -19,14 +21,12 @@ namespace EngineerToolkit
     using Game;
     using Game.Modding;
     using Game.SceneFlow;
-    using EngineerToolkit.Systems;
-    using EngineerToolkit.UI;
     using Unity.Entities;
 
     public sealed class Mod : IMod
     {
-        public const string ModName = "Engineer Toolkit";
-        public const string ModId = "EngineerToolkit";
+        public const string ModName = "Civil Engineer";
+        public const string ModId = "CivilEngineer";
         public const string ModTag = "[ETK]";
 
         internal const string kTogglePanelActionName = "TogglePanel";
@@ -48,7 +48,7 @@ namespace EngineerToolkit
         public static readonly ILog s_Log =
             LogManager.GetLogger(ModId).SetShowsErrorsInUI(false);
 
-        public static EngineerToolkitSettings? Settings { get; private set; }
+        public static CivilEngineerSettings? Settings { get; private set; }
 
         public void OnLoad(UpdateSystem updateSystem)
         {
@@ -65,7 +65,7 @@ namespace EngineerToolkit
 #endif
             }
 
-            EngineerToolkitSettings setting = new(this);
+            CivilEngineerSettings setting = new(this);
             Settings = setting;
 
             // Register localization before Options UI reads its labels.
@@ -93,7 +93,7 @@ namespace EngineerToolkit
             AssetDatabase.global.LoadSettings(
                 ModId,
                 setting,
-                new EngineerToolkitSettings(this));
+                new CivilEngineerSettings(this));
 
             setting.RegisterInOptionsUI();
             setting.RegisterKeyBindings();
@@ -110,8 +110,8 @@ namespace EngineerToolkit
             // own first conditional handles the setting without toggling ECS Enabled.
             world.GetOrCreateSystemManaged<RoadAngleTooltipFilterSystem>().Enabled = true;
 
-            world.GetOrCreateSystemManaged<EngineerToolkitUISystem>();
-            updateSystem.UpdateAt<EngineerToolkitUISystem>(
+            world.GetOrCreateSystemManaged<CivilEngineerUISystem>();
+            updateSystem.UpdateAt<CivilEngineerUISystem>(
                 SystemUpdatePhase.UIUpdate);
         }
 
