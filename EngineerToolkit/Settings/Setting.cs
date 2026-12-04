@@ -150,6 +150,10 @@ namespace EngineerToolkit
         [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadLabelsActionName)]
         public ProxyBinding ToggleRoadLabelsBinding { get; set; }
 
+        [SettingsUISection(KeyBindings, kKeyBindings)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleSmoothGlideActionName)]
+        public ProxyBinding ToggleSmoothGlideBinding { get; set; }
+
         public EngineerToolkitSettings(IMod mod) : base(mod)
         {
             SetDefaults();

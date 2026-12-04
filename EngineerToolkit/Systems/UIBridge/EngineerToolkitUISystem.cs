@@ -30,6 +30,7 @@ namespace EngineerToolkit.UI
         private ProxyAction? m_OpenAction;
         private ProxyAction? m_FilterAction;
         private ProxyAction? m_EyeAction;
+        private ProxyAction? m_SmoothGlideAction;
 
         protected override void OnCreate()
         {
@@ -62,9 +63,18 @@ namespace EngineerToolkit.UI
             m_OpenAction = EnsureActionEnabled(m_OpenAction, Mod.kTogglePanelActionName);
             m_FilterAction = EnsureActionEnabled(m_FilterAction, Mod.kToggleRoadAngleTooltipsActionName);
             m_EyeAction = EnsureActionEnabled(m_EyeAction, Mod.kToggleRoadLabelsActionName);
+            m_SmoothGlideAction = EnsureActionEnabled(m_SmoothGlideAction, Mod.kToggleSmoothGlideActionName);
             if (m_OpenAction?.WasReleasedThisFrame() == true) TogglePanel();
             if (m_FilterAction?.WasReleasedThisFrame() == true) ToggleRoadAngleTooltips();
             if (m_EyeAction?.WasReleasedThisFrame() == true) ToggleRoadLabels();
+            if (m_SmoothGlideAction?.WasReleasedThisFrame() == true) ToggleSmoothGlide();
+        }
+
+        private void ToggleSmoothGlide()
+        {
+            EngineerToolkitSettings? settings = Mod.Settings;
+            if (settings == null || !Handoff.Acquired) return;
+            SetRoadSmoothRecovery(!settings.RoadSmoothRecovery);
         }
 
         private bool IsPanelVisible() => m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;

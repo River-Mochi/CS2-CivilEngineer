@@ -32,6 +32,7 @@ namespace EngineerToolkit
         internal const string kTogglePanelActionName = "TogglePanel";
         internal const string kToggleRoadAngleTooltipsActionName = "ToggleRoadAngleTooltips";
         internal const string kToggleRoadLabelsActionName = "ToggleRoadLabels";
+        internal const string kToggleSmoothGlideActionName = "ToggleSmoothGlide";
 
         public static readonly string ModVersion =
             Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";

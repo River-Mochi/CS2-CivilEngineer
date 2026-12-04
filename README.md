@@ -18,6 +18,7 @@ Better measurements. Fewer overlapping labels. Cleaner road guides.
 
 - **Protractor button** or **Shift + L:** open/close the panel.
 - **L:** toggle Smart Labels.
+- **Smooth Glide:** assign an optional shortcut in Options (unbound by default).
 - **Eye:** show/hide drawing labels.
 - **Gear:** show/hide settings.
 - Hover over controls for help.
