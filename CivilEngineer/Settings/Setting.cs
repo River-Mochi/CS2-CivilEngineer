@@ -147,12 +147,12 @@ namespace CivilEngineer
         public ProxyBinding ToggleRoadAngleTooltipsBinding { get; set; }
 
         [SettingsUISection(KeyBindings, kKeyBindings)]
-        [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadLabelsActionName)]
-        public ProxyBinding ToggleRoadLabelsBinding { get; set; }
-
-        [SettingsUISection(KeyBindings, kKeyBindings)]
         [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleSmoothGlideActionName)]
         public ProxyBinding ToggleSmoothGlideBinding { get; set; }
+
+        [SettingsUISection(KeyBindings, kKeyBindings)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadLabelsActionName)]
+        public ProxyBinding ToggleRoadLabelsBinding { get; set; }
 
         public CivilEngineerSettings(IMod mod) : base(mod)
         {

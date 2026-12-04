@@ -61,9 +61,9 @@ namespace CivilEngineer
                     "Toggle Smart Labels while drawing roads, paths or tracks.\n\nSmarter placement, fewer overlaps.\nHides cost and mouse hints, but keeps measurements and warnings.\n\nDefault = L. Clear the shortcut if unwanted."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smart Labels" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Show/hide drawing labels (eye)" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Show/hide drawing labels on roads, paths or tracks.\n\nUnbound by default." },
-                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Show/hide drawing labels (eye)" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Eyeball, show/hide labels" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Not set = default so players can set what they like.\nInstantly show or hide measurement labels while drawing networks (e.g., roads, rails)." },
+                { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Eyeball, show/hide labels" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Smooth Glide" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Toggle Smooth Glide for drawing labels. Requires Smart Labels.\n\nUnbound by default." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Smooth Glide" },
