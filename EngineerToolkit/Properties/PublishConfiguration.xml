@@ -7,34 +7,34 @@
 <ShortDescription Value="Precision tools for roads, rails and paths. Measurements, Smart Labels and Smooth Glide." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-    ## Engineer Toolkit [BETA]
+## Engineer Toolkit [BETA]
 
-    #### Smarter drawing labels. Precision network measurements.
+#### Smarter drawing labels. Precision network measurements.
 
-    - **Engineering panel:** length, slope, elevation, angles, curve radius and compass.
-    - **Smart Labels:** collision solver, fewer overlaps, less clutter (hide cost, mouse tooltips).
-    - **Smooth Glide:** labels glide back when space clears. Fewer jarring visual label jumps.
-    - **Custom labels:** colors, font size, decimals and presets.
-    - **Precision** for roads, rails and paths. Real 2 decimals from raw values, not just a reformat of vanilla's already rounded tooltip label.
+- **Engineering panel:** length, slope, elevation, angles, curve radius and compass.
+- **Smart Labels:** collision solver, fewer overlaps, less clutter (hide cost, mouse tooltips).
+- **Smooth Glide:** labels glide back when space clears. Fewer jarring visual label jumps.
+- **Custom labels:** colors, font size, decimals and presets.
+- **Precision** for roads, rails and paths. Real 2 decimals from raw values, not just a reformat of vanilla's already rounded tooltip label.
 
-    ### Get started
+### Get started
 
-    - Open with the **Protractor button** or **Shift + L**.
-    - **L** toggles Smart Labels On/off if you want to compare vanilla instantly. Hotkeys can be deleted in Options menu for ETK.
-    - Hover over any row/button for hints. Check Options menu too.
+- Open with the **Protractor button** or **Shift + L**.
+- **L** toggles Smart Labels On/off if you want to compare vanilla instantly. Hotkeys can be deleted in Options menu for ETK.
+- Hover over any row/button for hints. Check Options menu too.
 
-    ### Required mod
+### Required mod
 
-    **Mochi's Hover Colors (HC) 1.5.0** or newer.
-    - HC can work independent of ETK, but ETK requires HC for all the custom color/formatting controls.
-    - Safe to remove anytime. Both are visual mods. No custom objects added to your city. Uninstall returns to vanilla game behavior.
-    - No Harmony patch used. If uninstalling HC, you can remove ETK too.
+**Mochi's Hover Colors (HC) 1.5.0** or newer.
+- HC can work independent of ETK, but ETK requires HC for all the custom color/formatting controls.
+- Safe to remove anytime. Both are visual mods. No custom objects added to your city. Uninstall returns to vanilla game behavior.
+- No Harmony patch used. If uninstalling HC, you can remove ETK too.
 
-    ### BETA testing
+### BETA testing
 
-    **Please test on a copy of your saved city.**
+**Please test on a copy of your saved city.**
 
-    Feedback welcome! Use the Discord link on this page.
+Feedback welcome! Use the Discord link on this page.
 
 </LongDescription>
 <!--Thumbnail-->
