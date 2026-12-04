@@ -8,7 +8,7 @@
 
 // Purpose: Estimate label bounds and find nearby clear positions.
 
-namespace EngineerToolkit.Systems
+namespace CivilEngineer.Systems
 {
     using Game.Settings;
     using Unity.Mathematics;
@@ -33,12 +33,12 @@ namespace EngineerToolkit.Systems
             // GetLayoutScale already includes textScale. Account for the extra
             // native XS accessibility growth only in estimated badge bounds.
             float nativeFontCorrection = (textScale + 1.15f * (textScale - 1f)) / textScale;
-            return nativeFontCorrection * EngineerToolkitSettings.NormalizeRoadLabelFontPercent(Mod.Settings?.RoadLabelFontPercent ?? 100) / 100f;
+            return nativeFontCorrection * CivilEngineerSettings.NormalizeRoadLabelFontPercent(Mod.Settings?.RoadLabelFontPercent ?? 100) / 100f;
         }
 
         private static Rect MeasurementRect(float2 center, bool angle, float scale)
         {
-            EngineerToolkitSettings? settings = Mod.Settings;
+            CivilEngineerSettings? settings = Mod.Settings;
             int decimals = settings?.RoadPreciseFloatingLabels == true
                 ? math.clamp(angle ? settings.RoadAngleDecimals : settings.RoadDistanceDecimals, 0, 2)
                 : 0;

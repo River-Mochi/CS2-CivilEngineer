@@ -84,11 +84,11 @@ export const RoadEngineerEntry = () => {
     // Game and Editor share the document. Do not remove the shared setting
     // when either root unmounts. The stylesheet provides the initial default.
     useEffect(() => {
-        document.documentElement.style.setProperty("--etk-road-badge-color", cssColor(r, g, b, a));
+        document.documentElement.style.setProperty("--cen-road-badge-color", cssColor(r, g, b, a));
     }, [r, g, b, a]);
 
     useEffect(() => {
-        document.documentElement.style.setProperty("--etk-road-text-color", cssColor(textR, textG, textB, 1));
+        document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
     return active || pinned ? <RoadEngineerPanel badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
@@ -218,7 +218,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
             <div className={styles.header}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="above" align="center">
-                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>Civil Engineer</div>
+                    <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>{localize("CivilEngineer.UI.RoadEngineer.PanelTitle")}</div>
                 </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}

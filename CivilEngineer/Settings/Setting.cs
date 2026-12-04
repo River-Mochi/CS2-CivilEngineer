@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-namespace EngineerToolkit
+namespace CivilEngineer
 {
     using Colossal.IO.AssetDatabase;
     using Game.Input;
@@ -15,11 +15,11 @@ namespace EngineerToolkit
     using Game.UI;
     using Game.UI.Widgets;
 
-    [FileLocation("ModsSettings/EngineerToolkit/EngineerToolkit")]
+    [FileLocation("ModsSettings/CivilEngineer/CivilEngineer")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
     [SettingsUIGroupOrder(kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
     [SettingsUIShowGroupName(kPanel, kKeyBindings, kDebug)]
-    public partial class EngineerToolkitSettings : ModSetting
+    public partial class CivilEngineerSettings : ModSetting
     {
         public const string Actions = "Actions";
         public const string KeyBindings = "KeyBindings";
@@ -62,7 +62,7 @@ namespace EngineerToolkit
         [SettingsUISlider(min = 60, max = 100, step = 5, scalarMultiplier = 1, unit = Unit.kPercentage)]
         public int RoadEngineerPanelOpacity { get; set; } = 80;
 
-        [SettingsUIDropdown(typeof(EngineerToolkitSettings), nameof(GetPanelStyleItems))]
+        [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetPanelStyleItems))]
         [SettingsUISection(Actions, kPanel)]
         public int RoadEngineerPanelStyle
         {
@@ -84,7 +84,7 @@ namespace EngineerToolkit
 
         private int m_LauncherLocation = kLauncherTopRight;
 
-        [SettingsUIDropdown(typeof(EngineerToolkitSettings), nameof(GetLauncherLocationItems))]
+        [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetLauncherLocationItems))]
         [SettingsUISection(Actions, kPanel)]
         public int LauncherLocation
         {
@@ -110,7 +110,7 @@ namespace EngineerToolkit
 
         private int m_MeasurementSystem;
         // 0 = game preference, 1 = metric, 2 = US customary.
-        [SettingsUIDropdown(typeof(EngineerToolkitSettings), nameof(GetMeasurementSystemItems))]
+        [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetMeasurementSystemItems))]
         [SettingsUISection(Actions, kPanel)]
         public int MeasurementSystem
         {
@@ -141,7 +141,7 @@ namespace EngineerToolkit
         [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kTogglePanelActionName, shift: true)]
         public ProxyBinding TogglePanelBinding { get; set; }
 
-        // ETK is the sole owner of the drawing-label shortcut.
+        // CEN is the sole owner of the drawing-label shortcut.
         [SettingsUISection(KeyBindings, kKeyBindings)]
         [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kToggleRoadAngleTooltipsActionName)]
         public ProxyBinding ToggleRoadAngleTooltipsBinding { get; set; }
@@ -154,7 +154,7 @@ namespace EngineerToolkit
         [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleSmoothGlideActionName)]
         public ProxyBinding ToggleSmoothGlideBinding { get; set; }
 
-        public EngineerToolkitSettings(IMod mod) : base(mod)
+        public CivilEngineerSettings(IMod mod) : base(mod)
         {
             SetDefaults();
         }

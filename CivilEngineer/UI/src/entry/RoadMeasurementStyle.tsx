@@ -13,7 +13,7 @@ import { slopeStatus } from "../roadEngineer/RoadEngineerFormat";
 
 const MODULE = "game-ui/common/tooltip/tooltip-renderer/tooltip-renderer.tsx";
 const NUMBER_TYPE = "Game.UI.Tooltip.NumberTooltip";
-const BADGE_CLASS = "etkRoadMeasurementBadge";
+const BADGE_CLASS = "cenRoadMeasurementBadge";
 const bold$ = bindValue<boolean>(CHANNEL, "RoadLabelBold", false);
 const course$ = bindValue<string>(CHANNEL, "RoadEngineerCourse", "");
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
@@ -75,7 +75,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
         const className = child.props.className;
         const styled: NonNullable<WidgetData["props"]> = {
           ...child.props,
-          className: [className, BADGE_CLASS, bold ? "etkRoadFontBold" : "", nativeBackground ? "" : "etkRoadMeasurementCustomBackground", customText ? "etkRoadMeasurementCustomText" : "", labelFontPercent === 120 ? "etkRoadFont120" : labelFontPercent === 110 ? "etkRoadFont110" : ""].filter(Boolean).join(" "),
+          className: [className, BADGE_CLASS, bold ? "cenRoadFontBold" : "", nativeBackground ? "" : "cenRoadMeasurementCustomBackground", customText ? "cenRoadMeasurementCustomText" : "", labelFontPercent === 120 ? "cenRoadFont120" : labelFontPercent === 110 ? "cenRoadFont110" : ""].filter(Boolean).join(" "),
         };
         // Only native course lengths and geometry-recovered guide values
         // can provide additional meaningful digits. Leave unverified rounded

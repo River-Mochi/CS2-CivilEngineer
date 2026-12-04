@@ -7,13 +7,13 @@
 // ================= </copyright> ======================
 
 :root {
-    --etk-road-badge-color: #082902;
-    --etk-road-text-color: #FFEB80;
+    --cen-road-badge-color: #082902;
+    --cen-road-text-color: #FFEB80;
 }
-.row-item_oHU.etkRoadMeasurementCustomBackground {
-    background-color: var(--etk-road-badge-color);
+.row-item_oHU.cenRoadMeasurementCustomBackground {
+    background-color: var(--cen-road-badge-color);
 }
-.row-item_oHU.etkRoadMeasurementBadge {
+.row-item_oHU.cenRoadMeasurementBadge {
     min-height: 24rem;
     padding-top: 2rem;
     padding-bottom: 2rem;
@@ -25,30 +25,30 @@
     border-bottom-right-radius: 5rem;
 }
 
-.row-item_oHU.etkRoadMeasurementBadge .value_uLz {
+.row-item_oHU.cenRoadMeasurementBadge .value_uLz {
     margin-left: 3rem;
     margin-right: 3rem;
 }
 
-.row-item_oHU.etkRoadMeasurementCustomText .value_uLz {
-    color: var(--etk-road-text-color);
+.row-item_oHU.cenRoadMeasurementCustomText .value_uLz {
+    color: var(--cen-road-text-color);
 }
 
 // Relative to the native tooltip font, including its existing accessibility scale.
 // No change to the summary, icon size, camera projection or other tooltips.
-.row-item_oHU.etkRoadMeasurementBadge.etkRoadFont110 .value_uLz {
+.row-item_oHU.cenRoadMeasurementBadge.cenRoadFont110 .value_uLz {
     font-size: 110%;
 }
-.row-item_oHU.etkRoadMeasurementBadge.etkRoadFont120 .value_uLz {
+.row-item_oHU.cenRoadMeasurementBadge.cenRoadFont120 .value_uLz {
     font-size: 120%;
 }
 
 // Bold applies only to the floating measurement value, not its glyph.
-.row-item_oHU.etkRoadMeasurementBadge.etkRoadFontBold .value_uLz {
+.row-item_oHU.cenRoadMeasurementBadge.cenRoadFontBold .value_uLz {
     font-weight: 700;
 }
 
-// The native picker lives outside the panel DOM. Scope this to ETK's picker.
+// The native picker lives outside the panel DOM. Scope this to CEN's picker.
 body.etkCompactPickerOpen .color-picker-container_Sj5 .hex_c98 {
     margin-top: 8rem !important;
 }

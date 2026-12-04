@@ -7,9 +7,9 @@
 // ================= </copyright> ======================
 
 // File: Settings/Setting.Save.cs
-// Purpose: Queued/retried settings save helpers for EngineerToolkitSettings.
+// Purpose: Queued/retried settings save helpers for CivilEngineerSettings.
 
-namespace EngineerToolkit
+namespace CivilEngineer
 {
     using System; // Exception handling for failed settings saves.
     using System.IO; // IOException detection for busy .coc save files.
@@ -19,7 +19,7 @@ namespace EngineerToolkit
 
     using CS2Shared.RiverMochi; // Popup-safe LogUtils warnings/errors.
 
-    public partial class EngineerToolkitSettings
+    public partial class CivilEngineerSettings
     {
         private readonly object m_SaveGate = new();
         private bool m_SaveInProgress;

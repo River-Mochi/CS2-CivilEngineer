@@ -10,16 +10,16 @@
 // Purpose: Turkish (tr-TR) strings for the Options Menu.
 // Strings for the in-city cohtml panel live separately in L10n/lang/tr-TR.json.
 
-namespace EngineerToolkit
+namespace CivilEngineer
 {
     using System.Collections.Generic;
     using Colossal;
 
     public class LocaleTR : IDictionarySource
     {
-        private readonly EngineerToolkitSettings m_Settings;
+        private readonly CivilEngineerSettings m_Settings;
 
-        public LocaleTR(EngineerToolkitSettings settings)
+        public LocaleTR(CivilEngineerSettings settings)
         {
             m_Settings = settings;
         }
@@ -31,54 +31,54 @@ namespace EngineerToolkit
             return new Dictionary<string, string>
             {
                 { m_Settings.GetSettingsLocaleID(), Mod.ModName },
-                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.Actions), "Eylemler" },
-                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.KeyBindings), "Kısayollar" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kPanel), "Panel" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kKeyBindings), "Kısayollar" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.LauncherLocation)), "▪ Panel düğmesinin konumu" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.LauncherLocation)),
+                { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Eylemler" },
+                { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Kısayollar" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Kısayollar" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Panel düğmesinin konumu" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.LauncherLocation)),
                     "Üst köşe + Universal Mod Menu veya yalnızca menüyü seçin.\n\n**Universal Mod Menu** = sağ alttaki Paradox simgesi.\nKöşe düğmesi hemen yer değiştirir."
                 },
                 { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Sol üst + Universal" },
                 { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Sağ üst + Universal (varsayılan)" },
                 { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Yalnızca Universal Mod Menu" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.MeasurementSystem)), "▪ Birim biçimi" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.MeasurementSystem)), "**Oyunla aynı (varsayılan)** = oyun ayarını kullanır.\n\n**Metrik** = metre.\n**ABD birimleri** = uzunluk ve mesafe için yarda; yükseklik ve yarıçap için fit.\n\nPanelde U = bölgeleme hücresi başına 8 m, yalnızca uzunluk ve mesafe için." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "▪ Birim biçimi" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "**Oyunla aynı (varsayılan)** = oyun ayarını kullanır.\n\n**Metrik** = metre.\n**ABD birimleri** = uzunluk ve mesafe için yarda; yükseklik ve yarıçap için fit.\n\nPanelde U = bölgeleme hücresi başına 8 m, yalnızca uzunluk ve mesafe için." },
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Oyunla aynı (varsayılan)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metrik" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "ABD birimleri" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelStyle)), "▪ Panel stili" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelStyle)), "Siyah veya oyundaki mavi-gri panel. Opaklık yalnızca arka planı etkiler." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Panel stili" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "Siyah veya oyundaki mavi-gri panel. Opaklık yalnızca arka planı etkiler." },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist siyah (varsayılan)" },
                 { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Oyundaki mavi-gri" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelOpacity)), "▪ Panel opaklığı" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelOpacity)), "Yalnızca arka plan değişir; metin ve simgeler opak kalır." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.DumpNetworkSlopeLimits)), "Eğim sınırlarını günlüğe yaz" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.DumpNetworkSlopeLimits)), "Geliştirme raporu: yüklü yolları, patikaları ve rayları bir kez tarar. Sınırları EngineerToolkit.log dosyasına yazar." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerEnabled)), "▪ Paneli otomatik göster" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerEnabled)), "**Açık (önerilen)** = Yol, patika veya ray çizerken aç.\n\n**Kapalı** = İletki düğmesi veya panel kısayoluyla aç.\n\nAkıllı etiketler panel kapalıyken de çalışır.\nPaneli sürükleyin; konumu otomatik kaydedilir.\nX geçici olarak kapatır. Otomatik gösterim açıksa çizim aracı tekrar açıldığında geri gelir." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleRoadAngleTooltipsBinding)), "Akıllı etiketler" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleRoadAngleTooltipsBinding)), "Yol, patika veya ray çizerken akıllı etiketleri açar/kapatır.\n\nDaha iyi yerleşim, daha az çakışma. Maliyet ve fare ipuçlarını gizler; ölçüler ve uyarılar kalır.\n\nVarsayılan = L. İstemiyorsanız kısayolu silin." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel opaklığı" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Yalnızca arka plan değişir; metin ve simgeler opak kalır." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Eğim sınırlarını günlüğe yaz" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Geliştirme raporu: yüklü yolları, patikaları ve rayları bir kez tarar. Sınırları CivilEngineer.log dosyasına yazar." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Paneli otomatik göster" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Açık (önerilen)** = Yol, patika veya ray çizerken aç.\n\n**Kapalı** = İletki düğmesi veya panel kısayoluyla aç.\n\nAkıllı etiketler panel kapalıyken de çalışır.\nPaneli sürükleyin; konumu otomatik kaydedilir.\nX geçici olarak kapatır. Otomatik gösterim açıksa çizim aracı tekrar açıldığında geri gelir." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Akıllı etiketler" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Yol, patika veya ray çizerken akıllı etiketleri açar/kapatır.\n\nDaha iyi yerleşim, daha az çakışma. Maliyet ve fare ipuçlarını gizler; ölçüler ve uyarılar kalır.\n\nVarsayılan = L. İstemiyorsanız kısayolu silin." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Akıllı etiketler" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleRoadLabelsBinding)), "Çizim etiketlerini göster/gizle (göz)" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleRoadLabelsBinding)), "Yol, patika veya ray çizerken ölçüleri gösterir/gizler.\n\nVarsayılan kısayol yok." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Çizim etiketlerini göster/gizle (göz)" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Yol, patika veya ray çizerken ölçüleri gösterir/gizler.\n\nVarsayılan kısayol yok." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Çizim etiketlerini göster/gizle (göz)" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleSmoothGlideBinding)), "Yumuşak dönüş" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleSmoothGlideBinding)), "Etiketlerin yumuşak dönüşünü açar/kapatır. Akıllı etiketler gerekir.\n\nVarsayılan kısayol yok." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Yumuşak dönüş" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Etiketlerin yumuşak dönüşünü açar/kapatır. Akıllı etiketler gerekir.\n\nVarsayılan kısayol yok." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Yumuşak dönüş" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.TogglePanelBinding)), "Mühendislik panelini aç/kapat" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Mühendislik panelini aç/kapat" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Mühendislik panelini aç/kapat" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.TogglePanelBinding)), "Mühendislik panelini açar/kapatır.\n\nVarsayılan = Shift + L. Editörde de çalışır. Kısayolu silebilirsiniz." },
-                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.About), "Hakkında" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kAboutInfo), string.Empty },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kAboutLinks), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.NameText)), "Mod" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.NameText)), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.VersionText)), "Sürüm" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.VersionText)), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.OpenParadox)), "River-Mochi'nin Paradox Modları" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.OpenParadox)), "**Yazarın Paradox Mods sayfasını aç.**" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kDebug), "Debug" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Mühendislik panelini açar/kapatır.\n\nVarsayılan = Shift + L. Editörde de çalışır. Kısayolu silebilirsiniz." },
+                { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.About), "Hakkında" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutInfo), string.Empty },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutLinks), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.NameText)), "Mod" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.NameText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.VersionText)), "Sürüm" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.VersionText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "River-Mochi'nin Paradox Modları" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "**Yazarın Paradox Mods sayfasını aç.**" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDebug), "Debug" },
             };
         }
 

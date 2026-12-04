@@ -8,7 +8,7 @@
 
 // Purpose: Separate overlapping native Grid angle labels without changing curves.
 
-namespace EngineerToolkit.Systems
+namespace CivilEngineer.Systems
 {
     using CS2Shared.RiverMochi;
     using Game.Rendering;

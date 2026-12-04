@@ -10,16 +10,16 @@
 // Purpose: Traditional Chinese (zh-HANT) strings for the Options Menu.
 // Strings for the in-city cohtml panel live separately in L10n/lang/zh-HANT.json.
 
-namespace EngineerToolkit
+namespace CivilEngineer
 {
     using System.Collections.Generic;
     using Colossal;
 
     public class LocaleZH_HANT : IDictionarySource
     {
-        private readonly EngineerToolkitSettings m_Settings;
+        private readonly CivilEngineerSettings m_Settings;
 
-        public LocaleZH_HANT(EngineerToolkitSettings settings)
+        public LocaleZH_HANT(CivilEngineerSettings settings)
         {
             m_Settings = settings;
         }
@@ -31,54 +31,54 @@ namespace EngineerToolkit
             return new Dictionary<string, string>
             {
                 { m_Settings.GetSettingsLocaleID(), Mod.ModName + " (工程工具)" },
-                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.Actions), "操作" },
-                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.KeyBindings), "快捷鍵" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kPanel), "面板" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kKeyBindings), "快捷鍵" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.LauncherLocation)), "▪ 面板按鈕位置" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.LauncherLocation)),
+                { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "操作" },
+                { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "快捷鍵" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "面板" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "快捷鍵" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ 面板按鈕位置" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.LauncherLocation)),
                     "選擇上方角落 + Universal Mod Menu，或僅使用選單。\n\n**Universal Mod Menu** = 右下角 Paradox 圖示。\n角落按鈕會立即移動。"
                 },
                 { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "左上角 + Universal" },
                 { m_Settings.GetLauncherLocationLocaleID("TopRight"), "右上角 + Universal（預設）" },
                 { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "僅 Universal Mod Menu" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.MeasurementSystem)), "▪ 單位格式" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.MeasurementSystem)), "**跟隨遊戲（預設）** = 使用遊戲設定。\n\n**公制** = 公尺。\n**美制** = 長度和距離用碼，高度和半徑用英尺。\n\n城內面板 U = 每格分區 8 公尺，僅用於長度和距離。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "▪ 單位格式" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "**跟隨遊戲（預設）** = 使用遊戲設定。\n\n**公制** = 公尺。\n**美制** = 長度和距離用碼，高度和半徑用英尺。\n\n城內面板 U = 每格分區 8 公尺，僅用於長度和距離。" },
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "跟隨遊戲（預設）" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "公制" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "美制" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelStyle)), "▪ 面板樣式" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelStyle)), "選擇黑色或原版藍灰色面板。不透明度僅影響背景。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ 面板樣式" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "選擇黑色或原版藍灰色面板。不透明度僅影響背景。" },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "極簡黑色（預設）" },
                 { m_Settings.GetPanelStyleLocaleID("BlueGray"), "原版藍灰色" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelOpacity)), "▪ 面板不透明度" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerPanelOpacity)), "僅調整背景，文字和圖示保持不透明。" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.DumpNetworkSlopeLimits)), "記錄路網坡度上限" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.DumpNetworkSlopeLimits)), "開發報告：掃描一次已載入的道路、小徑及軌道預製件。將坡度上限寫入 EngineerToolkit.log。" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.RoadEngineerEnabled)), "▪ 自動顯示面板" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.RoadEngineerEnabled)), "**開啟（推薦）** = 繪製道路、小徑或軌道時自動開啟。\n\n**關閉** = 透過量角器按鈕或面板快捷鍵開啟。\n\n面板關閉時智慧標籤仍然有效。\n拖曳面板即可移動，位置會自動儲存。\nX 暫時關閉。開啟自動顯示後，下次使用繪製工具時重新開啟。" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleRoadAngleTooltipsBinding)), "智慧標籤" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleRoadAngleTooltipsBinding)), "繪製道路、小徑或軌道時切換智慧標籤。\n\n改善配置，減少重疊。隱藏費用及滑鼠操作提示，保留測量值與警告。\n\n預設 = L。不需要時可取消綁定。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 面板不透明度" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "僅調整背景，文字和圖示保持不透明。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "記錄路網坡度上限" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "開發報告：掃描一次已載入的道路、小徑及軌道預製件。將坡度上限寫入 CivilEngineer.log。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 自動顯示面板" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**開啟（推薦）** = 繪製道路、小徑或軌道時自動開啟。\n\n**關閉** = 透過量角器按鈕或面板快捷鍵開啟。\n\n面板關閉時智慧標籤仍然有效。\n拖曳面板即可移動，位置會自動儲存。\nX 暫時關閉。開啟自動顯示後，下次使用繪製工具時重新開啟。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "智慧標籤" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "繪製道路、小徑或軌道時切換智慧標籤。\n\n改善配置，減少重疊。隱藏費用及滑鼠操作提示，保留測量值與警告。\n\n預設 = L。不需要時可取消綁定。" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "智慧標籤" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleRoadLabelsBinding)), "顯示/隱藏繪製標籤（眼睛）" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleRoadLabelsBinding)), "繪製道路、小徑或軌道時顯示或隱藏測量標籤。\n\n預設未綁定快捷鍵。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "顯示/隱藏繪製標籤（眼睛）" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "繪製道路、小徑或軌道時顯示或隱藏測量標籤。\n\n預設未綁定快捷鍵。" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "顯示/隱藏繪製標籤（眼睛）" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.ToggleSmoothGlideBinding)), "平滑移回" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.ToggleSmoothGlideBinding)), "開啟/關閉標籤平滑回位。需開啟智慧標籤。\n\n預設未綁定快捷鍵。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "平滑移回" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "開啟/關閉標籤平滑回位。需開啟智慧標籤。\n\n預設未綁定快捷鍵。" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "平滑移回" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.TogglePanelBinding)), "開啟/關閉工程面板" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "開啟/關閉工程面板" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "開啟/關閉工程面板" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.TogglePanelBinding)), "開啟或關閉工程面板。\n\n預設 = Shift + L。編輯器中也可使用，不需要時可取消綁定。" },
-                { m_Settings.GetOptionTabLocaleID(EngineerToolkitSettings.About), "關於" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kAboutInfo), string.Empty },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kAboutLinks), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.NameText)), "Mod" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.NameText)), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.VersionText)), "版本" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.VersionText)), string.Empty },
-                { m_Settings.GetOptionLabelLocaleID(nameof(EngineerToolkitSettings.OpenParadox)), "River-Mochi 的 Paradox Mods" },
-                { m_Settings.GetOptionDescLocaleID(nameof(EngineerToolkitSettings.OpenParadox)), "**開啟作者的 Paradox Mods 頁面。**" },
-                { m_Settings.GetOptionGroupLocaleID(EngineerToolkitSettings.kDebug), "Debug" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "開啟或關閉工程面板。\n\n預設 = Shift + L。編輯器中也可使用，不需要時可取消綁定。" },
+                { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.About), "關於" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutInfo), string.Empty },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutLinks), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.NameText)), "Mod" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.NameText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.VersionText)), "版本" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.VersionText)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "River-Mochi 的 Paradox Mods" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "**開啟作者的 Paradox Mods 頁面。**" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDebug), "Debug" },
             };
         }
 

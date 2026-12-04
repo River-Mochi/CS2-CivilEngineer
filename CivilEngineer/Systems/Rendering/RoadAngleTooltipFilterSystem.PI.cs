@@ -8,7 +8,7 @@
 
 // Purpose: Place verified angle labels and separate crowded PI pairs.
 
-namespace EngineerToolkit.Systems
+namespace CivilEngineer.Systems
 {
     using CS2Shared.RiverMochi;
     using Game.Rendering;

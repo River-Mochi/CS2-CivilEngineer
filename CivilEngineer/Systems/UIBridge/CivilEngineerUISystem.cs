@@ -8,18 +8,18 @@
 
 // Purpose: Connect game tools, hotkeys and UI bindings.
 
-namespace EngineerToolkit.UI
+namespace CivilEngineer.UI
 {
     using System;
     using System.Collections.Generic;
     using Colossal.UI.Binding;
     using CS2Shared.RiverMochi;
-    using EngineerToolkit.Systems;
+    using CivilEngineer.Systems;
     using Game.Input;
     using Game.Tools;
     using Game.UI;
 
-    public partial class EngineerToolkitUISystem : UISystemBase
+    public partial class CivilEngineerUISystem : UISystemBase
     {
         private ToolSystem? m_RoadMeasurementToolSystem;
         private ValueBinding<bool> m_FilterBinding = null!;
@@ -40,7 +40,7 @@ namespace EngineerToolkit.UI
             m_FilterBinding = AddValueBinding("RoadAngleTooltipsHidden", false);
             m_StyleBinding = AddValueBinding("RoadMeasurementStyleActive", false);
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
-            m_LauncherLocationBinding = AddValueBinding("LauncherLocation", EngineerToolkitSettings.kLauncherTopRight);
+            m_LauncherLocationBinding = AddValueBinding("LauncherLocation", CivilEngineerSettings.kLauncherTopRight);
             m_MeasurementSystemBinding = AddValueBinding("MeasurementSystem", 0);
             AddBinding(new TriggerBinding(Mod.ModId, "TogglePanel", TogglePanel));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadAngleTooltips", ToggleRoadAngleTooltips));
@@ -72,7 +72,7 @@ namespace EngineerToolkit.UI
 
         private void ToggleSmoothGlide()
         {
-            EngineerToolkitSettings? settings = Mod.Settings;
+            CivilEngineerSettings? settings = Mod.Settings;
             if (settings == null || !Handoff.Acquired) return;
             SetRoadSmoothRecovery(!settings.RoadSmoothRecovery);
         }
@@ -109,7 +109,7 @@ namespace EngineerToolkit.UI
 
         private void ToggleRoadAngleTooltips()
         {
-            EngineerToolkitSettings? settings = Mod.Settings;
+            CivilEngineerSettings? settings = Mod.Settings;
             if (settings == null || !Handoff.Acquired) return;
             settings.RoadAngleTooltipsHidden = !settings.RoadAngleTooltipsHidden;
             settings.ApplyAndSave();

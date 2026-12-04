@@ -8,7 +8,7 @@
 
 // Purpose: Bound movement when displaced labels return.
 
-namespace EngineerToolkit.Systems
+namespace CivilEngineer.Systems
 {
     using Unity.Mathematics;
 

@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-namespace EngineerToolkit
+namespace CivilEngineer
 {
     using System.Globalization;
     using System.Collections.Generic;
@@ -18,7 +18,7 @@ namespace EngineerToolkit
     using Unity.Mathematics;
     using Game.UI;
 
-    public partial class EngineerToolkitSettings
+    public partial class CivilEngineerSettings
     {
         // Development diagnostic: one read-only loaded-prefab scan per click.
         [SettingsUIButton]

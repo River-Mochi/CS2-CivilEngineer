@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-namespace EngineerToolkit
+namespace CivilEngineer
 {
     using System;
     using System.Reflection;
@@ -50,36 +50,36 @@ namespace EngineerToolkit
                         s_GetArcColor = type?.GetMethod("GetArcColor", BindingFlags.Public | BindingFlags.Static);
                         s_SetArcColor = type?.GetMethod("SetArcColor", BindingFlags.Public | BindingFlags.Static);
                         Acquired = true;
-                        LogUtils.Info("[ETK] Acquired engineering tooltip ownership from HC.");
+                        LogUtils.Info("[CEN] Acquired engineering tooltip ownership from HC.");
                         return true;
                     }
                 }
             }
             catch (Exception ex)
             {
-                LogUtils.WarnOnce("handoff-failed", () => "[ETK] HC handoff unavailable: " + ex.Message, ex);
+                LogUtils.WarnOnce("handoff-failed", () => "[CEN] HC handoff unavailable: " + ex.Message, ex);
                 return false;
             }
-            LogUtils.WarnOnce("handoff-wait", () => "[ETK] Waiting for compatible HC; engineering tooltip changes are disabled.");
+            LogUtils.WarnOnce("handoff-wait", () => "[CEN] Waiting for compatible HC; engineering tooltip changes are disabled.");
             return false;
         }
 
         internal static float[]? GetArcColor()
         {
             try { return s_GetArcColor?.Invoke(null, null) as float[]; }
-            catch (Exception ex) { LogUtils.WarnOnce("arc-read", () => "[ETK] Arc preset read failed: " + ex.Message, ex); return null; }
+            catch (Exception ex) { LogUtils.WarnOnce("arc-read", () => "[CEN] Arc preset read failed: " + ex.Message, ex); return null; }
         }
 
         internal static void SetArcColor(float r, float g, float b)
         {
             try { s_SetArcColor?.Invoke(null, new object[] { r, g, b }); }
-            catch (Exception ex) { LogUtils.WarnOnce("arc-write", () => "[ETK] Arc preset restore failed: " + ex.Message, ex); }
+            catch (Exception ex) { LogUtils.WarnOnce("arc-write", () => "[CEN] Arc preset restore failed: " + ex.Message, ex); }
         }
 
         internal static void Release()
         {
             try { s_Release?.Invoke(null, null); }
-            catch (Exception ex) { LogUtils.Warn("[ETK] HC handoff release failed.", ex); }
+            catch (Exception ex) { LogUtils.Warn("[CEN] HC handoff release failed.", ex); }
             finally
             {
                 Acquired = false;

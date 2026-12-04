@@ -40,9 +40,9 @@ Your current settings should save automatically. Use Save 1 / Load 1 for a favor
 
 [Mochi's Hover Colors (HC)](https://github.com/River-Mochi/CS2-Mochi-HoverColors) 1.5.0 or compatible newer version.
 
-- HC works independently of ETK.
+- HC works independently of CEN.
 - Both are visual mods, designed for safe removal.
-- Remove ETK too if uninstalling HC.
+- Remove CEN too if uninstalling HC.
 
 ## BETA and save safety
 
@@ -50,7 +50,7 @@ Your current settings should save automatically. Use Save 1 / Load 1 for a favor
 - Designed for safe removal; drawing labels return to vanilla behavior.
 - **Please test on a copy of your saved city.**
 
-Feedback welcome on [Discord](https://discord.gg/gwXgvtyhjc). Include steps to reproduce and `EngineerToolkit.log` when reporting a problem.
+Feedback welcome on [Discord](https://discord.gg/gwXgvtyhjc). Include steps to reproduce and `CivilEngineer.log` when reporting a problem.
 
 ## Future plans
 

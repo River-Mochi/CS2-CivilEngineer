@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <!--
-    CivilEngineer.csproj   CS2 mod: "Civil Engineer" [ETK]
+    CivilEngineer.csproj   CS2 mod: "Civil Engineer" [CEN]
     - CS2 toolchain (Mod.props / Mod.targets) supplies TargetFramework, game ref resolution, analyzers.
     - UI build (under UI/) runs after C# build; webpack writes directly into the CS2 Mods folder.
       Release fails hard on npm errors; Debug warns and continues.
@@ -37,8 +37,8 @@
 
 
         <!-- Configurable npm timeouts (ms). Prevents "looks stuck forever" without a hard cap on success. -->
-        <ETKNpmCiTimeoutMs Condition="'$(ETKNpmCiTimeoutMs)'==''">450000</ETKNpmCiTimeoutMs>
-        <ETKNpmBuildTimeoutMs Condition="'$(ETKNpmBuildTimeoutMs)'==''">300000</ETKNpmBuildTimeoutMs>
+        <CENNpmCiTimeoutMs Condition="'$(CENNpmCiTimeoutMs)'==''">450000</CENNpmCiTimeoutMs>
+        <CENNpmBuildTimeoutMs Condition="'$(CENNpmBuildTimeoutMs)'==''">300000</CENNpmBuildTimeoutMs>
     </PropertyGroup>
 
     <ItemGroup>
@@ -105,7 +105,7 @@
 
         <Message Text="$(AssemblyTitle) UI: npm ci (first-time or lockfile changed)..." Importance="high" />
 
-        <Exec Command="npm ci" WorkingDirectory="$(ProjectDir)UI" IgnoreExitCode="true" Timeout="$(ETKNpmCiTimeoutMs)">
+        <Exec Command="npm ci" WorkingDirectory="$(ProjectDir)UI" IgnoreExitCode="true" Timeout="$(CENNpmCiTimeoutMs)">
             <Output TaskParameter="ExitCode" PropertyName="NpmCiExit" />
         </Exec>
 
@@ -118,7 +118,7 @@
     <Target Name="BuildUI" AfterTargets="Build" DependsOnTargets="NpmInstallIfNeeded" Condition="Exists('$(ProjectDir)UI\package.json')">
 
         <Message Text="$(AssemblyTitle) UI: npm run build ($(Configuration))..." Importance="high" />
-        <Exec Command="npm run build" WorkingDirectory="$(ProjectDir)UI" IgnoreExitCode="true" Timeout="$(ETKNpmBuildTimeoutMs)">
+        <Exec Command="npm run build" WorkingDirectory="$(ProjectDir)UI" IgnoreExitCode="true" Timeout="$(CENNpmBuildTimeoutMs)">
             <Output TaskParameter="ExitCode" PropertyName="NpmBuildExit" />
         </Exec>
 
