@@ -1,4 +1,4 @@
-# Engineer Toolkit (ETK)
+# Civil Engineer (CEN)
 
 **Precision tools for roads, rails and paths.**
 
@@ -6,7 +6,7 @@ Better measurements. Fewer overlapping labels. Cleaner road guides.
 
 ## Features
 
-- **Engineering panel:** length, straight distance, slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
+- **Network Stats:** length, straight distance, slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
 - **Smart Labels:** collision solver, fewer overlaps and less clutter. Keeps construction warnings.
 - **Smooth Glide:** labels glide back when space clears. Fewer jumps.
 - **Slope and rail curve indicators:** see when approaching or exceeding game limits.
