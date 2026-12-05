@@ -7,7 +7,7 @@
 <ShortDescription Value="Precision tools for roads, rails and paths. Measurements, Smart Labels and Smooth Glide." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-## Civil Engineer [BETA]
+## Civil Engineer
 
 #### Smarter drawing labels. Precision network measurements.
 
@@ -20,8 +20,8 @@
 ### Get started
 
 - Open with the **Protractor button** or **Shift + L**.
-- **L** toggles Smart Labels On/off if you want to compare vanilla instantly. Hotkeys can be deleted in Options menu for CEN.
-- Hover over any row/button for hints. Check Options menu too.
+- **L** toggles Smart Labels On/off if you want to compare vanilla instantly. Hotkeys can be deleted in Options menu anytime.
+- Hover over any row/button for hints. Check Options menu too for important things!
 
 ### Required mod
 
