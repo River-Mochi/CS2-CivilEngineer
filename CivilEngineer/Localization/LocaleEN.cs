@@ -62,10 +62,14 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smart Labels" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Eyeball, show/hide labels" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Not set = default so players can set what they like.\nInstantly show or hide measurement labels while drawing networks (e.g., roads, rails)." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "**Not set = default** so players can set what they like.\nInstantly show or hide measurement labels while drawing networks (e.g., roads, rails)." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Eyeball, show/hide labels" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Smooth Glide" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Toggle Smooth Glide for drawing labels. Requires Smart Labels.\n\nUnbound by default." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)),
+                    "Toggle Smooth Glide for drawing labels. Requires Smart Labels.\n\n" +
+                    "Unbound by default.\n" +
+                    "You can also delete any hotkey you don't want to set."
+                },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Smooth Glide" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Open/close engineering panel" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Open/close engineering panel" },
