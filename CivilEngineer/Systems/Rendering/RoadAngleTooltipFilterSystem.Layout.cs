@@ -435,7 +435,7 @@ namespace CivilEngineer.Systems
             }
 
             // Recover values only AFTER all native identity and placement checks.
-            ApplyGuidePrecision(netTool, tooltipUI, points, entries, ordinary);
+            ApplyGuidePrecision(netTool, tooltipUI, points, entries, ordinary, generated, startCount);
 
             if (moved > 0 && !m_LayoutLogged)
             {
@@ -462,10 +462,11 @@ namespace CivilEngineer.Systems
         }
 
         private void ApplyGuidePrecision(NetToolSystem netTool, TooltipUISystem tooltipUI,
-            NativeList<ControlPoint> points, NativeList<GuideLinesSystem.TooltipInfo> entries, bool ordinary)
+            NativeList<ControlPoint> points, NativeList<GuideLinesSystem.TooltipInfo> entries,
+            bool ordinary, bool generated, int startCount)
         {
             CivilEngineerSettings? settings = Mod.Settings;
-            if (!ordinary || settings?.RoadPreciseFloatingLabels != true
+            if ((!ordinary && !generated && startCount == 0) || settings?.RoadPreciseFloatingLabels != true
                 || (settings.RoadDistanceDecimals <= 0 && settings.RoadAngleDecimals <= 0)) return;
 
             float snap = 1f;
@@ -475,6 +476,11 @@ namespace CivilEngineer.Systems
             {
                 snap = placeable.m_SnapDistance;
             }
+
+            float3 first = default;
+            float3 second = default;
+            bool generatedKnown = generated && settings.RoadAngleDecimals > 0
+                && RoadEngineerGuideMeasurements.TryReadGeneratedJoints(points, out first, out second);
 
             for (int i = 0; i < entries.Length; i++)
             {
@@ -486,16 +492,44 @@ namespace CivilEngineer.Systems
                 if (group == null || group.children[0] is not FloatTooltip tooltip
                     || tooltip.value != entry.m_Value || tooltip.unit != (angle ? "angle" : "length")) continue;
 
-                float precise;
-                bool matched = angle
-                    ? RoadEngineerGuideMeasurements.TryReadOrdinaryPi(points, entries, i,
-                        netTool.actualMode, snap, out precise)
-                    : RoadEngineerGuideMeasurements.TryReadDistance(points, entry, out precise);
-                if (matched && math.isfinite(precise) && tooltip.value != precise)
+                float precise = default;
+                bool matched;
+                if (!angle)
                 {
-                    // Native GuideLineTooltipSystem rewrites both value and unit
-                    // each update, so OFF/0 restores the original automatically.
+                    matched = ordinary && RoadEngineerGuideMeasurements.TryReadDistance(points, entry, out precise);
+                }
+                else if (i < startCount)
+                {
+                    matched = RoadEngineerGuideMeasurements.TryReadStartAngle(points, entry, snap, out precise);
+                }
+                else if (generatedKnown)
+                {
+                    // A short generated angle list may contain start references
+                    // too. Require exactly one matching geometric candidate.
+                    int matches = RoadEngineerGuideMeasurements.CountGeneratedPiMatches(
+                        points[0].m_Position, first, second, points[points.Length - 1].m_Position,
+                        entry, snap, out precise);
+                    if (i < 2 && RoadEngineerGuideMeasurements.TryReadStartAngle(points, entry, snap, out float startAngle))
+                    {
+                        precise = startAngle;
+                        matches++;
+                    }
+                    matched = matches == 1;
+                }
+                else
+                {
+                    matched = ordinary && RoadEngineerGuideMeasurements.TryReadOrdinaryPi(points,
+                        entries, i, netTool.actualMode, snap, out precise);
+                }
+                if (matched && math.isfinite(precise))
+                {
+                    // Use an existing native numeric unit as an explicit marker
+                    // for a recovered value, including exact whole numbers.
+                    // The CEN UI formats it as an angle or distance by its icon.
+                    // Native GuideLineTooltipSystem restores the normal unit and
+                    // rounded value each update; no permanent widget changes.
                     tooltip.value = precise;
+                    tooltip.unit = "floatThreeFractions";
                     group.SetChildrenChanged();
                 }
             }
