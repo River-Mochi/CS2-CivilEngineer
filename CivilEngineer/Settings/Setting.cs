@@ -132,6 +132,9 @@ namespace CivilEngineer
             => "Options[" + id + ".MeasurementSystem." + valueName + "]";
 
         [SettingsUISection(Actions, kPanel)]
+        public bool ShowNetworkCost { get; set; }
+
+        [SettingsUISection(Actions, kPanel)]
         public bool RoadEngineerEnabled { get; set; } = true;
 
         [SettingsUIHidden]
@@ -164,6 +167,7 @@ namespace CivilEngineer
             RoadAngleTooltipsHidden = true;
             LauncherLocation = kLauncherTopRight;
             MeasurementSystem = 0;
+            ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
             ResetRoadEngineerAppearance();
         }

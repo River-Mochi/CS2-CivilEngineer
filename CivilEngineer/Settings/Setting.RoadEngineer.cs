@@ -10,6 +10,7 @@ namespace CivilEngineer
 {
     using System.Globalization;
     using System.Collections.Generic;
+    using System.Text;
     using CS2Shared.RiverMochi;
     using Game.Prefabs;
     using Unity.Collections;
@@ -20,7 +21,10 @@ namespace CivilEngineer
 
     public partial class CivilEngineerSettings
     {
-        // Development diagnostic: one read-only loaded-prefab scan per click.
+        private const string kSlopeReportButtons = "SlopeReportButtons";
+
+        // One read-only loaded-prefab scan per click.
+        [SettingsUIButtonGroup(kSlopeReportButtons)]
         [SettingsUIButton]
         [SettingsUISection(About, kDebug)]
         public bool DumpNetworkSlopeLimits
@@ -31,20 +35,20 @@ namespace CivilEngineer
                 World? world = World.DefaultGameObjectInjectionWorld;
                 if (world == null || !world.IsCreated)
                 {
-                    LogUtils.Info("[Road Engineer] Slope limits: game world unavailable.");
+                    LogUtils.Info("[CEN] Slope limits: game world unavailable.");
                     return;
                 }
                 PrefabSystem? prefabs = world.GetExistingSystemManaged<PrefabSystem>();
                 if (prefabs == null)
                 {
-                    LogUtils.Info("[Road Engineer] Slope limits: prefab system unavailable.");
+                    LogUtils.Info("[CEN] Slope limits: prefab system unavailable.");
                     return;
                 }
                 EntityManager manager = world.EntityManager;
                 using EntityQuery query = manager.CreateEntityQuery(
                     ComponentType.ReadOnly<PrefabData>(), ComponentType.ReadOnly<NetGeometryData>());
                 using NativeArray<Entity> entities = query.ToEntityArray(Allocator.Temp);
-                List<string> rows = new();
+                List<(string Category, string Name, float Active, float Asset)> rows = new();
                 for (int i = 0; i < entities.Length; i++)
                 {
                     Entity entity = entities[i];
@@ -56,14 +60,50 @@ namespace CivilEngineer
                     else if (prefab is PathwayPrefab) category = "Path";
                     else continue;
                     NetGeometryData geometry = manager.GetComponentData<NetGeometryData>(entity);
-                    rows.Add(category + " | " + prefab.name + " | runtime="
-                        + (geometry.m_MaxSlopeSteepness * 100f).ToString("0.###", CultureInfo.InvariantCulture)
-                        + "% | asset=" + (prefab.m_MaxSlopeSteepness * 100f).ToString("0.###", CultureInfo.InvariantCulture) + "%");
+                    rows.Add((category, prefab.name, geometry.m_MaxSlopeSteepness * 100f,
+                        prefab.m_MaxSlopeSteepness * 100f));
                 }
-                rows.Sort(System.StringComparer.Ordinal);
-                LogUtils.Info("[Road Engineer] Loaded network slope limits: " + rows.Count);
-                foreach (string row in rows) LogUtils.Info("[Road Engineer] " + row);
-                LogUtils.Info("[Road Engineer] End slope limit scan.");
+
+                rows.Sort((a, b) =>
+                {
+                    int categoryOrder = System.StringComparer.Ordinal.Compare(a.Category, b.Category);
+                    return categoryOrder != 0 ? categoryOrder : System.StringComparer.Ordinal.Compare(a.Name, b.Name);
+                });
+
+                StringBuilder report = new();
+                report.AppendLine("[CEN] Network slope limits — " + rows.Count + " loaded prefabs");
+                report.AppendLine("Active = current game geometry limit (may be modified by another mod).");
+                report.AppendLine("Asset = limit on the loaded prefab asset; not necessarily the original vanilla value.");
+                report.AppendLine("Limits are percentages: 20% = 20 m rise per 100 m horizontal distance.");
+                report.AppendLine("The displayed course slope is an average; individual edges and endpoints are checked separately.");
+                string previousCategory = string.Empty;
+                foreach ((string Category, string Name, float Active, float Asset) row in rows)
+                {
+                    if (row.Category != previousCategory)
+                    {
+                        report.AppendLine();
+                        report.AppendLine(row.Category.ToUpperInvariant());
+                        report.AppendLine("  Active  |   Asset | Network");
+                        previousCategory = row.Category;
+                    }
+
+                    string active = row.Active.ToString("0.###", CultureInfo.InvariantCulture) + "%";
+                    string asset = row.Asset.ToString("0.###", CultureInfo.InvariantCulture) + "%";
+                    report.AppendLine("  " + active.PadLeft(6) + " | " + asset.PadLeft(7) + " | " + row.Name);
+                }
+                report.AppendLine("End network slope report.");
+                LogUtils.Info(report.ToString().TrimEnd());
+            }
+        }
+
+        [SettingsUIButtonGroup(kSlopeReportButtons)]
+        [SettingsUIButton]
+        [SettingsUISection(About, kDebug)]
+        public bool OpenLog
+        {
+            set
+            {
+                if (value) ShellOpen.OpenModLogOrLogsFolder();
             }
         }
 

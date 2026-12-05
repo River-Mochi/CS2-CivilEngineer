@@ -27,6 +27,10 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_ReadyBinding = null!;
         private ValueBinding<int> m_LauncherLocationBinding = null!;
         private ValueBinding<int> m_MeasurementSystemBinding = null!;
+        private RoadAngleTooltipFilterSystem? m_ConstructionCostSource;
+        private ValueBinding<bool> m_ShowNetworkCostBinding = null!;
+        private ValueBinding<int> m_ConstructionCostBinding = null!;
+        private ValueBinding<bool> m_ConstructionCostUnaffordableBinding = null!;
         private ProxyAction? m_OpenAction;
         private ProxyAction? m_FilterAction;
         private ProxyAction? m_EyeAction;
@@ -42,6 +46,10 @@ namespace CivilEngineer.UI
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
             m_LauncherLocationBinding = AddValueBinding("LauncherLocation", CivilEngineerSettings.kLauncherTopRight);
             m_MeasurementSystemBinding = AddValueBinding("MeasurementSystem", 0);
+            m_ConstructionCostSource = World.GetExistingSystemManaged<RoadAngleTooltipFilterSystem>();
+            m_ShowNetworkCostBinding = AddValueBinding("ShowNetworkCost", false);
+            m_ConstructionCostBinding = AddValueBinding("NetworkConstructionCost", -1);
+            m_ConstructionCostUnaffordableBinding = AddValueBinding("NetworkCostUnaffordable", false);
             AddBinding(new TriggerBinding(Mod.ModId, "TogglePanel", TogglePanel));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadAngleTooltips", ToggleRoadAngleTooltips));
             AddBinding(new TriggerBinding<string>(Mod.ModId, "ReportUIStatus",
@@ -60,6 +68,11 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_FilterBinding, IsClutterEnabled());
             UpdateIfChanged(m_StyleBinding, RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem));
             UpdateRoadEngineer();
+            bool showCost = Mod.Settings.ShowNetworkCost;
+            bool costActive = showCost && RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem);
+            UpdateIfChanged(m_ShowNetworkCostBinding, showCost);
+            UpdateIfChanged(m_ConstructionCostBinding, costActive ? m_ConstructionCostSource?.CurrentConstructionCost ?? -1 : -1);
+            UpdateIfChanged(m_ConstructionCostUnaffordableBinding, costActive && m_ConstructionCostSource?.ConstructionCostUnaffordable == true);
             m_OpenAction = EnsureActionEnabled(m_OpenAction, Mod.kTogglePanelActionName);
             m_FilterAction = EnsureActionEnabled(m_FilterAction, Mod.kToggleRoadAngleTooltipsActionName);
             m_EyeAction = EnsureActionEnabled(m_EyeAction, Mod.kToggleRoadLabelsActionName);

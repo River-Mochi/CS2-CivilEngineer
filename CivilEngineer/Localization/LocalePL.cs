@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Krycie panelu" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Zmienia tylko tło; tekst i ikony pozostają nieprzezroczyste." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Zapisz limity nachylenia" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Raport deweloperski: jednorazowo sprawdza wczytane drogi, ścieżki i tory. Zapisuje limity w CivilEngineer.log." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Zapisuje limity nachylenia wczytanych dróg, ścieżek i torów w CivilEngineer.log.\n\n" +
+                    "Raport wyjaśnia aktualny limit gry i limit wczytanego zasobu."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Otwórz log" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Otwiera CivilEngineer.log lub folder Logs, jeśli pliku nie ma." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Pokaż koszt w Danych sieci" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Pokazuje koszt budowy z gry w ostatnim wierszu Danych sieci.\n\n" +
+                    "Domyślnie wyłączone. Bez dodatkowej pływającej etykiety."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Automatycznie pokazuj panel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Wł. (zalecane)** = Otwórz przy rysowaniu dróg, ścieżek lub torów.\n\n**Wył.** = Otwórz przyciskiem kątomierza lub skrótem panelu.\n\nSprytne etykiety działają też przy zamkniętym panelu.\nPrzeciągnij panel; jego pozycja zapisuje się automatycznie.\nX zamyka tymczasowo. Przy włączonej automatyce panel wróci przy kolejnym użyciu narzędzia." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Sprytne etykiety" },

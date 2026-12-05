@@ -53,7 +53,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel Opacity" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Adjust only the panel background; text and icons stay opaque." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Log network slope limits" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Development report: scan loaded road, path and track prefabs once. Write their runtime and asset slope limits to CivilEngineer.log." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Write loaded road, path and track slope limits to CivilEngineer.log.\n\n" +
+                    "The report explains the current game limit and loaded asset limit."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Open Log" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Opens CivilEngineer.log, or the Logs folder if missing." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Show cost in Network Stats" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Show vanilla construction cost in the last row of Network Stats.\n\n" +
+                    "Off by default. No extra floating label."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Auto show panel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**On (recommended)** = Open while drawing roads, paths or tracks.\n\n**Off** = Open with a protractor button or the panel shortcut.\n\nSmart Labels work even with the panel closed.\nDrag to move the panel; its position is saved automatically.\nX closes it for now. With Auto show ON, it reopens next time you enter a drawing tool." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Smart Labels" },

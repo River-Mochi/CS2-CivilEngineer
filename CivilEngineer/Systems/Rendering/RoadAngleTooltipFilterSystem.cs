@@ -25,6 +25,9 @@ namespace CivilEngineer.Systems
         private bool m_FilterLogged;
         private bool m_ExecutionLogged;
 
+        internal int CurrentConstructionCost { get; private set; } = -1;
+        internal bool ConstructionCostUnaffordable { get; private set; }
+
         protected override void OnCreate()
         {
             base.OnCreate();
@@ -35,10 +38,19 @@ namespace CivilEngineer.Systems
 
         protected override void OnUpdate()
         {
+            CurrentConstructionCost = -1;
+            ConstructionCostUnaffordable = false;
             if (!Handoff.Acquired || Mod.Settings == null)
             {
                 ResetMeasurementLayout();
                 return;
+            }
+
+            // Read vanilla's already-computed cost before either visibility filter removes it.
+            // Absence means unavailable (vanilla emits no cost for zero or refunds).
+            if (Mod.Settings.ShowNetworkCost && m_TooltipUISystem != null && IsEligibleTool(m_ToolSystem))
+            {
+                ReadConstructionCost(m_TooltipUISystem);
             }
 
             if (m_TooltipUISystem != null && Mod.Settings?.RoadLabelsHidden == true && IsEligibleTool(m_ToolSystem))
@@ -136,6 +148,28 @@ namespace CivilEngineer.Systems
                 LogUtils.Info(() => $"{Mod.ModTag} Road tooltip filter active: " +
                     $"removed {removedHints} Place/Undo, {removedModes} mode, " +
                     $"{removedCosts} cost; relocated {movedCourseGroups} slope/total-length pairs (angles retained)");
+            }
+        }
+
+        private void ReadConstructionCost(TooltipUISystem tooltipUI)
+        {
+            var children = tooltipUI.mouseGroup.children;
+            for (int i = 0; i < children.Count; i++)
+            {
+                if (children[i] is not IntTooltip cost || cost.path != "cost"
+                    || cost.icon != "Media/Game/Icons/Money.svg" || cost.unit != "money"
+                    || cost.value <= 0) continue;
+
+                // Fail closed if more than one matching producer is present.
+                if (CurrentConstructionCost >= 0)
+                {
+                    CurrentConstructionCost = -1;
+                    ConstructionCostUnaffordable = false;
+                    return;
+                }
+
+                CurrentConstructionCost = cost.value;
+                ConstructionCostUnaffordable = cost.color == TooltipColor.Error;
             }
         }
 

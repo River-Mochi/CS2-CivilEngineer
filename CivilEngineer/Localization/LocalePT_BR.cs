@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacidade do painel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Altera só o fundo; texto e ícones continuam opacos." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Registrar limites de inclinação" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Relatório de desenvolvimento: verifica uma vez as vias, caminhos e trilhos carregados. Grava os limites em CivilEngineer.log." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Grava os limites de inclinação de estradas, caminhos e trilhos carregados em CivilEngineer.log.\n\n" +
+                    "O relatório explica o limite atual do jogo e o do asset carregado."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abrir log" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abre CivilEngineer.log ou a pasta Logs se o arquivo não existir." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Mostrar custo em Dados da rede" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Mostra o custo de construção do jogo na última linha de Dados da rede.\n\n" +
+                    "Desligado por padrão. Sem rótulo flutuante extra."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Mostrar painel automaticamente" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Ligado (recomendado)** = Abrir ao traçar estradas, caminhos ou trilhos.\n\n**Desligado** = Abrir com um botão transferidor ou o atalho do painel.\n\nRótulos inteligentes funcionam com o painel fechado.\nArraste o painel; sua posição é salva automaticamente.\nX fecha temporariamente. Com a abertura automática ligada, reabre no próximo uso da ferramenta." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Rótulos inteligentes" },

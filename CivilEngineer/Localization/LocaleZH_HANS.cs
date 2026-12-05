@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 面板不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "仅调整背景，文字和图标保持不透明。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "记录路网坡度上限" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "开发报告：扫描一次已加载的道路、小径和轨道预制件。将坡度上限写入 CivilEngineer.log。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "将已加载的道路、小径和轨道坡度上限写入 CivilEngineer.log。\n\n" +
+                    "报告说明当前游戏上限和已加载资产的上限。"
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "打开日志" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "打开 CivilEngineer.log；文件不存在时打开 Logs 文件夹。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 在路网数据中显示费用" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "在路网数据面板的最后一行显示游戏计算的建造费用。\n\n" +
+                    "默认关闭。不增加浮动标签。"
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 自动显示面板" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**开启（推荐）** = 绘制道路、小径或轨道时自动打开。\n\n**关闭** = 通过量角器按钮或面板快捷键打开。\n\n面板关闭时智能标签仍然有效。\n拖动面板即可移动，位置会自动保存。\nX 暂时关闭。开启自动显示后，下次使用绘制工具时重新打开。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "智能标签" },

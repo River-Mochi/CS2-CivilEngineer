@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ パネルの不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "背景のみ変更。文字とアイコンは不透明のまま。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "ネットワーク勾配制限をログ出力" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "開発用：読み込まれた道路・歩道・線路の勾配制限を1回調べ、CivilEngineer.logに出力します。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "読み込まれた道路・歩道・線路の勾配制限を CivilEngineer.log に出力します。\n\n" +
+                    "現在のゲーム内制限と読み込まれたアセットの制限を説明します。"
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "ログを開く" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log を開きます。なければ Logs フォルダーを開きます。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ ネットワーク情報に費用を表示" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "ネットワーク情報の最下段にゲームの建設費を表示します。\n\n" +
+                    "初期設定はオフ。浮動ラベルは増えません。"
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ パネルを自動表示" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**オン（推奨）** = 道路・歩道・線路の作図中に開く。\n\n**オフ** = 分度器ボタンまたはパネルのショートカットで開く。\n\nパネルを閉じてもスマートラベルは動作します。\nドラッグで移動でき、位置は自動保存されます。\nX は一時的に閉じます。自動表示がオンなら次の作図ツール使用時に再表示されます。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "スマートラベル" },

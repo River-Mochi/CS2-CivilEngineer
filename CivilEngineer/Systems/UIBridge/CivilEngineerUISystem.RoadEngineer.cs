@@ -603,7 +603,10 @@ namespace CivilEngineer.UI
                 if (startGrade >= limit * 2f || endGrade >= limit * 2f
                     || edgeGrade >= limit + 0.0005f) return 3;
 
-                if (math.max(edgeGrade, math.max(startGrade, endGrade)) >= 0.15f) yellow = true;
+                // Retain the 15% advisory for ordinary networks, but warn sooner
+                // when a prefab has a lower maximum grade.
+                float warning = math.min(0.15f, limit * 0.75f);
+                if (math.max(edgeGrade, math.max(startGrade, endGrade)) >= warning) yellow = true;
             }
             return !found || uncertain ? 0 : yellow ? 2 : 1;
         }

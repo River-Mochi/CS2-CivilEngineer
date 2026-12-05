@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel-Deckkraft" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Nur der Hintergrund wird transparenter; Text und Symbole bleiben sichtbar." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Netz-Steigungsgrenzen protokollieren" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Entwicklungsbericht: Geladene Straßen-, Wege- und Gleis-Prefabs einmal prüfen. Laufzeit- und Asset-Grenzen in CivilEngineer.log schreiben." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Schreibt die Steigungsgrenzen geladener Straßen, Wege und Gleise in CivilEngineer.log.\n\n" +
+                    "Der Bericht erklärt die aktuelle Spielgrenze und die Grenze des geladenen Assets."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Log öffnen" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Öffnet CivilEngineer.log oder, falls die Datei fehlt, den Logs-Ordner." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Kosten in Netzstatistik anzeigen" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Zeigt die Baukosten des Spiels in der letzten Zeile der Netzstatistik.\n\n" +
+                    "Standardmäßig aus. Kein zusätzliches schwebendes Label."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Panel automatisch öffnen" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Ein (empfohlen)** = Beim Bau von Straßen, Wegen oder Gleisen öffnen.\n\n**Aus** = Mit einer Winkelmesser-Schaltfläche oder dem Panel-Tastenkürzel öffnen.\n\nSmarte Labels funktionieren auch bei geschlossenem Panel.\nZiehe das Panel; die Position wird automatisch gespeichert.\nX schließt es vorübergehend. Bei aktiver Automatik öffnet es sich beim nächsten Werkzeugstart." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Smarte Labels" },

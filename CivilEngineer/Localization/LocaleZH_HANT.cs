@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 面板不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "僅調整背景，文字和圖示保持不透明。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "記錄路網坡度上限" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "開發報告：掃描一次已載入的道路、小徑及軌道預製件。將坡度上限寫入 CivilEngineer.log。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "將已載入的道路、小徑及軌道坡度上限寫入 CivilEngineer.log。\n\n" +
+                    "報告說明目前遊戲上限及已載入資產的上限。"
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "開啟日誌" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "開啟 CivilEngineer.log；檔案不存在時開啟 Logs 資料夾。" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 在路網資料中顯示費用" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "在路網資料面板的最後一行顯示遊戲計算的建造費用。\n\n" +
+                    "預設關閉。不增加浮動標籤。"
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 自動顯示面板" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**開啟（推薦）** = 繪製道路、小徑或軌道時自動開啟。\n\n**關閉** = 透過量角器按鈕或面板快捷鍵開啟。\n\n面板關閉時智慧標籤仍然有效。\n拖曳面板即可移動，位置會自動儲存。\nX 暫時關閉。開啟自動顯示後，下次使用繪製工具時重新開啟。" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "智慧標籤" },

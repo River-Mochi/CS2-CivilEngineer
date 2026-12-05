@@ -9,6 +9,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
 import { Button } from "cs2/ui";
+import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
 import { Color } from "cs2/bindings";
 import { usePanelDrag } from "../panel/hooks/usePanelDrag";
 import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
@@ -39,6 +40,9 @@ const hidden$ = bindValue<boolean>(CHANNEL, "RoadLabelsHidden", false);
 const customPreset$ = bindValue<boolean>(CHANNEL, "RoadCustomPresetAvailable", false);
 const automaticBackup$ = bindValue<boolean>(CHANNEL, "RoadAutomaticPresetBackupAvailable", false);
 const selectedSlopeLimit$ = bindValue<number>(CHANNEL, "RoadSelectedSlopeLimit", -1);
+const showNetworkCost$ = bindValue<boolean>(CHANNEL, "ShowNetworkCost", false);
+const constructionCost$ = bindValue<number>(CHANNEL, "NetworkConstructionCost", -1);
+const constructionCostUnaffordable$ = bindValue<boolean>(CHANNEL, "NetworkCostUnaffordable", false);
 const active$ = bindValue<boolean>(CHANNEL, "RoadEngineerActive", false);
 const course$ = bindValue<string>(CHANNEL, "RoadEngineerCourse", "");
 const badgeR$ = bindValue<number>(CHANNEL, "RoadBadgeR", 8 / 255);
@@ -103,6 +107,10 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const customPreset = useValue(customPreset$);
     const automaticBackup = useValue(automaticBackup$);
     const selectedSlopeLimit = useValue(selectedSlopeLimit$);
+    const showNetworkCost = useValue(showNetworkCost$);
+    const constructionCost = useValue(constructionCost$);
+    const constructionCostUnaffordable = useValue(constructionCostUnaffordable$);
+    const gameLocalization = useLocalization();
     const customText = useValue(customText$);
     const nativeBackground = useValue(nativeBackground$);
     const expanded = useValue(settingsOpen$);
@@ -157,7 +165,10 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         : values[11] === 2 ? localize("CivilEngineer.UI.RoadEngineer.GradeYellow")
         : values[11] === 1 ? localize("CivilEngineer.UI.RoadEngineer.GradeGreen")
         : localize("CivilEngineer.UI.RoadEngineer.GradeUnknown");
-    const gradeHint = localize("CivilEngineer.UI.RoadEngineer.AverageGrade") + " " + (gradeKnown ? localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "") + slopeHint;
+    const warningGrade = Math.min(15, selectedSlopeLimit * 0.75);
+    const gradeHint = (gradeKnown ? localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "")
+        + slopeHint.replace("{0}", String(Number(warningGrade.toFixed(2))))
+        + " " + localize("CivilEngineer.UI.RoadEngineer.AverageGrade");
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
             ? (imperial ? values[10] / 0.3048 : values[10]).toFixed(0) + (imperial ? " ft" : " m")
@@ -262,6 +273,18 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         <span className={styles.value}>{value}</span>
                     </div>
                 </SideTooltip>)}
+                {showNetworkCost && <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.CostHint")} side="left">
+                    <div className={styles.row}>
+                        <span className={styles.label}>
+                            <img className={styles.gradeIcon} src="Media/Game/Icons/Money.svg" alt="" />
+                        </span>
+                        <span className={styles.value} style={constructionCostUnaffordable && constructionCost >= 0 ? { color: "#ff7777" } : undefined}>
+                            {constructionCost >= 0
+                                ? LocalizedNumber.renderString(gameLocalization, { value: constructionCost, unit: Unit.Money, signed: false })
+                                : "—"}
+                        </span>
+                    </div>
+                </SideTooltip>}
             </div>
             {expanded && <div className={styles.settings}>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">

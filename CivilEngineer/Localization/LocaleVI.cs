@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Độ đục của bảng" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Chỉ đổi nền; chữ và biểu tượng vẫn rõ." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Ghi giới hạn độ dốc" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Báo cáo phát triển: quét một lần các đường, lối đi và đường ray đã tải. Ghi giới hạn vào CivilEngineer.log." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Ghi giới hạn độ dốc của đường, lối đi và đường ray đã tải vào CivilEngineer.log.\n\n" +
+                    "Báo cáo giải thích giới hạn hiện tại trong game và giới hạn tài sản đã tải."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Mở log" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Mở CivilEngineer.log hoặc thư mục Logs nếu thiếu tệp." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Hiện chi phí trong Số liệu mạng" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Hiện chi phí xây dựng của game ở hàng cuối bảng Số liệu mạng.\n\n" +
+                    "Mặc định tắt. Không thêm nhãn nổi."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Tự hiện bảng" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Bật (khuyên dùng)** = Mở khi vẽ đường, lối đi hoặc đường ray.\n\n**Tắt** = Mở bằng nút thước đo góc hoặc phím tắt của bảng.\n\nNhãn thông minh vẫn hoạt động khi bảng đóng.\nKéo để di chuyển bảng; vị trí được lưu tự động.\nX đóng tạm thời. Nếu bật tự hiện, bảng mở lại khi dùng công cụ vẽ." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Nhãn thông minh" },
