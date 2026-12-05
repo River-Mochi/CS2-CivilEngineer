@@ -41,6 +41,7 @@ const customPreset$ = bindValue<boolean>(CHANNEL, "RoadCustomPresetAvailable", f
 const automaticBackup$ = bindValue<boolean>(CHANNEL, "RoadAutomaticPresetBackupAvailable", false);
 const selectedSlopeLimit$ = bindValue<number>(CHANNEL, "RoadSelectedSlopeLimit", -1);
 const showNetworkCost$ = bindValue<boolean>(CHANNEL, "ShowNetworkCost", false);
+const invisibleNetworks$ = bindValue<boolean>(CHANNEL, "InvisibleNetworksVisible", false);
 const constructionCost$ = bindValue<number>(CHANNEL, "NetworkConstructionCost", -1);
 const constructionCostUnaffordable$ = bindValue<boolean>(CHANNEL, "NetworkCostUnaffordable", false);
 const active$ = bindValue<boolean>(CHANNEL, "RoadEngineerActive", false);
@@ -108,6 +109,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const automaticBackup = useValue(automaticBackup$);
     const selectedSlopeLimit = useValue(selectedSlopeLimit$);
     const showNetworkCost = useValue(showNetworkCost$);
+    const invisibleNetworks = useValue(invisibleNetworks$);
     const constructionCost = useValue(constructionCost$);
     const constructionCostUnaffordable = useValue(constructionCostUnaffordable$);
     const gameLocalization = useLocalization();
@@ -295,6 +297,11 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>
                         {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
+                    </div>
+                </SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks, () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks))}
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />

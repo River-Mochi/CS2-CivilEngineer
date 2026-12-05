@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "Réseaux invisibles",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "Affiche ou masque les marqueurs de réseaux et d’objets du jeu.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "Coût de construction estimé par le jeu.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "Stats réseau",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "Nord",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "Boussole",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Longueur totale, courbes comprises.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Distance en ligne droite entre les extrémités.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Valeur = pente moyenne. Les couleurs évaluent les pentes locales.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Pente moyenne.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "Pente limite : {0} %.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "Rouge = trop raide pour le jeu.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "Jaune = raide mais autorisée.",

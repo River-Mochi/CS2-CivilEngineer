@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "เครือข่ายที่มองไม่เห็น",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "แสดง/ซ่อนเครื่องหมายเครือข่ายและวัตถุของเกม",
   "CivilEngineer.UI.RoadEngineer.CostHint": "ราคาก่อสร้างโดยประมาณจากเกม",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "สถิติเครือข่าย",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "เหนือ",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "เข็มทิศ",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "ความยาวรวมส่วนโค้ง",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "ระยะเส้นตรงระหว่างปลายทั้งสอง",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "ค่าที่แสดง = ความลาดชันเฉลี่ย สีประเมินความลาดชันแต่ละช่วง",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "ความลาดชันเฉลี่ย",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "จำกัดความชัน {0}%",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "แดง = ชันเกินที่เกมอนุญาต",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "เหลือง = ชันแต่สร้างได้",

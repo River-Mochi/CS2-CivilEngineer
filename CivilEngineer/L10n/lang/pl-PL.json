@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "Niewidoczne sieci",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "Pokaż/ukryj znaczniki sieci i obiektów gry.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "Szacowany koszt budowy z gry.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "Dane sieci",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "Północ",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "Kompas",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Całkowita długość wraz z łukami.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Odległość w linii prostej między końcami.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Wartość = średnie nachylenie. Kolory oceniają nachylenia lokalne.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Średnie nachylenie.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "Limit nachylenia {0}%.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "Czerwony = za stromo dla gry.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "Żółty = stromo, ale dopuszczalnie.",

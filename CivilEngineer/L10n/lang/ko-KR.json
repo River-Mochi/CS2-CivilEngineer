@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "보이지 않는 네트워크",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "게임의 네트워크 및 오브젝트 마커를 표시하거나 숨깁니다.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "게임이 계산한 예상 건설 비용.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "네트워크 정보",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "북",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "방위",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "곡선을 포함한 전체 길이.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "양 끝점 사이의 직선거리.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "값 = 평균 경사. 색상은 구간별 경사를 확인합니다.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "평균 경사.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "경사 한계 {0}%.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "빨강 = 기본 게임에서 너무 가파름.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "노랑 = 가파르지만 허용됨.",

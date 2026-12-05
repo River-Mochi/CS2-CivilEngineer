@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "Unsichtbare Netze",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "Netz- und Objektmarker des Spiels ein-/ausblenden.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "Geschätzte Baukosten des Spiels.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "Netzstatistik",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "Nord",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "Kompass",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Gesamtlänge mit Kurven.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Luftlinie zwischen den Endpunkten.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Wert = mittlere Steigung. Farben prüfen lokale Steigungen.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Mittlere Steigung.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "Steigungsgrenze {0}%.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "Rot = für das Grundspiel zu steil.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "Gelb = steil, aber zulässig.",

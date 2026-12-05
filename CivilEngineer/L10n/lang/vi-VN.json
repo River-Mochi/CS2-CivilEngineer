@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "Mạng vô hình",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "Hiện/ẩn dấu mạng lưới và vật thể của game.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "Chi phí xây dựng ước tính từ game.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "Số liệu mạng",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "Bắc",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "La bàn",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Tổng chiều dài gồm cả đường cong.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Khoảng cách thẳng giữa hai đầu.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Giá trị = độ dốc trung bình. Màu đánh giá độ dốc từng đoạn.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Độ dốc trung bình.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "Giới hạn độ dốc {0}%.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "Đỏ = quá dốc so với game gốc.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "Vàng = dốc nhưng được phép.",

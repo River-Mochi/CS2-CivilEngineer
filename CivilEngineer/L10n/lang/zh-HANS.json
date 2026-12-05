@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "隐形路网",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "显示/隐藏游戏的路网和物体标记。",
   "CivilEngineer.UI.RoadEngineer.CostHint": "游戏计算的预计建造费用。",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "路网数据",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "北",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "罗盘",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "包含曲线的总长度。",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "起点与终点之间的直线距离。",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "数值 = 平均坡度。颜色检查局部坡度。",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "平均坡度。",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "坡度上限 {0}%。",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "红色 = 超出原版允许坡度。",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "黄色 = 坡度较大，但允许建造。",

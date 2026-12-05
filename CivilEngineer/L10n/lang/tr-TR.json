@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "Görünmez ağlar",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "Oyunun ağ ve nesne işaretlerini göster/gizle.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "Oyunun hesapladığı tahmini inşaat maliyeti.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "Ağ verileri",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "Kuzey",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "Pusula",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Virajlar dahil toplam uzunluk.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Uç noktalar arasındaki düz mesafe.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Değer = ortalama eğim. Renkler yerel eğimleri değerlendirir.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Ortalama eğim.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "Eğim sınırı %{0}.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "Kırmızı = oyun için fazla dik.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "Sarı = dik ama izin veriliyor.",

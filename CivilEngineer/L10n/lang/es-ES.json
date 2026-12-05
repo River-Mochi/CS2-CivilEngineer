@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "Redes invisibles",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "Muestra u oculta los marcadores de redes y objetos del juego.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "Coste de construcción estimado por el juego.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "Datos de red",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "Norte",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "Brújula",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Longitud total incluidas las curvas.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Distancia recta entre extremos.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Valor = pendiente media. Los colores evalúan pendientes locales.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Pendiente media.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "Límite de pendiente: {0}%.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "Rojo = demasiado pronunciada para el juego.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "Amarillo = pronunciada, pero permitida.",

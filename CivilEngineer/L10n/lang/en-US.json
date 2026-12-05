@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "Invisible networks",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "Show/hide vanilla network and object markers.",
   "CivilEngineer.UI.RoadEngineer.CostHint": "Estimated construction cost from the game.",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "Network Stats",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "North",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "Compass",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Total length including curves.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Straight distance between endpoints.",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Value = average grade. Colors check local slopes.",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "Average grade.",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "Slope limit {0}%.",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "Red = too steep for vanilla.",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "Yellow = steep, but allowed.",

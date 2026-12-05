@@ -1,4 +1,6 @@
 {
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "不可視ネットワーク",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "ゲームのネットワーク・オブジェクトマーカーを表示・非表示。",
   "CivilEngineer.UI.RoadEngineer.CostHint": "ゲームが算出した建設費の見積もり。",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "ネットワーク情報",
   "CivilEngineer.UI.RoadEngineer.Compass.N": "北",
@@ -33,7 +35,7 @@
   "CivilEngineer.UI.RoadEngineer.Compass": "方位",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "曲線を含む全長。",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "始点と終点の直線距離。",
-  "CivilEngineer.UI.RoadEngineer.AverageGrade": "表示値 = 平均勾配。色は各部分の勾配を判定。",
+  "CivilEngineer.UI.RoadEngineer.AverageGrade": "平均勾配。",
   "CivilEngineer.UI.RoadEngineer.SlopeLimit": "勾配上限 {0}%。",
   "CivilEngineer.UI.RoadEngineer.GradeRed": "赤 = ゲーム標準では急すぎる。",
   "CivilEngineer.UI.RoadEngineer.GradeYellow": "黄 = 急だが建設可能。",
