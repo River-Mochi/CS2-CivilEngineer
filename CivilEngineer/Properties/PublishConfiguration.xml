@@ -23,6 +23,18 @@
 - **L** toggles Smart Labels On/off if you want to compare vanilla instantly. Hotkeys can be deleted in Options menu anytime.
 - Hover over any row/button for hints. Check Options menu too for important things!
 
+
+### Feedback and Support
+*   Support by clicking the LIKE 👍 button (top right). No donations requested. It takes weeks and months to make these level of mods and many hours with testers.
+*   For feedback, use the [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/CS2-CivilEngineer). PRs are welcome, GPL-3.0 license. [Forum](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
+
+
+###  Credits and Thanks ❤️
+
+*   River-mochi -modder/maintainer
+*   Obelix, UnhingedWolf - testers
+*   Thumbnail photo, Shanghai City by [Timothy chambers, unsplash licence](https://unsplash.com/photos/a-black-and-white-photo-of-a-city-intersection-_VGTihlCSEI)
+
 ### Required mod
 
 **Mochi's Hover Colors (HC) 1.5.0** or newer.
@@ -30,17 +42,20 @@
 - Safe to remove anytime. Both are visual mods. No custom objects added to your city. Uninstall returns to vanilla game behavior.
 - No Harmony patch used. If uninstalling HC, remove CEN too.
 
-### BETA testing
 
-**Please test on a copy of your saved city.**
 
-Feedback welcome! Use the Discord link on this page.
+
+
+
+
 
 </LongDescription>
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail01.jpg" />
 <!--Screenshot, can be set multiple times-->
-<Screenshot Value="Properties/15-image-Settings.jpg" />
+<Screenshot Value="Properties/10-image-CollisionSolver.jpg" />
+<Screenshot Value="Properties/15-image-NetworkStats.jpg" />
+<Screenshot Value="Properties/20-image-NetworkStats-Settings.jpg" />
 <!--Tag, can be set multiple times-->
 <Tag Value="" />
 <!--Link to the forum post where the mod can be discussed-->
@@ -64,4 +79,5 @@ Feedback welcome! Use the Discord link on this page.
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
+<ExternalLink Type="github" Url="https://github.com/River-Mochi/CS2-CivilEngineer"/>
 </Publish>
