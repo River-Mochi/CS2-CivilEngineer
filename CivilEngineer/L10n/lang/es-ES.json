@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Tamaño de etiquetas.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Texto en negrita.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Decimales",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Más decimales. Requiere etiquetas inteligentes.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Requiere etiquetas inteligentes activadas.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Vista previa",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Vista previa de etiqueta.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Dec. longitud",
