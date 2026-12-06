@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Dimensione etichette.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Testo in grassetto.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Decimali",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Più decimali. Richiede etichette smart.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Richiede etichette intelligenti attive.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Anteprima",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Anteprima etichetta.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Dec. lunghezza",
