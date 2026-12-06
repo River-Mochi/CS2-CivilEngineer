@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Cỡ nhãn khi vẽ.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Chữ đậm.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Số lẻ",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Thêm số lẻ. Cần nhãn thông minh.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Cần bật nhãn thông minh.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Xem trước",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Xem trước nhãn.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Số lẻ độ dài",
