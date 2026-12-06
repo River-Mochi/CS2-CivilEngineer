@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "作図ラベルの文字サイズ。",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "文字を太字に。",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "小数",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "小数桁を追加。スマートラベルが必要。",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "スマートラベルをオンにする必要があります。",
   "CivilEngineer.UI.RoadEngineer.Preview": "プレビュー",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "作図ラベルの見本。",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "長さの小数桁",
