@@ -620,3 +620,37 @@
     position: relative;
     top: 3rem;
 }
+
+.settingsScroll {
+    max-height: calc(142rem + 30rem * var(--fontScaleChange));
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding-right: 3rem;
+}
+.smartRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.smartRow .settingRow {
+    font-size: 11rem;
+}
+.dualColorRow {
+    font-size: 10rem;
+}
+.dualColorRow .buttons {
+    margin-left: 0;
+}
+.dualColorRow .squareControl {
+    width: 18rem;
+    min-width: 18rem;
+    max-width: 18rem;
+    height: 20rem;
+    min-height: 20rem;
+    max-height: 20rem;
+}
+.textColorLabel {
+    margin-left: 3rem;
+    white-space: nowrap;
+}
