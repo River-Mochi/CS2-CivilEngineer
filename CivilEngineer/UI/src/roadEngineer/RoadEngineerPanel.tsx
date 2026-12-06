@@ -351,7 +351,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
                     </div>
                 </SideTooltip>
-                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.settingIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.arcAngleIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
@@ -436,12 +436,12 @@ const RoadColorField = ({ value, alpha, onChange, onPicker }: {
     };
     const colorStyle = compactSwatchStyle(value, hovered, true);
     return <div ref={shell} className={`${swatchStyles.guidelineColorShell} ${styles.swatch} ${hovered ? styles.swatchHovered : ""}`}
-        style={colorStyle} onMouseOver={() => { setHovered(true); updateDirection(); }}
+        style={{backgroundColor: colorStyle.backgroundColor}} onMouseOver={() => { setHovered(true); updateDirection(); }}
         onMouseLeave={() => setHovered(false)} onMouseDown={updateDirection}>
         <ColorField focusKey={resolver.FOCUS_DISABLED} className={swatchStyles.guidelineColorField}
             value={value} alpha={alpha} popupDirection={direction} hexInput={true} hideHint={true}
             colorWheel={false} onChange={onChange} onOpenPicker={() => onPicker(updateDirection())}
             onClosePicker={() => onPicker(null)} />
-        <span className={swatchStyles.guidelineColorPreview} style={colorStyle} aria-hidden="true" />
+        <span className={swatchStyles.guidelineColorPreview} style={{backgroundColor: colorStyle.backgroundColor}} aria-hidden="true" />
     </div>;
 };
