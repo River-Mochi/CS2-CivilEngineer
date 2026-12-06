@@ -650,20 +650,7 @@
 }
 
 .smartRow .iconChoice { margin-left: 0; margin-right: 3rem; }
-.swatch {
-    border-top-width: 1rem;
-    border-top-style: solid;
-    border-top-color: rgba(205,223,232,0.45);
-    border-right-width: 1rem;
-    border-right-style: solid;
-    border-right-color: rgba(205,223,232,0.45);
-    border-bottom-width: 1rem;
-    border-bottom-style: solid;
-    border-bottom-color: rgba(205,223,232,0.45);
-    border-left-width: 1rem;
-    border-left-style: solid;
-    border-left-color: rgba(205,223,232,0.45);
-}
+
 
 .choice:hover .settingIcon {
     opacity: 1;
@@ -672,4 +659,14 @@
 .controlDisabled:hover .settingIcon {
     opacity: 0.55;
     transform: none;
+}
+
+.arcAngleIcon {
+    width: 19rem;
+    height: 19rem;
+    opacity: 1;
+    flex-shrink: 0;
+}
+.dualColorRow > .buttons:last-child {
+    margin-left: auto;
 }
