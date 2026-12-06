@@ -4,50 +4,113 @@
 <!--Name of the mod to display to players-->
 <DisplayName Value="Civil Engineer" />
 <!--Short description of the mod-->
-<ShortDescription Value="Precision tools for roads, rails and paths. Measurements, Smart Labels and Smooth Glide." />
+<ShortDescription Value="Precision tools for roads, rails, paths, and Invisible roads.  Smart Labels prevents overlaps, Smooth Glide, adaptive slope colors, curve radius, angles and detailed network measurements." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-## Civil Engineer
+    ## Civil Engineer
 
-#### Smarter drawing labels. Precision network measurements.
+    #### Smarter drawing labels. Precision network measurements.
 
-- **Network Stats:** length, slope, elevation, angles, curve radius and compass.
-- **Smart Labels:** collision solver, fewer overlaps, less clutter (hide cost, mouse tooltips).
-- **Smooth Glide:** labels glide back when space clears. Fewer jarring visual label jumps.
-- **Custom labels:** colors, font size, decimals and presets.
-- **Precision** for roads, rails and paths. Real 2 decimals from raw values, not just a reformat of vanilla's already rounded tooltip label.
+    ## Civil Engineer
 
-### Get started
+    道路、铁路与步道精准建造工具！中文详情见下方 ↓
 
-- Open with the **Protractor button** or **Shift + L**.
-- **L** toggles Smart Labels On/off if you want to compare vanilla instantly. Hotkeys can be deleted in Options menu anytime.
-- Hover over any row/button for hints. Check Options menu too for important things!
+    **Build with precision, not overlapping labels.**
+
+    Smarter drawing labels, less clutter, precise measurements and better slope guidance for roads, rails and paths.
+
+    ### Features
+
+    - **Network Stats:** length, distance, slope, elevation, height/depth, relief, angles, curve radius and compass.
+    - **Smart Labels (Collision Solver):** automatically reposition drawing labels to reduce overlaps. Hide unnecessary cost and mouse tooltips.
+    - **Smooth Glide:** labels glide back into place when space clears, reducing jarring jumps.
+    - **Smart Slope Colors:** green, yellow and red slope guidance adapts to vanilla and custom network assets.
+    - **Real Precision:** up to 2 decimal places from raw game measurements, not just extra digits added to rounded vanilla values.
+    - **Custom Labels:** change background and text colors, font size, bold text, decimals and angle arc color.
+    - **Style Presets:** save your favorite label style, switch between Mod and Game styles, and undo style changes.
+    - **Invisible Networks:** optional drawing label support for invisible roads and paths.
+
+    ### Get Started
+
+    - Click the **Protractor button** or press **Shift + L** to open Network Stats.
+    - Smart Labels and Glide can be turned on/off independently.
+    - Choose meters or zoning units, Azimuth or Bearing compass.
+    - Green and yellow slope colors are advisory. Red follows the game's steep-slope validation.
+    - Hover over controls for quick help.
+    - More settings and optional hotkeys in the Options menu.
+
+    ### Required Mod + Compatibility
+
+    **[Mochi's Hover Colors (HC)](https://mods.paradoxplaza.com/mods/146044/Windows) 1.5.0 or newer.**
+
+    - HC works independently, but Civil Engineer requires HC for its color and formatting controls.
+    - **Lightweight visual mods.** No Harmony patches.
+    - **Safe to remove anytime.** No custom objects added to your city. Uninstall returns to vanilla behavior.
+    - If uninstalling HC, remove Civil Engineer too.
+
+    ### Feedback and Support
+
+    - Support by clicking the LIKE 👍 button (top right). No donations requested. It takes weeks and months to make these level of mods and many hours with testers.
+    - For feedback, use the [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/CS2-CivilEngineer). PRs are welcome, GPL-3.0 license. [Forum](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
+
+    ### Credits and Thanks ❤️
+
+    - River-mochi -modder/maintainer
+    - Obelix, UnhingedWolf - testers
+    - yenyang (Anarchy), StarQ (SMCP) - technical feedback
+    - Thumbnail photo, Shanghai City by [Timothy chambers, unsplash licence](https://unsplash.com/photos/a-black-and-white-photo-of-a-city-intersection-_VGTihlCSEI)
+
+    **15 languages supported:** English, Français, Deutsch, Español, Italiano, Polski, Português Brasil, Português Portugal, 日本語, 한국어, 简体中文, 繁體中文, ภาษาไทย, Tiếng Việt, Türkçe.
 
 
-### Feedback and Support
-*   Support by clicking the LIKE 👍 button (top right). No donations requested. It takes weeks and months to make these level of mods and many hours with testers.
-*   For feedback, use the [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/CS2-CivilEngineer). PRs are welcome, GPL-3.0 license. [Forum](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
+    #### How does Smart Labels work?
+
+    - **Collision Solver:** uses AABB, a common collision detect method and Unity.Mathematics for geometric calculations.
+    - **Bounded Position Search:** searches nearby positions to reduce label overlaps and limit compute cost while respecting game label anchors.
+    - **Smooth Glide:** reduces jarring jumps which can be visually distracting. Labels glide to their preferred positions as space clears instead of flipping rapidly.
+    - **Precision:** uses raw game measurements for decimals, and adaptive network slope limits. No Harmony patches.
 
 
-###  Credits and Thanks ❤️
+    ┌──────────────────────────────────────┐
 
-*   River-mochi -modder/maintainer
-*   Obelix, UnhingedWolf - testers
-*   Thumbnail photo, Shanghai City by [Timothy chambers, unsplash licence](https://unsplash.com/photos/a-black-and-white-photo-of-a-city-intersection-_VGTihlCSEI)
+    ## Civil Engineer · 土木工程师
 
-### Required mod
+    **精准建造道路、铁路和步道，告别反复猜测！**
 
-**Mochi's Hover Colors (HC) 1.5.0** or newer.
-- HC can work independent of CEN, but CEN requires HC for all the custom color/formatting controls.
-- Safe to remove anytime. Both are visual mods. No custom objects added to your city. Uninstall returns to vanilla game behavior.
-- No Harmony patch used. If uninstalling HC, remove CEN too.
+    更智能的绘制标签、更清爽的画面、更精准的测量和坡度提示。
 
+    ### 主要功能
 
+    - **网络数据面板：** 长度、距离、坡度、高程、高度/深度、高差、角度、曲线半径和方向。
+    - **智能标签（碰撞避让）：** 自动调整标签位置，减少重叠，隐藏多余的费用和鼠标提示。
+    - **平滑移动：** 空间充足时，标签平滑回到原位，减少突然跳动。
+    - **智能坡度颜色：** 根据原版及自定义网络资产的坡度限制自动调整绿、黄、红三色提示。
+    - **精准测量：** 使用游戏原始数据，支持最多两位小数，而非简单增加原版数值的小数位。
+    - **自定义标签：** 调整背景颜色、文字颜色、字体大小、粗体、小数位和角度弧线颜色。
+    - **样式预设：** 保存喜欢的样式，快速切换模组与原版样式，撤销样式修改。
+    - **隐形网络：** 可选开启隐形道路和步道的绘制标签。
 
+    ### 使用说明
 
+    - 点击量角器图标或按 Shift + L 打开面板。
+    - 智能标签和平滑移动可独立开启或关闭。
+    - 支持米和分区网格单位，以及方位角和象限角。
+    - 绿色和黄色为坡度参考提示，红色遵循游戏原版的坡度过陡判定。
+    - 鼠标悬停在按钮上即可查看帮助，更多设置及自定义快捷键请前往游戏选项菜单。
 
+    ### 兼容性
 
+    - **需要前置模组：[Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) 1.5.0 或更新版本。**
+    - 轻量视觉模组，无 Harmony 补丁。
+    - 不向存档添加自定义物体，可随时安全卸载，恢复原版效果。
+    - 如果卸载 Hover Colors，请同时卸载 Civil Engineer。
+    - 支持简体中文和繁体中文。
 
+    **作者：River-Mochi**
+
+    如果喜欢这个免费模组，欢迎点个赞 👍！无需捐赠。
+
+    tags: civil engineer, road rail engineer, road tools, precision, slope, gradient, curve radius, angles, collision solver, smart labels, network stats, measurements, clean UI
 
 </LongDescription>
 <!--Thumbnail-->
@@ -59,7 +122,7 @@
 <!--Tag, can be set multiple times-->
 <Tag Value="" />
 <!--Link to the forum post where the mod can be discussed-->
-<ForumLink Value="" />
+<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/" />
 <!--Version of the mod-->
 <ModVersion Value="0.9.0" />
 <!--Recommended version of the base game to use the mod-->
@@ -71,11 +134,14 @@
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog Value="" />
 <ChangeLog>
-- Adaptive slope colors for vanilla and custom networks.
-- Compact, scrollable Settings with label presets and live preview.
-- Clearer grade tooltips and label style controls.
-- Invisible roads/paths now supported by Smart Labels while drawing.
-- New Invisible show toggle button in Settings. Hotkey can be set in Options menu.
+- First public release!
+- Adaptive slope colors for vanilla and custom networks (e.g. Tigon's rails)
+- Improved precision and invisible network support.
+- Compact, scrollable Network Stats Settings.
+- Custom label styles, live preview, presets and Undo style.
+- Improved Smart Labels and Smooth Glide.
+- Optional drawing label hotkeys, unassigned by default.
+- Updated all 15 languages.
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
