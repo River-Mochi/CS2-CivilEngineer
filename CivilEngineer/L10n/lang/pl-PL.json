@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Rozmiar etykiet.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Pogrubienie tekstu.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Dziesiętne",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Więcej cyfr. Wymaga sprytnych etykiet.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Wymaga włączonych inteligentnych etykiet.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Podgląd",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Podgląd etykiety.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Cyfry długości",
