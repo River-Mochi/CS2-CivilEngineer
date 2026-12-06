@@ -118,6 +118,7 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadLabels", ToggleRoadLabels));
             AddBinding(new TriggerBinding(Mod.ModId, "RestoreRoadCustomPreset", RestoreRoadCustomPreset));
             AddBinding(new TriggerBinding(Mod.ModId, "SaveRoadCustomPreset", SaveRoadCustomPreset));
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadStyleColorEditing", SetRoadStyleColorEditing));
             AddBinding(new TriggerBinding(Mod.ModId, "RestoreRoadAutomaticPresetBackup", RestoreRoadAutomaticPresetBackup));
             AddBinding(new TriggerBinding(Mod.ModId, "CloseRoadEngineer", CloseRoadEngineer));
             AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetRoadBadgeTextColor", SetRoadBadgeTextColor));
@@ -225,6 +226,22 @@ namespace CivilEngineer.UI
             SyncRoadEngineerSettings();
         }
 
+        private bool m_RoadStyleColorEditing;
+        private bool m_RoadStyleColorCaptured;
+
+        private void SetRoadStyleColorEditing(bool editing)
+        {
+            m_RoadStyleColorEditing = editing;
+            m_RoadStyleColorCaptured = false;
+        }
+
+        private void CaptureRoadStyleUndo(CivilEngineerSettings settings, bool color = false)
+        {
+            if (color && m_RoadStyleColorEditing && m_RoadStyleColorCaptured) return;
+            settings.RoadAutomaticPresetBackup = settings.CaptureRoadLabelPreset();
+            if (color && m_RoadStyleColorEditing) m_RoadStyleColorCaptured = true;
+        }
+
         private void SaveRoadCustomPreset()
         {
             CivilEngineerSettings? settings = Mod.Settings;
@@ -241,10 +258,7 @@ namespace CivilEngineer.UI
             string current = settings.CaptureRoadLabelPreset();
             if (current == settings.RoadCustomPreset
                 || !settings.RestoreRoadLabelPreset(settings.RoadCustomPreset)) return;
-            // Loading a saved appearance must not lose the player's experiment.
-            // Preserve the earlier custom backup if leaving a built-in preset.
-            if (current != settings.RoadLastBuiltinPreset)
-                settings.RoadAutomaticPresetBackup = current;
+            settings.RoadAutomaticPresetBackup = current;
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
         }
@@ -252,7 +266,10 @@ namespace CivilEngineer.UI
         private void RestoreRoadAutomaticPresetBackup()
         {
             CivilEngineerSettings? settings = Mod.Settings;
-            if (settings == null || !settings.RestoreRoadLabelPreset(settings.RoadAutomaticPresetBackup)) return;
+            if (settings == null) return;
+            string current = settings.CaptureRoadLabelPreset();
+            if (current == settings.RoadAutomaticPresetBackup || !settings.RestoreRoadLabelPreset(settings.RoadAutomaticPresetBackup)) return;
+            settings.RoadAutomaticPresetBackup = current;
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
         }
@@ -264,7 +281,7 @@ namespace CivilEngineer.UI
             // Preserve a custom appearance before selecting either built-in.
             // Switching built-in to built-in must not overwrite the saved slot.
             string current = settings.CaptureRoadLabelPreset();
-            if (current != settings.RoadLastBuiltinPreset && current != settings.RoadCustomPreset) settings.RoadAutomaticPresetBackup = current;
+
             settings.RoadBadgeNativeBackground = native;
             // Native mode leaves background painting to the game's tooltip style.
             // Store a representative dark swatch for the next custom edit.
@@ -283,6 +300,7 @@ namespace CivilEngineer.UI
             settings.RoadLabelBold = false;
             if (!native) Handoff.SetArcColor(89f / 255f, 1f, 115f / 255f);
             settings.RoadLastBuiltinPreset = settings.CaptureRoadLabelPreset();
+            if (current != settings.RoadLastBuiltinPreset) settings.RoadAutomaticPresetBackup = current;
             // Filter, smooth movement, visibility and position are independent choices.
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
@@ -297,6 +315,7 @@ namespace CivilEngineer.UI
             b = Clamp01(b);
             if (settings.RoadBadgeCustomText && ApproxEqual(settings.RoadBadgeTextR, r)
                 && ApproxEqual(settings.RoadBadgeTextG, g) && ApproxEqual(settings.RoadBadgeTextB, b)) return;
+            CaptureRoadStyleUndo(settings, true);
             settings.RoadBadgeTextR = r;
             settings.RoadBadgeTextG = g;
             settings.RoadBadgeTextB = b;
@@ -309,6 +328,7 @@ namespace CivilEngineer.UI
         {
             CivilEngineerSettings? settings = Mod.Settings;
             if (settings == null || settings.RoadBadgeNativeBackground) return;
+            CaptureRoadStyleUndo(settings);
             settings.RoadBadgeNativeBackground = true;
             settings.RoadBadgeR = 20f / 255f;
             settings.RoadBadgeG = 27f / 255f;
@@ -322,6 +342,7 @@ namespace CivilEngineer.UI
         {
             CivilEngineerSettings? settings = Mod.Settings;
             if (settings == null || !settings.RoadBadgeCustomText) return;
+            CaptureRoadStyleUndo(settings);
             settings.RoadBadgeCustomText = false;
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
@@ -352,6 +373,7 @@ namespace CivilEngineer.UI
             a = Clamp01(a);
             if (!settings.RoadBadgeNativeBackground && ApproxEqual(settings.RoadBadgeR, r) && ApproxEqual(settings.RoadBadgeG, g)
                 && ApproxEqual(settings.RoadBadgeB, b) && ApproxEqual(settings.RoadBadgeA, a)) return;
+            CaptureRoadStyleUndo(settings, true);
             settings.RoadBadgeNativeBackground = false;
             settings.RoadBadgeR = r;
             settings.RoadBadgeG = g;
@@ -376,6 +398,7 @@ namespace CivilEngineer.UI
             if (settings == null) return;
             percent = CivilEngineerSettings.NormalizeRoadLabelFontPercent(percent);
             if (settings.RoadLabelFontPercent == percent) return;
+            CaptureRoadStyleUndo(settings);
             settings.RoadLabelFontPercent = percent;
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
@@ -386,6 +409,7 @@ namespace CivilEngineer.UI
             CivilEngineerSettings? settings = Mod.Settings;
             if (settings == null || settings.RoadPreciseFloatingLabels == enabled
                 || !settings.RoadAngleTooltipsHidden) return;
+            CaptureRoadStyleUndo(settings);
             settings.RoadPreciseFloatingLabels = enabled;
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();

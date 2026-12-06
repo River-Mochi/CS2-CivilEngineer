@@ -308,18 +308,20 @@
     border-left-color: rgba(205,239,255,0.85) !important;
 }
 .toggle {
-    width: 45rem;
-    min-width: 45rem;
-    max-width: 45rem;
+    width: 30rem;
+    min-width: 30rem;
+    max-width: 30rem;
     box-sizing: border-box;
     flex-shrink: 0;
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    justify-content: flex-start;
 }
+.toggle.toggleOn { justify-content: flex-end; }
 .toggleDot {
     width: 7rem;
     height: 7rem;
-    margin-right: 5rem;
+    margin-right: 0;
     background-color: rgba(255,255,255,0.32);
     border-top-left-radius: 50%;
     border-top-right-radius: 50%;
@@ -622,11 +624,10 @@
 }
 
 .settingsScroll {
-    max-height: calc(142rem + 30rem * var(--fontScaleChange));
-    overflow-y: scroll;
-    overflow-x: hidden;
-    padding-right: 3rem;
+    height: 144rem;
+    flex-shrink: 0;
 }
+
 .smartRow {
     display: flex;
     flex-direction: row;
@@ -653,4 +654,20 @@
 .textColorLabel {
     margin-left: 3rem;
     white-space: nowrap;
+}
+
+.smartRow .iconChoice { margin-left: 0; margin-right: 3rem; }
+.swatch {
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(205,223,232,0.45);
+    border-right-width: 1rem;
+    border-right-style: solid;
+    border-right-color: rgba(205,223,232,0.45);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(205,223,232,0.45);
+    border-left-width: 1rem;
+    border-left-style: solid;
+    border-left-color: rgba(205,223,232,0.45);
 }
