@@ -46,7 +46,7 @@ Feedback welcome! Use the Discord link on this page.
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="" />
 <!--Version of the mod-->
-<ModVersion Value="0.8.0" />
+<ModVersion Value="0.9.0" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -55,8 +55,12 @@ Feedback welcome! Use the Discord link on this page.
 <RequiredDLC Value="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog Value="" />
-<!--<ChangeLog>
-</ChangeLog>-->
+<ChangeLog>
+- Adaptive slope to accomodate for asset mods with custom road/rail slopes.
+- Shorter scrollable Settings window with most used items at the top.
+- Invisible roads/paths now supported by Smart Labels while drawing.
+- New Invisible show toggle button in Settings. Hotkey can be set in Options menu.
+</ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
 </Publish>
