@@ -75,7 +75,7 @@
 
     ## Civil Engineer · 土木工程师
 
-    **精准建造道路、铁路和步道，告别反复猜测！**
+    **精准建造，告别标签重叠！**
 
     更智能的绘制标签、更清爽的画面、更精准的测量和坡度提示。
 
@@ -83,7 +83,7 @@
 
     - **网络数据面板：** 长度、距离、坡度、高程、高度/深度、高差、角度、曲线半径和方向。
     - **智能标签（碰撞避让）：** 自动调整标签位置，减少重叠，隐藏多余的费用和鼠标提示。
-    - **平滑移动：** 空间充足时，标签平滑回到原位，减少突然跳动。
+    - **平滑移动：** 空间充足时，标签平滑回到原位，减少影响视觉体验的突然跳动。
     - **智能坡度颜色：** 根据原版及自定义网络资产的坡度限制自动调整绿、黄、红三色提示。
     - **精准测量：** 使用游戏原始数据，支持最多两位小数，而非简单增加原版数值的小数位。
     - **自定义标签：** 调整背景颜色、文字颜色、字体大小、粗体、小数位和角度弧线颜色。
@@ -106,9 +106,18 @@
     - 如果卸载 Hover Colors，请同时卸载 Civil Engineer。
     - 支持简体中文和繁体中文。
 
+    #### 智能标签是如何工作的？
+
+    - **碰撞避让：** 使用常见的 AABB（轴对齐包围盒）碰撞检测方法，并通过 Unity.Mathematics 进行几何计算。
+    - **有限范围位置搜索：** 在附近搜索合适的位置，减少标签重叠，同时限制计算开销，并尊重游戏原有的标签锚点。
+    - **平滑移动：** 减少令人分心的突然跳动。空间腾出后，标签平滑移向首选位置，而不是在不同位置之间快速跳动。
+    - **精准测量：** 使用游戏原始测量数据计算小数，并根据网络资产的坡度限制调整提示。无 Harmony 补丁。
+
     **作者：River-Mochi**
 
     如果喜欢这个免费模组，欢迎点个赞 👍！无需捐赠。
+
+    反馈与建议：[Discord](https://discord.gg/gwXgvtyhjc) | [GitHub](https://github.com/River-Mochi/CS2-CivilEngineer) | [论坛](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
 
     tags: civil engineer, road rail engineer, road tools, precision, slope, gradient, curve radius, angles, collision solver, smart labels, network stats, measurements, clean UI
 
