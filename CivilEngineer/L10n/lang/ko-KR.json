@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "그리기 라벨 크기.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "굵은 글자.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "소수점",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "소수 자릿수 추가. 스마트 라벨 필요.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "스마트 라벨을 켜야 합니다.",
   "CivilEngineer.UI.RoadEngineer.Preview": "미리보기",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "그리기 라벨 미리보기.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "길이 소수점",
