@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Floating label size.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Bold label text.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Decimals",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Extra drawing decimals. Requires Smart Labels.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Requires Smart Labels On.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Preview",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Floating label preview.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Length decimals",
