@@ -8,16 +8,15 @@
 
 namespace CivilEngineer
 {
-    using System.Globalization;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.Text;
     using CS2Shared.RiverMochi;
     using Game.Prefabs;
+    using Game.Settings;
     using Unity.Collections;
     using Unity.Entities;
-    using Game.Settings;
     using Unity.Mathematics;
-    using Game.UI;
 
     public partial class CivilEngineerSettings
     {

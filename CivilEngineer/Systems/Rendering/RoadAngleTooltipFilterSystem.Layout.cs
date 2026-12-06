@@ -12,7 +12,6 @@ namespace CivilEngineer.Systems
 {
     using System.Collections.Generic;
     using CS2Shared.RiverMochi;
-    using Game.Input;
     using Game.Prefabs;
     using Game.Rendering;
     using Game.Settings;

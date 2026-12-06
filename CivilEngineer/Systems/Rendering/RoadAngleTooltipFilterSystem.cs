@@ -12,11 +12,13 @@
 namespace CivilEngineer.Systems
 {
     using System;
+    using System.Collections.Generic;
     using CS2Shared.RiverMochi;
     using Game;
     using Game.Prefabs;
     using Game.Tools;
     using Game.UI.Tooltip;
+    using Game.UI.Widgets;
 
     public partial class RoadAngleTooltipFilterSystem : GameSystemBase
     {
@@ -108,7 +110,7 @@ namespace CivilEngineer.Systems
             int removedHints = 0;
             int removedModes = 0;
             int removedCosts = 0;
-            var mouseHints = m_TooltipUISystem.mouseGroup.children;
+            IList<IWidget> mouseHints = m_TooltipUISystem.mouseGroup.children;
             for (int i = mouseHints.Count - 1; i >= 0; i--)
             {
                 if (mouseHints[i] is IntTooltip cost && cost.path == "cost")
@@ -153,7 +155,7 @@ namespace CivilEngineer.Systems
 
         private void ReadConstructionCost(TooltipUISystem tooltipUI)
         {
-            var children = tooltipUI.mouseGroup.children;
+            IList<IWidget> children = tooltipUI.mouseGroup.children;
             for (int i = 0; i < children.Count; i++)
             {
                 if (children[i] is not IntTooltip cost || cost.path != "cost"
@@ -217,7 +219,7 @@ namespace CivilEngineer.Systems
                 if (onlyMeasurements) tooltipUI.groups.RemoveAt(i);
             }
 
-            var children = tooltipUI.mouseGroup.children;
+            IList<IWidget> children = tooltipUI.mouseGroup.children;
             for (int i = children.Count - 1; i >= 0; i--)
             {
                 if ((children[i] is FloatTooltip value && IsMeasurement(value))
