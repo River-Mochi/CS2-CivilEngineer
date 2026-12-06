@@ -308,19 +308,21 @@
     border-left-color: rgba(205,239,255,0.85) !important;
 }
 .toggle {
-    width: 45rem;
-    min-width: 45rem;
-    max-width: 45rem;
+    width: 38rem;
+    min-width: 38rem;
+    max-width: 38rem;
     box-sizing: border-box;
     flex-shrink: 0;
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    justify-content: flex-start;
 }
+.toggle.toggleOn { justify-content: flex-end; }
 .toggleDot {
-    width: 7rem;
-    height: 7rem;
-    margin-right: 5rem;
-    background-color: rgba(255,255,255,0.32);
+    width: 12rem;
+    height: 12rem;
+    margin-right: 0;
+    background-color: rgba(255,255,255,0.65);
     border-top-left-radius: 50%;
     border-top-right-radius: 50%;
     border-bottom-left-radius: 50%;
@@ -619,4 +621,52 @@
 .slopeLabel {
     position: relative;
     top: 3rem;
+}
+
+.settingsScroll {
+    height: 180rem;
+    flex-shrink: 0;
+}
+
+.smartRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.smartRow .settingRow {
+    font-size: 12rem;
+    font-weight: 600;
+}
+.dualColorRow {
+    font-size: 10rem;
+}
+.dualColorRow .buttons {
+    margin-left: 0;
+}
+.textColorLabel {
+    margin-left: 3rem;
+    white-space: nowrap;
+}
+
+.smartRow .iconChoice { margin-left: 0; margin-right: 3rem; }
+
+
+.choice:hover .settingIcon {
+    opacity: 1;
+    transform: scale(1.10);
+}
+.controlDisabled:hover .settingIcon {
+    opacity: 0.55;
+    transform: none;
+}
+
+.arcAngleIcon {
+    width: 19rem;
+    height: 19rem;
+    opacity: 1;
+    flex-shrink: 0;
+}
+.dualColorRow > .buttons:last-child {
+    margin-left: auto;
 }

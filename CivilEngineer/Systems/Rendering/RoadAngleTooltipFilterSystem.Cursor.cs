@@ -10,9 +10,11 @@
 
 namespace CivilEngineer.Systems
 {
+    using System.Collections.Generic;
     using CS2Shared.RiverMochi;
     using Game.Input;
     using Game.UI.Tooltip;
+    using Game.UI.Widgets;
     using Unity.Mathematics;
     using UnityEngine;
 
@@ -25,7 +27,7 @@ namespace CivilEngineer.Systems
         {
             slope = null;
             length = null;
-            var children = tooltipUI.mouseGroup.children;
+            IList<IWidget> children = tooltipUI.mouseGroup.children;
             for (int i = 0; i < children.Count; i++)
             {
                 if (children[i] is not FloatTooltip value) continue;
@@ -48,7 +50,7 @@ namespace CivilEngineer.Systems
         private void ArrangeCursorMeasurementPair(TooltipUISystem tooltipUI, float scale,
             FloatTooltip slope, FloatTooltip length)
         {
-            var children = tooltipUI.mouseGroup.children;
+            IList<IWidget> children = tooltipUI.mouseGroup.children;
             children.Remove(slope);
             children.Remove(length);
 
@@ -65,9 +67,9 @@ namespace CivilEngineer.Systems
             float2 maximum = math.max(minimum, new float2(Screen.width - width - 4f, Screen.height - height - 4f));
             anchor = math.clamp(anchor, minimum, maximum);
             float2 desired = math.clamp(anchor + m_CursorMeasurementOffset * scale, minimum, maximum);
-            Rect Bounds(float2 point) => new Rect(point.x, point.y, width, height);
+            Rect Bounds(float2 point) => new(point.x, point.y, width, height);
             float padding = kCursorClearance * scale;
-            Rect PaddedBounds(float2 point) => new Rect(point.x - padding, point.y - padding,
+            Rect PaddedBounds(float2 point) => new(point.x - padding, point.y - padding,
                 width + 2f * padding, height + 2f * padding);
             float2 best = desired;
             float bestOverlap = GetOverlap(Bounds(best));

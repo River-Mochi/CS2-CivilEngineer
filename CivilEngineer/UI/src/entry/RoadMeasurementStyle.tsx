@@ -77,16 +77,15 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
           ...child.props,
           className: [className, BADGE_CLASS, bold ? "cenRoadFontBold" : "", nativeBackground ? "" : "cenRoadMeasurementCustomBackground", customText ? "cenRoadMeasurementCustomText" : "", labelFontPercent === 120 ? "cenRoadFont120" : labelFontPercent === 110 ? "cenRoadFont110" : ""].filter(Boolean).join(" "),
         };
-        // Only native course lengths and geometry-recovered guide values
-        // can provide additional meaningful digits. Leave unverified rounded
-        // starting angles and generated Continuous measurements native.
+        // The late CEN guide pass marks verified values with a native numeric
+        // unit. This distinguishes real whole numbers from rounded game values.
         const value = styled.value;
         if (typeof value === "number" && Number.isFinite(value)) {
           let display: string | undefined;
           const guide = /^guideLineTooltip\d+$/.test(props.path);
           const course = props.path === "tempNetEdgeStart" || props.path === "mouse" || props.path === "mochiRoadCursorMeasurements";
-          if (styled.icon === "Media/Glyphs/Length.svg" && styled.unit === "length") {
-            const recovered = guide && Math.abs(value * 2 - Math.round(value * 2)) > 0.00001;
+          const recovered = guide && preciseFloating && styled.unit === "floatThreeFractions";
+          if (styled.icon === "Media/Glyphs/Length.svg" && (styled.unit === "length" || recovered)) {
             if (units || measurementSystem !== 0 || (distanceDecimals > 0 && (course || recovered))) {
               const decimals = units ? (distanceDecimals > 0 ? distanceDecimals : 2)
                 : course || recovered ? distanceDecimals : 0;
@@ -98,8 +97,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
                 : converted.toFixed(decimals);
               display = formatted + (units ? " U" : imperial ? " yd" : " m");
             }
-          } else if (styled.icon === "Media/Glyphs/Angle.svg" && styled.unit === "angle"
-              && angleDecimals > 0 && guide && Math.abs(value - Math.round(value)) > 0.00001) {
+          } else if (styled.icon === "Media/Glyphs/Angle.svg" && recovered && angleDecimals > 0) {
             display = value.toFixed(angleDecimals) + "°";
           }
           if (display !== undefined) {

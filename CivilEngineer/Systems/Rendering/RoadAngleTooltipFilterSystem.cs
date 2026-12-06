@@ -12,11 +12,13 @@
 namespace CivilEngineer.Systems
 {
     using System;
+    using System.Collections.Generic;
     using CS2Shared.RiverMochi;
     using Game;
     using Game.Prefabs;
     using Game.Tools;
     using Game.UI.Tooltip;
+    using Game.UI.Widgets;
 
     public partial class RoadAngleTooltipFilterSystem : GameSystemBase
     {
@@ -24,6 +26,9 @@ namespace CivilEngineer.Systems
         private TooltipUISystem? m_TooltipUISystem;
         private bool m_FilterLogged;
         private bool m_ExecutionLogged;
+
+        internal int CurrentConstructionCost { get; private set; } = -1;
+        internal bool ConstructionCostUnaffordable { get; private set; }
 
         protected override void OnCreate()
         {
@@ -35,10 +40,19 @@ namespace CivilEngineer.Systems
 
         protected override void OnUpdate()
         {
+            CurrentConstructionCost = -1;
+            ConstructionCostUnaffordable = false;
             if (!Handoff.Acquired || Mod.Settings == null)
             {
                 ResetMeasurementLayout();
                 return;
+            }
+
+            // Read vanilla's already-computed cost before either visibility filter removes it.
+            // Absence means unavailable (vanilla emits no cost for zero or refunds).
+            if (Mod.Settings.ShowNetworkCost && m_TooltipUISystem != null && IsEligibleTool(m_ToolSystem))
+            {
+                ReadConstructionCost(m_TooltipUISystem);
             }
 
             if (m_TooltipUISystem != null && Mod.Settings?.RoadLabelsHidden == true && IsEligibleTool(m_ToolSystem))
@@ -96,7 +110,7 @@ namespace CivilEngineer.Systems
             int removedHints = 0;
             int removedModes = 0;
             int removedCosts = 0;
-            var mouseHints = m_TooltipUISystem.mouseGroup.children;
+            IList<IWidget> mouseHints = m_TooltipUISystem.mouseGroup.children;
             for (int i = mouseHints.Count - 1; i >= 0; i--)
             {
                 if (mouseHints[i] is IntTooltip cost && cost.path == "cost")
@@ -136,6 +150,28 @@ namespace CivilEngineer.Systems
                 LogUtils.Info(() => $"{Mod.ModTag} Road tooltip filter active: " +
                     $"removed {removedHints} Place/Undo, {removedModes} mode, " +
                     $"{removedCosts} cost; relocated {movedCourseGroups} slope/total-length pairs (angles retained)");
+            }
+        }
+
+        private void ReadConstructionCost(TooltipUISystem tooltipUI)
+        {
+            IList<IWidget> children = tooltipUI.mouseGroup.children;
+            for (int i = 0; i < children.Count; i++)
+            {
+                if (children[i] is not IntTooltip cost || cost.path != "cost"
+                    || cost.icon != "Media/Game/Icons/Money.svg" || cost.unit != "money"
+                    || cost.value <= 0) continue;
+
+                // Fail closed if more than one matching producer is present.
+                if (CurrentConstructionCost >= 0)
+                {
+                    CurrentConstructionCost = -1;
+                    ConstructionCostUnaffordable = false;
+                    return;
+                }
+
+                CurrentConstructionCost = cost.value;
+                ConstructionCostUnaffordable = cost.color == TooltipColor.Error;
             }
         }
 
@@ -183,7 +219,7 @@ namespace CivilEngineer.Systems
                 if (onlyMeasurements) tooltipUI.groups.RemoveAt(i);
             }
 
-            var children = tooltipUI.mouseGroup.children;
+            IList<IWidget> children = tooltipUI.mouseGroup.children;
             for (int i = children.Count - 1; i >= 0; i--)
             {
                 if ((children[i] is FloatTooltip value && IsMeasurement(value))

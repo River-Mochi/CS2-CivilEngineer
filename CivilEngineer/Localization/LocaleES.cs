@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacidad del panel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Solo cambia el fondo; texto e iconos siguen opacos." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Registrar límites de pendiente" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Informe de desarrollo: revisa una vez las vías, caminos y vías férreas cargadas. Guarda sus límites en CivilEngineer.log." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Guarda los límites de pendiente de carreteras, caminos y vías cargados en CivilEngineer.log.\n\n" +
+                    "El informe explica el límite actual del juego y el del recurso cargado."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abrir registro" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abre CivilEngineer.log o la carpeta Logs si falta el archivo." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Mostrar coste en Datos de red" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Muestra el coste de construcción del juego en la última fila de Datos de red.\n\n" +
+                    "Desactivado por defecto. Sin etiqueta flotante adicional."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Mostrar panel automáticamente" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Sí (recomendado)** = Abrir al trazar carreteras, caminos o vías.\n\n**No** = Abrir con un botón de transportador o el atajo del panel.\n\nLas etiquetas inteligentes funcionan con el panel cerrado.\nArrastra el panel; su posición se guarda automáticamente.\nX lo cierra por ahora. Con la apertura automática activa, se abre al volver a la herramienta." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Etiquetas inteligentes" },

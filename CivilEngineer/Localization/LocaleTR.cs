@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel opaklığı" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Yalnızca arka plan değişir; metin ve simgeler opak kalır." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Eğim sınırlarını günlüğe yaz" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Geliştirme raporu: yüklü yolları, patikaları ve rayları bir kez tarar. Sınırları CivilEngineer.log dosyasına yazar." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Yüklü yolların, patikaların ve rayların eğim sınırlarını CivilEngineer.log dosyasına yazar.\n\n" +
+                    "Rapor güncel oyun sınırını ve yüklü varlık sınırını açıklar."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Günlüğü aç" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log dosyasını, yoksa Logs klasörünü açar." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Ağ verilerinde maliyeti göster" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Oyunun inşaat maliyetini Ağ verileri panelinin son satırında gösterir.\n\n" +
+                    "Varsayılan kapalı. Ek yüzen etiket yok."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Paneli otomatik göster" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Açık (önerilen)** = Yol, patika veya ray çizerken aç.\n\n**Kapalı** = İletki düğmesi veya panel kısayoluyla aç.\n\nAkıllı etiketler panel kapalıyken de çalışır.\nPaneli sürükleyin; konumu otomatik kaydedilir.\nX geçici olarak kapatır. Otomatik gösterim açıksa çizim aracı tekrar açıldığında geri gelir." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Akıllı etiketler" },

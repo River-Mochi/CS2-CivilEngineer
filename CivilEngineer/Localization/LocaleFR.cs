@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacité du panneau" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Seul le fond change ; le texte et les icônes restent opaques." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Journaliser les limites de pente" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Rapport de développement : analyse unique des routes, chemins et voies ferrées chargés. Écrit les limites dans CivilEngineer.log." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Écrit les limites de pente des routes, chemins et voies chargés dans CivilEngineer.log.\n\n" +
+                    "Le rapport explique la limite actuelle du jeu et celle de l’asset chargé."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Ouvrir le journal" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Ouvre CivilEngineer.log ou le dossier Logs si le fichier manque." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Afficher le coût dans Stats réseau" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Affiche le coût de construction du jeu sur la dernière ligne de Stats réseau.\n\n" +
+                    "Désactivé par défaut. Pas d’étiquette flottante supplémentaire."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Afficher automatiquement" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Oui (recommandé)** = Ouvrir au tracé des routes, chemins ou voies ferrées.\n\n**Non** = Ouvrir avec un bouton rapporteur ou le raccourci du panneau.\n\nLes étiquettes intelligentes fonctionnent même panneau fermé.\nDéplacez le panneau en le faisant glisser ; sa position est enregistrée automatiquement.\nX ferme temporairement. Si l’ouverture automatique est active, le panneau revient au prochain tracé." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Étiquettes intelligentes" },

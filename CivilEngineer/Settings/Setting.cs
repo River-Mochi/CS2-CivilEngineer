@@ -132,6 +132,9 @@ namespace CivilEngineer
             => "Options[" + id + ".MeasurementSystem." + valueName + "]";
 
         [SettingsUISection(Actions, kPanel)]
+        public bool ShowNetworkCost { get; set; }
+
+        [SettingsUISection(Actions, kPanel)]
         public bool RoadEngineerEnabled { get; set; } = true;
 
         [SettingsUIHidden]
@@ -143,7 +146,7 @@ namespace CivilEngineer
 
         // CEN is the sole owner of the drawing-label shortcut.
         [SettingsUISection(KeyBindings, kKeyBindings)]
-        [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kToggleRoadAngleTooltipsActionName)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadAngleTooltipsActionName)]
         public ProxyBinding ToggleRoadAngleTooltipsBinding { get; set; }
 
         [SettingsUISection(KeyBindings, kKeyBindings)]
@@ -164,6 +167,7 @@ namespace CivilEngineer
             RoadAngleTooltipsHidden = true;
             LauncherLocation = kLauncherTopRight;
             MeasurementSystem = 0;
+            ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
             ResetRoadEngineerAppearance();
         }

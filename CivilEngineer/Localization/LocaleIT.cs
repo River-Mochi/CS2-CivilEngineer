@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacità pannello" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Cambia solo lo sfondo; testo e icone restano opachi." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Registra limiti di pendenza" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Rapporto di sviluppo: analizza una volta strade, sentieri e binari caricati. Scrive i limiti in CivilEngineer.log." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "Scrive i limiti di pendenza di strade, percorsi e binari caricati in CivilEngineer.log.\n\n" +
+                    "Il rapporto spiega il limite attuale del gioco e quello dell’asset caricato."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Apri log" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Apre CivilEngineer.log o la cartella Logs se il file manca." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Mostra costo in Dati rete" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Mostra il costo di costruzione del gioco nell’ultima riga di Dati rete.\n\n" +
+                    "Disattivato di default. Nessuna etichetta flottante aggiuntiva."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Mostra pannello automaticamente" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**On (consigliato)** = Apri mentre tracci strade, percorsi o binari.\n\n**Off** = Apri con un pulsante goniometro o la scorciatoia del pannello.\n\nLe etichette smart funzionano anche a pannello chiuso.\nTrascina il pannello; la posizione viene salvata automaticamente.\nX lo chiude temporaneamente. Con l’apertura automatica attiva, riappare al prossimo uso dello strumento." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Etichette smart" },

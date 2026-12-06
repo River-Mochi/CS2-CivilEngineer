@@ -124,6 +124,19 @@
 
 // Visible guideline swatch. Hover stays on shell because extra rings can render as dots in Cohtml.
 .guidelineColorPreview {
+    box-sizing: border-box;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(205,223,232,0.55);
+    border-right-width: 1rem;
+    border-right-style: solid;
+    border-right-color: rgba(205,223,232,0.55);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(205,223,232,0.55);
+    border-left-width: 1rem;
+    border-left-style: solid;
+    border-left-color: rgba(205,223,232,0.55);
     position: absolute;
     top: 0;
     right: 0;

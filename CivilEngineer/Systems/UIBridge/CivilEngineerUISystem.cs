@@ -27,6 +27,12 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_ReadyBinding = null!;
         private ValueBinding<int> m_LauncherLocationBinding = null!;
         private ValueBinding<int> m_MeasurementSystemBinding = null!;
+        private RoadAngleTooltipFilterSystem? m_ConstructionCostSource;
+        private ValueBinding<bool> m_ShowNetworkCostBinding = null!;
+        private ValueBinding<int> m_ConstructionCostBinding = null!;
+        private ValueBinding<bool> m_ConstructionCostUnaffordableBinding = null!;
+        private Game.Rendering.RenderingSystem? m_MarkerRenderingSystem;
+        private ValueBinding<bool> m_InvisibleNetworksBinding = null!;
         private ProxyAction? m_OpenAction;
         private ProxyAction? m_FilterAction;
         private ProxyAction? m_EyeAction;
@@ -42,6 +48,13 @@ namespace CivilEngineer.UI
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
             m_LauncherLocationBinding = AddValueBinding("LauncherLocation", CivilEngineerSettings.kLauncherTopRight);
             m_MeasurementSystemBinding = AddValueBinding("MeasurementSystem", 0);
+            m_ConstructionCostSource = World.GetExistingSystemManaged<RoadAngleTooltipFilterSystem>();
+            m_ShowNetworkCostBinding = AddValueBinding("ShowNetworkCost", false);
+            m_ConstructionCostBinding = AddValueBinding("NetworkConstructionCost", -1);
+            m_ConstructionCostUnaffordableBinding = AddValueBinding("NetworkCostUnaffordable", false);
+            m_MarkerRenderingSystem = World.GetOrCreateSystemManaged<Game.Rendering.RenderingSystem>();
+            m_InvisibleNetworksBinding = AddValueBinding("InvisibleNetworksVisible", m_MarkerRenderingSystem.markersVisible);
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetInvisibleNetworksVisible", SetInvisibleNetworksVisible));
             AddBinding(new TriggerBinding(Mod.ModId, "TogglePanel", TogglePanel));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadAngleTooltips", ToggleRoadAngleTooltips));
             AddBinding(new TriggerBinding<string>(Mod.ModId, "ReportUIStatus",
@@ -59,7 +72,15 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_MeasurementSystemBinding, Mod.Settings.MeasurementSystem);
             UpdateIfChanged(m_FilterBinding, IsClutterEnabled());
             UpdateIfChanged(m_StyleBinding, RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem));
+            // Read the shared game flag; ASL, ToggleMarkers and vanilla debug
+            // controls can change it too. Never force a saved preference over it.
+            UpdateIfChanged(m_InvisibleNetworksBinding, m_MarkerRenderingSystem?.markersVisible == true);
             UpdateRoadEngineer();
+            bool showCost = Mod.Settings.ShowNetworkCost;
+            bool costActive = showCost && RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem);
+            UpdateIfChanged(m_ShowNetworkCostBinding, showCost);
+            UpdateIfChanged(m_ConstructionCostBinding, costActive ? m_ConstructionCostSource?.CurrentConstructionCost ?? -1 : -1);
+            UpdateIfChanged(m_ConstructionCostUnaffordableBinding, costActive && m_ConstructionCostSource?.ConstructionCostUnaffordable == true);
             m_OpenAction = EnsureActionEnabled(m_OpenAction, Mod.kTogglePanelActionName);
             m_FilterAction = EnsureActionEnabled(m_FilterAction, Mod.kToggleRoadAngleTooltipsActionName);
             m_EyeAction = EnsureActionEnabled(m_EyeAction, Mod.kToggleRoadLabelsActionName);
@@ -68,6 +89,15 @@ namespace CivilEngineer.UI
             if (m_FilterAction?.WasReleasedThisFrame() == true) ToggleRoadAngleTooltips();
             if (m_EyeAction?.WasReleasedThisFrame() == true) ToggleRoadLabels();
             if (m_SmoothGlideAction?.WasReleasedThisFrame() == true) ToggleSmoothGlide();
+        }
+
+        private void SetInvisibleNetworksVisible(bool visible)
+        {
+            if (!Handoff.Acquired || Mod.Settings == null || m_MarkerRenderingSystem == null) return;
+
+            // Explicit player action only. No scan or modification of networks.
+            m_MarkerRenderingSystem.markersVisible = visible;
+            UpdateIfChanged(m_InvisibleNetworksBinding, m_MarkerRenderingSystem.markersVisible);
         }
 
         private void ToggleSmoothGlide()

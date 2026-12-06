@@ -8,13 +8,15 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
-import { Button } from "cs2/ui";
+import { Button, Scrollable } from "cs2/ui";
+import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
 import { Color } from "cs2/bindings";
 import { usePanelDrag } from "../panel/hooks/usePanelDrag";
 import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
 import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/MochiPanelColorUtils";
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
+import arcAngleIcon from "../../images/arc-angle.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
 import smartDrawingIcon from "../../images/smart-label-left.svg";
@@ -39,6 +41,10 @@ const hidden$ = bindValue<boolean>(CHANNEL, "RoadLabelsHidden", false);
 const customPreset$ = bindValue<boolean>(CHANNEL, "RoadCustomPresetAvailable", false);
 const automaticBackup$ = bindValue<boolean>(CHANNEL, "RoadAutomaticPresetBackupAvailable", false);
 const selectedSlopeLimit$ = bindValue<number>(CHANNEL, "RoadSelectedSlopeLimit", -1);
+const showNetworkCost$ = bindValue<boolean>(CHANNEL, "ShowNetworkCost", false);
+const invisibleNetworks$ = bindValue<boolean>(CHANNEL, "InvisibleNetworksVisible", false);
+const constructionCost$ = bindValue<number>(CHANNEL, "NetworkConstructionCost", -1);
+const constructionCostUnaffordable$ = bindValue<boolean>(CHANNEL, "NetworkCostUnaffordable", false);
 const active$ = bindValue<boolean>(CHANNEL, "RoadEngineerActive", false);
 const course$ = bindValue<string>(CHANNEL, "RoadEngineerCourse", "");
 const badgeR$ = bindValue<number>(CHANNEL, "RoadBadgeR", 8 / 255);
@@ -103,6 +109,11 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const customPreset = useValue(customPreset$);
     const automaticBackup = useValue(automaticBackup$);
     const selectedSlopeLimit = useValue(selectedSlopeLimit$);
+    const showNetworkCost = useValue(showNetworkCost$);
+    const invisibleNetworks = useValue(invisibleNetworks$);
+    const constructionCost = useValue(constructionCost$);
+    const constructionCostUnaffordable = useValue(constructionCostUnaffordable$);
+    const gameLocalization = useLocalization();
     const customText = useValue(customText$);
     const nativeBackground = useValue(nativeBackground$);
     const expanded = useValue(settingsOpen$);
@@ -157,7 +168,10 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         : values[11] === 2 ? localize("CivilEngineer.UI.RoadEngineer.GradeYellow")
         : values[11] === 1 ? localize("CivilEngineer.UI.RoadEngineer.GradeGreen")
         : localize("CivilEngineer.UI.RoadEngineer.GradeUnknown");
-    const gradeHint = localize("CivilEngineer.UI.RoadEngineer.AverageGrade") + " " + (gradeKnown ? localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "") + slopeHint;
+    const warningGrade = Math.min(15, selectedSlopeLimit * 0.75);
+    const gradeHint = (gradeKnown ? localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "")
+        + slopeHint.replace("{0}", String(Number(warningGrade.toFixed(2))))
+        + " " + localize("CivilEngineer.UI.RoadEngineer.AverageGrade");
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
             ? (imperial ? values[10] / 0.3048 : values[10]).toFixed(0) + (imperial ? " ft" : " m")
@@ -184,7 +198,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         document.body.classList.toggle("etkCompactPickerOpen", picker !== null);
         return () => { document.body.classList.remove("etkCompactPickerOpen"); };
     }, [picker]);
-    useEffect(() => { if (!expanded) { setPicker(null); } }, [expanded]);
+    useEffect(() => { if (!expanded) { setPicker(null); trigger(CHANNEL, "SetRoadStyleColorEditing", false); } }, [expanded]);
     useEffect(() => { if (!enabled) setConfirmOff(false); }, [enabled]);
     const preview = <span className={styles.preview} style={{
         backgroundColor: nativeBackground ? "var(--tooltipColor)" : cssColor(badge.r, badge.g, badge.b, badge.a),
@@ -195,7 +209,6 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
             aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
             <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
-            <span>{checked ? localize("CivilEngineer.UI.RoadEngineer.On") : localize("CivilEngineer.UI.RoadEngineer.Off")}</span>
         </Button>;
     const iconToggle = (label: string, src: string, checked: boolean, action: () => void, disabled = false) =>
         <Button className={`${styles.choice} ${styles.iconChoice} ${checked ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
@@ -262,33 +275,88 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         <span className={styles.value}>{value}</span>
                     </div>
                 </SideTooltip>)}
+                {showNetworkCost && <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.CostHint")} side="left">
+                    <div className={styles.row}>
+                        <span className={styles.label}>
+                            <img className={styles.gradeIcon} src="Media/Game/Icons/Money.svg" alt="" />
+                        </span>
+                        <span className={styles.value} style={constructionCostUnaffordable && constructionCost >= 0 ? { color: "#ff7777" } : undefined}>
+                            {constructionCost >= 0
+                                ? LocalizedNumber.renderString(gameLocalization, { value: constructionCost, unit: Unit.Money, signed: false })
+                                : "—"}
+                        </span>
+                    </div>
+                </SideTooltip>}
             </div>
             {expanded && <div className={styles.settings}>
+                <div className={styles.smartRow}>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.SmartLabels")}</span>
-                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
+                    <div className={styles.settingRow}>
+                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}<span>{localize("CivilEngineer.UI.RoadEngineer.SmartLabels")}</span>
                     </div>
                 </SideTooltip>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>
-                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
+                    <div className={styles.settingRow}>
+                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}<span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>
+                    </div>
+                </SideTooltip>
+                </div>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks, () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks))}
                     </div>
                 </SideTooltip>
                 <div className={styles.sectionDivider} />
-                <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ArcColor")}</span><div className={styles.buttons}>
+                <Scrollable trackVisibility="scrollable" className={styles.settingsScroll}>
+                <div className={styles.customPresetRow}>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
+                        <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
+                            disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.LoadPreset")}</Button>
+                    </SideTooltip>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
+                        <Button className={`${styles.resetButton} ${styles.presetSave}`} variant="icon" focusKey={focus}
+                            onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.SavePreset")}</Button>
+                    </SideTooltip>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.RestoreLastHint")} side="right">
+                        <Button className={`${styles.resetButton} ${styles.backupButton}`} variant="icon" focusKey={focus}
+                            disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("CivilEngineer.UI.RoadEngineer.RestoreLast")}</Button>
+                    </SideTooltip>
+                </div>
+                <div className={styles.resetRow}>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ModDefaultHint")} side="right">
+                        <Button className={styles.resetButton} variant="icon" focusKey={focus}
+                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", false)}>{localize("CivilEngineer.UI.RoadEngineer.ModDefault")}</Button>
+                    </SideTooltip>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.GamePresetHint")} side="right">
+                        <Button className={styles.resetButton} variant="icon" focusKey={focus}
+                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", true)}>{localize("CivilEngineer.UI.RoadEngineer.GamePreset")}</Button>
+                    </SideTooltip>
+                </div>
+
+                <div className={styles.sectionDivider} />
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.PreviewHint")} side="right">
+                    <div className={`${styles.settingRow} ${styles.previewRow}`}><span>{localize("CivilEngineer.UI.RoadEngineer.Preview")}</span>{preview}</div>
+                </SideTooltip>
+                <div className={`${styles.settingRow} ${styles.dualColorRow}`}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("CivilEngineer.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
+                    <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
+                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
+                </div><span className={styles.textColorLabel}>{localize("CivilEngineer.UI.RoadEngineer.LabelText")}</span><div className={styles.buttons}>
+                    <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
+                        onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
+                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
+                </div></div>
+                <div className={styles.smartRow}>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
+                    </div>
+                </SideTooltip>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.arcAngleIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
                 </div></div>
-                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("CivilEngineer.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
-                    <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={setPicker} />
-                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
-                </div></div>
-                <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelText")}</span><div className={styles.buttons}>
-                    <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
-                        onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={setPicker} />
-                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
-                </div></div>
+                </div>
                 <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelFont")}</span><div className={styles.buttons}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.FontHint")} side="right"><div className={styles.buttons}>
                         {choice("−", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent - 10), labelFontPercent <= 100, true)}
@@ -299,14 +367,6 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         <Button className={`${styles.choice} ${styles.squareControl} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label={localize("CivilEngineer.UI.RoadEngineer.BoldHint")} onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
                     </SideTooltip>
                 </div></div>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
-                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
-                    </div>
-                </SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.PreviewHint")} side="right">
-                    <div className={`${styles.settingRow} ${styles.previewRow}`}>{preview}<span>{localize("CivilEngineer.UI.RoadEngineer.Preview")}</span></div>
-                </SideTooltip>
                 <div className={styles.sectionDivider} />
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LengthDecimalsHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LengthDecimals")}</span><div className={styles.buttons}>
@@ -338,32 +398,8 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         {choice("U", units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", true))}
                     </div></div>
                 </SideTooltip>
-                <div className={styles.presetHeading}>{localize("CivilEngineer.UI.RoadEngineer.LabelPresets")}</div>
-                <div className={styles.customPresetRow}>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
-                            disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.LoadPreset")}</Button>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.presetSave}`} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.SavePreset")}</Button>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.RestoreLastHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.backupButton}`} variant="icon" focusKey={focus}
-                            disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("CivilEngineer.UI.RoadEngineer.RestoreLast")}</Button>
-                    </SideTooltip>
-                </div>
-                <div className={styles.resetRow}>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ModDefaultHint")} side="right">
-                        <Button className={styles.resetButton} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", false)}>{localize("CivilEngineer.UI.RoadEngineer.ModDefault")}</Button>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.GamePresetHint")} side="right">
-                        <Button className={styles.resetButton} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "ResetRoadAppearance", true)}>{localize("CivilEngineer.UI.RoadEngineer.GamePreset")}</Button>
-                    </SideTooltip>
-                </div>
 
+                </Scrollable>
             </div>}
             <div className={styles.footer}>
                 {expanded && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={focus}
@@ -400,12 +436,12 @@ const RoadColorField = ({ value, alpha, onChange, onPicker }: {
     };
     const colorStyle = compactSwatchStyle(value, hovered, true);
     return <div ref={shell} className={`${swatchStyles.guidelineColorShell} ${styles.swatch} ${hovered ? styles.swatchHovered : ""}`}
-        style={colorStyle} onMouseOver={() => { setHovered(true); updateDirection(); }}
+        style={{backgroundColor: colorStyle.backgroundColor}} onMouseOver={() => { setHovered(true); updateDirection(); }}
         onMouseLeave={() => setHovered(false)} onMouseDown={updateDirection}>
         <ColorField focusKey={resolver.FOCUS_DISABLED} className={swatchStyles.guidelineColorField}
             value={value} alpha={alpha} popupDirection={direction} hexInput={true} hideHint={true}
             colorWheel={false} onChange={onChange} onOpenPicker={() => onPicker(updateDirection())}
             onClosePicker={() => onPicker(null)} />
-        <span className={swatchStyles.guidelineColorPreview} style={colorStyle} aria-hidden="true" />
+        <span className={swatchStyles.guidelineColorPreview} style={{backgroundColor: colorStyle.backgroundColor}} aria-hidden="true" />
     </div>;
 };

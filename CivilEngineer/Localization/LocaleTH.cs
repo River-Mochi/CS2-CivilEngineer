@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ ความทึบของแผง" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "ปรับเฉพาะพื้นหลัง ตัวอักษรและไอคอนยังคงทึบ" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "บันทึกขีดจำกัดความลาดชัน" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "รายงานสำหรับการพัฒนา: ตรวจสอบถนน ทางเดิน และรางที่โหลดหนึ่งครั้ง บันทึกขีดจำกัดลงใน CivilEngineer.log" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "บันทึกขีดจำกัดความลาดชันของถนน ทางเดิน และรางที่โหลดลงใน CivilEngineer.log\n\n" +
+                    "รายงานอธิบายขีดจำกัดปัจจุบันของเกมและของแอสเซ็ตที่โหลด"
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "เปิดล็อก" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "เปิด CivilEngineer.log หรือโฟลเดอร์ Logs หากไม่มีไฟล์" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ แสดงราคาในสถิติเครือข่าย" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "แสดงราคาก่อสร้างจากเกมในแถวสุดท้ายของสถิติเครือข่าย\n\n" +
+                    "ค่าเริ่มต้นปิด ไม่เพิ่มป้ายลอย"
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ แสดงแผงอัตโนมัติ" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**เปิด (แนะนำ)** = เปิดขณะวาดถนน ทางเดิน หรือราง\n\n**ปิด** = เปิดด้วยปุ่มไม้โปรแทรกเตอร์หรือปุ่มลัดของแผง\n\nป้ายอัจฉริยะยังทำงานเมื่อปิดแผง\nลากเพื่อย้ายแผง ตำแหน่งจะบันทึกอัตโนมัติ\nX ปิดชั่วคราว หากเปิดแสดงอัตโนมัติ แผงจะเปิดอีกครั้งเมื่อใช้เครื่องมือวาด" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "ป้ายอัจฉริยะ" },

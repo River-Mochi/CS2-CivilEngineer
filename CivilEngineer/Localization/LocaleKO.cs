@@ -54,7 +54,17 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 패널 불투명도" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "배경만 변경하며 글자와 아이콘은 불투명하게 유지합니다." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "네트워크 경사 제한 기록" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "개발용: 로드된 도로, 길, 선로의 경사 제한을 한 번 조사해 CivilEngineer.log에 기록합니다." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
+                    "로드된 도로, 길, 선로의 경사 제한을 CivilEngineer.log에 기록합니다.\n\n" +
+                    "보고서는 현재 게임 제한과 로드된 에셋 제한을 설명합니다."
+                },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "로그 열기" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log를 엽니다. 없으면 Logs 폴더를 엽니다." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 네트워크 정보에 비용 표시" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "네트워크 정보 마지막 줄에 게임의 건설 비용을 표시합니다.\n\n" +
+                    "기본값은 꺼짐. 떠 있는 라벨은 추가되지 않습니다."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 패널 자동 표시" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**켬(권장)** = 도로, 길, 선로를 그릴 때 열기.\n\n**끔** = 각도기 버튼 또는 패널 단축키로 열기.\n\n패널을 닫아도 스마트 라벨은 작동합니다.\n패널을 드래그해 이동할 수 있으며 위치는 자동 저장됩니다.\nX는 임시로 닫습니다. 자동 표시가 켜져 있으면 다음 도구 사용 시 다시 열립니다." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "스마트 라벨" },
