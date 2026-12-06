@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "ขนาดป้ายขณะวาด",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "ข้อความตัวหนา",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "ทศนิยม",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "เพิ่มทศนิยม ต้องเปิดป้ายอัจฉริยะ",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "ต้องเปิดป้ายอัจฉริยะ",
   "CivilEngineer.UI.RoadEngineer.Preview": "ตัวอย่าง",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "ตัวอย่างป้าย",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "ทศนิยมระยะ",
