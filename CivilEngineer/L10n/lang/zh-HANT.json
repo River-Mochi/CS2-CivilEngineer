@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "浮動標籤字級。",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "加粗標籤文字。",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "小數",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "增加小數位。需開啟智慧標籤。",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "需要開啟智慧標籤。",
   "CivilEngineer.UI.RoadEngineer.Preview": "預覽",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "浮動標籤預覽。",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "長度小數位",
