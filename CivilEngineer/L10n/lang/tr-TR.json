@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Çizim etiketi boyutu.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Kalın yazı.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Ondalık",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Daha fazla ondalık. Akıllı etiketler gerekir.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Akıllı etiketler açık olmalı.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Önizleme",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Etiket önizlemesi.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Uzunluk hane",
