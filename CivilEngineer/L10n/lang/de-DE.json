@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Größe der Zeichenlabels.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Fetter Labeltext.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Dezimalen",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Mehr Dezimalen. Benötigt smarte Labels.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Smart Labels muss aktiv sein.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Vorschau",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Labelvorschau.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Längendez.",
