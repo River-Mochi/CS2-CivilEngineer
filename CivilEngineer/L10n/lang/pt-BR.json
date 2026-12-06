@@ -64,7 +64,7 @@
   "CivilEngineer.UI.RoadEngineer.FontHint": "Tamanho dos rótulos.",
   "CivilEngineer.UI.RoadEngineer.BoldHint": "Texto em negrito.",
   "CivilEngineer.UI.RoadEngineer.ShowDecimals": "Decimais",
-  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Mais decimais. Requer rótulos inteligentes.",
+  "CivilEngineer.UI.RoadEngineer.ShowDecimalsHint": "Requer rótulos inteligentes ativados.",
   "CivilEngineer.UI.RoadEngineer.Preview": "Prévia",
   "CivilEngineer.UI.RoadEngineer.PreviewHint": "Prévia do rótulo.",
   "CivilEngineer.UI.RoadEngineer.LengthDecimals": "Dec. compr.",
