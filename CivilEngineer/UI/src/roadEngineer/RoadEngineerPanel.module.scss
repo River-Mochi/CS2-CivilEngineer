@@ -670,3 +670,17 @@
 .dualColorRow > .buttons:last-child {
     margin-left: auto;
 }
+
+.toggle.narrowToggle {
+    width: 30rem;
+    min-width: 30rem;
+    max-width: 30rem;
+}
+.toggle.wideToggle {
+    width: 64rem;
+    min-width: 64rem;
+    max-width: 64rem;
+}
+.smartRow > :last-child {
+    margin-right: 3rem;
+}
