@@ -205,8 +205,8 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         color: customText ? cssColor(textColor.r, textColor.g, textColor.b, 1) : undefined,
     }}><img src="Media/Glyphs/Angle.svg" alt="" className={styles.previewIcon} /><span style={{ fontSize: labelFontPercent + "%", fontWeight: bold ? 700 : 400 }}>{(82.347).toFixed(filtered && preciseFloating ? angleDecimals : 0)}°</span></span>;
 
-    const toggle = (label: string, checked: boolean, action: () => void, disabled = false) =>
-        <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
+    const toggle = (label: string, checked: boolean, action: () => void, disabled = false, widthClass = "") =>
+        <Button className={`${styles.toggle} ${widthClass} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
             aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
             <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
         </Button>;
@@ -289,6 +289,11 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 </SideTooltip>}
             </div>
             {expanded && <div className={styles.settings}>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks, () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks))}
+                    </div>
+                </SideTooltip>
                 <div className={styles.smartRow}>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
                     <div className={styles.settingRow}>
@@ -301,11 +306,6 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     </div>
                 </SideTooltip>
                 </div>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks")}</span>
-                        {toggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks, () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks))}
-                    </div>
-                </SideTooltip>
                 <div className={styles.sectionDivider} />
                 <Scrollable trackVisibility="scrollable" className={styles.settingsScroll}>
                 <div className={styles.customPresetRow}>
@@ -348,7 +348,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                 <div className={styles.smartRow}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
-                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered, styles.narrowToggle)}
                     </div>
                 </SideTooltip>
                 <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.arcAngleIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
@@ -389,7 +389,7 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel"), enabled, () => {
                             if (enabled) setConfirmOff(true);
                             else trigger(CHANNEL, "SetRoadEngineerEnabled", true);
-                        })}
+                        }, false, styles.wideToggle)}
                     </div>
                 </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DistanceUnitsHint")} side="right">
