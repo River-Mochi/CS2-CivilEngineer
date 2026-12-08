@@ -232,13 +232,17 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         ["Turn / R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius"), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + curveHint],
     ];
     if (showRoadSpeed) {
-        const [minSpeed, maxSpeed] = roadSpeed.split("|").map(Number);
-        const displaySpeed = (kmh: number) => Number((imperial ? kmh / 1.609344 : kmh).toFixed(1));
-        const low = displaySpeed(minSpeed);
-        const high = displaySpeed(maxSpeed);
-        const speed = minSpeed > 0 && Number.isFinite(maxSpeed)
-            ? (low === high ? String(low) : low + "–" + high) + (imperial ? " mph" : " km/h")
-            : "—";
+        const parts = typeof roadSpeed === "string" ? roadSpeed.split("|") : [];
+        const [minSpeed, maxSpeed] = parts.map(Number);
+        let speed = "—";
+        // The binding is empty until a valid road or track speed is available.
+        if (parts.length === 2 && Number.isFinite(minSpeed) && Number.isFinite(maxSpeed)
+            && minSpeed > 0 && maxSpeed >= minSpeed) {
+            const displaySpeed = (kmh: number) => Number((imperial ? kmh / 1.609344 : kmh).toFixed(1));
+            const low = displaySpeed(minSpeed);
+            const high = displaySpeed(maxSpeed);
+            speed = (low === high ? String(low) : low + "–" + high) + (imperial ? " mph" : " km/h");
+        }
         rows.push(["Speed limit", speedLimit, speed, localize("CivilEngineer.UI.RoadEngineer.SpeedLimitRowHint")]);
     }
     rows.push(["Direction", localize("CivilEngineer.UI.RoadEngineer.Compass"), bearing, localize("CivilEngineer.UI.RoadEngineer.CompassHint")]);
