@@ -694,3 +694,25 @@
 .glideRow {
     margin-right: 3rem;
 }
+
+.replaceSpeedMarker {
+    position: absolute;
+    width: 44rem;
+    height: 44rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border-width: 4rem;
+    border-style: solid;
+    border-color: #d83d39;
+    background-color: #fafafa;
+    color: #202020;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    pointer-events: none;
+}
+.replaceSpeedUnit {
+    font-size: 8rem;
+}
