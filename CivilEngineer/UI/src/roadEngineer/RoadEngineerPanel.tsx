@@ -9,7 +9,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
 import { Button, Scrollable } from "cs2/ui";
-import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
+import { LocalizedNumber, Unit, UnitSystem, useLocalization } from "cs2/l10n";
 import { Color } from "cs2/bindings";
 import { usePanelDrag } from "../panel/hooks/usePanelDrag";
 import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
@@ -74,7 +74,6 @@ const distanceDecimals$ = bindValue<number>(CHANNEL, "RoadDistanceDecimals", 2);
 const angleDecimals$ = bindValue<number>(CHANNEL, "RoadAngleDecimals", 2);
 const preciseFloating$ = bindValue<boolean>(CHANNEL, "RoadPreciseFloatingLabels", false);
 const labelFontPercent$ = bindValue<number>(CHANNEL, "RoadLabelFontPercent", 100);
-const unitSettings$ = bindValue<{unitSystem: number}>("options", "unitSettings", {unitSystem: 0});
 const positionSet$ = bindValue<boolean>(CHANNEL, "RoadEngineerPositionSet", false);
 const offsetX$ = bindValue<number>(CHANNEL, "RoadEngineerOffsetX", 0);
 const offsetY$ = bindValue<number>(CHANNEL, "RoadEngineerOffsetY", 0);
@@ -113,8 +112,8 @@ const ReplaceSpeedMarker = () => {
     const marker = useValue(replaceSpeedMarker$);
     const show = useValue(showReplaceSpeed$);
     const measurement = useValue(measurementSystem$);
-    const gameUnit = useValue(unitSettings$)?.unitSystem ?? 0;
-    const imperial = measurement === 2 || (measurement === 0 && gameUnit === 1);
+    const gameUnit = useLocalization().unitSettings.unitSystem;
+    const imperial = measurement === 2 || (measurement === 0 && gameUnit === UnitSystem.Freedom);
     const parts = typeof marker === "string" ? marker.split("|") : [];
     const [min, max, x, y] = parts.map(Number);
     if (!show || parts.length !== 4 || ![min, max, x, y].every(Number.isFinite)
@@ -123,8 +122,7 @@ const ReplaceSpeedMarker = () => {
     const high = Math.round(imperial ? max / 1.609344 : max);
     const value = low === high ? String(low) : low + "–" + high;
     return <div className={`${styles.replaceSpeedMarker} ${low !== high ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%"}}>
-        <span style={{fontSize: low !== high ? "17rem" : "19rem"}}>{value}</span>
-        <span className={styles.replaceSpeedUnit}>{imperial ? "mph" : "km/h"}</span>
+        <span style={{fontSize: low !== high ? "19rem" : "23rem"}}>{value}</span>
     </div>;
 };
 
@@ -203,9 +201,9 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const angleDecimals = useValue(angleDecimals$);
     const preciseFloating = useValue(preciseFloating$);
     const labelFontPercent = useValue(labelFontPercent$);
-    const gameUnit = useValue(unitSettings$)?.unitSystem ?? 0;
+    const gameUnit = useLocalization().unitSettings.unitSystem;
     const measurementSystem = useValue(measurementSystem$);
-    const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === 1);
+    const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === UnitSystem.Freedom);
     const speedLimit = localize("CivilEngineer.UI.RoadEngineer.SpeedLimit");
     const speedHint = localize("CivilEngineer.UI.RoadEngineer.SpeedLimitHint");
     const filtered = useValue(roadAngleTooltipsHidden$);
