@@ -482,7 +482,6 @@ namespace CivilEngineer.UI
         {
             SyncRoadEngineerSettings();
             if (m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool
-                || netTool.actualMode == NetToolSystem.Mode.Replace
                 || !RoadAngleTooltipFilterSystem.IsSupportedPrefab(netTool.GetPrefab()))
             {
                 if (m_RoadEngineerWasInRoadTool)
@@ -506,17 +505,23 @@ namespace CivilEngineer.UI
             if (visible && enteringRoadTool && !m_RoadEngineerSettingsPinned)
                 SetRoadEngineerSettingsOpen(Mod.Settings?.RoadEngineerExpandSettings ?? true);
             UpdateIfChanged(m_RoadEngineerActive, visible);
-            if (!visible)
+            if (!visible && m_RoadEngineerSettingsOpen) SetRoadEngineerSettingsOpen(false);
+
+            // Replace keeps Stats visible, but has no drawing course to measure.
+            if (netTool.actualMode == NetToolSystem.Mode.Replace)
             {
-                if (m_RoadEngineerSettingsOpen) SetRoadEngineerSettingsOpen(false);
-                // The floating slope icon also needs verified course data when the
-                // summary is closed. Do not read previews if neither consumer is active.
-                if (Mod.Settings?.RoadLabelsHidden == true)
-                {
-                    UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
-                    m_RoadEngineerNextRead = 0f;
-                    return;
-                }
+                UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
+                UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                m_RoadEngineerNextRead = 0f;
+                return;
+            }
+
+            // The floating slope icon still needs verified course data when the summary is closed.
+            if (!visible && Mod.Settings?.RoadLabelsHidden == true)
+            {
+                UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                m_RoadEngineerNextRead = 0f;
+                return;
             }
 
             if (InputManager.instance.mouseOverUI) return;

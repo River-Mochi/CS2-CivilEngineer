@@ -186,7 +186,7 @@
     flex-shrink: 0;
     white-space: nowrap;
 }
-.choice, .toggle, .resetButton {
+.choice, .toggle, .resetButton, .speedUnitButton {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -308,19 +308,28 @@
     border-left-color: rgba(205,239,255,0.85) !important;
 }
 .toggle {
-    width: 38rem;
-    min-width: 38rem;
-    max-width: 38rem;
+    width: 30rem;
+    min-width: 30rem;
+    max-width: 30rem;
+    height: 17rem;
+    min-height: 17rem;
+    max-height: 17rem;
     box-sizing: border-box;
     flex-shrink: 0;
+    padding-top: 0;
     padding-left: 3rem;
     padding-right: 3rem;
+    padding-bottom: 0;
+    border-top-left-radius: 9rem;
+    border-top-right-radius: 9rem;
+    border-bottom-left-radius: 9rem;
+    border-bottom-right-radius: 9rem;
     justify-content: flex-start;
 }
 .toggle.toggleOn { justify-content: flex-end; }
 .toggleDot {
-    width: 12rem;
-    height: 12rem;
+    width: 10rem;
+    height: 10rem;
     margin-right: 0;
     background-color: rgba(255,255,255,0.65);
     border-top-left-radius: 50%;
@@ -681,34 +690,68 @@
     margin-left: auto;
 }
 
-.toggle.narrowToggle {
-    width: 30rem;
-    min-width: 30rem;
-    max-width: 30rem;
-}
-.toggle.wideToggle {
-    width: 47rem;
-    min-width: 47rem;
-    max-width: 47rem;
-}
 .glideRow {
     margin-right: 3rem;
 }
 
+.hoverSpeedBadge {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 21rem;
+    height: 21rem;
+    border-top-width: 1.5rem;
+    border-top-style: solid;
+    border-top-color: #d84a48;
+    border-right-width: 1.5rem;
+    border-right-style: solid;
+    border-right-color: #d84a48;
+    border-bottom-width: 1.5rem;
+    border-bottom-style: solid;
+    border-bottom-color: #d84a48;
+    border-left-width: 1.5rem;
+    border-left-style: solid;
+    border-left-color: #d84a48;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    background-color: #f5f5f5;
+    color: #101418;
+    font-size: 12rem;
+    font-weight: 800;
+    pointer-events: none;
+}
+
 .speedUnitButton {
+    box-sizing: border-box;
+    width: 48rem;
+    min-width: 48rem;
+    max-width: 48rem;
     height: 18rem;
-    min-width: 35rem;
-    margin-left: 4rem;
-    padding-left: 3rem;
-    padding-right: 3rem;
-    color: var(--textColorHighlight);
-    font-size: var(--fontSizeS);
-    white-space: nowrap;
-    background-color: rgba(117, 219, 231, 0.15);
+    min-height: 18rem;
+    max-height: 18rem;
+    flex-shrink: 0;
+    margin-left: 6rem;
+    padding-top: 0;
+    padding-right: 7rem;
+    padding-bottom: 0;
+    padding-left: 7rem;
+    border-top-color: rgba(117, 219, 231, 0.55) !important;
+    border-right-color: rgba(117, 219, 231, 0.55) !important;
+    border-bottom-color: rgba(117, 219, 231, 0.55) !important;
+    border-left-color: rgba(117, 219, 231, 0.55) !important;
+    color: #ffffff !important;
+    background-color: #234552 !important;
+    font-weight: 600;
+    transform-origin: right center;
 }
 
 .speedUnitButton:hover {
-    background-color: rgba(117, 219, 231, 0.3);
+    background-color: #365f70 !important;
+    transform: scale(1.07);
 }
 
 .replaceSpeedMarker {

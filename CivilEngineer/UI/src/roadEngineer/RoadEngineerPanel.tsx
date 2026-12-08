@@ -31,7 +31,6 @@ import { usePanelLocalization } from "../localization";
 import { quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
 import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
-import hoverSpeedIcon from "../../images/hover-speed-limit.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
 import curveGreen from "../../images/curve-green.svg";
 import curveYellow from "../../images/curve-yellow.svg";
@@ -211,7 +210,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const measurementSystem = useValue(measurementSystem$);
     const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameImperial);
     const speedImperial = useSpeedUnits(imperial);
-    const speedUnit = speedImperial ? "mph" : "km/h";
+    const speedUnit = speedImperial ? "mph" : "kmh";
     const alternateSpeedUnit = speedImperial ? "km/h" : "mph";
     const speedLimit = localize("CivilEngineer.UI.RoadEngineer.SpeedLimit");
     const speedHint = localize("CivilEngineer.UI.RoadEngineer.SpeedLimitHint");
@@ -296,8 +295,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         color: customText ? cssColor(textColor.r, textColor.g, textColor.b, 1) : undefined,
     }}><img src="Media/Glyphs/Angle.svg" alt="" className={styles.previewIcon} /><span style={{ fontSize: labelFontPercent + "%", fontWeight: bold ? 700 : 400 }}>{(82.347).toFixed(filtered && preciseFloating ? angleDecimals : 0)}°</span></span>;
 
-    const toggle = (label: string, checked: boolean, action: () => void, disabled = false, widthClass = "") =>
-        <Button className={`${styles.toggle} ${widthClass} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
+    const toggle = (label: string, checked: boolean, action: () => void, disabled = false) =>
+        <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
             aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
             <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
         </Button>;
@@ -366,7 +365,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         <span className={styles.value}>
                             {value}
                             {id === "Speed limit" && <Button className={styles.speedUnitButton} variant="icon"
-                                focusKey={focus} aria-label={speedLimit + " (" + speedUnit + " → " + alternateSpeedUnit + ")"}
+                                focusKey={focus} aria-label={speedLimit + " (" + (speedImperial ? "mph" : "km/h") + " → " + alternateSpeedUnit + ")"}
                                 onSelect={() => trigger(CHANNEL, "SetSpeedDisplayUnits", speedImperial !== imperial ? 0 : speedImperial ? 1 : 2)}>
                                 {speedUnit}
                             </Button>}
@@ -450,7 +449,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <div className={styles.smartRow}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
-                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered, styles.narrowToggle)}
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
                     </div>
                 </SideTooltip>
                 <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.arcAngleIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
@@ -484,7 +483,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DirectionVisibilityHint")} side="right">
                         <div className={styles.settingRow}>
                             <img src={compassIcon} className={styles.arcAngleIcon} alt="" />
-                            {toggle(localize("CivilEngineer.UI.RoadEngineer.Compass"), showRoadDirection, () => trigger(CHANNEL, "SetShowRoadDirection", !showRoadDirection), false, styles.narrowToggle)}
+                            {toggle(localize("CivilEngineer.UI.RoadEngineer.Compass"), showRoadDirection, () => trigger(CHANNEL, "SetShowRoadDirection", !showRoadDirection))}
                         </div>
                     </SideTooltip>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.CompassFormatHint")} side="right">
@@ -499,19 +498,19 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel"), enabled, () => {
                             if (enabled) setConfirmOff(true);
                             else trigger(CHANNEL, "SetRoadEngineerEnabled", true);
-                        }, false, styles.wideToggle)}
+                        })}
                     </div>
                 </SideTooltip>
                 <div className={styles.smartRow}>
                     <SideTooltip tooltip={speedHint} side="right">
                         <div className={styles.settingRow}><span>{speedLimit}</span>
-                            {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed), false, styles.narrowToggle)}
+                            {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed))}
                         </div>
                     </SideTooltip>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeedHint")} side="right">
                         <div className={styles.settingRow}>
-                            <img src={hoverSpeedIcon} className={styles.arcAngleIcon} alt="" />
-                            {toggle(localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed"), showReplaceSpeed, () => trigger(CHANNEL, "SetShowReplaceSpeed", !showReplaceSpeed), false, styles.narrowToggle)}
+                            <span className={styles.hoverSpeedBadge} aria-hidden="true">30</span>
+                            {toggle(localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed"), showReplaceSpeed, () => trigger(CHANNEL, "SetShowReplaceSpeed", !showReplaceSpeed))}
                         </div>
                     </SideTooltip>
                 </div>
