@@ -700,10 +700,22 @@
     width: 44rem;
     height: 44rem;
     transform: translate(-50%, -50%);
-    border-radius: 50%;
-    border-width: 4rem;
-    border-style: solid;
-    border-color: #d83d39;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-top-width: 4rem;
+    border-top-style: solid;
+    border-top-color: #d83d39;
+    border-right-width: 4rem;
+    border-right-style: solid;
+    border-right-color: #d83d39;
+    border-bottom-width: 4rem;
+    border-bottom-style: solid;
+    border-bottom-color: #d83d39;
+    border-left-width: 4rem;
+    border-left-style: solid;
+    border-left-color: #d83d39;
     background-color: #fafafa;
     color: #202020;
     display: flex;
@@ -715,4 +727,20 @@
 }
 .replaceSpeedUnit {
     font-size: 8rem;
+}
+
+.replaceSpeedRange {
+    width: auto;
+    min-width: 62rem;
+    height: 34rem;
+    padding-left: 5rem;
+    padding-right: 5rem;
+    border-top-left-radius: 3rem;
+    border-top-right-radius: 3rem;
+    border-bottom-left-radius: 3rem;
+    border-bottom-right-radius: 3rem;
+    border-top-width: 2rem;
+    border-right-width: 2rem;
+    border-bottom-width: 2rem;
+    border-left-width: 2rem;
 }
