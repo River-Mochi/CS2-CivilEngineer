@@ -29,6 +29,8 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_ShowRoadDirection = null!;
         private ValueBinding<string> m_RoadSpeed = null!;
         private float m_RoadSpeedNextRead;
+        private ValueBinding<bool> m_ShowReplaceSpeed = null!;
+        private ValueBinding<string> m_ReplaceSpeedMarker = null!;
 
         private void RegisterRoadSpeedBindings()
         {
@@ -37,6 +39,9 @@ namespace CivilEngineer.UI
             m_ShowRoadDirection = AddValueBinding("ShowRoadDirection", Mod.Settings?.ShowRoadDirection ?? true);
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowRoadDirection", SetShowRoadDirection));
             m_RoadSpeed = AddValueBinding("RoadSpeed", string.Empty);
+            m_ShowReplaceSpeed = AddValueBinding("ShowReplaceSpeed", Mod.Settings?.ShowReplaceSpeed ?? false);
+            m_ReplaceSpeedMarker = AddValueBinding("ReplaceSpeedMarker", string.Empty);
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowReplaceSpeed", SetShowReplaceSpeed));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowRoadSpeed", SetShowRoadSpeed));
         }
 
@@ -58,50 +63,71 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_ShowRoadDirection, show);
         }
 
+        private void SetShowReplaceSpeed(bool show)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || settings.ShowReplaceSpeed == show) return;
+            settings.ShowReplaceSpeed = show;
+            settings.ApplyAndSave();
+            UpdateIfChanged(m_ShowReplaceSpeed, show);
+            if (!show) UpdateIfChanged(m_ReplaceSpeedMarker, string.Empty);
+        }
+
         private void UpdateRoadSpeed()
         {
             UpdateIfChanged(m_ShowRoadDirection, Mod.Settings?.ShowRoadDirection ?? true);
             bool show = Mod.Settings?.ShowRoadSpeed ?? true;
+            bool marker = Mod.Settings?.ShowReplaceSpeed ?? false;
             UpdateIfChanged(m_ShowRoadSpeed, show);
-            if (!show || !IsPanelVisible() || m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool)
+            UpdateIfChanged(m_ShowReplaceSpeed, marker);
+            if (!IsPanelVisible() || m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool)
             {
                 m_RoadSpeedNextRead = 0f;
                 UpdateIfChanged(m_RoadSpeed, string.Empty);
+                UpdateIfChanged(m_ReplaceSpeedMarker, string.Empty);
                 return;
             }
 
+            if (!show) UpdateIfChanged(m_RoadSpeed, string.Empty);
             float now = UnityEngine.Time.unscaledTime;
-            if (now < m_RoadSpeedNextRead) return;
-            m_RoadSpeedNextRead = now + 0.15f;
-
-            float2 range = default;
-            if (netTool.actualMode == NetToolSystem.Mode.Replace)
+            if (show && now >= m_RoadSpeedNextRead)
             {
-                // Inspect the original edge under the cursor, not the replacement preview.
-                if (!InputManager.instance.mouseOverUI && m_RoadSpeedRaycast.GetRaycastResult(out RaycastResult hit))
+                m_RoadSpeedNextRead = now + 0.15f;
+                UpdateIfChanged(m_RoadSpeed, FormatSpeedRange(new float2(ReadSelectedRoadSpeed(netTool))));
+            }
+
+            string markerValue = string.Empty;
+            if (marker && netTool.actualMode == NetToolSystem.Mode.Replace
+                && !InputManager.instance.mouseOverUI && m_RoadSpeedRaycast.GetRaycastResult(out RaycastResult hit))
+            {
+                Entity edge = EntityManager.HasComponent<Edge>(hit.m_Hit.m_HitEntity) ? hit.m_Hit.m_HitEntity : hit.m_Owner;
+                if (EntityManager.HasComponent<Temp>(edge))
+                    edge = EntityManager.GetComponentData<Temp>(edge).m_Original;
+
+                string speed = FormatSpeedRange(ReadLiveRoadSpeed(edge));
+                UnityEngine.Camera camera = UnityEngine.Camera.main;
+                if (speed.Length > 0 && camera != null && EntityManager.HasComponent<Game.Net.Curve>(edge))
                 {
-                    Entity edge = EntityManager.HasComponent<Edge>(hit.m_Hit.m_HitEntity) ? hit.m_Hit.m_HitEntity : hit.m_Owner;
-                    if (EntityManager.HasComponent<Temp>(edge))
-                        edge = EntityManager.GetComponentData<Temp>(edge).m_Original;
-                    range = ReadLiveRoadSpeed(edge);
+                    Game.Net.Curve curve = EntityManager.GetComponentData<Game.Net.Curve>(edge);
+                    float3 position = Colossal.Mathematics.MathUtils.Position(curve.m_Bezier, 0.5f);
+                    position.y += 5f;
+                    UnityEngine.Vector3 viewport = camera.WorldToViewportPoint(position);
+                    if (viewport.z > 0f && viewport.x >= 0f && viewport.x <= 1f && viewport.y >= 0f && viewport.y <= 1f)
+                    {
+                        markerValue = string.Concat(speed, "|", viewport.x.ToString("R", CultureInfo.InvariantCulture),
+                            "|", (1f - viewport.y).ToString("R", CultureInfo.InvariantCulture));
+                    }
                 }
             }
-            else
-            {
-                float speed = ReadSelectedRoadSpeed(netTool);
-                range = new float2(speed);
-            }
+            UpdateIfChanged(m_ReplaceSpeedMarker, markerValue);
+        }
 
-            if (!math.all(math.isfinite(range)) || range.x <= 0f)
-            {
-                UpdateIfChanged(m_RoadSpeed, string.Empty);
-                return;
-            }
-
+        private static string FormatSpeedRange(float2 range)
+        {
+            if (!math.all(math.isfinite(range)) || range.x <= 0f || range.y < range.x) return string.Empty;
             range *= kNominalKmhPerSpeedUnit;
-            UpdateIfChanged(m_RoadSpeed, string.Concat(
-                range.x.ToString("R", CultureInfo.InvariantCulture), "|",
-                range.y.ToString("R", CultureInfo.InvariantCulture)));
+            return string.Concat(range.x.ToString("R", CultureInfo.InvariantCulture), "|",
+                range.y.ToString("R", CultureInfo.InvariantCulture));
         }
 
         private float ReadSelectedRoadSpeed(NetToolSystem netTool)
