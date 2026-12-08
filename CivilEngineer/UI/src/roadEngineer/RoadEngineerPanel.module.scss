@@ -436,6 +436,9 @@
     border-bottom-color: rgba(117,219,231,0.42) !important;
     border-left-color: rgba(117,219,231,0.42) !important;
 }
+.choice.viewButton {
+    height: 19rem;
+}
 .hideSettingsButton:hover {
     background-color: rgba(42,92,110,0.80) !important;
     border-top-color: rgba(117,219,231,0.85) !important;
@@ -625,6 +628,13 @@
 
 .settingsScroll {
     height: 180rem;
+    min-height: 0;
+    flex-shrink: 0;
+}
+
+.settingsContent {
+    display: flex;
+    flex-direction: column;
     flex-shrink: 0;
 }
 
@@ -677,10 +687,10 @@
     max-width: 30rem;
 }
 .toggle.wideToggle {
-    width: 64rem;
-    min-width: 64rem;
-    max-width: 64rem;
+    width: 47rem;
+    min-width: 47rem;
+    max-width: 47rem;
 }
-.smartRow > :last-child {
+.glideRow {
     margin-right: 3rem;
 }

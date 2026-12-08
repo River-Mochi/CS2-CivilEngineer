@@ -31,6 +31,7 @@ const Launcher = ({ location }: { location: number }) => {
 const TopLeftLauncher = () => <Launcher location={0} />;
 const TopRightLauncher = () => <Launcher location={1} />;
 const UniversalLauncher = () => <Launcher location={2} />;
+const CityRoadEngineerEntry = () => <RoadEngineerEntry cityPanel />;
 
 const register: ModRegistrar = registry => {
   const status = (text: string) => {
@@ -41,7 +42,7 @@ const register: ModRegistrar = registry => {
   catch (error) { status("resolver-error: " + String(error)); }
   try { registerRoadMeasurementStyle(registry); status("registered:RoadMeasurementStyle"); }
   catch (error) { status("measurement-error: " + String(error)); }
-  try { registry.append("Game", RoadEngineerEntry); status("registered:Game"); }
+  try { registry.append("Game", CityRoadEngineerEntry); status("registered:Game"); }
   catch (error) { status("game-error: " + String(error)); }
   try { registry.append("Editor", RoadEngineerEntry); status("registered:Editor"); }
   catch (error) { status("editor-error: " + String(error)); }

@@ -146,6 +146,10 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool RoadEngineerExpandSettings { get; set; } = true;
         [SettingsUIHidden]
+        public bool RoadEngineerFullView { get; set; }
+        [SettingsUIHidden]
+        public bool ShowRoadSpeed { get; set; }
+        [SettingsUIHidden]
         public bool RoadQuadrantBearing { get; set; }
         [SettingsUIHidden]
         public bool RoadLabelsHidden { get; set; }

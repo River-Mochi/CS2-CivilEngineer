@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
 import { Button, Scrollable } from "cs2/ui";
 import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
@@ -23,6 +23,8 @@ import smartDrawingIcon from "../../images/smart-label-left.svg";
 import smoothMovementIcon from "../../images/smooth-glide.svg";
 import dragGripIcon from "../../images/mochi-drag-grip.svg";
 import dragGripHoverIcon from "../../images/mochi-drag-grip-hover.svg";
+import fullViewIcon from "../../images/settings-full-view.svg";
+import compactViewIcon from "../../images/settings-compact-view.svg";
 import swatchStyles from "./RoadSwatches.module.scss";
 import styles from "./RoadEngineerPanel.module.scss";
 import { usePanelLocalization } from "../localization";
@@ -41,6 +43,8 @@ const hidden$ = bindValue<boolean>(CHANNEL, "RoadLabelsHidden", false);
 const customPreset$ = bindValue<boolean>(CHANNEL, "RoadCustomPresetAvailable", false);
 const automaticBackup$ = bindValue<boolean>(CHANNEL, "RoadAutomaticPresetBackupAvailable", false);
 const selectedSlopeLimit$ = bindValue<number>(CHANNEL, "RoadSelectedSlopeLimit", -1);
+const showRoadSpeed$ = bindValue<boolean>(CHANNEL, "ShowRoadSpeed", false);
+const roadSpeed$ = bindValue<string>(CHANNEL, "RoadSpeed", "");
 const showNetworkCost$ = bindValue<boolean>(CHANNEL, "ShowNetworkCost", false);
 const invisibleNetworks$ = bindValue<boolean>(CHANNEL, "InvisibleNetworksVisible", false);
 const constructionCost$ = bindValue<number>(CHANNEL, "NetworkConstructionCost", -1);
@@ -58,6 +62,7 @@ const textB$ = bindValue<number>(CHANNEL, "RoadBadgeTextB", 128 / 255);
 const enabled$ = bindValue<boolean>(CHANNEL, "RoadEngineerEnabled", true);
 const matchHC$ = bindValue<boolean>(CHANNEL, "RoadEngineerMatchHC", false);
 const panelOpacity$ = bindValue<number>(CHANNEL, "RoadEngineerPanelOpacity", 80);
+const fullView$ = bindValue<boolean>(CHANNEL, "RoadEngineerFullView", false);
 const settingsOpen$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsOpen", false);
 const settingsPinned$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsPinned", false);
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
@@ -77,7 +82,7 @@ const nativeBackground$ = bindValue<boolean>(CHANNEL, "RoadBadgeNativeBackground
 const PANEL_WIDTH = 190;
 type PickerDirection = "up" | "down";
 
-export const RoadEngineerEntry = () => {
+export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }) => {
     const active = useValue(active$);
     const pinned = useValue(settingsPinned$);
     const textR = useValue(textR$);
@@ -97,10 +102,10 @@ export const RoadEngineerEntry = () => {
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
-    return active || pinned ? <RoadEngineerPanel badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
+    return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
 };
 
-const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Color }) => {
+const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; textColor: Color; cityPanel: boolean }) => {
     const localize = usePanelLocalization();
     const smoothRecovery = useValue(smoothRecovery$);
     const bold = useValue(bold$);
@@ -110,6 +115,8 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const automaticBackup = useValue(automaticBackup$);
     const selectedSlopeLimit = useValue(selectedSlopeLimit$);
     const showNetworkCost = useValue(showNetworkCost$);
+    const showRoadSpeed = useValue(showRoadSpeed$);
+    const roadSpeed = useValue(roadSpeed$);
     const invisibleNetworks = useValue(invisibleNetworks$);
     const constructionCost = useValue(constructionCost$);
     const constructionCostUnaffordable = useValue(constructionCostUnaffordable$);
@@ -117,6 +124,12 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const customText = useValue(customText$);
     const nativeBackground = useValue(nativeBackground$);
     const expanded = useValue(settingsOpen$);
+    const preferFullView = useValue(fullView$);
+    const fullView = cityPanel && preferFullView;
+    const viewHint = localize(fullView ? "CivilEngineer.UI.RoadEngineer.CompactView" : "CivilEngineer.UI.RoadEngineer.FullView");
+    const settingsViewportRef = useRef<HTMLDivElement>(null);
+    const settingsContentRef = useRef<HTMLDivElement>(null);
+    const [settingsHeight, setSettingsHeight] = useState<{ available: number; content: number } | null>(null);
     const enabled = useValue(enabled$);
     const matchHC = useValue(matchHC$);
     const panelAlpha = useValue(panelOpacity$) / 100;
@@ -131,6 +144,33 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const { panelElementRef, panelOffset, panelDragging, handlePanelDragStart } = usePanelDrag(
         "road", { left: 0, top: 0 }, positionSet ? { left: offsetX, top: offsetY } : null,
         savePosition, expanded);
+    useLayoutEffect(() => {
+        const panel = panelElementRef.current;
+        const viewport = settingsViewportRef.current;
+        const content = settingsContentRef.current;
+        if (!cityPanel || !expanded || panel === null || viewport === null || content === null) return;
+
+        const fit = () => {
+            const viewportHeight = viewport.getBoundingClientRect().height;
+            // Keep the footer outside the scroll area, including after dragging.
+            const available = Math.max(0, Math.floor(window.innerHeight - panel.getBoundingClientRect().bottom + viewportHeight));
+            const contentHeight = fullView ? Math.ceil(content.getBoundingClientRect().height) : 0;
+            setSettingsHeight(previous => previous?.available === available && previous.content === contentHeight
+                ? previous : { available, content: contentHeight });
+        };
+        fit();
+        const frame = window.requestAnimationFrame(fit);
+        window.addEventListener("resize", fit);
+        const observer = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
+        observer?.observe(panel);
+        observer?.observe(content);
+        return () => {
+            window.cancelAnimationFrame(frame);
+            window.removeEventListener("resize", fit);
+            observer?.disconnect();
+        };
+    }, [cityPanel, expanded, fullView, panelElementRef, panelOffset.y, showNetworkCost, showRoadSpeed, localize]);
+
     const course = useValue(course$);
     const units = useValue(units$);
     const distanceDecimals = useValue(distanceDecimals$);
@@ -140,6 +180,8 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
     const gameUnit = useValue(unitSettings$)?.unitSystem ?? 0;
     const measurementSystem = useValue(measurementSystem$);
     const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === 1);
+    const speedLimit = localize("CivilEngineer.UI.RoadEngineer.SpeedLimit");
+    const speedHint = localize("CivilEngineer.UI.RoadEngineer.SpeedLimitHint");
     const filtered = useValue(roadAngleTooltipsHidden$);
     const arcR = useValue(angleArcR$);
     const arcG = useValue(angleArcG$);
@@ -189,6 +231,16 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
         ["Turn / R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius"), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + curveHint],
         ["Direction", localize("CivilEngineer.UI.RoadEngineer.Compass"), bearing, localize("CivilEngineer.UI.RoadEngineer.CompassHint")],
     ];
+    if (showRoadSpeed) {
+        const [minSpeed, maxSpeed] = roadSpeed.split("|").map(Number);
+        const displaySpeed = (kmh: number) => Number((imperial ? kmh / 1.609344 : kmh).toFixed(1));
+        const low = displaySpeed(minSpeed);
+        const high = displaySpeed(maxSpeed);
+        const speed = minSpeed > 0 && Number.isFinite(maxSpeed)
+            ? (low === high ? String(low) : low + "–" + high) + (imperial ? " mph" : " km/h")
+            : "—";
+        rows.push(["Speed limit", speedLimit, speed, localize("CivilEngineer.UI.RoadEngineer.SpeedLimitRowHint")]);
+    }
     const setBadge = (value: Color) => {
         const c = normalizeColorFieldValue(value);
         trigger(CHANNEL, "SetRoadBadgeColor", c.r, c.g, c.b, c.a);
@@ -301,13 +353,17 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     </div>
                 </SideTooltip>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
-                    <div className={styles.settingRow}>
+                    <div className={`${styles.settingRow} ${styles.glideRow}`}>
                         {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}<span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>
                     </div>
                 </SideTooltip>
                 </div>
                 <div className={styles.sectionDivider} />
-                <Scrollable trackVisibility="scrollable" className={styles.settingsScroll}>
+                <div ref={settingsViewportRef}>
+                <Scrollable trackVisibility="scrollable" className={styles.settingsScroll} style={cityPanel && settingsHeight !== null
+                    ? { maxHeight: settingsHeight.available, height: fullView && settingsHeight.content > 0 ? settingsHeight.content : undefined }
+                    : undefined}>
+                <div className={styles.settingsContent} ref={settingsContentRef}>
                 <div className={styles.customPresetRow}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
                         <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
@@ -392,6 +448,11 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                         }, false, styles.wideToggle)}
                     </div>
                 </SideTooltip>
+                <SideTooltip tooltip={speedHint} side="right">
+                    <div className={styles.settingRow}><span>{speedLimit}</span>
+                        {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed))}
+                    </div>
+                </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DistanceUnitsHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.DistanceUnits")}</span><div className={styles.buttons}>
                         {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
@@ -399,11 +460,19 @@ const RoadEngineerPanel = ({ badge, textColor }: { badge: Color; textColor: Colo
                     </div></div>
                 </SideTooltip>
 
+                </div>
                 </Scrollable>
+                </div>
             </div>}
             <div className={styles.footer}>
                 {expanded && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={focus}
                     onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", false)}>{localize("CivilEngineer.UI.RoadEngineer.HideSettings")}</Button>}
+                {expanded && cityPanel && <SideTooltip tooltip={viewHint} side="right">
+                    <Button className={`${styles.choice} ${styles.viewButton}`} variant="icon" focusKey={focus}
+                        aria-label={viewHint} aria-pressed={fullView} onSelect={() => trigger(CHANNEL, "SetRoadEngineerFullView", !fullView)}>
+                        <img src={fullView ? compactViewIcon : fullViewIcon} className={styles.settingIcon} alt="" />
+                    </Button>
+                </SideTooltip>}
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="right">
                     <div className={`${styles.dragGrip} ${panelDragging ? styles.dragging : ""}`} onMouseDown={handlePanelDragStart}>
                         <img src={dragGripIcon} className={styles.gripNormal} alt="" />
