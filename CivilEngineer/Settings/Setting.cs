@@ -170,7 +170,8 @@ namespace CivilEngineer
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
             RoadEngineerFullView = true;
-            ShowRoadSpeed = false;
+            ShowRoadSpeed = true;
+            ShowRoadDirection = true;
             ResetRoadEngineerAppearance();
         }
     }
