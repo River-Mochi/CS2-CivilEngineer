@@ -26,13 +26,16 @@ namespace CivilEngineer.UI
 
         private ToolRaycastSystem m_RoadSpeedRaycast = null!;
         private ValueBinding<bool> m_ShowRoadSpeed = null!;
+        private ValueBinding<bool> m_ShowRoadDirection = null!;
         private ValueBinding<string> m_RoadSpeed = null!;
         private float m_RoadSpeedNextRead;
 
         private void RegisterRoadSpeedBindings()
         {
             m_RoadSpeedRaycast = World.GetOrCreateSystemManaged<ToolRaycastSystem>();
-            m_ShowRoadSpeed = AddValueBinding("ShowRoadSpeed", Mod.Settings?.ShowRoadSpeed ?? false);
+            m_ShowRoadSpeed = AddValueBinding("ShowRoadSpeed", Mod.Settings?.ShowRoadSpeed ?? true);
+            m_ShowRoadDirection = AddValueBinding("ShowRoadDirection", Mod.Settings?.ShowRoadDirection ?? true);
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowRoadDirection", SetShowRoadDirection));
             m_RoadSpeed = AddValueBinding("RoadSpeed", string.Empty);
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowRoadSpeed", SetShowRoadSpeed));
         }
@@ -46,9 +49,19 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_ShowRoadSpeed, show);
         }
 
+        private void SetShowRoadDirection(bool show)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || settings.ShowRoadDirection == show) return;
+            settings.ShowRoadDirection = show;
+            settings.ApplyAndSave();
+            UpdateIfChanged(m_ShowRoadDirection, show);
+        }
+
         private void UpdateRoadSpeed()
         {
-            bool show = Mod.Settings?.ShowRoadSpeed == true;
+            UpdateIfChanged(m_ShowRoadDirection, Mod.Settings?.ShowRoadDirection ?? true);
+            bool show = Mod.Settings?.ShowRoadSpeed ?? true;
             UpdateIfChanged(m_ShowRoadSpeed, show);
             if (!show || !IsPanelVisible() || m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool)
             {
