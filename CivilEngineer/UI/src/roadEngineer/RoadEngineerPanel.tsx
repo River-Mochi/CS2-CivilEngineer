@@ -122,8 +122,8 @@ const ReplaceSpeedMarker = () => {
     const low = Math.round(imperial ? min / 1.609344 : min);
     const high = Math.round(imperial ? max / 1.609344 : max);
     const value = low === high ? String(low) : low + "–" + high;
-    return <div className={styles.replaceSpeedMarker} style={{left: (x * 100) + "%", top: (y * 100) + "%"}}>
-        <span style={{fontSize: value.length > 3 ? "11rem" : "19rem"}}>{value}</span>
+    return <div className={`${styles.replaceSpeedMarker} ${low !== high ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%"}}>
+        <span style={{fontSize: low !== high ? "17rem" : "19rem"}}>{value}</span>
         <span className={styles.replaceSpeedUnit}>{imperial ? "mph" : "km/h"}</span>
     </div>;
 };
