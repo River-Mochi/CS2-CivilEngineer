@@ -39,7 +39,7 @@ namespace CivilEngineer.UI
             m_ShowRoadDirection = AddValueBinding("ShowRoadDirection", Mod.Settings?.ShowRoadDirection ?? true);
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowRoadDirection", SetShowRoadDirection));
             m_RoadSpeed = AddValueBinding("RoadSpeed", string.Empty);
-            m_ShowReplaceSpeed = AddValueBinding("ShowReplaceSpeed", Mod.Settings?.ShowReplaceSpeed ?? false);
+            m_ShowReplaceSpeed = AddValueBinding("ShowReplaceSpeed", Mod.Settings?.ShowReplaceSpeed ?? true);
             m_ReplaceSpeedMarker = AddValueBinding("ReplaceSpeedMarker", string.Empty);
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowReplaceSpeed", SetShowReplaceSpeed));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowRoadSpeed", SetShowRoadSpeed));
@@ -77,7 +77,7 @@ namespace CivilEngineer.UI
         {
             UpdateIfChanged(m_ShowRoadDirection, Mod.Settings?.ShowRoadDirection ?? true);
             bool show = Mod.Settings?.ShowRoadSpeed ?? true;
-            bool marker = Mod.Settings?.ShowReplaceSpeed ?? false;
+            bool marker = Mod.Settings?.ShowReplaceSpeed ?? true;
             UpdateIfChanged(m_ShowRoadSpeed, show);
             UpdateIfChanged(m_ShowReplaceSpeed, marker);
             if (!IsPanelVisible() || m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool)
