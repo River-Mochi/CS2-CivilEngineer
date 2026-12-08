@@ -172,7 +172,7 @@ namespace CivilEngineer
             RoadEngineerFullView = true;
             ShowRoadSpeed = true;
             ShowRoadDirection = true;
-            ShowReplaceSpeed = false;
+            ShowReplaceSpeed = true;
             ResetRoadEngineerAppearance();
         }
     }
