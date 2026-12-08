@@ -695,6 +695,22 @@
     margin-right: 3rem;
 }
 
+.speedUnitButton {
+    height: 18rem;
+    min-width: 35rem;
+    margin-left: 4rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    color: var(--textColorHighlight);
+    font-size: var(--fontSizeS);
+    white-space: nowrap;
+    background-color: rgba(117, 219, 231, 0.15);
+}
+
+.speedUnitButton:hover {
+    background-color: rgba(117, 219, 231, 0.3);
+}
+
 .replaceSpeedMarker {
     position: absolute;
     width: 44rem;

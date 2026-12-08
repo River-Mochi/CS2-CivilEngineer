@@ -49,6 +49,7 @@ const showRoadDirection$ = bindValue<boolean>(CHANNEL, "ShowRoadDirection", true
 const showReplaceSpeed$ = bindValue<boolean>(CHANNEL, "ShowReplaceSpeed", true);
 const replaceSpeedMarker$ = bindValue<string>(CHANNEL, "ReplaceSpeedMarker", "");
 const roadSpeed$ = bindValue<string>(CHANNEL, "RoadSpeed", "");
+const speedDisplayUnits$ = bindValue<number>(CHANNEL, "SpeedDisplayUnits", 0);
 const showNetworkCost$ = bindValue<boolean>(CHANNEL, "ShowNetworkCost", false);
 const invisibleNetworks$ = bindValue<boolean>(CHANNEL, "InvisibleNetworksVisible", false);
 const constructionCost$ = bindValue<number>(CHANNEL, "NetworkConstructionCost", -1);
@@ -105,15 +106,20 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
-    return active || pinned ? <><RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} />{cityPanel && <ReplaceSpeedMarker />}</> : null;
+    return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
 };
 
-const ReplaceSpeedMarker = () => {
+const useSpeedUnits = (baselineImperial: boolean) => {
+    const override = useValue(speedDisplayUnits$);
+    return override === 1 ? false : override === 2 ? true : baselineImperial;
+};
+
+export const ReplaceSpeedMarker = () => {
     const marker = useValue(replaceSpeedMarker$);
     const show = useValue(showReplaceSpeed$);
     const measurement = useValue(measurementSystem$);
     const gameUnit = useLocalization().unitSettings.unitSystem;
-    const imperial = measurement === 2 || (measurement === 0 && gameUnit === UnitSystem.Freedom);
+    const imperial = useSpeedUnits(measurement === 2 || (measurement === 0 && gameUnit === UnitSystem.Freedom));
     const parts = typeof marker === "string" ? marker.split("|") : [];
     const [min, max, x, y] = parts.map(Number);
     if (!show || parts.length !== 4 || ![min, max, x, y].every(Number.isFinite)
@@ -201,9 +207,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const angleDecimals = useValue(angleDecimals$);
     const preciseFloating = useValue(preciseFloating$);
     const labelFontPercent = useValue(labelFontPercent$);
-    const gameUnit = useLocalization().unitSettings.unitSystem;
+    const gameUnit = gameLocalization.unitSettings.unitSystem;
     const measurementSystem = useValue(measurementSystem$);
     const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === UnitSystem.Freedom);
+    const speedImperial = useSpeedUnits(imperial);
+    const speedUnit = speedImperial ? "mph" : "km/h";
+    const alternateSpeedUnit = speedImperial ? "km/h" : "mph";
     const speedLimit = localize("CivilEngineer.UI.RoadEngineer.SpeedLimit");
     const speedHint = localize("CivilEngineer.UI.RoadEngineer.SpeedLimitHint");
     const filtered = useValue(roadAngleTooltipsHidden$);
@@ -261,10 +270,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         // The binding is empty until a valid road or track speed is available.
         if (parts.length === 2 && Number.isFinite(minSpeed) && Number.isFinite(maxSpeed)
             && minSpeed > 0 && maxSpeed >= minSpeed) {
-            const displaySpeed = (kmh: number) => Number((imperial ? kmh / 1.609344 : kmh).toFixed(1));
+            const decimalSeparator = gameLocalization.translate("Common.DECIMAL_SEPARATOR", ".") || ".";
+            const displaySpeed = (kmh: number) =>
+                String(Number((speedImperial ? kmh / 1.609344 : kmh).toFixed(2))).replace(".", decimalSeparator);
             const low = displaySpeed(minSpeed);
             const high = displaySpeed(maxSpeed);
-            speed = (low === high ? String(low) : low + "–" + high) + (imperial ? " mph" : " km/h");
+            speed = low === high ? low : low + "–" + high;
         }
         rows.push(["Speed limit", speedLimit, speed, localize("CivilEngineer.UI.RoadEngineer.SpeedLimitRowHint")]);
     }
@@ -352,7 +363,14 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                             {id === "Curve/R" && curveIcon && <img className={styles.gradeIcon} src={curveIcon} alt="" />}
                             {id === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt={localize("CivilEngineer.UI.RoadEngineer.Compass")} />) : id === "Slope" ? <span className={styles.slopeLabel}>{label}</span> : label}
                         </span>
-                        <span className={styles.value}>{value}</span>
+                        <span className={styles.value}>
+                            {value}
+                            {id === "Speed limit" && <Button className={styles.speedUnitButton} variant="icon"
+                                focusKey={focus} aria-label={speedLimit + " (" + speedUnit + " → " + alternateSpeedUnit + ")"}
+                                onSelect={() => trigger(CHANNEL, "SetSpeedDisplayUnits", speedImperial !== imperial ? 0 : speedImperial ? 1 : 2)}>
+                                {speedUnit}
+                            </Button>}
+                        </span>
                     </div>
                 </SideTooltip>)}
                 {showNetworkCost && <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.CostHint")} side="left">

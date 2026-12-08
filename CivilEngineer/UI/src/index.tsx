@@ -14,7 +14,7 @@ import protractorIcon from "../images/protractor.svg";
 import launcherStyles from "./entry/ModIconButton.module.scss";
 import { VanillaComponentResolver } from "./utils/vanilla/VanillaComponentResolver";
 import { registerRoadMeasurementStyle } from "./entry/RoadMeasurementStyle";
-import { RoadEngineerEntry } from "./roadEngineer/RoadEngineerPanel";
+import { ReplaceSpeedMarker, RoadEngineerEntry } from "./roadEngineer/RoadEngineerPanel";
 import "./roadEngineer/RoadMeasurementStyle.global.scss";
 
 const Launcher = ({ location }: { location: number }) => {
@@ -44,6 +44,8 @@ const register: ModRegistrar = registry => {
   catch (error) { status("measurement-error: " + String(error)); }
   try { registry.append("Game", CityRoadEngineerEntry); status("registered:Game"); }
   catch (error) { status("game-error: " + String(error)); }
+  try { registry.append("Game", ReplaceSpeedMarker); status("registered:ReplaceSpeedMarker"); }
+  catch (error) { status("speed-marker-error: " + String(error)); }
   try { registry.append("Editor", RoadEngineerEntry); status("registered:Editor"); }
   catch (error) { status("editor-error: " + String(error)); }
   try { registry.append("GameTopLeft", TopLeftLauncher); } catch (error) { status("GTL-error: " + String(error)); }

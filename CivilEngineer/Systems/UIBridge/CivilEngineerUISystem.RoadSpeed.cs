@@ -31,6 +31,7 @@ namespace CivilEngineer.UI
         private float m_RoadSpeedNextRead;
         private ValueBinding<bool> m_ShowReplaceSpeed = null!;
         private ValueBinding<string> m_ReplaceSpeedMarker = null!;
+        private ValueBinding<int> m_SpeedDisplayUnits = null!;
 
         private void RegisterRoadSpeedBindings()
         {
@@ -41,6 +42,8 @@ namespace CivilEngineer.UI
             m_RoadSpeed = AddValueBinding("RoadSpeed", string.Empty);
             m_ShowReplaceSpeed = AddValueBinding("ShowReplaceSpeed", Mod.Settings?.ShowReplaceSpeed ?? true);
             m_ReplaceSpeedMarker = AddValueBinding("ReplaceSpeedMarker", string.Empty);
+            m_SpeedDisplayUnits = AddValueBinding("SpeedDisplayUnits", Mod.Settings?.SpeedDisplayUnits ?? 0);
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "SetSpeedDisplayUnits", SetSpeedDisplayUnits));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowReplaceSpeed", SetShowReplaceSpeed));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetShowRoadSpeed", SetShowRoadSpeed));
         }
@@ -80,7 +83,8 @@ namespace CivilEngineer.UI
             bool marker = Mod.Settings?.ShowReplaceSpeed ?? true;
             UpdateIfChanged(m_ShowRoadSpeed, show);
             UpdateIfChanged(m_ShowReplaceSpeed, marker);
-            if (!IsPanelVisible() || m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool)
+            UpdateIfChanged(m_SpeedDisplayUnits, Mod.Settings?.SpeedDisplayUnits ?? 0);
+            if (m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool)
             {
                 m_RoadSpeedNextRead = 0f;
                 UpdateIfChanged(m_RoadSpeed, string.Empty);
@@ -88,9 +92,13 @@ namespace CivilEngineer.UI
                 return;
             }
 
-            if (!show) UpdateIfChanged(m_RoadSpeed, string.Empty);
             float now = UnityEngine.Time.unscaledTime;
-            if (show && now >= m_RoadSpeedNextRead)
+            if (!show || !IsPanelVisible())
+            {
+                m_RoadSpeedNextRead = 0f;
+                UpdateIfChanged(m_RoadSpeed, string.Empty);
+            }
+            else if (now >= m_RoadSpeedNextRead)
             {
                 m_RoadSpeedNextRead = now + 0.15f;
                 UpdateIfChanged(m_RoadSpeed, FormatSpeedRange(new float2(ReadSelectedRoadSpeed(netTool))));
@@ -120,6 +128,15 @@ namespace CivilEngineer.UI
                 }
             }
             UpdateIfChanged(m_ReplaceSpeedMarker, markerValue);
+        }
+
+        private void SetSpeedDisplayUnits(int units)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || units < 0 || units > 2 || settings.SpeedDisplayUnits == units) return;
+            settings.SpeedDisplayUnits = units;
+            UpdateIfChanged(m_SpeedDisplayUnits, units);
+            settings.ApplyAndSave();
         }
 
         private static string FormatSpeedRange(float2 range)

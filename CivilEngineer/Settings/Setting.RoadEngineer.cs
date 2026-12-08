@@ -153,6 +153,10 @@ namespace CivilEngineer
         public bool ShowRoadDirection { get; set; } = true;
         [SettingsUIHidden]
         public bool ShowReplaceSpeed { get; set; } = true;
+
+        // 0 follows MeasurementSystem, 1 uses km/h, and 2 uses mph.
+        [SettingsUIHidden]
+        public int SpeedDisplayUnits { get; set; }
         [SettingsUIHidden]
         public bool RoadQuadrantBearing { get; set; }
         [SettingsUIHidden]
