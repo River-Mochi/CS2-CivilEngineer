@@ -31,6 +31,7 @@ import { usePanelLocalization } from "../localization";
 import { quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
 import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
+import hoverSpeedIcon from "../../images/hover-speed-limit.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
 import curveGreen from "../../images/curve-green.svg";
 import curveYellow from "../../images/curve-yellow.svg";
@@ -485,16 +486,19 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         }, false, styles.wideToggle)}
                     </div>
                 </SideTooltip>
-                <SideTooltip tooltip={speedHint} side="right">
-                    <div className={styles.settingRow}><span>{speedLimit}</span>
-                        {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed))}
-                    </div>
-                </SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeedHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed")}</span>
-                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed"), showReplaceSpeed, () => trigger(CHANNEL, "SetShowReplaceSpeed", !showReplaceSpeed))}
-                    </div>
-                </SideTooltip>
+                <div className={styles.smartRow}>
+                    <SideTooltip tooltip={speedHint} side="right">
+                        <div className={styles.settingRow}><span>{speedLimit}</span>
+                            {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed), false, styles.narrowToggle)}
+                        </div>
+                    </SideTooltip>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeedHint")} side="right">
+                        <div className={styles.settingRow}>
+                            <img src={hoverSpeedIcon} className={styles.arcAngleIcon} alt="" />
+                            {toggle(localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed"), showReplaceSpeed, () => trigger(CHANNEL, "SetShowReplaceSpeed", !showReplaceSpeed), false, styles.narrowToggle)}
+                        </div>
+                    </SideTooltip>
+                </div>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DistanceUnitsHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.DistanceUnits")}</span><div className={styles.buttons}>
                         {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
