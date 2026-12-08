@@ -441,12 +441,20 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         {[0,1,2].map(n => <React.Fragment key={n}>{choice(String(n), angleDecimals === n, () => trigger(CHANNEL, "SetRoadPrecision", true, n))}</React.Fragment>)}
                     </div></div>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.CompassFormatHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.Compass")}</span><div className={styles.buttons}>
-                        {choice(localize("CivilEngineer.UI.RoadEngineer.Azimuth"), !quadrant, () => { if (quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, false, false, true)}
-                        {choice(localize("CivilEngineer.UI.RoadEngineer.Bearing"), quadrant, () => { if (!quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, false, false, true)}
-                    </div></div>
-                </SideTooltip>
+                <div className={styles.settingRow}>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DirectionVisibilityHint")} side="right">
+                        <div className={styles.settingRow}>
+                            <img src={compassIcon} className={styles.arcAngleIcon} alt="" />
+                            {toggle(localize("CivilEngineer.UI.RoadEngineer.Compass"), showRoadDirection, () => trigger(CHANNEL, "SetShowRoadDirection", !showRoadDirection), false, styles.narrowToggle)}
+                        </div>
+                    </SideTooltip>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.CompassFormatHint")} side="right">
+                        <div className={styles.buttons}>
+                            {choice(localize("CivilEngineer.UI.RoadEngineer.Azimuth"), !quadrant, () => { if (quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, !showRoadDirection, false, true)}
+                            {choice(localize("CivilEngineer.UI.RoadEngineer.Bearing"), quadrant, () => { if (!quadrant) trigger(CHANNEL, "ToggleRoadQuadrantBearing"); }, !showRoadDirection, false, true)}
+                        </div>
+                    </SideTooltip>
+                </div>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.AutoShowHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel")}</span>
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel"), enabled, () => {
@@ -455,19 +463,11 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         }, false, styles.wideToggle)}
                     </div>
                 </SideTooltip>
-                <div className={styles.smartRow}>
-                    <SideTooltip tooltip={speedHint} side="right">
-                        <div className={styles.settingRow}><span>{speedLimit}</span>
-                            {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed), false, styles.narrowToggle)}
-                        </div>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DirectionVisibilityHint")} side="right">
-                        <div className={styles.settingRow}>
-                            <img src={compassIcon} className={styles.arcAngleIcon} alt="" />
-                            {toggle(localize("CivilEngineer.UI.RoadEngineer.Compass"), showRoadDirection, () => trigger(CHANNEL, "SetShowRoadDirection", !showRoadDirection), false, styles.narrowToggle)}
-                        </div>
-                    </SideTooltip>
-                </div>
+                <SideTooltip tooltip={speedHint} side="right">
+                    <div className={styles.settingRow}><span>{speedLimit}</span>
+                        {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed))}
+                    </div>
+                </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DistanceUnitsHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.DistanceUnits")}</span><div className={styles.buttons}>
                         {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
