@@ -45,6 +45,8 @@ const automaticBackup$ = bindValue<boolean>(CHANNEL, "RoadAutomaticPresetBackupA
 const selectedSlopeLimit$ = bindValue<number>(CHANNEL, "RoadSelectedSlopeLimit", -1);
 const showRoadSpeed$ = bindValue<boolean>(CHANNEL, "ShowRoadSpeed", true);
 const showRoadDirection$ = bindValue<boolean>(CHANNEL, "ShowRoadDirection", true);
+const showReplaceSpeed$ = bindValue<boolean>(CHANNEL, "ShowReplaceSpeed", false);
+const replaceSpeedMarker$ = bindValue<string>(CHANNEL, "ReplaceSpeedMarker", "");
 const roadSpeed$ = bindValue<string>(CHANNEL, "RoadSpeed", "");
 const showNetworkCost$ = bindValue<boolean>(CHANNEL, "ShowNetworkCost", false);
 const invisibleNetworks$ = bindValue<boolean>(CHANNEL, "InvisibleNetworksVisible", false);
@@ -103,7 +105,26 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
-    return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
+    return active || pinned ? <><RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} />{cityPanel && <ReplaceSpeedMarker />}</> : null;
+};
+
+const ReplaceSpeedMarker = () => {
+    const marker = useValue(replaceSpeedMarker$);
+    const show = useValue(showReplaceSpeed$);
+    const measurement = useValue(measurementSystem$);
+    const gameUnit = useValue(unitSettings$)?.unitSystem ?? 0;
+    const imperial = measurement === 2 || (measurement === 0 && gameUnit === 1);
+    const parts = typeof marker === "string" ? marker.split("|") : [];
+    const [min, max, x, y] = parts.map(Number);
+    if (!show || parts.length !== 4 || ![min, max, x, y].every(Number.isFinite)
+        || min <= 0 || max < min || x < 0 || x > 1 || y < 0 || y > 1) return null;
+    const low = Math.round(imperial ? min / 1.609344 : min);
+    const high = Math.round(imperial ? max / 1.609344 : max);
+    const value = low === high ? String(low) : low + "–" + high;
+    return <div className={styles.replaceSpeedMarker} style={{left: (x * 100) + "%", top: (y * 100) + "%"}}>
+        <span style={{fontSize: value.length > 3 ? "11rem" : "19rem"}}>{value}</span>
+        <span className={styles.replaceSpeedUnit}>{imperial ? "mph" : "km/h"}</span>
+    </div>;
 };
 
 const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; textColor: Color; cityPanel: boolean }) => {
@@ -117,6 +138,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const selectedSlopeLimit = useValue(selectedSlopeLimit$);
     const showNetworkCost = useValue(showNetworkCost$);
     const showRoadSpeed = useValue(showRoadSpeed$);
+    const showReplaceSpeed = useValue(showReplaceSpeed$);
     const showRoadDirection = useValue(showRoadDirection$);
     const roadSpeed = useValue(roadSpeed$);
     const invisibleNetworks = useValue(invisibleNetworks$);
@@ -466,6 +488,11 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={speedHint} side="right">
                     <div className={styles.settingRow}><span>{speedLimit}</span>
                         {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed))}
+                    </div>
+                </SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeedHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed"), showReplaceSpeed, () => trigger(CHANNEL, "SetShowReplaceSpeed", !showReplaceSpeed))}
                     </div>
                 </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DistanceUnitsHint")} side="right">
