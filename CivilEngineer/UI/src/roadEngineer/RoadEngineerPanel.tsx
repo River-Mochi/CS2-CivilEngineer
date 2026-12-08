@@ -9,13 +9,13 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
 import { Button, Scrollable } from "cs2/ui";
-import { LocalizedNumber, Unit, UnitSystem, useLocalization } from "cs2/l10n";
+import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
 import { Color } from "cs2/bindings";
 import { usePanelDrag } from "../panel/hooks/usePanelDrag";
 import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
 import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/MochiPanelColorUtils";
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
-import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
+import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
 import arcAngleIcon from "../../images/arc-angle.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
@@ -118,8 +118,8 @@ export const ReplaceSpeedMarker = () => {
     const marker = useValue(replaceSpeedMarker$);
     const show = useValue(showReplaceSpeed$);
     const measurement = useValue(measurementSystem$);
-    const gameUnit = useLocalization().unitSettings.unitSystem;
-    const imperial = useSpeedUnits(measurement === 2 || (measurement === 0 && gameUnit === UnitSystem.Freedom));
+    const gameImperial = useGameImperialUnits();
+    const imperial = useSpeedUnits(measurement === 2 || (measurement === 0 && gameImperial));
     const parts = typeof marker === "string" ? marker.split("|") : [];
     const [min, max, x, y] = parts.map(Number);
     if (!show || parts.length !== 4 || ![min, max, x, y].every(Number.isFinite)
@@ -207,9 +207,9 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const angleDecimals = useValue(angleDecimals$);
     const preciseFloating = useValue(preciseFloating$);
     const labelFontPercent = useValue(labelFontPercent$);
-    const gameUnit = gameLocalization.unitSettings.unitSystem;
+    const gameImperial = useGameImperialUnits();
     const measurementSystem = useValue(measurementSystem$);
-    const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === UnitSystem.Freedom);
+    const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameImperial);
     const speedImperial = useSpeedUnits(imperial);
     const speedUnit = speedImperial ? "mph" : "km/h";
     const alternateSpeedUnit = speedImperial ? "km/h" : "mph";
