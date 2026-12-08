@@ -152,6 +152,8 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool ShowRoadDirection { get; set; } = true;
         [SettingsUIHidden]
+        public bool ShowReplaceSpeed { get; set; }
+        [SettingsUIHidden]
         public bool RoadQuadrantBearing { get; set; }
         [SettingsUIHidden]
         public bool RoadLabelsHidden { get; set; }
