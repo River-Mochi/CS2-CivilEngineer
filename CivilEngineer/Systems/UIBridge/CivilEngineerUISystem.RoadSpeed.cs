@@ -136,16 +136,16 @@ namespace CivilEngineer.UI
                 if (EntityManager.HasComponent<Deleted>(lane) || !EntityManager.HasComponent<EdgeLane>(lane)) continue;
 
                 float speed;
-                if (road && EntityManager.HasComponent<CarLane>(lane))
+                if (road && EntityManager.HasComponent<Game.Net.CarLane>(lane))
                 {
-                    CarLane car = EntityManager.GetComponentData<CarLane>(lane);
+                    Game.Net.CarLane car = EntityManager.GetComponentData<Game.Net.CarLane>(lane);
                     const CarLaneFlags kExcluded = CarLaneFlags.Unsafe | CarLaneFlags.SideConnection;
                     if ((car.m_Flags & kExcluded) != 0) continue;
                     speed = car.m_SpeedLimit;
                 }
-                else if (!road && EntityManager.HasComponent<TrackLane>(lane))
+                else if (!road && EntityManager.HasComponent<Game.Net.TrackLane>(lane))
                 {
-                    speed = EntityManager.GetComponentData<TrackLane>(lane).m_SpeedLimit;
+                    speed = EntityManager.GetComponentData<Game.Net.TrackLane>(lane).m_SpeedLimit;
                 }
                 else continue;
 

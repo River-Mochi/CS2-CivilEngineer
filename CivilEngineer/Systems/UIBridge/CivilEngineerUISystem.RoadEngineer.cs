@@ -99,7 +99,7 @@ namespace CivilEngineer.UI
             m_RoadEngineerSettingsOpen = Mod.Settings?.RoadEngineerExpandSettings ?? true;
             m_RoadEngineerSettingsOpenBinding = AddValueBinding("RoadEngineerSettingsOpen", m_RoadEngineerSettingsOpen);
             m_RoadEngineerSettingsPinnedBinding = AddValueBinding("RoadEngineerSettingsPinned", false);
-            m_RoadEngineerFullView = AddValueBinding("RoadEngineerFullView", Mod.Settings?.RoadEngineerFullView ?? false);
+            m_RoadEngineerFullView = AddValueBinding("RoadEngineerFullView", Mod.Settings?.RoadEngineerFullView ?? true);
             m_RoadEngineerUnits = AddValueBinding("RoadEngineerUseUnits", false);
             m_RoadDistanceDecimals = AddValueBinding("RoadDistanceDecimals", 2);
             m_RoadAngleDecimals = AddValueBinding("RoadAngleDecimals", 2);
@@ -467,7 +467,7 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_RoadEngineerMatchHC, settings?.RoadEngineerMatchHC ?? false);
             UpdateIfChanged(m_RoadEngineerPanelOpacity, math.clamp(settings?.RoadEngineerPanelOpacity ?? 80, 60, 100));
             UpdateIfChanged(m_RoadEngineerEnabled, settings?.RoadEngineerEnabled ?? true);
-            UpdateIfChanged(m_RoadEngineerFullView, settings?.RoadEngineerFullView ?? false);
+            UpdateIfChanged(m_RoadEngineerFullView, settings?.RoadEngineerFullView ?? true);
             UpdateIfChanged(m_RoadEngineerUnits, settings?.RoadEngineerUseUnits ?? false);
             UpdateIfChanged(m_RoadDistanceDecimals, math.clamp(settings?.RoadDistanceDecimals ?? 2, 0, 2));
             UpdateIfChanged(m_RoadAngleDecimals, math.clamp(settings?.RoadAngleDecimals ?? 2, 0, 2));

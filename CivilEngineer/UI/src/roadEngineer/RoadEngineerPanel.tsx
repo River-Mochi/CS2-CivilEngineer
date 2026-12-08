@@ -62,7 +62,7 @@ const textB$ = bindValue<number>(CHANNEL, "RoadBadgeTextB", 128 / 255);
 const enabled$ = bindValue<boolean>(CHANNEL, "RoadEngineerEnabled", true);
 const matchHC$ = bindValue<boolean>(CHANNEL, "RoadEngineerMatchHC", false);
 const panelOpacity$ = bindValue<number>(CHANNEL, "RoadEngineerPanelOpacity", 80);
-const fullView$ = bindValue<boolean>(CHANNEL, "RoadEngineerFullView", false);
+const fullView$ = bindValue<boolean>(CHANNEL, "RoadEngineerFullView", true);
 const settingsOpen$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsOpen", false);
 const settingsPinned$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsPinned", false);
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
@@ -126,7 +126,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const expanded = useValue(settingsOpen$);
     const preferFullView = useValue(fullView$);
     const fullView = cityPanel && preferFullView;
-    const viewHint = localize(fullView ? "CivilEngineer.UI.RoadEngineer.CompactView" : "CivilEngineer.UI.RoadEngineer.FullView");
+    const compactViewLabel = localize("CivilEngineer.UI.RoadEngineer.CompactView");
+    const viewHint = fullView ? compactViewLabel : localize("CivilEngineer.UI.RoadEngineer.FullView");
     const settingsViewportRef = useRef<HTMLDivElement>(null);
     const settingsContentRef = useRef<HTMLDivElement>(null);
     const [settingsHeight, setSettingsHeight] = useState<{ available: number; content: number } | null>(null);
@@ -229,7 +230,6 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         ["Height/depth", localize("CivilEngineer.UI.RoadEngineer.HeightDepth"), valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", localize("CivilEngineer.UI.RoadEngineer.HeightDepthHint")],
         ["Relief", localize("CivilEngineer.UI.RoadEngineer.Relief"), valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", localize("CivilEngineer.UI.RoadEngineer.ReliefHint")],
         ["Turn / R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius"), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + curveHint],
-        ["Direction", localize("CivilEngineer.UI.RoadEngineer.Compass"), bearing, localize("CivilEngineer.UI.RoadEngineer.CompassHint")],
     ];
     if (showRoadSpeed) {
         const [minSpeed, maxSpeed] = roadSpeed.split("|").map(Number);
@@ -241,6 +241,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
             : "—";
         rows.push(["Speed limit", speedLimit, speed, localize("CivilEngineer.UI.RoadEngineer.SpeedLimitRowHint")]);
     }
+    rows.push(["Direction", localize("CivilEngineer.UI.RoadEngineer.Compass"), bearing, localize("CivilEngineer.UI.RoadEngineer.CompassHint")]);
     const setBadge = (value: Color) => {
         const c = normalizeColorFieldValue(value);
         trigger(CHANNEL, "SetRoadBadgeColor", c.r, c.g, c.b, c.a);
@@ -468,8 +469,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 {expanded && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={focus}
                     onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", false)}>{localize("CivilEngineer.UI.RoadEngineer.HideSettings")}</Button>}
                 {expanded && cityPanel && <SideTooltip tooltip={viewHint} side="right">
-                    <Button className={`${styles.choice} ${styles.viewButton}`} variant="icon" focusKey={focus}
-                        aria-label={viewHint} aria-pressed={fullView} onSelect={() => trigger(CHANNEL, "SetRoadEngineerFullView", !fullView)}>
+                    <Button className={`${styles.choice} ${styles.viewButton} ${fullView ? "" : styles.choiceOn}`} variant="icon" focusKey={focus}
+                        aria-label={compactViewLabel} aria-pressed={!fullView} onSelect={() => trigger(CHANNEL, "SetRoadEngineerFullView", !fullView)}>
                         <img src={fullView ? compactViewIcon : fullViewIcon} className={styles.settingIcon} alt="" />
                     </Button>
                 </SideTooltip>}

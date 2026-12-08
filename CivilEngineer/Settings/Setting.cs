@@ -169,7 +169,7 @@ namespace CivilEngineer
             MeasurementSystem = 0;
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
-            RoadEngineerFullView = false;
+            RoadEngineerFullView = true;
             ShowRoadSpeed = false;
             ResetRoadEngineerAppearance();
         }
