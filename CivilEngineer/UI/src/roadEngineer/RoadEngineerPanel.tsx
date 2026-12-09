@@ -120,14 +120,15 @@ export const ReplaceSpeedMarker = () => {
     const gameImperial = useGameImperialUnits();
     const imperial = useSpeedUnits(measurement === 2 || (measurement === 0 && gameImperial));
     const parts = typeof marker === "string" ? marker.split("|") : [];
-    const [min, max, x, y] = parts.map(Number);
-    if (!show || parts.length !== 4 || ![min, max, x, y].every(Number.isFinite)
+    const [min, max, x, y, size] = parts.map(Number);
+    if (!show || parts.length !== 5 || ![min, max, x, y, size].every(Number.isFinite)
         || min <= 0 || max < min || x < 0 || x > 1 || y < 0 || y > 1) return null;
     const low = Math.round(imperial ? min / 1.609344 : min);
     const high = Math.round(imperial ? max / 1.609344 : max);
     const value = low === high ? String(low) : low + "–" + high;
-    return <div className={`${styles.replaceSpeedMarker} ${low !== high ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%"}}>
-        <span style={{fontSize: low !== high ? "19rem" : "23rem"}}>{value}</span>
+    const diameter = Math.max(14, Math.min(28, size));
+    return <div className={`${styles.replaceSpeedMarker} ${low !== high ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%", width: (low === high ? diameter : diameter * (value.length > 5 ? 2.3 : 1.9)) + "rem", height: diameter + "rem"}}>
+        <span style={{fontSize: (diameter * (low !== high ? 0.48 : 0.58)) + "rem"}}>{value}</span>
     </div>;
 };
 
@@ -310,7 +311,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
             aria-label={label} onSelect={action}><img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" /></Button></SideTooltip>;
     const choice = (label: string, selected: boolean, action: () => void, disabled = false, compact = false, wide = false) =>
         <Button className={`${styles.choice} ${(wide || label.length > 2) ? styles.wideChoice : ""} ${compact ? styles.fontStep : ""} ${selected ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon"
-            focusKey={focus} disabled={disabled} aria-pressed={selected} onSelect={action}>{label}</Button>;
+            focusKey={focus} disabled={disabled} aria-pressed={selected} onSelect={action}><span className={styles.choiceText}>{label}</span></Button>;
 
     return <div ref={panelElementRef} className={styles.panel}
         style={{ transform: "translate(" + panelOffset.x + "px," + panelOffset.y + "px)",
@@ -367,7 +368,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                             {id === "Speed limit" && <Button className={styles.speedUnitButton} variant="icon"
                                 focusKey={focus} aria-label={speedLimit + " (" + (speedImperial ? "mph" : "km/h") + " → " + alternateSpeedUnit + ")"}
                                 onSelect={() => trigger(CHANNEL, "SetSpeedDisplayUnits", speedImperial !== imperial ? 0 : speedImperial ? 1 : 2)}>
-                                {speedUnit}
+                                <span className={styles.speedUnitText}>{speedUnit}</span>
                             </Button>}
                         </span>
                     </div>
@@ -391,21 +392,21 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks, () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks))}
                     </div>
                 </SideTooltip>
-                <div className={styles.smartRow}>
+                <div className={styles.primaryTools}>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
                     <div className={styles.settingRow}>
-                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}<span>{localize("CivilEngineer.UI.RoadEngineer.SmartLabels")}</span>
+                        <span>{localize("CivilEngineer.UI.RoadEngineer.SmartLabels")}</span>{iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
                     <div className={`${styles.settingRow} ${styles.glideRow}`}>
-                        {iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}<span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>
+                        <span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>{iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
                     </div>
                 </SideTooltip>
                 </div>
                 <div className={styles.sectionDivider} />
                 <div ref={settingsViewportRef}>
-                <Scrollable trackVisibility="scrollable" className={styles.settingsScroll} style={cityPanel && settingsHeight !== null
+                <Scrollable vertical horizontal={false} trackVisibility="scrollable" className={styles.settingsScroll} style={cityPanel && settingsHeight !== null
                     ? { maxHeight: settingsHeight.available, height: fullView && settingsHeight.content > 0 ? settingsHeight.content : undefined }
                     : undefined}>
                 <div className={styles.settingsContent} ref={settingsContentRef}>
@@ -501,7 +502,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         })}
                     </div>
                 </SideTooltip>
-                <div className={styles.smartRow}>
+                <div className={styles.primaryTools}>
                     <SideTooltip tooltip={speedHint} side="right">
                         <div className={styles.settingRow}><span>{speedLimit}</span>
                             {toggle(speedLimit, showRoadSpeed, () => trigger(CHANNEL, "SetShowRoadSpeed", !showRoadSpeed))}
@@ -509,8 +510,9 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     </SideTooltip>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeedHint")} side="right">
                         <div className={styles.settingRow}>
-                            <span className={styles.hoverSpeedBadge} aria-hidden="true">30</span>
-                            {toggle(localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed"), showReplaceSpeed, () => trigger(CHANNEL, "SetShowReplaceSpeed", !showReplaceSpeed))}
+                            <span>{localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed")}</span>
+                            <div className={styles.buttons}><span className={styles.hoverSpeedBadge} aria-hidden="true">30</span>
+                            {toggle(localize("CivilEngineer.UI.RoadEngineer.ReplaceSpeed"), showReplaceSpeed, () => trigger(CHANNEL, "SetShowReplaceSpeed", !showReplaceSpeed))}</div>
                         </div>
                     </SideTooltip>
                 </div>
