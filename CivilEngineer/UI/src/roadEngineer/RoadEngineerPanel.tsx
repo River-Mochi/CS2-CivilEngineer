@@ -120,15 +120,20 @@ export const ReplaceSpeedMarker = () => {
     const gameImperial = useGameImperialUnits();
     const imperial = useSpeedUnits(measurement === 2 || (measurement === 0 && gameImperial));
     const parts = typeof marker === "string" ? marker.split("|") : [];
-    const [min, max, x, y, size] = parts.map(Number);
-    if (!show || parts.length !== 5 || ![min, max, x, y, size].every(Number.isFinite)
+    const [min, max, x, y, size, replacement] = parts.map(Number);
+    if (!show || parts.length !== 6 || ![min, max, x, y, size, replacement].every(Number.isFinite)
         || min <= 0 || max < min || x < 0 || x > 1 || y < 0 || y > 1) return null;
     const low = Math.round(imperial ? min / 1.609344 : min);
     const high = Math.round(imperial ? max / 1.609344 : max);
     const value = low === high ? String(low) : low + "–" + high;
     const diameter = Math.max(14, Math.min(28, size));
-    return <div className={`${styles.replaceSpeedMarker} ${low !== high ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%", width: (low === high ? diameter : diameter * (value.length > 5 ? 2.3 : 1.9)) + "rem", height: diameter + "rem"}}>
-        <span style={{fontSize: (diameter * (low !== high ? 0.48 : 0.58)) + "rem"}}>{value}</span>
+    const next = Math.round(imperial ? replacement / 1.609344 : replacement);
+    const compare = next > 0 && (low !== next || high !== next);
+    const rectangular = compare || low !== high;
+    const fontSize = diameter * (rectangular ? 0.48 : 0.58);
+    return <div className={`${styles.replaceSpeedMarker} ${rectangular ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%", width: rectangular ? "auto" : diameter + "rem", height: diameter + "rem", fontSize: fontSize + "rem"}}>
+        <span className={compare ? styles.replaceSpeedCurrent : undefined}>{value}</span>
+        {compare && <><span className={styles.replaceSpeedArrow}>→</span><span className={styles.replaceSpeedNext}>{next}</span></>}
     </div>;
 };
 

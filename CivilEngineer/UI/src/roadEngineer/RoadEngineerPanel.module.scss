@@ -793,6 +793,10 @@
 }
 
 .replaceSpeedRange {
+    flex-direction: row;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    white-space: nowrap;
     border-top-left-radius: 3rem;
     border-top-right-radius: 3rem;
     border-bottom-left-radius: 3rem;
@@ -844,3 +848,7 @@
     overflow-x: hidden;
     text-overflow: ellipsis;
 }
+
+.replaceSpeedCurrent { color: #c5cdd2; font-weight: 500; }
+.replaceSpeedArrow { color: #c5cdd2; margin-left: 3rem; margin-right: 3rem; }
+.replaceSpeedNext { color: #ffffff; font-size: 115%; font-weight: 700; }

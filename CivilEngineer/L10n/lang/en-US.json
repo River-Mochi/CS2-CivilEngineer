@@ -28,7 +28,7 @@
   "CivilEngineer.UI.RoadEngineer.DirectionVisibilityHint": "Show direction (compass bearing).",
   "CivilEngineer.UI.RoadEngineer.SpeedLimitRowHint": "Speed limit of the selected road or track, including the replacement you are about to build.",
   "CivilEngineer.UI.RoadEngineer.ReplaceSpeed": "Hover speed limit",
-  "CivilEngineer.UI.RoadEngineer.ReplaceSpeedHint": "Show the current speed of the road or track under your pointer in Replace mode. Stats shows the selected replacement speed.",
+  "CivilEngineer.UI.RoadEngineer.ReplaceSpeedHint": "Compare current lane speeds with the selected replacement speed. An arrow indicates a change; a dash indicates mixed lane speeds.",
   "CivilEngineer.UI.RoadEngineer.FullView": "Full view",
   "CivilEngineer.UI.RoadEngineer.CompactView": "Compact view",
   "CivilEngineer.UI.RoadEngineer.HideSettings": "Hide settings",
