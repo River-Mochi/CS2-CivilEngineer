@@ -126,11 +126,11 @@ export const ReplaceSpeedMarker = () => {
     const low = Math.round(imperial ? min / 1.609344 : min);
     const high = Math.round(imperial ? max / 1.609344 : max);
     const value = low === high ? String(low) : low + "–" + high;
-    const diameter = Math.max(14, Math.min(28, size));
+    const diameter = Math.max(26, Math.min(34, size));
     const next = Math.round(imperial ? replacement / 1.609344 : replacement);
     const compare = next > 0 && (low !== next || high !== next);
     const rectangular = compare || low !== high;
-    const fontSize = diameter * (rectangular ? 0.48 : 0.58);
+    const fontSize = diameter * (rectangular ? 0.58 : 0.62);
     return <div className={`${styles.replaceSpeedMarker} ${rectangular ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%", width: rectangular ? "auto" : diameter + "rem", height: diameter + "rem", fontSize: fontSize + "rem"}}>
         <span className={compare ? styles.replaceSpeedCurrent : undefined}>{value}</span>
         {compare && <><span className={styles.replaceSpeedArrow}>→</span><span className={styles.replaceSpeedNext}>{next}</span></>}
@@ -410,7 +410,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 </SideTooltip>
                 </div>
                 <div className={styles.sectionDivider} />
-                <div ref={settingsViewportRef}>
+                <div ref={settingsViewportRef} className={styles.settingsViewport}>
                 <Scrollable vertical horizontal={false} trackVisibility="scrollable" className={styles.settingsScroll} style={cityPanel && settingsHeight !== null
                     ? { maxHeight: settingsHeight.available, height: fullView && settingsHeight.content > 0 ? settingsHeight.content : undefined }
                     : undefined}>
@@ -444,10 +444,11 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.PreviewHint")} side="right">
                     <div className={`${styles.settingRow} ${styles.previewRow}`}><span>{localize("CivilEngineer.UI.RoadEngineer.Preview")}</span>{preview}</div>
                 </SideTooltip>
-                <div className={`${styles.settingRow} ${styles.dualColorRow}`}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("CivilEngineer.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("CivilEngineer.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
-                </div><span className={styles.textColorLabel}>{localize("CivilEngineer.UI.RoadEngineer.LabelText")}</span><div className={styles.buttons}>
+                </div></div>
+                <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelText")}</span><div className={styles.buttons}>
                     <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
                         onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
