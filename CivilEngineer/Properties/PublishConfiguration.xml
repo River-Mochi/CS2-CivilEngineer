@@ -13,8 +13,6 @@
 
 ## Civil Engineer
 
-道路、铁路与步道精准建造工具！中文详情见下方 ↓
-
 **Build with precision, not overlapping labels.**
 
 Smarter drawing labels, less clutter, precise measurements and better slope guidance for roads, rails and paths.
@@ -41,7 +39,7 @@ Smarter drawing labels, less clutter, precise measurements and better slope guid
 
 ### Required Mod + Compatibility
 
-**[Mochi's Hover Colors (HC)](https://mods.paradoxplaza.com/mods/146044/Windows) 1.5.0 or newer.**
+**[Hover Colors (HC)](https://mods.paradoxplaza.com/mods/146044/Windows).**
 
 - HC works independently, but Civil Engineer requires HC for its color and formatting controls.
 - **Lightweight visual mods.** No Harmony patches.
@@ -56,9 +54,9 @@ Smarter drawing labels, less clutter, precise measurements and better slope guid
 ### Credits and Thanks ❤️
 
 - River-mochi -modder/maintainer
-- Obelix, UnhingedWolf - testers
+- elGaucho87, Obelix, UnhingedWolf  - testers
 - yenyang (Anarchy), StarQ (SMCP) - technical feedback
-- Thumbnail photo, Shanghai City by [Timothy chambers, unsplash licence](https://unsplash.com/photos/a-black-and-white-photo-of-a-city-intersection-_VGTihlCSEI)
+- Thumbnail photo, by [Truman Adrian, unsplash licence](https://unsplash.com/photos/aerial-view-of-asphalt-roads-and-highways-QIbyuC1W0hU)
 
 **15 languages supported:** English, Français, Deutsch, Español, Italiano, Polski, Português Brasil, Português Portugal, 日本語, 한국어, 简体中文, 繁體中文, ภาษาไทย, Tiếng Việt, Türkçe.
 
@@ -133,7 +131,7 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/" />
 <!--Version of the mod-->
-<ModVersion Value="0.9.0" />
+<ModVersion Value="0.9.1" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -143,14 +141,17 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog Value="" />
 <ChangeLog>
-- First public release!
-- Adaptive slope colors for vanilla and custom networks (e.g. Tigon's rails)
-- Improved precision and invisible network support.
-- Compact, scrollable Network Stats Settings.
-- Custom label styles, live preview, presets and Undo style.
-- Improved Smart Labels and Smooth Glide.
-- Optional drawing label hotkeys, unassigned by default.
-- Updated all 15 languages.
+- Curve/R is new name for Turn/R
+- new Speed Limit row, can disable in settings
+- Also show special Speed limit label on hover over the road/network when "Replace" tool is on.
+    - optional, can be turned off in settings.
+- if Replace will change the speed, then it shows old and new speed limits, 30 -> 50.
+- Show Full settings will be default on new install: toggle the bottom footer for Compact (next to drag grip dots)
+- even if Full is selected, if the settings get too tall to fit, it will show a scroll bar, so a mouse wheel can be used.
+- Compass row can be disabled on/off for less clutter, button appears next to Azimuth.
+- Cost is in the Options menu for those who want to toggle it on in the Stats panel.
+- New install defaults: Speed limit ON, Compass ON, Cost OFF.
+- Updated languages.
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />

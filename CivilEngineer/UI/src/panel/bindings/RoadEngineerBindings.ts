@@ -6,7 +6,7 @@
 // Copyright and license notices MUST be preserved.
 // ================= </copyright> ======================
 
-import { bindValue } from "cs2/api";
+import { bindValue, useValue } from "cs2/api";
 export const CHANNEL = "CivilEngineer";
 // HC owns the world guide/arc palette. CEN owns measurement appearance.
 export const angleArcR$ = bindValue<number>("HoverColors", "AngleArcR", 89 / 255);
@@ -19,3 +19,9 @@ export const launcherLocation$ = bindValue<number>(CHANNEL, "LauncherLocation", 
 export const roadEngineerReady$ = bindValue<boolean>(CHANNEL, "RoadEngineerReady", false);
 
 export const measurementSystem$ = bindValue<number>(CHANNEL, "MeasurementSystem", 0);
+
+const gameUnitSettings$ = bindValue<{ unitSystem: number }>("options", "unitSettings", { unitSystem: 0 });
+const gameUsCustomaryUnits = 1;
+
+// The game's options binding exposes the numeric value; cs2/l10n does not export UnitSystem at runtime.
+export const useGameImperialUnits = () => useValue(gameUnitSettings$)?.unitSystem === gameUsCustomaryUnits;

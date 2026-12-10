@@ -44,6 +44,7 @@ namespace CivilEngineer.UI
         private ValueBinding<float> m_RoadBadgeTextB = null!;
         private ValueBinding<bool> m_RoadEngineerEnabled = null!;
         private ValueBinding<bool> m_RoadEngineerSettingsOpenBinding = null!;
+        private ValueBinding<bool> m_RoadEngineerFullView = null!;
         private ValueBinding<bool> m_RoadEngineerSettingsPinnedBinding = null!;
         private bool m_RoadEngineerSettingsOpen;
         private bool m_RoadEngineerSettingsPinned;
@@ -98,6 +99,7 @@ namespace CivilEngineer.UI
             m_RoadEngineerSettingsOpen = Mod.Settings?.RoadEngineerExpandSettings ?? true;
             m_RoadEngineerSettingsOpenBinding = AddValueBinding("RoadEngineerSettingsOpen", m_RoadEngineerSettingsOpen);
             m_RoadEngineerSettingsPinnedBinding = AddValueBinding("RoadEngineerSettingsPinned", false);
+            m_RoadEngineerFullView = AddValueBinding("RoadEngineerFullView", Mod.Settings?.RoadEngineerFullView ?? true);
             m_RoadEngineerUnits = AddValueBinding("RoadEngineerUseUnits", false);
             m_RoadDistanceDecimals = AddValueBinding("RoadDistanceDecimals", 2);
             m_RoadAngleDecimals = AddValueBinding("RoadAngleDecimals", 2);
@@ -127,6 +129,7 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "ResetRoadAppearance", ResetRoadAppearance));
             AddBinding(new TriggerBinding(Mod.ModId, "OpenRoadEngineerSettings", OpenRoadEngineerSettings));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerSettingsOpen", SetRoadEngineerSettingsPreference));
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerFullView", SetRoadEngineerFullView));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerEnabled", SetRoadEngineerEnabled));
             AddBinding(new TriggerBinding<int, int>(Mod.ModId, "SetRoadEngineerPosition", SetRoadEngineerPosition));
             AddBinding(new TriggerBinding<float, float, float, float>(Mod.ModId, "SetRoadBadgeColor", SetRoadBadgeColor));
@@ -164,6 +167,15 @@ namespace CivilEngineer.UI
                 settings.ApplyAndSave();
             }
             SetRoadEngineerSettingsOpen(open);
+        }
+
+        private void SetRoadEngineerFullView(bool fullView)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || settings.RoadEngineerFullView == fullView) return;
+            settings.RoadEngineerFullView = fullView;
+            settings.ApplyAndSave();
+            UpdateIfChanged(m_RoadEngineerFullView, fullView);
         }
 
         private void SetRoadEngineerSettingsOpen(bool open)
@@ -455,6 +467,7 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_RoadEngineerMatchHC, settings?.RoadEngineerMatchHC ?? false);
             UpdateIfChanged(m_RoadEngineerPanelOpacity, math.clamp(settings?.RoadEngineerPanelOpacity ?? 80, 60, 100));
             UpdateIfChanged(m_RoadEngineerEnabled, settings?.RoadEngineerEnabled ?? true);
+            UpdateIfChanged(m_RoadEngineerFullView, settings?.RoadEngineerFullView ?? true);
             UpdateIfChanged(m_RoadEngineerUnits, settings?.RoadEngineerUseUnits ?? false);
             UpdateIfChanged(m_RoadDistanceDecimals, math.clamp(settings?.RoadDistanceDecimals ?? 2, 0, 2));
             UpdateIfChanged(m_RoadAngleDecimals, math.clamp(settings?.RoadAngleDecimals ?? 2, 0, 2));
@@ -469,7 +482,6 @@ namespace CivilEngineer.UI
         {
             SyncRoadEngineerSettings();
             if (m_RoadMeasurementToolSystem?.activeTool is not NetToolSystem netTool
-                || netTool.actualMode == NetToolSystem.Mode.Replace
                 || !RoadAngleTooltipFilterSystem.IsSupportedPrefab(netTool.GetPrefab()))
             {
                 if (m_RoadEngineerWasInRoadTool)
@@ -493,17 +505,23 @@ namespace CivilEngineer.UI
             if (visible && enteringRoadTool && !m_RoadEngineerSettingsPinned)
                 SetRoadEngineerSettingsOpen(Mod.Settings?.RoadEngineerExpandSettings ?? true);
             UpdateIfChanged(m_RoadEngineerActive, visible);
-            if (!visible)
+            if (!visible && m_RoadEngineerSettingsOpen) SetRoadEngineerSettingsOpen(false);
+
+            // Replace keeps Stats visible, but has no drawing course to measure.
+            if (netTool.actualMode == NetToolSystem.Mode.Replace)
             {
-                if (m_RoadEngineerSettingsOpen) SetRoadEngineerSettingsOpen(false);
-                // The floating slope icon also needs verified course data when the
-                // summary is closed. Do not read previews if neither consumer is active.
-                if (Mod.Settings?.RoadLabelsHidden == true)
-                {
-                    UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
-                    m_RoadEngineerNextRead = 0f;
-                    return;
-                }
+                UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
+                UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                m_RoadEngineerNextRead = 0f;
+                return;
+            }
+
+            // The floating slope icon still needs verified course data when the summary is closed.
+            if (!visible && Mod.Settings?.RoadLabelsHidden == true)
+            {
+                UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                m_RoadEngineerNextRead = 0f;
+                return;
             }
 
             if (InputManager.instance.mouseOverUI) return;

@@ -169,6 +169,11 @@ namespace CivilEngineer
             MeasurementSystem = 0;
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
+            RoadEngineerFullView = true;
+            ShowRoadSpeed = true;
+            ShowRoadDirection = true;
+            ShowReplaceSpeed = true;
+            SpeedDisplayUnits = 0;
             ResetRoadEngineerAppearance();
         }
     }

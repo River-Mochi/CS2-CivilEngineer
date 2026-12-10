@@ -8,7 +8,7 @@
 
 import { bindValue, useValue } from "cs2/api";
 import { ModuleRegistry } from "cs2/modding";
-import { CHANNEL, roadMeasurementStyleActive$, roadAngleTooltipsHidden$, measurementSystem$ } from "../panel/bindings/RoadEngineerBindings";
+import { CHANNEL, roadMeasurementStyleActive$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
 import { slopeStatus } from "../roadEngineer/RoadEngineerFormat";
 
 const MODULE = "game-ui/common/tooltip/tooltip-renderer/tooltip-renderer.tsx";
@@ -21,7 +21,6 @@ const distanceDecimals$ = bindValue<number>(CHANNEL, "RoadDistanceDecimals", 2);
 const angleDecimals$ = bindValue<number>(CHANNEL, "RoadAngleDecimals", 2);
 const preciseFloating$ = bindValue<boolean>(CHANNEL, "RoadPreciseFloatingLabels", false);
 const labelFontPercent$ = bindValue<number>(CHANNEL, "RoadLabelFontPercent", 100);
-const unitSettings$ = bindValue<{unitSystem: number}>("options", "unitSettings", {unitSystem: 0});
 const customText$ = bindValue<boolean>(CHANNEL, "RoadBadgeCustomText", true);
 const nativeBackground$ = bindValue<boolean>(CHANNEL, "RoadBadgeNativeBackground", false);
 
@@ -63,9 +62,9 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
       const selectedAngleDecimals = useValue(angleDecimals$);
       const distanceDecimals = preciseFloating ? selectedDistanceDecimals : 0;
       const angleDecimals = preciseFloating ? selectedAngleDecimals : 0;
-      const gameUnit = useValue(unitSettings$)?.unitSystem ?? 0;
+      const gameImperial = useGameImperialUnits();
       const measurementSystem = useValue(measurementSystem$);
-      const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameUnit === 1);
+      const imperial = measurementSystem === 2 || (measurementSystem === 0 && gameImperial);
       const customText = useValue(customText$);
       const nativeBackground = useValue(nativeBackground$);
       if (!active) return <Original {...props} />;

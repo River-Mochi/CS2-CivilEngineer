@@ -31,7 +31,10 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    height: 28rem;
+    height: 30rem;
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(205,223,232,0.15);
     padding-left: 5rem;
     padding-right: 2rem;
     background-color: #141b22;
@@ -186,7 +189,7 @@
     flex-shrink: 0;
     white-space: nowrap;
 }
-.choice, .toggle, .resetButton {
+.choice, .toggle, .resetButton, .speedUnitButton {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -273,9 +276,9 @@
     color: #ffffff !important;
 }
 .wideChoice {
-    width: 45rem;
-    min-width: 45rem;
-    max-width: 45rem;
+    width: 50rem;
+    min-width: 50rem;
+    max-width: 50rem;
 }
 .sizeValue {
     width: 36rem;
@@ -308,19 +311,28 @@
     border-left-color: rgba(205,239,255,0.85) !important;
 }
 .toggle {
-    width: 38rem;
-    min-width: 38rem;
-    max-width: 38rem;
+    width: 30rem;
+    min-width: 30rem;
+    max-width: 30rem;
+    height: 17rem;
+    min-height: 17rem;
+    max-height: 17rem;
     box-sizing: border-box;
     flex-shrink: 0;
+    padding-top: 0;
     padding-left: 3rem;
     padding-right: 3rem;
+    padding-bottom: 0;
+    border-top-left-radius: 9rem;
+    border-top-right-radius: 9rem;
+    border-bottom-left-radius: 9rem;
+    border-bottom-right-radius: 9rem;
     justify-content: flex-start;
 }
 .toggle.toggleOn { justify-content: flex-end; }
 .toggleDot {
-    width: 12rem;
-    height: 12rem;
+    width: 10rem;
+    height: 10rem;
     margin-right: 0;
     background-color: rgba(255,255,255,0.65);
     border-top-left-radius: 50%;
@@ -403,14 +415,21 @@
 }
 .presetSlot, .presetSave {
     width: 46rem;
-    min-width: 46rem;
-    max-width: 46rem;
+    min-width: 0;
+    max-width: none;
+    flex-grow: 1;
+    flex-shrink: 1;
     font-size: 11rem;
+}
+.presetSave, .backupButton {
+    margin-left: 4rem;
 }
 .backupButton {
     width: 65rem;
-    min-width: 65rem;
-    max-width: 65rem;
+    min-width: 0;
+    max-width: none;
+    flex-grow: 1;
+    flex-shrink: 1;
     font-size: 11rem;
 }
 .footer {
@@ -435,6 +454,9 @@
     border-right-color: rgba(117,219,231,0.42) !important;
     border-bottom-color: rgba(117,219,231,0.42) !important;
     border-left-color: rgba(117,219,231,0.42) !important;
+}
+.choice.viewButton {
+    height: 19rem;
 }
 .hideSettingsButton:hover {
     background-color: rgba(42,92,110,0.80) !important;
@@ -625,6 +647,19 @@
 
 .settingsScroll {
     height: 180rem;
+    --scrollbarSize: 10rem;
+    --scrollbarPadding: 10rem;
+    min-height: 0;
+    flex-shrink: 0;
+}
+
+.settingsViewport {
+    margin-right: -5rem;
+}
+.settingsContent {
+    padding-right: 5rem;
+    display: flex;
+    flex-direction: column;
     flex-shrink: 0;
 }
 
@@ -670,3 +705,161 @@
 .dualColorRow > .buttons:last-child {
     margin-left: auto;
 }
+
+.glideRow {
+    margin-right: 0;
+}
+
+.hoverSpeedBadge {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 21rem;
+    height: 21rem;
+    border-top-width: 1.5rem;
+    border-top-style: solid;
+    border-top-color: #a85c59;
+    border-right-width: 1.5rem;
+    border-right-style: solid;
+    border-right-color: #a85c59;
+    border-bottom-width: 1.5rem;
+    border-bottom-style: solid;
+    border-bottom-color: #a85c59;
+    border-left-width: 1.5rem;
+    border-left-style: solid;
+    border-left-color: #a85c59;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    background-color: #c6cccf;
+    color: #101418;
+    font-size: 12rem;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+.speedUnitButton {
+    box-sizing: border-box;
+    width: 38rem;
+    min-width: 38rem;
+    max-width: 38rem;
+    height: 18rem;
+    min-height: 18rem;
+    max-height: 18rem;
+    flex-shrink: 0;
+    margin-left: 6rem;
+    padding-top: 0;
+    padding-right: 3rem;
+    padding-bottom: 0;
+    padding-left: 3rem;
+    border-top-color: rgba(117, 219, 231, 0.55) !important;
+    border-right-color: rgba(117, 219, 231, 0.55) !important;
+    border-bottom-color: rgba(117, 219, 231, 0.55) !important;
+    border-left-color: rgba(117, 219, 231, 0.55) !important;
+    color: #ffffff !important;
+    background-color: #285466 !important;
+    font-weight: 600;
+    transform-origin: right center;
+}
+
+.speedUnitButton:hover {
+    background-color: #365f70 !important;
+    border-top-color: #a9eaf5 !important;
+    border-right-color: #a9eaf5 !important;
+    border-bottom-color: #a9eaf5 !important;
+    border-left-color: #a9eaf5 !important;
+}
+
+// Informational overlay, not an interactive traffic sign.
+.replaceSpeedMarker {
+    position: absolute;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(230,240,247,0.65);
+    border-right-width: 1rem;
+    border-right-style: solid;
+    border-right-color: rgba(230,240,247,0.65);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(230,240,247,0.65);
+    border-left-width: 1rem;
+    border-left-style: solid;
+    border-left-color: rgba(230,240,247,0.65);
+    background-color: rgba(35,44,50,0.86);
+    color: #f3f6f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.replaceSpeedRange {
+    flex-direction: row;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    white-space: nowrap;
+    border-top-left-radius: 3rem;
+    border-top-right-radius: 3rem;
+    border-bottom-left-radius: 3rem;
+    border-bottom-right-radius: 3rem;
+}
+
+.primaryTools {
+    display: flex;
+    flex-direction: column;
+}
+.primaryTools .settingRow {
+    font-weight: 600;
+}
+.toggle:hover .toggleDot {
+    background-color: #ffffff;
+}
+.controlDisabled:hover .toggleDot {
+    background-color: rgba(255,255,255,0.65);
+}
+.choice:hover .choiceText {
+    color: #ffffff;
+}
+.controlDisabled:hover .choiceText {
+    color: rgba(255,255,255,0.52);
+}
+.settingIcon {
+    transition-property: opacity, transform;
+    transition-duration: 120ms, 120ms;
+}
+.speedUnitText {
+    color: #ffffff;
+    font-weight: 700;
+    transition-property: transform;
+    transition-duration: 120ms;
+}
+.speedUnitButton:hover .speedUnitText {
+    transform: scale(1.08);
+}
+
+.wideChoice .choiceText {
+    max-width: 100%;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.primaryTools .settingRow > span:first-child {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+}
+
+.replaceSpeedCurrent { color: #e1e7eb; font-weight: 600; }
+.replaceSpeedArrow { color: #e1e7eb; margin-left: 3rem; margin-right: 3rem; }
+.replaceSpeedNext { color: #ffffff; font-size: 115%; font-weight: 700; }
