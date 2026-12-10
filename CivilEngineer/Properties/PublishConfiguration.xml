@@ -63,7 +63,7 @@ Smarter drawing labels, less clutter, precise measurements and better slope guid
 
 #### How does Smart Labels work?
 
-- **Collision Solver:** uses AABB, a common collision detect method and Unity.Mathematics for geometric calculations.
+- **Collision Solver:** uses a common collision detect method, AABB, and Unity.Mathematics for calculations.
 - **Bounded Position Search:** searches nearby positions to reduce label overlaps and limit compute cost while respecting game label anchors.
 - **Smooth Glide:** reduces jarring jumps which can be visually distracting. Labels glide to their preferred positions as space clears instead of flipping rapidly.
 - **Precision:** uses raw game measurements for decimals, and adaptive network slope limits. No Harmony patches.
