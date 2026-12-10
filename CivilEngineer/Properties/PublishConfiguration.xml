@@ -141,13 +141,9 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog Value="" />
 <ChangeLog>
-- First public release!
-- Adaptive slope colors for vanilla and custom networks (e.g. Tigon's rails)
-- Improved precision and invisible network support.
-- Compact, scrollable Network Stats Settings.
-- Custom label styles, live preview, presets and Undo style.
-- Improved Smart Labels and Smooth Glide.
-- Optional drawing label hotkeys, unassigned by default.
+- Added Speed limit on Stats Panel
+- Show Speed limit number over the road/network when "Replacing".
+    - optional, can be turned off in settings.
 - Updated all 15 languages.
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
