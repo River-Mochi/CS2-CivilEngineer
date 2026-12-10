@@ -144,7 +144,7 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 - Curve/R is new name for Turn/R
 - new Speed Limit row, can disable in settings
 - Also show special Speed limit label on hover over the road/network when "Replace" tool is on.
-    - optional, can be turned off in settings.
+- optional, can be turned off in settings.
 - if Replace will change the speed, then it shows old and new speed limits, 30 -> 50.
 - Show Full settings will be default on new install: toggle the bottom footer for Compact (next to drag grip dots)
 - even if Full is selected, if the settings get too tall to fit, it will show a scroll bar, so a mouse wheel can be used.
