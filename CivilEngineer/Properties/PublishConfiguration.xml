@@ -141,10 +141,17 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog Value="" />
 <ChangeLog>
-- Added Speed limit on Stats Panel
-- Show Speed limit number over the road/network when "Replacing".
+- Curve/R is new name for Turn/R
+- new Speed Limit row, can disable in settings
+- Also show special Speed limit label on hover over the road/network when "Replace" tool is on.
     - optional, can be turned off in settings.
-- Updated all 15 languages.
+- if Replace will change the speed, then it shows old and new speed limits, 30 -> 50.
+- Show Full settings will be default on new install: toggle the bottom footer for Compact (next to drag grip dots)
+- even if Full is selected, if the settings get too tall to fit, it will show a scroll bar, so a mouse wheel can be used.
+- Compass row can be disabled on/off for less clutter, button appears next to Azimuth.
+- Cost is in the Options menu for those who want to toggle it on in the Stats panel.
+- New install defaults: Speed limit ON, Compass ON, Cost OFF.
+- Updated languages.
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
