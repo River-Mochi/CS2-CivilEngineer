@@ -126,11 +126,11 @@ export const ReplaceSpeedMarker = () => {
     const low = Math.round(imperial ? min / 1.609344 : min);
     const high = Math.round(imperial ? max / 1.609344 : max);
     const value = low === high ? String(low) : low + "–" + high;
-    const diameter = Math.max(26, Math.min(34, size));
+    const diameter = Math.max(30, Math.min(36, size));
     const next = Math.round(imperial ? replacement / 1.609344 : replacement);
     const compare = next > 0 && (low !== next || high !== next);
     const rectangular = compare || low !== high;
-    const fontSize = diameter * (rectangular ? 0.58 : 0.62);
+    const fontSize = diameter * (rectangular ? 0.60 : 0.62);
     return <div className={`${styles.replaceSpeedMarker} ${rectangular ? styles.replaceSpeedRange : ""}`} style={{left: (x * 100) + "%", top: (y * 100) + "%", width: rectangular ? "auto" : diameter + "rem", height: diameter + "rem", fontSize: fontSize + "rem"}}>
         <span className={compare ? styles.replaceSpeedCurrent : undefined}>{value}</span>
         {compare && <><span className={styles.replaceSpeedArrow}>→</span><span className={styles.replaceSpeedNext}>{next}</span></>}

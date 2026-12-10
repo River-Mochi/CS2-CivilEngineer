@@ -794,7 +794,7 @@
     border-left-width: 1rem;
     border-left-style: solid;
     border-left-color: rgba(230,240,247,0.65);
-    background-color: rgba(35,44,50,0.76);
+    background-color: rgba(35,44,50,0.86);
     color: #f3f6f7;
     display: flex;
     align-items: center;
@@ -860,6 +860,6 @@
     text-overflow: ellipsis;
 }
 
-.replaceSpeedCurrent { color: #c5cdd2; font-weight: 500; }
-.replaceSpeedArrow { color: #c5cdd2; margin-left: 3rem; margin-right: 3rem; }
+.replaceSpeedCurrent { color: #e1e7eb; font-weight: 600; }
+.replaceSpeedArrow { color: #e1e7eb; margin-left: 3rem; margin-right: 3rem; }
 .replaceSpeedNext { color: #ffffff; font-size: 115%; font-weight: 700; }

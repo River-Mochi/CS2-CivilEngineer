@@ -124,7 +124,7 @@ namespace CivilEngineer.UI
                     {
                         // Project a small world-space span to keep the marker unobtrusive as the camera zooms out.
                         UnityEngine.Vector3 projected = camera.WorldToViewportPoint((UnityEngine.Vector3)position + camera.transform.right * 2f);
-                        float size = math.clamp(math.abs(projected.x - viewport.x) * camera.aspect * 1000f, 26f, 34f);
+                        float size = math.clamp(math.abs(projected.x - viewport.x) * camera.aspect * 1000f, 30f, 36f);
                         float replacement = ReadSelectedRoadSpeed(netTool) * kNominalKmhPerSpeedUnit;
                         if (!math.isfinite(replacement) || replacement <= 0f) replacement = 0f;
                         markerValue = string.Concat(speed, "|", viewport.x.ToString("R", CultureInfo.InvariantCulture),
