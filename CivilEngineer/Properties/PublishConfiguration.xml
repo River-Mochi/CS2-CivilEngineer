@@ -4,21 +4,20 @@
 <!--Name of the mod to display to players-->
 <DisplayName Value="Civil Engineer" />
 <!--Short description of the mod-->
-<ShortDescription Value="Precision tools for roads, rails, paths, and Invisible roads.  Smart Labels prevents overlaps, Smooth Glide, adaptive slope colors, curve radius, and  Precise measurements." />
+<ShortDescription Value="Smart Labels prevents overlaps, Includes Precise measurements, smooth glide, adaptive slope colors, curve radius." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-## Civil Engineer \[CEN\]
+## Civil Engineer [CEN]
 
 **Build with precision, not overlapping labels.**
 
-*   This mod was made because I wanted Smarter Labels that move out of each other's way and less clutter.
+*   I made this mod because I wanted Smarter Labels that move out of each other's way and less clutter.
 *   This also adds more precision and Slope color-coded guidance for all networks (road, rail, path, invisible).
 
 ### Quick Start
 
-*   Just leave Smart Labels \[On\] 💡, nothing else you need to do!
-*   And if you want extra details, the Stats mini-panel can be set to auto-open when you select any road/rail/path to draw.
-*   Or keep it closed and Smart Labels helps when you start drawing.
+*   Just leave Smart Labels [On] 💡, nothing else you need to do!
+*   And if you want extra details, the Stats mini-panel can be set to auto-open when you select any road/rail/path to draw. Or keep it closed and Smart Labels helps when you start drawing.
 *   Gear icon to show/hide settings. Customizable colors, click "Game Style" to reset to game's black+white.
 
 ### Features
@@ -27,7 +26,7 @@
 *   **Smart Labels (Collision Solver):** automatically reposition drawing labels to reduce overlaps. Hide unnecessary cost and mouse tooltips.
 *   **Smooth Glide:** labels glide back into place when space clears, reducing jarring jumps.
 *   **Smart Slope Colors:** green, yellow and red slope guidance adapts to vanilla and custom network assets.
-*   **Real Precision:** up to 2 decimal places from raw game measurements, not just extra digits added to rounded vanilla values.
+*   **Real Precision:** up to 2 decimal places from raw game measurements, not just extra digits added to already rounded vanilla numbers.
 *   **Custom Labels:** change background and text colors, font size, bold text, decimals and angle arc color.
 *   **Style Presets:** save your favorite label style, switch between Mod and Game styles, and undo style changes.
 *   **Invisible Networks:** optional drawing label support for invisible roads and paths.
@@ -45,18 +44,18 @@
 
 **[Hover Colors (HC)](https://mods.paradoxplaza.com/mods/146044/Windows).**
 
-*   HC works independently, but Civil Engineer requires HC for its color and formatting controls.
+*   HC works independently, but Civil Engineer requires HC for its color formatting.
 *   **Lightweight visual mods.** No Harmony patches.
-*   **Safe to remove anytime.** No custom objects added to your city. Uninstall returns to vanilla and overlapping labels :)
+*   **Safe to remove anytime.** No custom objects added to your city. Uninstall returns to vanilla overlapping labels :)
 
 ### Feedback and Support
 
 *   Support by clicking the LIKE 👍 button (top right). No donations requested. It takes weeks and months to make these level of mods and many hours with testers.
-*   For feedback, use the [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/CS2-CivilEngineer). PRs are welcome, GPL-3.0 license. [Forum](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
+*   For feedback, use the [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/CS2-CivilEngineer). Code PRs are welcome, GPL-3.0 license. [Forum](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
 
 ### Credits and Thanks ❤️
 
-*   River-mochi -modder/maintainer
+*   River-mochi - modder/maintainer
 *   elGaucho87, Obelix, UnhingedWolf - testers
 *   yenyang (Anarchy), StarQ (SMCP) - technical feedback
 *   Thumbnail photo, by [Truman Adrian, unsplash licence](https://unsplash.com/photos/aerial-view-of-asphalt-roads-and-highways-QIbyuC1W0hU)
@@ -65,9 +64,9 @@
 
 #### How does Smart Labels work?
 
-*   **Collision Solver:** uses AABB, a common collision detect method and Unity.Mathematics for geometric calculations.
-*   **Bounded Position Search:** searches nearby positions to reduce label overlaps and limit compute cost while respecting game label anchors.
-*   **Smooth Glide:** reduces jarring jumps which can be visually distracting. Labels glide to their preferred positions as space clears instead of flipping rapidly.
+*   **Collision Solver:** uses AABB, a common collision detect method, and Unity.Mathematics for calculations.
+*   **Bounded Position Search:** method to search nearby positions to reduce label overlaps. This limits compute cost and respects game label anchors - looks at a small proximity area, not the whole map.
+*   **Smooth Glide:** reduces jarring jumps which can be distracting. Labels glide to their preferred positions as space clears instead of flipping rapidly to a new spot.
 *   **Precision:** uses raw game measurements for decimals, and adaptive network slope limits. No Harmony patches.
 
 ┌──────────────────────────────────────┐
