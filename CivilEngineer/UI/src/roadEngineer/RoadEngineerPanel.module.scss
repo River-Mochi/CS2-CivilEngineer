@@ -865,3 +865,15 @@
 .replaceSpeedCurrent { color: #e1e7eb; font-weight: 600; }
 .replaceSpeedArrow { color: #e1e7eb; margin-left: 3rem; margin-right: 3rem; }
 .replaceSpeedNext { color: #ffffff; font-size: 115%; font-weight: 700; }
+
+// Standalone A–B tool uses the same vanilla-scaled summary typography.
+.measureInstruction {
+    color: #75dbe7;
+    white-space: normal;
+    padding-bottom: 4rem;
+    font-size: var(--fontSizeXS);
+}
+
+.measureTitle {
+    cursor: default;
+}

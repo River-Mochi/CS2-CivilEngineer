@@ -16,6 +16,7 @@ import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
 import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/MochiPanelColorUtils";
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
+import rulerIcon from "../../images/measure-ruler.svg";
 import arcAngleIcon from "../../images/arc-angle.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
@@ -69,6 +70,9 @@ const panelOpacity$ = bindValue<number>(CHANNEL, "RoadEngineerPanelOpacity", 80)
 const fullView$ = bindValue<boolean>(CHANNEL, "RoadEngineerFullView", true);
 const settingsOpen$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsOpen", false);
 const settingsPinned$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsPinned", false);
+const measureActive$ = bindValue<boolean>(CHANNEL, "MeasureActive", false);
+const measureState$ = bindValue<number>(CHANNEL, "MeasureState", 0);
+const measureDistance$ = bindValue<string>(CHANNEL, "MeasureDistance", "");
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
 const distanceDecimals$ = bindValue<number>(CHANNEL, "RoadDistanceDecimals", 2);
 const angleDecimals$ = bindValue<number>(CHANNEL, "RoadAngleDecimals", 2);
@@ -87,6 +91,7 @@ type PickerDirection = "up" | "down";
 
 export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }) => {
     const active = useValue(active$);
+    const measureActive = useValue(measureActive$);
     const pinned = useValue(settingsPinned$);
     const textR = useValue(textR$);
     const textG = useValue(textG$);
@@ -105,7 +110,47 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
+    if (cityPanel && measureActive) return <MeasurePanel />;
     return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
+};
+
+const MeasurePanel = () => {
+    const localize = usePanelLocalization();
+    const state = useValue(measureState$);
+    const snapshot = useValue(measureDistance$);
+    const measurement = useValue(measurementSystem$);
+    const gameImperial = useGameImperialUnits();
+    const imperial = measurement === 2 || (measurement === 0 && gameImperial);
+    const decimals = useValue(distanceDecimals$);
+    const units = useValue(units$);
+    const values = snapshot ? snapshot.split("|").map(Number) : [];
+    const valid = values.length === 3 && values.every(Number.isFinite);
+    const distance = (v: number) => (units ? v / 8 : imperial ? v / 0.9144 : v).toFixed(decimals)
+        + (units ? " U" : imperial ? " yd" : " m");
+    const height = (v: number) => (v > 0 ? "+" : "") + (imperial ? v / 0.3048 : v).toFixed(decimals)
+        + (imperial ? " ft" : " m");
+    return <div className={styles.panel}>
+        <div className={styles.header}>
+            <span className={`${styles.dragTitle} ${styles.measureTitle}`}>{localize("CivilEngineer.UI.Measure.Title")}</span>
+            <Button className={styles.iconButton} variant="icon"
+                aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}
+                onSelect={() => trigger(CHANNEL, "ExitMeasure")}>
+                <img src={closeIconSrc} className={styles.closeIcon} alt="" />
+            </Button>
+        </div>
+        <div className={styles.summary}>
+            <div className={styles.measureInstruction}>{localize(state === 0 ? "CivilEngineer.UI.Measure.PointA"
+                : state === 1 ? "CivilEngineer.UI.Measure.PointB" : "CivilEngineer.UI.Measure.Locked")}</div>
+            <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.Horizontal")}</span>
+                <span className={styles.value}>{valid ? distance(values[0]) : "—"}</span></div>
+            <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.Direct")}</span>
+                <span className={styles.value}>{valid ? distance(values[1]) : "—"}</span></div>
+            <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.ElevationChange")}</span>
+                <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
+            <div className={styles.resetRow}><Button className={styles.resetButton} variant="icon"
+                onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></div>
+        </div>
+    </div>;
 };
 
 const useSpeedUnits = (baselineImperial: boolean) => {
@@ -329,6 +374,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="above" align="center">
                     <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>{localize("CivilEngineer.UI.RoadEngineer.PanelTitle")}</div>
                 </SideTooltip>
+                {cityPanel && <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Hint")} side="above">
+                    <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
+                        aria-label={localize("CivilEngineer.UI.Measure.Title")} onSelect={() => trigger(CHANNEL, "StartMeasure")}>
+                        <img src={rulerIcon} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
+                    </Button>
+                </SideTooltip>}
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}
                         variant="icon" focusKey={focus} aria-pressed={hidden}

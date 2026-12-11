@@ -110,6 +110,8 @@ namespace CivilEngineer
             // own first conditional handles the setting without toggling ECS Enabled.
             world.GetOrCreateSystemManaged<RoadAngleTooltipFilterSystem>().Enabled = true;
 
+            updateSystem.UpdateAt<MeasureToolSystem>(SystemUpdatePhase.ToolUpdate);
+
             world.GetOrCreateSystemManaged<CivilEngineerUISystem>();
             updateSystem.UpdateAt<CivilEngineerUISystem>(
                 SystemUpdatePhase.UIUpdate);

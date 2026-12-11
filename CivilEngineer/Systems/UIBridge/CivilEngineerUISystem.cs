@@ -44,6 +44,7 @@ namespace CivilEngineer.UI
             m_RoadMeasurementToolSystem = World.GetOrCreateSystemManaged<ToolSystem>();
             RegisterRoadEngineerBindings();
             RegisterRoadSpeedBindings();
+            RegisterMeasureBindings();
             m_FilterBinding = AddValueBinding("RoadAngleTooltipsHidden", false);
             m_StyleBinding = AddValueBinding("RoadMeasurementStyleActive", false);
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
@@ -78,6 +79,7 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_InvisibleNetworksBinding, m_MarkerRenderingSystem?.markersVisible == true);
             UpdateRoadEngineer();
             UpdateRoadSpeed();
+            UpdateMeasureBindings();
             bool showCost = Mod.Settings.ShowNetworkCost;
             bool costActive = showCost && RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem);
             UpdateIfChanged(m_ShowNetworkCostBinding, showCost);
