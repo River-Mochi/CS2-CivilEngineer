@@ -89,5 +89,14 @@
   "CivilEngineer.UI.RoadEngineer.GamePreset": "ゲーム様式",
   "CivilEngineer.UI.RoadEngineer.GamePresetHint": "ゲームの色と形式。外観をバックアップ。",
   "CivilEngineer.UI.RoadEngineer.On": "オン",
-  "CivilEngineer.UI.RoadEngineer.Off": "オフ"
+  "CivilEngineer.UI.RoadEngineer.Off": "オフ",
+  "CivilEngineer.UI.Measure.Title": "A–B 測定",
+  "CivilEngineer.UI.Measure.Hint": "地形上の2点間の直線距離を測定します。",
+  "CivilEngineer.UI.Measure.PointA": "地形上の点Aをクリック。",
+  "CivilEngineer.UI.Measure.PointB": "点Bをクリックして測定を確定。",
+  "CivilEngineer.UI.Measure.Locked": "確定済み。クリックで再測定、またはクリア。",
+  "CivilEngineer.UI.Measure.Horizontal": "水平距離",
+  "CivilEngineer.UI.Measure.Direct": "直線距離 (3D)",
+  "CivilEngineer.UI.Measure.ElevationChange": "高低差",
+  "CivilEngineer.UI.Measure.Clear": "クリア"
 }

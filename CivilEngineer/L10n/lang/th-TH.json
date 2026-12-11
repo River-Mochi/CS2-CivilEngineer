@@ -89,5 +89,14 @@
   "CivilEngineer.UI.RoadEngineer.GamePreset": "สไตล์เกม",
   "CivilEngineer.UI.RoadEngineer.GamePresetHint": "สีและรูปแบบเกม สำรองรูปแบบเดิม",
   "CivilEngineer.UI.RoadEngineer.On": "เปิด",
-  "CivilEngineer.UI.RoadEngineer.Off": "ปิด"
+  "CivilEngineer.UI.RoadEngineer.Off": "ปิด",
+  "CivilEngineer.UI.Measure.Title": "วัด A–B",
+  "CivilEngineer.UI.Measure.Hint": "วัดระยะทางเส้นตรงระหว่างสองจุดบนภูมิประเทศ",
+  "CivilEngineer.UI.Measure.PointA": "คลิกจุด A บนพื้นดิน",
+  "CivilEngineer.UI.Measure.PointB": "คลิกจุด B เพื่อยืนยันการวัด",
+  "CivilEngineer.UI.Measure.Locked": "ยืนยันแล้ว คลิกเพื่อเริ่มใหม่หรือล้าง",
+  "CivilEngineer.UI.Measure.Horizontal": "แนวราบ",
+  "CivilEngineer.UI.Measure.Direct": "เส้นตรง (3D)",
+  "CivilEngineer.UI.Measure.ElevationChange": "ความต่างระดับ",
+  "CivilEngineer.UI.Measure.Clear": "ล้าง"
 }

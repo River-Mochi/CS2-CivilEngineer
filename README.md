@@ -28,6 +28,42 @@ With Auto show enabled, the panel opens when drawing roads, paths or tracks. The
 
 Your current settings should save automatically. Use Save 1 / Load 1 for a favorite appearance. Restore last recovers the previous appearance after loading a preset.
 
+## Realistic Slope + Curves (v1.1.0)
+
+Choose **Game Default** (the original CEN guidance) or one of five countries in Options > Civil Engineer > Realistic Slope + Curves.
+
+CEN automatically selects an approximate road, highway or conventional train reference using the selected network and its nominal speed. The Slope and Curve/R icons in CEN Stats show the stricter of the game's existing guidance and the selected country's reference. Hover over the rows for details. Floating drawing labels keep the game-based colors. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
+
+### Road examples
+
+The values below are examples from the reference tables used by CEN. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
+
+| Country | Ordinary road at 50 km/h: reference speed | Max. slope | Min. curve radius | Highway at 100 km/h: reference speed | Max. slope | Min. curve radius |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| 🇺🇸 USA | 35 mph (56 km/h) | 7% | 116 m | 65 mph (105 km/h) | 3% | 506 m |
+| 🇩🇪 Germany | 50 km/h, urban arterial | 8% | 80 m | 100 km/h, motorway-like | 4.5% | 470 m |
+| 🇨🇳 China | 60 km/h | 6% | 150 m | 100 km/h | 4% | 400 m |
+| 🇯🇵 Japan | 50 km/h | 6% | 100 m | 100 km/h | 3% | 460 m |
+| 🇮🇳 India | 50 km/h, district road | 3.3% | 90 m | 100 km/h, highway | 2.5% | 400 m |
+
+### Conventional railway examples
+
+| Country | Reference speed / applicability | Max. or reference slope | Min. or reference radius |
+| --- | --- | ---: | ---: |
+| 🇺🇸 USA | Historical Northeast Corridor mixed-traffic reference; not speed-specific | 2% | 436 m |
+| 🇩🇪 Germany | New main-line track; not speed-specific | 1.25% | 300 m |
+| 🇨🇳 China | Mixed traffic at 80 / 120 / 160 / 200 km/h | 0.6% (flat/rolling terrain) | 600 / 1,200 / 2,000 / 3,500 m |
+| 🇯🇵 Japan | Ordinary freight-compatible rail; not speed-specific | 2.5% | 160 m |
+| 🇮🇳 India | Broad-gauge project reference at 160 km/h | 0.67% (plains ruling grade) | 583 m (constrained curve) |
+
+The USA, Germany and Japan railway examples do not establish maximum permitted speeds; speed-dependent rail design also requires cant, service class and other data not determined by CEN. Trams, subways and unsupported networks retain game-based guidance; high-speed passenger-only rail is not a separately modeled class. CEN compares India's railway grade without curve compensation as an approximation.
+
+- **Green:** within the reference with margin, unless native guidance is stricter.
+- **Yellow:** approaching the reference (CEN caution band), or existing native caution.
+- **Red:** outside the reference, or an existing native red warning. A country-based red icon does not necessarily mean the game prohibits construction.
+
+These are simplified gameplay references, not universal country-wide limits or real-world engineering compliance checks. Terrain, banking, curvature, track type and local design requirements affect actual design.
+
 ## Tips for crowded labels
 
 - Zoom in a little or rotate the camera.
@@ -55,11 +91,9 @@ Feedback welcome on [Discord](https://discord.gg/gwXgvtyhjc). Include steps to r
 ## Future plans
 
 - Invisible network visibility and drawing support.
-- Realistic slope and curve-radius advice.
 - Custom angle snapping.
-- Point-to-point measuring tool.
 
-Planned features, not included in the current BETA.
+Remaining planned features.
 
 ## License and credits
 

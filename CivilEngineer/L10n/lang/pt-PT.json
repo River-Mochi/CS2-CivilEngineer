@@ -89,5 +89,14 @@
   "CivilEngineer.UI.RoadEngineer.GamePreset": "Estilo jogo",
   "CivilEngineer.UI.RoadEngineer.GamePresetHint": "Cores e formato do jogo. Guarda aspeto.",
   "CivilEngineer.UI.RoadEngineer.On": "SIM",
-  "CivilEngineer.UI.RoadEngineer.Off": "NÃO"
+  "CivilEngineer.UI.RoadEngineer.Off": "NÃO",
+  "CivilEngineer.UI.Measure.Title": "Medir A–B",
+  "CivilEngineer.UI.Measure.Hint": "Meça a distância em linha reta entre dois pontos do terreno.",
+  "CivilEngineer.UI.Measure.PointA": "Clique no ponto A do terreno.",
+  "CivilEngineer.UI.Measure.PointB": "Clique no ponto B para fixar a medição.",
+  "CivilEngineer.UI.Measure.Locked": "Fixada. Clique para recomeçar ou limpe.",
+  "CivilEngineer.UI.Measure.Horizontal": "Horizontal",
+  "CivilEngineer.UI.Measure.Direct": "Direta (3D)",
+  "CivilEngineer.UI.Measure.ElevationChange": "Desnível",
+  "CivilEngineer.UI.Measure.Clear": "Limpar"
 }

@@ -190,7 +190,7 @@
     flex-shrink: 0;
     white-space: nowrap;
 }
-.choice, .toggle, .resetButton, .speedUnitButton {
+.choice, .toggle, .resetButton, .speedUnitButton, .measureAction {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -303,7 +303,7 @@
     border-bottom-color: rgba(117,219,231,0.65) !important;
     border-left-color: rgba(117,219,231,0.65) !important;
 }
-.choice:hover, .toggle:hover, .resetButton:hover {
+.choice:hover, .toggle:hover, .resetButton:hover, .measureAction:hover {
     color: white !important;
     background-color: rgba(65,104,123,0.85) !important;
     border-top-color: rgba(205,239,255,0.85) !important;
@@ -876,4 +876,21 @@
 
 .measureTitle {
     cursor: default;
+}
+
+.measureActions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+}
+.measureAction {
+    min-width: calc(45rem + 45rem * var(--fontScaleChange));
+    height: auto;
+    min-height: calc(24rem + 24rem * var(--fontScaleChange));
+    margin-top: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    white-space: normal;
 }

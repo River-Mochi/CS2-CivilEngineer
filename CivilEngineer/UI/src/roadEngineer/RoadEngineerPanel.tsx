@@ -17,6 +17,7 @@ import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/M
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
 import rulerIcon from "../../images/measure-ruler.svg";
+import protractorIcon from "../../images/protractor.svg";
 import arcAngleIcon from "../../images/arc-angle.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
@@ -28,7 +29,7 @@ import fullViewIcon from "../../images/settings-full-view.svg";
 import compactViewIcon from "../../images/settings-compact-view.svg";
 import swatchStyles from "./RoadSwatches.module.scss";
 import styles from "./RoadEngineerPanel.module.scss";
-import { usePanelLocalization } from "../localization";
+import { LocaleKey, usePanelLocalization } from "../localization";
 import { quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
 import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
@@ -56,6 +57,7 @@ const constructionCost$ = bindValue<number>(CHANNEL, "NetworkConstructionCost", 
 const constructionCostUnaffordable$ = bindValue<boolean>(CHANNEL, "NetworkCostUnaffordable", false);
 const active$ = bindValue<boolean>(CHANNEL, "RoadEngineerActive", false);
 const course$ = bindValue<string>(CHANNEL, "RoadEngineerCourse", "");
+const engineeringAdvice$ = bindValue<string>(CHANNEL, "RoadEngineeringAdvice", "");
 const badgeR$ = bindValue<number>(CHANNEL, "RoadBadgeR", 8 / 255);
 const badgeG$ = bindValue<number>(CHANNEL, "RoadBadgeG", 41 / 255);
 const badgeB$ = bindValue<number>(CHANNEL, "RoadBadgeB", 2 / 255);
@@ -133,6 +135,11 @@ const MeasurePanel = () => {
         <div className={styles.header}>
             <span className={`${styles.dragTitle} ${styles.measureTitle}`}>{localize("CivilEngineer.UI.Measure.Title")}</span>
             <Button className={styles.iconButton} variant="icon"
+                aria-label={localize("CivilEngineer.UI.Measure.BackToStats")}
+                onSelect={() => trigger(CHANNEL, "ReturnToStats")}>
+                <img src={protractorIcon} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
+            </Button>
+            <Button className={styles.iconButton} variant="icon"
                 aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}
                 onSelect={() => trigger(CHANNEL, "ExitMeasure")}>
                 <img src={closeIconSrc} className={styles.closeIcon} alt="" />
@@ -147,8 +154,12 @@ const MeasurePanel = () => {
                 <span className={styles.value}>{valid ? distance(values[1]) : "—"}</span></div>
             <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.ElevationChange")}</span>
                 <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
-            <div className={styles.resetRow}><Button className={styles.resetButton} variant="icon"
-                onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></div>
+            <div className={styles.measureActions}>
+                <Button className={styles.measureAction} variant="icon"
+                    onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button>
+                <Button className={styles.measureAction} variant="icon"
+                    onSelect={() => trigger(CHANNEL, "ReturnToStats")}>{localize("CivilEngineer.UI.Measure.BackToStats")}</Button>
+            </div>
         </div>
     </div>;
 };
@@ -252,6 +263,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     }, [cityPanel, expanded, fullView, panelElementRef, panelOffset.y, showNetworkCost, showRoadSpeed, showRoadDirection, localize]);
 
     const course = useValue(course$);
+    const engineeringAdvice = useValue(engineeringAdvice$);
     const units = useValue(units$);
     const distanceDecimals = useValue(distanceDecimals$);
     const angleDecimals = useValue(angleDecimals$);
@@ -288,21 +300,33 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         ? localize(compassPoints[((Math.round(values[6] / 45) % 8) + 8) % 8])
         : "";
     const gradeKnown = Number.isFinite(selectedSlopeLimit) && selectedSlopeLimit > 0;
-    const gradeIcon = slopeStatus(valid ? values : []);
+    const advice = engineeringAdvice.split("|");
+    const adviceKnown = valid && advice.length === 5;
+    const gradeAdvice = adviceKnown ? Number(advice[3]) : 0;
+    const radiusAdvice = adviceKnown ? Number(advice[4]) : 0;
+    const gradeStatus = valid ? Math.max(values[11], gradeAdvice) : 0;
+    const curveStatus = valid ? Math.max(values[12], radiusAdvice) : 0;
+    const displayedGrades = valid ? values.slice() : [];
+    if (valid) displayedGrades[11] = gradeStatus;
+    const gradeIcon = slopeStatus(displayedGrades);
+    const adviceCase = adviceKnown ? localize(("CivilEngineer.UI.Engineering." + advice[0]) as LocaleKey) : "";
+    const advisoryHint = adviceKnown ? " " + localize("CivilEngineer.UI.Engineering.Hint").replace("{0}", adviceCase) : "";
     const slopeHint = values[11] === 3 ? localize("CivilEngineer.UI.RoadEngineer.GradeRed")
         : values[11] === 2 ? localize("CivilEngineer.UI.RoadEngineer.GradeYellow")
         : values[11] === 1 ? localize("CivilEngineer.UI.RoadEngineer.GradeGreen")
         : localize("CivilEngineer.UI.RoadEngineer.GradeUnknown");
     const warningGrade = Math.min(15, selectedSlopeLimit * 0.75);
     const gradeHint = (gradeKnown ? localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) + " " : "")
+        + (gradeAdvice > 0 ? localize("CivilEngineer.UI.Engineering.Native") + " " : "")
         + slopeHint.replace("{0}", String(Number(warningGrade.toFixed(2))))
-        + " " + localize("CivilEngineer.UI.RoadEngineer.AverageGrade");
+        + " " + localize("CivilEngineer.UI.RoadEngineer.AverageGrade")
+        + (gradeAdvice > 0 ? advisoryHint + " " + localize("CivilEngineer.UI.Engineering.Grade").replace("{0}", String(Number(Number(advice[1]).toFixed(2)))) : "");
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
             ? (imperial ? values[10] / 0.3048 : values[10]).toFixed(0) + (imperial ? " ft" : " m")
             : "—")
         : "—";
-    const curveIcon = valid && values[12] === 3 ? curveRed : valid && values[12] === 2 ? curveYellow : valid && values[12] === 1 ? curveGreen : null;
+    const curveIcon = curveStatus === 3 ? curveRed : curveStatus === 2 ? curveYellow : curveStatus === 1 ? curveGreen : null;
     const curveHint = values[12] === 3 ? " " + localize("CivilEngineer.UI.RoadEngineer.CurveRed") : values[12] === 2 ? " " + localize("CivilEngineer.UI.RoadEngineer.CurveYellow") : values[12] === 1 ? " " + localize("CivilEngineer.UI.RoadEngineer.CurveGreen") : "";
     const rows = [
         ["Length", localize("CivilEngineer.UI.RoadEngineer.Length"), valid ? distance(values[0]) : "—", localize("CivilEngineer.UI.RoadEngineer.LengthHint")],
@@ -311,7 +335,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         ["Elevation", localize("CivilEngineer.UI.RoadEngineer.Elevation"), valid ? vertical(values[2]) : "—", localize("CivilEngineer.UI.RoadEngineer.ElevationHint")],
         ["Height/depth", localize("CivilEngineer.UI.RoadEngineer.HeightDepth"), valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", localize("CivilEngineer.UI.RoadEngineer.HeightDepthHint")],
         ["Relief", localize("CivilEngineer.UI.RoadEngineer.Relief"), valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", localize("CivilEngineer.UI.RoadEngineer.ReliefHint")],
-        ["Curve/R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius"), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + curveHint],
+        ["Curve/R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius"), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + (radiusAdvice > 0 && curveHint ? " " + localize("CivilEngineer.UI.Engineering.Native") : "") + curveHint
+            + (radiusAdvice > 0 ? advisoryHint + " " + localize("CivilEngineer.UI.Engineering.Radius").replace("{0}", (imperial ? Number(advice[2]) / 0.3048 : Number(advice[2])).toFixed(0) + (imperial ? " ft" : " m")) : "")],
     ];
     if (showRoadSpeed) {
         const parts = typeof roadSpeed === "string" ? roadSpeed.split("|") : [];
@@ -415,7 +440,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 {rows.map(([id, label, value, hint]) => <SideTooltip key={id} tooltip={hint} side="left">
                     <div className={styles.row}>
                         <span className={`${styles.label} ${id === "Direction" ? styles.compass : ""}`}>
-                            {id === "Slope" && <img className={`${styles.gradeIcon} ${!valid || ![1, 2, 3].includes(values[11]) ? styles.gradeIdle : ""}`} src={gradeIcon} alt="" />}
+                            {id === "Slope" && <img className={`${styles.gradeIcon} ${!valid || ![1, 2, 3].includes(gradeStatus) ? styles.gradeIdle : ""}`} src={gradeIcon} alt="" />}
                             {id === "Curve/R" && curveIcon && <img className={styles.gradeIcon} src={curveIcon} alt="" />}
                             {id === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt={localize("CivilEngineer.UI.RoadEngineer.Compass")} />) : id === "Slope" ? <span className={styles.slopeLabel}>{label}</span> : label}
                         </span>

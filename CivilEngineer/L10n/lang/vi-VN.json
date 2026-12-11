@@ -89,5 +89,14 @@
   "CivilEngineer.UI.RoadEngineer.GamePreset": "Kiểu game",
   "CivilEngineer.UI.RoadEngineer.GamePresetHint": "Màu và định dạng game. Sao lưu giao diện.",
   "CivilEngineer.UI.RoadEngineer.On": "BẬT",
-  "CivilEngineer.UI.RoadEngineer.Off": "TẮT"
+  "CivilEngineer.UI.RoadEngineer.Off": "TẮT",
+  "CivilEngineer.UI.Measure.Title": "Đo A–B",
+  "CivilEngineer.UI.Measure.Hint": "Đo khoảng cách đường thẳng giữa hai điểm trên địa hình.",
+  "CivilEngineer.UI.Measure.PointA": "Nhấp vào điểm A trên địa hình.",
+  "CivilEngineer.UI.Measure.PointB": "Nhấp vào điểm B để cố định phép đo.",
+  "CivilEngineer.UI.Measure.Locked": "Đã cố định. Nhấp để đo lại hoặc xóa.",
+  "CivilEngineer.UI.Measure.Horizontal": "Ngang",
+  "CivilEngineer.UI.Measure.Direct": "Trực tiếp (3D)",
+  "CivilEngineer.UI.Measure.ElevationChange": "Chênh lệch độ cao",
+  "CivilEngineer.UI.Measure.Clear": "Xóa"
 }

@@ -131,6 +131,31 @@ namespace CivilEngineer
         public string GetMeasurementSystemLocaleID(string valueName)
             => "Options[" + id + ".MeasurementSystem." + valueName + "]";
 
+        private int m_EngineeringProfile;
+        [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetEngineeringProfileItems))]
+        [SettingsUISection(Actions, kPanel)]
+        public int EngineeringProfile
+        {
+            get => m_EngineeringProfile;
+            set => m_EngineeringProfile = value >= 1 && value <= 5 ? value : 0;
+        }
+
+        public DropdownItem<int>[] GetEngineeringProfileItems()
+        {
+            return new[]
+            {
+                new DropdownItem<int> { value = 0, displayName = GetEngineeringProfileLocaleID("Adaptive") },
+                new DropdownItem<int> { value = 1, displayName = GetEngineeringProfileLocaleID("USA") },
+                new DropdownItem<int> { value = 2, displayName = GetEngineeringProfileLocaleID("Germany") },
+                new DropdownItem<int> { value = 3, displayName = GetEngineeringProfileLocaleID("China") },
+                new DropdownItem<int> { value = 4, displayName = GetEngineeringProfileLocaleID("Japan") },
+                new DropdownItem<int> { value = 5, displayName = GetEngineeringProfileLocaleID("India") },
+            };
+        }
+
+        public string GetEngineeringProfileLocaleID(string valueName)
+            => "Options[" + id + ".EngineeringProfile." + valueName + "]";
+
         [SettingsUISection(Actions, kPanel)]
         public bool ShowNetworkCost { get; set; }
 
@@ -167,6 +192,7 @@ namespace CivilEngineer
             RoadAngleTooltipsHidden = true;
             LauncherLocation = kLauncherTopRight;
             MeasurementSystem = 0;
+            EngineeringProfile = 0;
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
             RoadEngineerFullView = true;

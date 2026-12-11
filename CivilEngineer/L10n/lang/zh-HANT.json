@@ -89,5 +89,14 @@
   "CivilEngineer.UI.RoadEngineer.GamePreset": "遊戲樣式",
   "CivilEngineer.UI.RoadEngineer.GamePresetHint": "原版顏色及格式。備份外觀。",
   "CivilEngineer.UI.RoadEngineer.On": "開",
-  "CivilEngineer.UI.RoadEngineer.Off": "關"
+  "CivilEngineer.UI.RoadEngineer.Off": "關",
+  "CivilEngineer.UI.Measure.Title": "A–B 測距",
+  "CivilEngineer.UI.Measure.Hint": "測量地形上兩點之間的直線距離。",
+  "CivilEngineer.UI.Measure.PointA": "點擊地形上的 A 點。",
+  "CivilEngineer.UI.Measure.PointB": "點擊 B 點以鎖定測量。",
+  "CivilEngineer.UI.Measure.Locked": "已鎖定。點擊重新測量或清除。",
+  "CivilEngineer.UI.Measure.Horizontal": "水平距離",
+  "CivilEngineer.UI.Measure.Direct": "直線距離 (3D)",
+  "CivilEngineer.UI.Measure.ElevationChange": "高差",
+  "CivilEngineer.UI.Measure.Clear": "清除"
 }

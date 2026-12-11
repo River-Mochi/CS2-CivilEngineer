@@ -89,5 +89,14 @@
   "CivilEngineer.UI.RoadEngineer.GamePreset": "Oyun stili",
   "CivilEngineer.UI.RoadEngineer.GamePresetHint": "Oyun renkleri ve biçimi. Görünümü yedekler.",
   "CivilEngineer.UI.RoadEngineer.On": "AÇIK",
-  "CivilEngineer.UI.RoadEngineer.Off": "KAP."
+  "CivilEngineer.UI.RoadEngineer.Off": "KAP.",
+  "CivilEngineer.UI.Measure.Title": "A–B ölçümü",
+  "CivilEngineer.UI.Measure.Hint": "Arazide iki nokta arasındaki düz mesafeyi ölçün.",
+  "CivilEngineer.UI.Measure.PointA": "Arazide A noktasına tıklayın.",
+  "CivilEngineer.UI.Measure.PointB": "Ölçümü sabitlemek için B noktasına tıklayın.",
+  "CivilEngineer.UI.Measure.Locked": "Sabitlendi. Yeniden başlamak için tıklayın veya temizleyin.",
+  "CivilEngineer.UI.Measure.Horizontal": "Yatay",
+  "CivilEngineer.UI.Measure.Direct": "Doğrudan (3D)",
+  "CivilEngineer.UI.Measure.ElevationChange": "Yükseklik farkı",
+  "CivilEngineer.UI.Measure.Clear": "Temizle"
 }

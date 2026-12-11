@@ -33,6 +33,7 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_RoadEngineerActive = null!;
         private ValueBinding<float> m_RoadSelectedSlopeLimit = null!;
         private ValueBinding<string> m_RoadEngineerCourse = null!;
+        private ValueBinding<string> m_RoadEngineeringAdvice = null!;
         private ValueBinding<float> m_RoadBadgeR = null!;
         private ValueBinding<float> m_RoadBadgeG = null!;
         private ValueBinding<float> m_RoadBadgeB = null!;
@@ -86,6 +87,7 @@ namespace CivilEngineer.UI
             m_RoadEngineerActive = AddValueBinding("RoadEngineerActive", false);
             m_RoadSelectedSlopeLimit = AddValueBinding("RoadSelectedSlopeLimit", -1f);
             m_RoadEngineerCourse = AddValueBinding("RoadEngineerCourse", string.Empty);
+            m_RoadEngineeringAdvice = AddValueBinding("RoadEngineeringAdvice", string.Empty);
             m_RoadBadgeR = AddValueBinding("RoadBadgeR", CivilEngineerSettings.kDefaultRoadBadgeR);
             m_RoadBadgeG = AddValueBinding("RoadBadgeG", CivilEngineerSettings.kDefaultRoadBadgeG);
             m_RoadBadgeB = AddValueBinding("RoadBadgeB", CivilEngineerSettings.kDefaultRoadBadgeB);
@@ -207,6 +209,7 @@ namespace CivilEngineer.UI
             m_RoadEngineerSettingsPinned = false;
             SetRoadEngineerSettingsOpen(false);
             UpdateIfChanged(m_RoadEngineerActive, false);
+            UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
             UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
             m_RoadEngineerNextRead = 0f;
         }
@@ -493,6 +496,7 @@ namespace CivilEngineer.UI
                 m_RoadEngineerDismissed = false;
                 UpdateIfChanged(m_RoadEngineerActive, false);
                 UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
@@ -511,6 +515,7 @@ namespace CivilEngineer.UI
             if (netTool.actualMode == NetToolSystem.Mode.Replace)
             {
                 UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
@@ -519,6 +524,7 @@ namespace CivilEngineer.UI
             // The floating slope icon still needs verified course data when the summary is closed.
             if (!visible && Mod.Settings?.RoadLabelsHidden == true)
             {
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
@@ -543,6 +549,7 @@ namespace CivilEngineer.UI
             int count = m_RoadEngineerQuery.CalculateEntityCount();
             if (count <= 0 || count > 256)
             {
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
                 return;
             }
@@ -565,6 +572,7 @@ namespace CivilEngineer.UI
 
             if (!RoadEngineerCourseMeasurements.TryRead(eligible.AsArray(), out RoadEngineerCourseMeasurements result))
             {
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
                 return;
             }
@@ -586,6 +594,28 @@ namespace CivilEngineer.UI
                 (visible && netTool.GetPrefab() is TrackPrefab
                     ? ReadNativeTrackCurveStatus(selectedEntity) : 0).ToString(CultureInfo.InvariantCulture));
             UpdateIfChanged(m_RoadEngineerCourse, snapshot);
+            UpdateIfChanged(m_RoadEngineeringAdvice, visible && math.isfinite(slopeLimit)
+                ? ReadEngineeringAdvice(netTool, selectedEntity, result) : string.Empty);
+        }
+
+        private string ReadEngineeringAdvice(NetToolSystem netTool, Entity selectedEntity, RoadEngineerCourseMeasurements result)
+        {
+            int profile = Mod.Settings?.EngineeringProfile ?? 0;
+            if (profile == 0 || selectedEntity == Entity.Null) return string.Empty;
+            float kmh = ReadSelectedRoadSpeed(netTool) * kNominalKmhPerSpeedUnit;
+            EngineeringReference reference = default;
+            if (netTool.GetPrefab() is RoadPrefab road)
+                reference = EngineeringReference.Road(profile, kmh, road.m_HighwayRules);
+            else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(selectedEntity)
+                && EntityManager.GetComponentData<TrackData>(selectedEntity).m_TrackType == Game.Net.TrackTypes.Train)
+                reference = EngineeringReference.Train(profile, kmh);
+            if (string.IsNullOrEmpty(reference.Case)) return string.Empty;
+
+            return string.Join("|", reference.Case,
+                reference.Grade.ToString("R", CultureInfo.InvariantCulture),
+                reference.Radius.ToString("R", CultureInfo.InvariantCulture),
+                reference.GradeStatus(result.MaxCourseGrade).ToString(CultureInfo.InvariantCulture),
+                reference.RadiusStatus(result.MinSampledRadius).ToString(CultureInfo.InvariantCulture));
         }
 
         // Match the three slope comparisons in vanilla ValidateEdge for ordinary,

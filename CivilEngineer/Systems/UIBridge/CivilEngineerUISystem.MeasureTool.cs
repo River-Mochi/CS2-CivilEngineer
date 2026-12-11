@@ -30,6 +30,7 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "StartMeasure", StartMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ClearMeasure", ClearMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ExitMeasure", ExitMeasure));
+            AddBinding(new TriggerBinding(Mod.ModId, "ReturnToStats", ReturnToStats));
         }
 
         private void StartMeasure()
@@ -49,8 +50,20 @@ namespace CivilEngineer.UI
 
         private void ExitMeasure()
         {
-            if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool)
-                m_MeasureTool.Exit();
+            if (m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            m_MeasureTool.Exit();
+            CloseRoadEngineer();
+        }
+
+        private void ReturnToStats()
+        {
+            if (m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            m_MeasureTool.Exit();
+            // Explicit return keeps Stats available even with the default tool active.
+            m_RoadEngineerWasInRoadTool = false;
+            m_RoadEngineerDismissed = false;
+            m_RoadEngineerSettingsPinned = true;
+            SetRoadEngineerSettingsOpen(false);
         }
 
         private void UpdateMeasureBindings()

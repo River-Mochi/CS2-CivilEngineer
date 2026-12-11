@@ -89,5 +89,14 @@
   "CivilEngineer.UI.RoadEngineer.GamePreset": "게임 스타일",
   "CivilEngineer.UI.RoadEngineer.GamePresetHint": "게임 색상과 형식. 모양 백업.",
   "CivilEngineer.UI.RoadEngineer.On": "켬",
-  "CivilEngineer.UI.RoadEngineer.Off": "끔"
+  "CivilEngineer.UI.RoadEngineer.Off": "끔",
+  "CivilEngineer.UI.Measure.Title": "A–B 측정",
+  "CivilEngineer.UI.Measure.Hint": "지형의 두 점 사이 직선 거리를 측정합니다.",
+  "CivilEngineer.UI.Measure.PointA": "지형에서 A점을 클릭하세요.",
+  "CivilEngineer.UI.Measure.PointB": "B점을 클릭하여 측정을 확정하세요.",
+  "CivilEngineer.UI.Measure.Locked": "확정됨. 클릭하여 다시 측정하거나 지우세요.",
+  "CivilEngineer.UI.Measure.Horizontal": "수평 거리",
+  "CivilEngineer.UI.Measure.Direct": "직선 거리 (3D)",
+  "CivilEngineer.UI.Measure.ElevationChange": "높이 차이",
+  "CivilEngineer.UI.Measure.Clear": "지우기"
 }
