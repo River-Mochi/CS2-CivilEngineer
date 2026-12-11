@@ -14,7 +14,7 @@ import protractorIcon from "../images/protractor.svg";
 import launcherStyles from "./entry/ModIconButton.module.scss";
 import { VanillaComponentResolver } from "./utils/vanilla/VanillaComponentResolver";
 import { registerRoadMeasurementStyle } from "./entry/RoadMeasurementStyle";
-import { ReplaceSpeedMarker, RoadEngineerEntry } from "./roadEngineer/RoadEngineerPanel";
+import { ReplaceSpeedMarker, RoadEngineerEntry, RulerLabels } from "./roadEngineer/RoadEngineerPanel";
 import "./roadEngineer/RoadMeasurementStyle.global.scss";
 
 const Launcher = ({ location }: { location: number }) => {

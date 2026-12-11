@@ -71,6 +71,7 @@ namespace CivilEngineer.UI
         private void RegisterRoadEngineerBindings()
         {
             m_RoadEngineerTerrain = World.GetOrCreateSystemManaged<TerrainSystem>();
+            RegisterClearanceBinding();
             m_RoadEngineerPrefabs = World.GetOrCreateSystemManaged<PrefabSystem>();
             m_RoadEngineerMatchHC = AddValueBinding("RoadEngineerMatchHC", false);
             m_RoadEngineerPanelOpacity = AddValueBinding("RoadEngineerPanelOpacity", 80);
@@ -211,6 +212,7 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_RoadEngineerActive, false);
             UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
             UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+            UpdateIfChanged(m_RoadClearance, string.Empty);
             m_RoadEngineerNextRead = 0f;
         }
 
@@ -498,6 +500,7 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
                 UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
             }
@@ -517,6 +520,7 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
                 UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
             }
@@ -526,6 +530,7 @@ namespace CivilEngineer.UI
             {
                 UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
             }
@@ -551,6 +556,7 @@ namespace CivilEngineer.UI
             {
                 UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 return;
             }
 
@@ -574,6 +580,7 @@ namespace CivilEngineer.UI
             {
                 UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 return;
             }
 
@@ -594,6 +601,7 @@ namespace CivilEngineer.UI
                 (visible && netTool.GetPrefab() is TrackPrefab
                     ? ReadNativeTrackCurveStatus(selectedEntity) : 0).ToString(CultureInfo.InvariantCulture));
             UpdateIfChanged(m_RoadEngineerCourse, snapshot);
+            UpdateIfChanged(m_RoadClearance, visible ? ReadRoadClearance(selectedEntity) : string.Empty);
             UpdateIfChanged(m_RoadEngineeringAdvice, visible && math.isfinite(slopeLimit)
                 ? ReadEngineeringAdvice(netTool, selectedEntity, result) : string.Empty);
         }

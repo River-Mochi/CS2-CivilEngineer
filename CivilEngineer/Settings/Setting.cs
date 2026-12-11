@@ -17,8 +17,8 @@ namespace CivilEngineer
 
     [FileLocation("ModsSettings/CivilEngineer/CivilEngineer")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
-    [SettingsUIGroupOrder(kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
-    [SettingsUIShowGroupName(kPanel, kKeyBindings, kDebug)]
+    [SettingsUIGroupOrder(kRealistic, kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
+    [SettingsUIShowGroupName(kRealistic, kPanel, kKeyBindings, kDebug)]
     public partial class CivilEngineerSettings : ModSetting
     {
         public const string Actions = "Actions";
@@ -51,6 +51,7 @@ namespace CivilEngineer
                 }
             }
         }
+        internal const string kRealistic = "kRealistic";
         internal const string kPanel = "kPanel";
         internal const string kKeyBindings = "kKeyBindings";
 
@@ -133,7 +134,7 @@ namespace CivilEngineer
 
         private int m_EngineeringProfile;
         [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetEngineeringProfileItems))]
-        [SettingsUISection(Actions, kPanel)]
+        [SettingsUISection(Actions, kRealistic)]
         public int EngineeringProfile
         {
             get => m_EngineeringProfile;

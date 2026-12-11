@@ -119,7 +119,7 @@
   "CivilEngineer.UI.RoadEngineer.On": "ON",
   "CivilEngineer.UI.RoadEngineer.Off": "OFF",
   "CivilEngineer.UI.Measure.Title": "CEN Ruler",
-  "CivilEngineer.UI.Measure.Hint": "Measure straight-line distance between two terrain points.",
+  "CivilEngineer.UI.Measure.Hint": "Measure a chain of straight terrain segments. Click to add points; Finish locks the chain.",
   "CivilEngineer.UI.Measure.PointA": "Click point A on the terrain.",
   "CivilEngineer.UI.Measure.PointB": "Click point B to lock the measurement.",
   "CivilEngineer.UI.Measure.Locked": "Locked. Click to start again, or Clear.",
@@ -127,5 +127,13 @@
   "CivilEngineer.UI.Measure.Direct": "Direct (3D)",
   "CivilEngineer.UI.Measure.ElevationChange": "Elevation change",
   "CivilEngineer.UI.Measure.Clear": "Clear",
-  "CivilEngineer.UI.Measure.BackToStats": "Back to Stats"
+  "CivilEngineer.UI.Measure.BackToStats": "Back to Stats",
+  "CivilEngineer.UI.Measure.AddPoints": "Click to add points, or Finish.",
+  "CivilEngineer.UI.Measure.Finished": "Finished. Undo or Clear to continue.",
+  "CivilEngineer.UI.Measure.TotalHorizontal": "Horizontal total",
+  "CivilEngineer.UI.Measure.Total3D": "3D total",
+  "CivilEngineer.UI.Measure.Undo": "Undo",
+  "CivilEngineer.UI.Measure.Finish": "Finish",
+  "CivilEngineer.UI.Engineering.Clearance": "Clearance",
+  "CivilEngineer.UI.Engineering.ClearanceHint": "Estimated space between the upper network underside and lower network surface at a crossing. Red: the original vanilla edge clearance envelope is violated. Advisory only; junctions and other collision checks are not included."
 }

@@ -9,6 +9,7 @@
 namespace CivilEngineer.UI
 {
     using System.Globalization;
+    using System.Text;
     using CivilEngineer.Systems;
     using Colossal.UI.Binding;
     using Game;
@@ -20,6 +21,9 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_MeasureActive = null!;
         private ValueBinding<int> m_MeasureState = null!;
         private ValueBinding<string> m_MeasureDistance = null!;
+        private ValueBinding<string> m_MeasureLabels = null!;
+        private ValueBinding<int> m_MeasurePointCount = null!;
+        private readonly StringBuilder m_MeasureLabelText = new(1024);
 
         private void RegisterMeasureBindings()
         {
@@ -27,6 +31,10 @@ namespace CivilEngineer.UI
             m_MeasureActive = AddValueBinding("MeasureActive", false);
             m_MeasureState = AddValueBinding("MeasureState", 0);
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
+            m_MeasureLabels = AddValueBinding("MeasureLabels", string.Empty);
+            m_MeasurePointCount = AddValueBinding("MeasurePointCount", 0);
+            AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Finish(); }));
+            AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Undo(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "StartMeasure", StartMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ClearMeasure", ClearMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ExitMeasure", ExitMeasure));
@@ -74,12 +82,54 @@ namespace CivilEngineer.UI
             string snapshot = string.Empty;
             if (active && m_MeasureTool.HasDistance)
             {
-                float3 delta = m_MeasureTool.Delta;
-                snapshot = string.Concat(math.length(delta.xz).ToString("F3", CultureInfo.InvariantCulture),
-                    "|", math.length(delta).ToString("F3", CultureInfo.InvariantCulture),
-                    "|", delta.y.ToString("F3", CultureInfo.InvariantCulture));
+                snapshot = string.Concat(m_MeasureTool.Horizontal.ToString("F3", CultureInfo.InvariantCulture),
+                    "|", m_MeasureTool.Direct.ToString("F3", CultureInfo.InvariantCulture),
+                    "|", m_MeasureTool.ElevationChange.ToString("F3", CultureInfo.InvariantCulture));
             }
             UpdateIfChanged(m_MeasureDistance, snapshot);
+            UpdateIfChanged(m_MeasurePointCount, active ? m_MeasureTool.PointCount : 0);
+            UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
+        }
+        // Project only the most recent visible segments, with a screen-space
+        // separation check to keep densely placed points readable and UI bounded.
+        private string ReadMeasureLabels()
+        {
+            UnityEngine.Camera camera = UnityEngine.Camera.main;
+            if (camera == null || !m_MeasureTool.HasDistance) return string.Empty;
+            FixedLabelPositions positions = default;
+            m_MeasureLabelText.Clear();
+            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < 24; i--)
+            {
+                m_MeasureTool.GetSegment(i, out float3 a, out float3 b);
+                float distance = math.distance(a.xz, b.xz);
+                if (distance <= 0.01f) continue;
+                UnityEngine.Vector3 point = camera.WorldToViewportPoint((UnityEngine.Vector3)((a + b) * 0.5f + new float3(0f, 0.3f, 0f)));
+                if (point.z <= 0f || point.x < 0.02f || point.x > 0.98f || point.y < 0.02f || point.y > 0.98f) continue;
+                float2 screen = new(point.x, 1f - point.y);
+                if (!positions.TryAdd(screen)) continue;
+                if (m_MeasureLabelText.Length > 0) m_MeasureLabelText.Append(';');
+                m_MeasureLabelText.Append(i).Append('|')
+                    .Append(screen.x.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
+                    .Append(screen.y.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
+                    .Append(distance.ToString("F2", CultureInfo.InvariantCulture));
+            }
+            return m_MeasureLabelText.ToString();
+        }
+
+        private struct FixedLabelPositions
+        {
+            private Unity.Collections.FixedList512Bytes<float2> m_Positions;
+            internal int Count => m_Positions.Length;
+            internal bool TryAdd(float2 candidate)
+            {
+                for (int i = 0; i < m_Positions.Length; i++)
+                {
+                    float2 delta = math.abs(m_Positions[i] - candidate);
+                    if (delta.x < 0.055f && delta.y < 0.035f) return false;
+                }
+                m_Positions.Add(candidate);
+                return true;
+            }
         }
     }
 }

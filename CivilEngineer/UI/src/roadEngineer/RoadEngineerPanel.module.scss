@@ -894,3 +894,39 @@
     padding-bottom: 2rem;
     white-space: normal;
 }
+.measureAction {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.measureBack {
+    min-width: calc(94rem + 94rem * var(--fontScaleChange));
+}
+.adviceDot {
+    width: 8rem;
+    height: 8rem;
+    margin-left: 4rem;
+    margin-right: 9rem;
+    flex-shrink: 0;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+}
+.rulerLabel {
+    position: fixed;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    white-space: nowrap;
+    color: #fff;
+    background-color: rgba(8, 41, 2, 0.62);
+    font-weight: 600;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-top-left-radius: 3rem;
+    border-top-right-radius: 3rem;
+    border-bottom-left-radius: 3rem;
+    border-bottom-right-radius: 3rem;
+}
