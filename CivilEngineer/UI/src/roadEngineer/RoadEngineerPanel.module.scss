@@ -927,7 +927,7 @@
     pointer-events: none;
     white-space: nowrap;
     color: #fff;
-    background-color: rgba(8, 41, 2, 0.62);
+    background-color: transparent;
     font-weight: 600;
     padding-left: 3rem;
     padding-right: 3rem;
@@ -937,4 +937,15 @@
     border-top-right-radius: 3rem;
     border-bottom-left-radius: 3rem;
     border-bottom-right-radius: 3rem;
+}
+
+.rulerLabelBackground {
+    background-color: rgba(8, 41, 2, 0.62);
+}
+.measureSettings {
+    margin-top: 5rem;
+    padding-top: 4rem;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(205, 223, 232, 0.15);
 }

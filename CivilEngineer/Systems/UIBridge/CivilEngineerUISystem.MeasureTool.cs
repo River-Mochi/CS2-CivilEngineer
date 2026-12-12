@@ -24,6 +24,12 @@ namespace CivilEngineer.UI
         private ValueBinding<string> m_MeasureDistance = null!;
         private ValueBinding<string> m_MeasureLabels = null!;
         private ValueBinding<int> m_MeasurePointCount = null!;
+        private ValueBinding<bool> m_MeasureClosed = null!;
+        private ValueBinding<string> m_MeasureArea = null!;
+        private ValueBinding<bool> m_MeasureSurface = null!;
+        private ValueBinding<bool> m_MeasureSnapNodes = null!;
+        private ValueBinding<bool> m_MeasureSegmentSlopes = null!;
+        private ValueBinding<bool> m_MeasureLabelBackground = null!;
         private readonly StringBuilder m_MeasureLabelText = new(1024);
 
         private void RegisterMeasureBindings()
@@ -35,12 +41,35 @@ namespace CivilEngineer.UI
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
             m_MeasureLabels = AddValueBinding("MeasureLabels", string.Empty);
             m_MeasurePointCount = AddValueBinding("MeasurePointCount", 0);
+            AddValueBinding("MeasureMaxPoints", MeasureToolSystem.MaxPoints);
+            m_MeasureClosed = AddValueBinding("MeasureClosed", false);
+            m_MeasureArea = AddValueBinding("MeasureArea", string.Empty);
+            m_MeasureSurface = AddValueBinding("MeasureSurface", Mod.Settings?.MeasureSurface ?? true);
+            m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? true);
+            m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
+            m_MeasureLabelBackground = AddValueBinding("MeasureLabelBackground", Mod.Settings?.MeasureLabelBackground ?? false);
+            AddBinding(new TriggerBinding(Mod.ModId, "CloseMeasureArea", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.CloseArea(); }));
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Undo(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "StartMeasure", StartMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ClearMeasure", ClearMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ExitMeasure", ExitMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ReturnToStats", ReturnToStats));
+        }
+
+        private void ToggleMeasureOption(int option)
+        {
+            if (Mod.Settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            switch (option)
+            {
+                case 0: Mod.Settings.MeasureSurface = !Mod.Settings.MeasureSurface; break;
+                case 1: Mod.Settings.MeasureSnapNodes = !Mod.Settings.MeasureSnapNodes; break;
+                case 2: Mod.Settings.MeasureSegmentSlopes = !Mod.Settings.MeasureSegmentSlopes; break;
+                case 3: Mod.Settings.MeasureLabelBackground = !Mod.Settings.MeasureLabelBackground; break;
+                default: return;
+            }
+            Mod.Settings.ApplyAndSave();
         }
 
         private void StartMeasure()
@@ -90,6 +119,16 @@ namespace CivilEngineer.UI
             }
             UpdateIfChanged(m_MeasureDistance, snapshot);
             UpdateIfChanged(m_MeasurePointCount, active ? m_MeasureTool.PointCount : 0);
+            UpdateIfChanged(m_MeasureClosed, active && m_MeasureTool.Closed);
+            UpdateIfChanged(m_MeasureArea, active && m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
+                ? m_MeasureTool.Area.ToString("F2", CultureInfo.InvariantCulture) : string.Empty);
+            if (active && Mod.Settings != null)
+            {
+                UpdateIfChanged(m_MeasureSurface, Mod.Settings.MeasureSurface);
+                UpdateIfChanged(m_MeasureSnapNodes, Mod.Settings.MeasureSnapNodes);
+                UpdateIfChanged(m_MeasureSegmentSlopes, Mod.Settings.MeasureSegmentSlopes);
+                UpdateIfChanged(m_MeasureLabelBackground, Mod.Settings.MeasureLabelBackground);
+            }
             UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
         }
         // Project only the most recent visible segments, with a screen-space
@@ -101,11 +140,12 @@ namespace CivilEngineer.UI
             if (camera == null || !m_MeasureTool.HasDistance) return string.Empty;
             FixedLabelPositions positions = default;
             m_MeasureLabelText.Clear();
-            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < 24; i--)
+            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.MaxPoints; i--)
             {
                 m_MeasureTool.GetSegment(i, out float3 a, out float3 b);
                 float distance = math.distance(a.xz, b.xz);
-                if (distance <= 0.01f) continue;
+                if (math.distancesq(a, b) < 0.0001f) continue;
+                float slope = distance > 0.01f ? 100f * (b.y - a.y) / distance : float.NaN;
                 UnityEngine.Vector3 point = camera.WorldToViewportPoint((UnityEngine.Vector3)((a + b) * 0.5f + new float3(0f, 0.3f, 0f)));
                 if (!math.isfinite(point.x) || !math.isfinite(point.y) || !math.isfinite(point.z) || point.z <= 0f || point.x < 0.02f || point.x > 0.98f || point.y < 0.02f || point.y > 0.98f) continue;
                 float2 screen = new(point.x, 1f - point.y);
@@ -114,7 +154,8 @@ namespace CivilEngineer.UI
                 m_MeasureLabelText.Append(i).Append('|')
                     .Append(screen.x.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
                     .Append(screen.y.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
-                    .Append(distance.ToString("F2", CultureInfo.InvariantCulture));
+                    .Append(distance.ToString("F2", CultureInfo.InvariantCulture)).Append('|')
+                    .Append(math.isfinite(slope) ? slope.ToString("F1", CultureInfo.InvariantCulture) : "NaN");
             }
             return m_MeasureLabelText.ToString();
         }

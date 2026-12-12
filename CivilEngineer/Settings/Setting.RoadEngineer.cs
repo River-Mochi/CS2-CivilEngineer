@@ -154,6 +154,16 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool ShowReplaceSpeed { get; set; } = true;
 
+        // Ruler preferences are independent of Smart Labels and engineering profiles.
+        [SettingsUIHidden]
+        public bool MeasureSurface { get; set; } = true;
+        [SettingsUIHidden]
+        public bool MeasureSnapNodes { get; set; } = true;
+        [SettingsUIHidden]
+        public bool MeasureSegmentSlopes { get; set; }
+        [SettingsUIHidden]
+        public bool MeasureLabelBackground { get; set; }
+
         // 0 follows MeasurementSystem, 1 uses km/h, and 2 uses mph.
         [SettingsUIHidden]
         public int SpeedDisplayUnits { get; set; }
@@ -269,6 +279,10 @@ namespace CivilEngineer
             RoadEngineerEnabled = true;
             RoadEngineerMatchHC = false;
             RoadEngineerPanelOpacity = 80;
+            MeasureSurface = true;
+            MeasureSnapNodes = true;
+            MeasureSegmentSlopes = false;
+            MeasureLabelBackground = false;
             RoadEngineerPositionSet = false;
             RoadEngineerOffsetX = 0;
             RoadEngineerOffsetY = 0;
