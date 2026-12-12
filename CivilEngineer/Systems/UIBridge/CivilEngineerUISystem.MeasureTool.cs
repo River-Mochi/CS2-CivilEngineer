@@ -18,6 +18,7 @@ namespace CivilEngineer.UI
     public partial class CivilEngineerUISystem
     {
         private MeasureToolSystem m_MeasureTool = null!;
+        private Game.Rendering.CameraUpdateSystem m_MeasureCamera = null!;
         private ValueBinding<bool> m_MeasureActive = null!;
         private ValueBinding<int> m_MeasureState = null!;
         private ValueBinding<string> m_MeasureDistance = null!;
@@ -28,6 +29,7 @@ namespace CivilEngineer.UI
         private void RegisterMeasureBindings()
         {
             m_MeasureTool = World.GetOrCreateSystemManaged<MeasureToolSystem>();
+            m_MeasureCamera = World.GetOrCreateSystemManaged<Game.Rendering.CameraUpdateSystem>();
             m_MeasureActive = AddValueBinding("MeasureActive", false);
             m_MeasureState = AddValueBinding("MeasureState", 0);
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
@@ -94,7 +96,8 @@ namespace CivilEngineer.UI
         // separation check to keep densely placed points readable and UI bounded.
         private string ReadMeasureLabels()
         {
-            UnityEngine.Camera camera = UnityEngine.Camera.main;
+            UnityEngine.Camera camera = m_MeasureCamera.activeCamera;
+            if (camera == null) camera = UnityEngine.Camera.main;
             if (camera == null || !m_MeasureTool.HasDistance) return string.Empty;
             FixedLabelPositions positions = default;
             m_MeasureLabelText.Clear();
@@ -104,7 +107,7 @@ namespace CivilEngineer.UI
                 float distance = math.distance(a.xz, b.xz);
                 if (distance <= 0.01f) continue;
                 UnityEngine.Vector3 point = camera.WorldToViewportPoint((UnityEngine.Vector3)((a + b) * 0.5f + new float3(0f, 0.3f, 0f)));
-                if (point.z <= 0f || point.x < 0.02f || point.x > 0.98f || point.y < 0.02f || point.y > 0.98f) continue;
+                if (!math.isfinite(point.x) || !math.isfinite(point.y) || !math.isfinite(point.z) || point.z <= 0f || point.x < 0.02f || point.x > 0.98f || point.y < 0.02f || point.y > 0.98f) continue;
                 float2 screen = new(point.x, 1f - point.y);
                 if (!positions.TryAdd(screen)) continue;
                 if (m_MeasureLabelText.Length > 0) m_MeasureLabelText.Append(';');

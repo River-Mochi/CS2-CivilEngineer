@@ -197,14 +197,14 @@ export const RulerLabels = () => {
     const decimals = useValue(distanceDecimals$);
     const imperial = measurement === 2 || (measurement === 0 && gameImperial);
     if (!active || !snapshot) return null;
-    return <>{snapshot.split(";").map(segment => {
+    return <div className={styles.rulerLabelOverlay} aria-hidden="true">{snapshot.split(";").map(segment => {
         const [id, x, y, meters] = segment.split("|").map(Number);
-        if (![id, x, y, meters].every(Number.isFinite)) return null;
+        if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters <= 0) return null;
         const value = units ? meters / 8 : imperial ? meters / 0.9144 : meters;
         return <div key={id} className={styles.rulerLabel} style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: 13 * fontPercent / 100 + "rem" }}>
             {value.toFixed(precise ? decimals : 1)}{units ? " U" : imperial ? " yd" : " m"}
         </div>;
-    })}</>;
+    })}</div>;
 };
 
 const useSpeedUnits = (baselineImperial: boolean) => {

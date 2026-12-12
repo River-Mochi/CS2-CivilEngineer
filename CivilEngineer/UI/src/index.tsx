@@ -31,7 +31,11 @@ const Launcher = ({ location }: { location: number }) => {
 const TopLeftLauncher = () => <Launcher location={0} />;
 const TopRightLauncher = () => <Launcher location={1} />;
 const UniversalLauncher = () => <Launcher location={2} />;
-const CityRoadEngineerEntry = () => <RoadEngineerEntry cityPanel />;
+// Mount ruler readouts on the city root, independent of the draggable panel.
+const CityRoadEngineerEntry = () => <>
+    <RulerLabels />
+    <RoadEngineerEntry cityPanel />
+</>;
 
 const register: ModRegistrar = registry => {
   const status = (text: string) => {
