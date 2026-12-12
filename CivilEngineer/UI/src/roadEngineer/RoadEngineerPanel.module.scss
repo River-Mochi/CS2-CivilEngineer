@@ -549,11 +549,21 @@
     border-top-color: rgba(205,223,232,0.22);
 }
 .previewRow {
-    font-size: calc(14rem + 14rem * var(--fontScaleChange));
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
     min-height: calc(30rem + 30rem * var(--fontScaleChange));
     height: auto;
     padding-top: 3rem;
     padding-bottom: 3rem;
+}
+.previewRow > span:first-child {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+}
+.previewRow .preview {
+    flex-shrink: 0;
 }
 .confirmBox {
     position: absolute;
@@ -866,16 +876,36 @@
 .replaceSpeedArrow { color: #e1e7eb; margin-left: 3rem; margin-right: 3rem; }
 .replaceSpeedNext { color: #ffffff; font-size: 115%; font-weight: 700; }
 
-// Standalone A–B tool uses the same vanilla-scaled summary typography.
+// Standalone ruler uses the same vanilla-scaled summary typography.
+.measureStatus {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 4rem;
+}
 .measureInstruction {
     color: #75dbe7;
     white-space: normal;
-    padding-bottom: 4rem;
+    font-size: var(--fontSizeXS);
+    flex-shrink: 1;
+    min-width: 0;
+}
+.measureCount {
+    color: #75dbe7;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 5rem;
     font-size: var(--fontSizeXS);
 }
-
-.measureTitle {
-    cursor: default;
+.measureAreaLabel {
+    color: #75dbe7;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.measureAreaValue {
+    color: #75dbe7;
+    font-weight: 700;
 }
 
 .measureActions {
@@ -892,15 +922,23 @@
     margin-top: 3rem;
     padding-top: 2rem;
     padding-bottom: 2rem;
-    white-space: normal;
-}
-.measureAction {
     width: auto;
     flex-shrink: 0;
     white-space: nowrap;
 }
-.measureBack {
-    min-width: calc(94rem + 94rem * var(--fontScaleChange));
+.measurePrimaryActions {
+    flex-wrap: nowrap;
+}
+.measurePrimaryActions .measureAction {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+.measureAction.controlDisabled:hover {
+    color: rgba(255,255,255,0.52) !important;
 }
 .adviceDot {
     width: 8rem;
@@ -923,6 +961,11 @@
 }
 .rulerLabel {
     position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     transform: translate(-50%, -100%);
     pointer-events: none;
     white-space: nowrap;
@@ -939,8 +982,14 @@
     border-bottom-right-radius: 3rem;
 }
 
+.rulerLabelLine {
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+    flex-shrink: 0;
+}
 .rulerLabelBackground {
-    background-color: rgba(8, 41, 2, 0.62);
+    background-color: rgba(20, 27, 34, 0.78);
 }
 .measureSettings {
     margin-top: 5rem;

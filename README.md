@@ -4,6 +4,18 @@
 
 Better measurements. Fewer overlapping labels. Cleaner road guides.
 
+## Civil Engineer 2.0 — Beyond Smart Labels
+
+A major expansion of Civil Engineer with independent precision measuring and realistic engineering tools.
+
+- **Ruler:** measure horizontal and 3D distances, elevation changes, individual segment slopes, areas and perimeters with up to 36 points.
+- **Realistic Slope + Curves:** optional road and railway guidance inspired by five countries.
+- **Vertical Clearance:** estimate the gap between crossing road or rail networks while drawing.
+- **Network snapping:** measure terrain and elevated surfaces, with optional snapping to nearby network nodes.
+- Improved panel layout and support for game UI text scaling.
+
+Smart Labels, Smooth Glide and Network Stats remain available. The new guidance is advisory; it does not change vanilla construction restrictions.
+
 ## Features
 
 - **Network Stats:** length, straight distance, slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
@@ -28,7 +40,17 @@ With Auto show enabled, the panel opens when drawing roads, paths or tracks. The
 
 Your current settings should save automatically. Use Save 1 / Load 1 for a favorite appearance. Restore last recovers the previous appearance after loading a preset.
 
-## Realistic Slope + Curves (v1.1.0)
+## Ruler
+
+- Open CEN and click the ruler icon in the Stats header.
+- Click to add points. The distances appear along each segment; slopes and label backgrounds are optional.
+- To measure an area, place at least three points and click the first point again. A closed loop automatically shows its horizontal area, perimeter and 3D perimeter.
+- **Done:** stop adding points and keep an open measurement visible. **Undo:** reopen a closed area or remove the most recent point. **Clear:** start again.
+- Ruler settings let you measure terrain only or include surfaces and bridges, and enable or disable node snapping.
+
+The Ruler is read-only: it does not build or change anything in the city.
+
+## Realistic Slope + Curves (v2.0.0)
 
 Choose **Game Default** (the original CEN guidance) or one of five countries in Options > Civil Engineer > Realistic Slope + Curves.
 
@@ -61,6 +83,8 @@ The USA, Germany and Japan railway examples do not establish maximum permitted s
 - **Green:** within the reference with margin, unless native guidance is stricter.
 - **Yellow:** approaching the reference (CEN caution band), or existing native caution.
 - **Red:** outside the reference, or an existing native red warning. A country-based red icon does not necessarily mean the game prohibits construction.
+
+The optional Akruas-inspired railway profile uses provisional CEN gameplay targets (2% slope, 500 m radius), not confirmed recommendations from Akruas.
 
 These are simplified gameplay references, not universal country-wide limits or real-world engineering compliance checks. Terrain, banking, curvature, track type and local design requirements affect actual design.
 

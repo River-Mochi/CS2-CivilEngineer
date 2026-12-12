@@ -4,12 +4,19 @@
 <!--Name of the mod to display to players-->
 <DisplayName Value="Civil Engineer" />
 <!--Short description of the mod-->
-<ShortDescription Value="Smart Labels prevents overlaps, Includes Precise measurements, smooth glide, adaptive slope colors, curve radius." />
+<ShortDescription Value="Smart Labels, precision measurements, Ruler for distance and area, realistic slope and curve guidance, vertical clearance." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
 ## Civil Engineer [CEN]
 
 **Build with precision, not overlapping labels.**
+
+### New in 2.0 — Beyond Smart Labels
+
+*   **Ruler:** measure distances, slopes, elevation, areas and perimeters with up to 36 points. Click the first point to close a loop automatically.
+*   **Realistic Slope + Curves:** optional guidance inspired by five countries for roads and conventional rail.
+*   **Vertical Clearance:** estimate the gap between crossing networks.
+*   Optional node snapping and elevated surface measurements.
 
 *   I made this mod because I wanted Smarter Labels that move out of each other's way and less clutter.
 *   This also adds more precision and Slope color-coded guidance for all networks (road, rail, path, invisible).
@@ -36,7 +43,7 @@
 *   Click the **Protractor button** (top right) or press **Shift + L** to open CEN Stats.
 *   Smart Labels and Glide can be turned on/off independently.
 *   Choose meters or zoning units, Azimuth or Bearing compass.
-*   Green and yellow slope colors are advisory. Red follows the game's steep-slope validation.
+*   Game Default follows native steep-slope warnings. Realistic profiles add advisory slope and curve guidance without changing construction limits.
 *   Hover over controls for quick help.
 *   More settings and optional hotkeys in the Options menu.
 
@@ -77,6 +84,13 @@
 
 更智能的绘制标签、更清爽的画面、更精准的测量和坡度提示。
 
+### 2.0 新功能
+
+*   **测量尺：** 最多放置 36 个点，测量距离、坡度、高差、面积和周长。点击起点即可自动闭合。
+*   **真实坡度与曲线：** 参考五个国家的道路和普通铁路设计标准，提供辅助提示。
+*   **垂直净空：** 估算交叉网络之间的净空高度。
+*   支持节点吸附和高架表面测量。
+
 ### 主要功能
 
 *   **网络数据面板：** 长度、距离、坡度、高程、高度/深度、高差、角度、曲线半径和方向。
@@ -93,7 +107,7 @@
 *   点击量角器图标或按 Shift + L 打开面板。
 *   智能标签和平滑移动可独立开启或关闭。
 *   支持米和分区网格单位，以及方位角和象限角。
-*   绿色和黄色为坡度参考提示，红色遵循游戏原版的坡度过陡判定。
+*   默认模式遵循原版坡度警告；真实设计参考仅提供辅助提示，不改变游戏建造限制。
 *   鼠标悬停在按钮上即可查看帮助，更多设置及自定义快捷键请前往游戏选项菜单。
 
 ### 兼容性
@@ -141,17 +155,11 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog Value="" />
 <ChangeLog>
-- Curve/R is new name for Turn/R
-- new Speed Limit row, can disable in settings
-- Also show special Speed limit label on hover over the road/network when "Replace" tool is on.
-- optional, can be turned off in settings.
-- if Replace will change the speed, then it shows old and new speed limits, 30 -> 50.
-- Show Full settings will be default on new install: toggle the bottom footer for Compact (next to drag grip dots)
-- even if Full is selected, if the settings get too tall to fit, it will show a scroll bar, so a mouse wheel can be used.
-- Compass row can be disabled on/off for less clutter, button appears next to Azimuth.
-- Cost is in the Options menu for those who want to toggle it on in the Stats panel.
-- New install defaults: Speed limit ON, Compass ON, Cost OFF.
-- Updated languages.
+- New Ruler: measure distances, elevation changes, slopes, areas and perimeters with up to 36 points.
+- Optional network node snapping and elevated surface measurements.
+- Realistic slope and curve guidance inspired by five countries; optional provisional railway profile.
+- Vertical clearance estimates for crossing networks.
+- Improved panel layout and game UI text scaling.
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />

@@ -48,7 +48,6 @@ namespace CivilEngineer.UI
             m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? true);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureLabelBackground = AddValueBinding("MeasureLabelBackground", Mod.Settings?.MeasureLabelBackground ?? false);
-            AddBinding(new TriggerBinding(Mod.ModId, "CloseMeasureArea", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.CloseArea(); }));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Undo(); }));
@@ -75,7 +74,7 @@ namespace CivilEngineer.UI
         private void StartMeasure()
         {
             if (!Handoff.Acquired || Mod.Settings == null || m_RoadMeasurementToolSystem == null
-                || m_RoadMeasurementToolSystem.actionMode != GameMode.Game
+                || (m_RoadMeasurementToolSystem.actionMode & GameMode.GameOrEditor) == 0
                 || m_RoadMeasurementToolSystem.activeTool == m_MeasureTool) return;
             m_MeasureTool.Clear();
             m_RoadMeasurementToolSystem.activeTool = m_MeasureTool;

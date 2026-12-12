@@ -120,7 +120,7 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
-    if (cityPanel && measureActive) return <MeasurePanel />;
+    if (measureActive) return <MeasurePanel />;
     return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
 };
 
@@ -186,35 +186,34 @@ const MeasurePanel = () => {
             </Button>
         </div>
         <div className={styles.summary}>
-            <div className={styles.measureInstruction}>{localize(state === 0 ? "CivilEngineer.UI.Measure.PointA"
-                : closed ? "CivilEngineer.UI.Measure.AreaClosed"
-                : state === 1 ? "CivilEngineer.UI.Measure.AddPoints" : "CivilEngineer.UI.Measure.Finished")} {pointCount > 0 && "(" + pointCount + "/" + maxPoints + ")"}</div>
-            <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.TotalHorizontal")}</span>
-                <span className={styles.value}>{valid ? distance(values[0]) : "—"}</span></div>
-            <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.Total3D")}</span>
-                <span className={styles.value}>{valid ? distance(values[1]) : "—"}</span></div>
-            <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.ElevationChange")}</span>
-                <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
-            {closed && <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.Area")}</span>
-                <span className={styles.value}>{area && Number.isFinite(Number(area)) ? areaText(Number(area)) : "—"}</span></div>}
-            {closed && !area && <div className={styles.measureInstruction}>{localize("CivilEngineer.UI.Measure.InvalidArea")}</div>}
-            <div className={styles.measureActions}>
-                <Button className={styles.measureAction} variant="icon" disabled={pointCount === 0}
-                    onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button>
-                <Button className={styles.measureAction} variant="icon" disabled={state !== 1}
-                    onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Finish")}</Button>
+            <div className={styles.measureStatus}>
+                <span className={styles.measureInstruction}>{localize(state === 0 ? "CivilEngineer.UI.Measure.PointA"
+                    : closed ? "CivilEngineer.UI.Measure.AreaClosed"
+                    : pointCount === maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
+                    : state === 2 ? "CivilEngineer.UI.Measure.Finished"
+                    : pointCount >= 3 ? "CivilEngineer.UI.Measure.AddAreaPoints" : "CivilEngineer.UI.Measure.AddPoints")}</span>
+                {pointCount > 0 && <span className={styles.measureCount}>{pointCount}/{maxPoints}</span>}
             </div>
-            {pointCount >= 3 && !closed && <div className={styles.measureActions}>
-                <Button className={styles.measureAction} variant="icon" onSelect={() => trigger(CHANNEL, "CloseMeasureArea")}>
-                    {localize("CivilEngineer.UI.Measure.CloseArea")}</Button>
-            </div>}
+            {closed && <div className={styles.row}><span className={styles.measureAreaLabel}>{localize("CivilEngineer.UI.Measure.Area")}</span>
+                <span className={`${styles.value} ${styles.measureAreaValue}`}>{area && Number.isFinite(Number(area)) ? areaText(Number(area)) : "—"}</span></div>}
+            <div className={styles.row}><span className={styles.label}>{localize(closed ? "CivilEngineer.UI.Measure.Perimeter" : "CivilEngineer.UI.Measure.TotalHorizontal")}</span>
+                <span className={styles.value}>{valid ? distance(values[0]) : "—"}</span></div>
+            <div className={styles.row}><span className={styles.label}>{localize(closed ? "CivilEngineer.UI.Measure.Perimeter3D" : "CivilEngineer.UI.Measure.Total3D")}</span>
+                <span className={styles.value}>{valid ? distance(values[1]) : "—"}</span></div>
+            {!closed && <div className={styles.row}><span className={styles.label}>{localize("CivilEngineer.UI.Measure.ElevationChange")}</span>
+                <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>}
+            {closed && !area && <div className={styles.measureInstruction}>{localize("CivilEngineer.UI.Measure.InvalidArea")}</div>}
+            <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
+                <Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                    onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button>
+                <Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : ""}`} variant="icon" disabled={state !== 1 || pointCount < 2}
+                    onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button>
+                <Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                    onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button>
+            </div>
             <div className={styles.measureActions}>
                 <Button className={styles.measureAction} variant="icon"
-                    onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button>
-                <Button className={`${styles.measureAction} ${styles.measureBack}`} variant="icon"
                     onSelect={() => trigger(CHANNEL, "ReturnToStats")}>{localize("CivilEngineer.UI.Measure.BackToStats")}</Button>
-            </div>
-            <div className={styles.measureActions}>
                 <Button className={`${styles.measureAction} ${showSettings ? styles.choiceOn : ""}`} variant="icon" aria-pressed={showSettings}
                     onSelect={() => setShowSettings(!showSettings)}>{localize("CivilEngineer.UI.Measure.Settings")}</Button>
             </div>
@@ -246,8 +245,16 @@ export const RulerLabels = () => {
         const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
         const value = units ? meters / 8 : imperial ? meters / 0.9144 : meters;
-        return <div key={id} className={`${styles.rulerLabel} ${background ? styles.rulerLabelBackground : ""}`} style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: 13 * fontPercent / 100 + "rem" }}>
-            {value.toFixed(precise ? decimals : 1)}{units ? " U" : imperial ? " yd" : " m"}{slopes && ("  /  " + (Number.isFinite(slope) ? (slope > 0 ? "+" : "") + slope.toFixed(1) + "%" : "—"))}
+        const distanceText = value.toFixed(precise ? decimals : 1) + (units ? "\u00a0U" : imperial ? "\u00a0yd" : "\u00a0m");
+        const slopeText = Number.isFinite(slope) ? (slope > 0 ? "+" : "") + slope.toFixed(1) + "%" : "—";
+        const fontSize = 13 * fontPercent / 100;
+        // Cohtml absolute labels need an explicit width; auto sizing can wrap
+        // the unit into its own line despite white-space: nowrap.
+        const width = Math.ceil(Math.max(distanceText.length, slopes ? slopeText.length : 0) * fontSize * 0.72 + 8);
+        return <div key={id} className={`${styles.rulerLabel} ${background ? styles.rulerLabelBackground : ""}`}
+            style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem" }}>
+            <div className={styles.rulerLabelLine}>{distanceText}</div>
+            {slopes && <div className={styles.rulerLabelLine}>{slopeText}</div>}
         </div>;
     })}</div>;
 };
@@ -496,12 +503,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="above" align="center">
                     <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>{localize("CivilEngineer.UI.RoadEngineer.PanelTitle")}</div>
                 </SideTooltip>
-                {cityPanel && <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Hint")} side="above">
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Hint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
                         aria-label={localize("CivilEngineer.UI.Measure.Title")} onSelect={() => trigger(CHANNEL, "StartMeasure")}>
                         <img src={rulerIcon} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
                     </Button>
-                </SideTooltip>}
+                </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}
                         variant="icon" focusKey={focus} aria-pressed={hidden}

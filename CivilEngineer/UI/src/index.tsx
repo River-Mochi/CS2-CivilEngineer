@@ -31,10 +31,15 @@ const Launcher = ({ location }: { location: number }) => {
 const TopLeftLauncher = () => <Launcher location={0} />;
 const TopRightLauncher = () => <Launcher location={1} />;
 const UniversalLauncher = () => <Launcher location={2} />;
-// Mount ruler readouts on the city root, independent of the draggable panel.
+// Mount ruler readouts on both game and editor roots, independent of the draggable panel.
 const CityRoadEngineerEntry = () => <>
     <RulerLabels />
     <RoadEngineerEntry cityPanel />
+</>;
+
+const EditorRoadEngineerEntry = () => <>
+    <RulerLabels />
+    <RoadEngineerEntry />
 </>;
 
 const register: ModRegistrar = registry => {
@@ -50,7 +55,7 @@ const register: ModRegistrar = registry => {
   catch (error) { status("game-error: " + String(error)); }
   try { registry.append("Game", ReplaceSpeedMarker); status("registered:ReplaceSpeedMarker"); }
   catch (error) { status("speed-marker-error: " + String(error)); }
-  try { registry.append("Editor", RoadEngineerEntry); status("registered:Editor"); }
+  try { registry.append("Editor", EditorRoadEngineerEntry); status("registered:Editor"); }
   catch (error) { status("editor-error: " + String(error)); }
   try { registry.append("GameTopLeft", TopLeftLauncher); } catch (error) { status("GTL-error: " + String(error)); }
   try { registry.append("GameTopRight", TopRightLauncher); } catch (error) { status("GTR-error: " + String(error)); }

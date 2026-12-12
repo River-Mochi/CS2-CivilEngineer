@@ -27,6 +27,8 @@ namespace CivilEngineer.Systems
         internal const int MaxPoints = 36;
         private const float kSnapDistance = 6f;
         private const float kCloseDistance = 3f;
+        private const float kLineWidth = 0.22f;
+        private const float kMarkerSize = 0.65f;
         private FixedList512Bytes<float3> m_Points;
         private float3 m_Preview;
         private bool m_HasPreview;
@@ -44,7 +46,7 @@ namespace CivilEngineer.Systems
         internal int SegmentCount => math.max(0, m_Points.Length - 1) + (m_HasPreview || m_Closed ? 1 : 0);
         internal bool Closed => m_Closed;
         internal float Area => m_Area;
-        internal bool CanClose => !m_Closed && m_Points.Length >= 3;
+        private bool CanClose => !m_Closed && m_Points.Length >= 3;
         internal bool HasDistance => SegmentCount > 0;
         internal float3 LastPoint => m_Closed ? m_Points[0] : m_HasPreview ? m_Preview : m_Points[m_Points.Length - 1];
         internal float Horizontal => m_Horizontal + (m_HasPreview ? math.distance(m_Points[m_Points.Length - 1].xz, m_Preview.xz) : 0f);
@@ -102,7 +104,7 @@ namespace CivilEngineer.Systems
 
         internal void Finish()
         {
-            if (m_Points.Length == 0) return;
+            if (m_Points.Length < 2) return;
             m_Finished = true;
             m_HasPreview = false;
         }
@@ -133,7 +135,7 @@ namespace CivilEngineer.Systems
             m_HasPreview = false;
         }
 
-        internal void CloseArea()
+        private void CloseArea()
         {
             if (!CanClose) return;
             float3 closing = m_Points[0] - m_Points[m_Points.Length - 1];
@@ -227,9 +229,15 @@ namespace CivilEngineer.Systems
             best = position;
         }
 
-        private bool NearStart(float3 point) => CanClose
-            && math.distancesq(point, m_Points[0]) <= kCloseDistance * kCloseDistance
-            && math.distancesq(m_Points[m_Points.Length - 1], m_Points[0]) > kCloseDistance * kCloseDistance;
+        private bool NearStart(float3 point)
+        {
+            if (!CanClose) return false;
+            // Shrink the closure target for small polygons so the last vertex
+            // does not overlap the first point's snap range.
+            float lastToStartSq = math.distancesq(m_Points[m_Points.Length - 1], m_Points[0]);
+            float closeDistanceSq = math.min(kCloseDistance * kCloseDistance, lastToStartSq * 0.25f);
+            return lastToStartSq > 0.0001f && math.distancesq(point, m_Points[0]) <= closeDistanceSq;
+        }
 
         private void AddPoint(float3 point)
         {
@@ -272,18 +280,21 @@ namespace CivilEngineer.Systems
                 && math.all(math.isfinite(hit.m_HitPosition));
             // Never commit a stale preview or accept UI clicks.
             m_HasPreview = false;
-            if (valid && !m_Finished)
+            // At the point limit, only closure is allowed; the closing edge
+            // is implicit and does not use another point slot.
+            bool atLimit = m_Points.Length >= MaxPoints && !m_Closed;
+            if (valid && (!m_Finished || atLimit))
             {
                 float3 point = SnapPoint(entity, hit.m_HitPosition);
-                bool closing = NearStart(point);
+                bool closing = NearStart(hit.m_HitPosition) || NearStart(point);
                 if (closing) point = m_Points[0];
                 if (applyAction.WasPressedThisFrame())
                 {
                     if (closing) CloseArea();
-                    else AddPoint(point);
+                    else if (!m_Finished) AddPoint(point);
                 }
 
-                if (!m_Finished && m_Points.Length > 0)
+                if ((!m_Finished || (atLimit && closing && !m_Closed)) && m_Points.Length > 0)
                 {
                     m_Preview = point;
                     m_HasPreview = math.distancesq(m_Points[m_Points.Length - 1], point) >= 0.0001f;
@@ -322,21 +333,20 @@ namespace CivilEngineer.Systems
                     float3 point = Points[i] + lift;
                     DrawMarker(cyan, point);
                     if (i > 0)
-                        Buffer.DrawLine(cyan, new Line3.Segment(Points[i - 1] + lift, point), 0.8f, true);
+                        Buffer.DrawLine(cyan, new Line3.Segment(Points[i - 1] + lift, point), kLineWidth, true);
                 }
                 if (Closed)
-                    Buffer.DrawLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Points[0] + lift), 0.8f, true);
+                    Buffer.DrawLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Points[0] + lift), kLineWidth, true);
                 if (HasPreview)
                 {
                     DrawMarker(new Color(1f, 0.83f, 0.25f, 1f), Preview + lift);
-                    Buffer.DrawLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Preview + lift), 0.8f, true);
+                    Buffer.DrawLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Preview + lift), kLineWidth, true);
                 }
             }
 
-            private void DrawMarker(Color outline, float3 point)
+            private void DrawMarker(Color color, float3 point)
             {
-                Color fill = new(outline.r, outline.g, outline.b, 0.22f);
-                Buffer.DrawCircle(outline, fill, 0.35f, (OverlayRenderSystem.StyleFlags)0, new float2(0f, 1f), point, 3f);
+                Buffer.DrawCircle(color, point, kMarkerSize);
             }
         }
     }
