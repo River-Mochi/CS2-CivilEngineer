@@ -131,7 +131,7 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/" />
 <!--Version of the mod-->
-<ModVersion Value="1.1.0" />
+<ModVersion Value="2.0.0" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
