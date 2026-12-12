@@ -85,6 +85,10 @@ namespace CivilEngineer.Systems
 
         internal static EngineeringReference Train(int profile, float kmh)
         {
+            // Provisional CEN gameplay targets, not verified recommendations from Akruas.
+            // A fixed reference independent of speed; actual sampled curvature is used.
+            // His circular-curve ratios alone cannot establish an absolute radius or grade.
+            if (profile == 6) return new EngineeringReference("AkruasRail", 2f, 500f);
             if (!math.isfinite(kmh) || kmh <= 0f) return default;
             switch (profile)
             {

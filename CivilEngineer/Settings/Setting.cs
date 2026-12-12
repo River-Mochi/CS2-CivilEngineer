@@ -138,7 +138,7 @@ namespace CivilEngineer
         public int EngineeringProfile
         {
             get => m_EngineeringProfile;
-            set => m_EngineeringProfile = value >= 1 && value <= 5 ? value : 0;
+            set => m_EngineeringProfile = value >= 1 && value <= 6 ? value : 0;
         }
 
         public DropdownItem<int>[] GetEngineeringProfileItems()
@@ -151,6 +151,7 @@ namespace CivilEngineer
                 new DropdownItem<int> { value = 3, displayName = GetEngineeringProfileLocaleID("China") },
                 new DropdownItem<int> { value = 4, displayName = GetEngineeringProfileLocaleID("Japan") },
                 new DropdownItem<int> { value = 5, displayName = GetEngineeringProfileLocaleID("India") },
+                new DropdownItem<int> { value = 6, displayName = GetEngineeringProfileLocaleID("AkruasRail") },
             };
         }
 
