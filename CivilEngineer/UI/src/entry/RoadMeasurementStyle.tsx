@@ -9,13 +9,14 @@
 import { bindValue, useValue } from "cs2/api";
 import { ModuleRegistry } from "cs2/modding";
 import { CHANNEL, roadMeasurementStyleActive$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
-import { slopeStatus } from "../roadEngineer/RoadEngineerFormat";
+import { formatMinimumRadius, slopeStatus } from "../roadEngineer/RoadEngineerFormat";
 
 const MODULE = "game-ui/common/tooltip/tooltip-renderer/tooltip-renderer.tsx";
 const NUMBER_TYPE = "Game.UI.Tooltip.NumberTooltip";
 const BADGE_CLASS = "cenRoadMeasurementBadge";
 const bold$ = bindValue<boolean>(CHANNEL, "RoadLabelBold", false);
 const course$ = bindValue<string>(CHANNEL, "RoadEngineerCourse", "");
+const engineeringAdvice$ = bindValue<string>(CHANNEL, "RoadEngineeringAdvice", "");
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
 const distanceDecimals$ = bindValue<number>(CHANNEL, "RoadDistanceDecimals", 2);
 const angleDecimals$ = bindValue<number>(CHANNEL, "RoadAngleDecimals", 2);
@@ -46,8 +47,8 @@ const isMeasurement = (child: WidgetData | null | undefined) => {
 };
 
 // Preserve native group positions and native row renderers. Add appearance
-// classes and use native StringTooltip rows for explicit precision and U lengths.
-// No DOM walks, custom tooltip keys, or position/animation calculations.
+// classes and use native StringTooltip rows for explicit precision, U lengths,
+// and one CEN Rmin row in the verified course measurement group.
 export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
   registry.extend(MODULE, "BoundTooltipGroup", (Original) => {
     const MeasurementGroup = (props: any) => {
@@ -55,6 +56,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
       const filtered = useValue(roadAngleTooltipsHidden$);
       const bold = useValue(bold$);
       const course = useValue(course$);
+      const engineeringAdvice = useValue(engineeringAdvice$);
       const units = useValue(units$);
       const preciseFloating = useValue(preciseFloating$) && filtered;
       const labelFontPercent = useValue(labelFontPercent$);
@@ -69,7 +71,14 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
       const nativeBackground = useValue(nativeBackground$);
       if (!active) return <Original {...props} />;
 
-      const children = (props.children as WidgetData[]).map((child) => {
+      const rawChildren = props.children as WidgetData[];
+      const values = course ? course.split("|").map(Number) : [];
+      const validCourse = values.length === 13 && values.slice(0, 5).every(Number.isFinite);
+      const advice = engineeringAdvice.split("|");
+      const gradeAdvice = advice.length === 5 ? Number(advice[3]) : 0;
+      const radiusAdvice = advice.length === 5 ? Number(advice[4]) : 0;
+      const isCourseGroup = props.path === "tempNetEdgeStart" || props.path === "mouse" || props.path === "mochiRoadCursorMeasurements";
+      const children = rawChildren.map((child) => {
         if (!isMeasurement(child) || !child.props) return child;
         const className = child.props.className;
         const styled: NonNullable<WidgetData["props"]> = {
@@ -110,11 +119,39 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
             } };
           }
         }
-        if (styled.icon === "Media/Glyphs/Slope.svg" && (props.path === "mouse" || props.path === "tempNetEdgeStart" || props.path === "mochiRoadCursorMeasurements") && course.length > 0) {
-          styled.icon = slopeStatus(course.split("|").map(Number), typeof styled.value === "number" ? styled.value : undefined);
+        if (styled.icon === "Media/Glyphs/Slope.svg" && isCourseGroup && validCourse) {
+          const gradeValues = values.slice();
+          gradeValues[11] = Math.max(values[11], gradeAdvice);
+          styled.icon = slopeStatus(gradeValues, typeof styled.value === "number" ? styled.value : undefined);
         }
         return { ...child, props: styled };
       });
+
+      // Only append a radius beside the actual course length/slope pair; never
+      // to a standalone guide angle, a warning, Replace, or a straight course.
+      if (validCourse && isCourseGroup && Number.isFinite(values[10]) && values[10] > 0) {
+        const slopeIndex = rawChildren.findIndex(child => isMeasurement(child) && child.props?.icon === "Media/Glyphs/Slope.svg");
+        const lengthIndex = rawChildren.findIndex(child => isMeasurement(child) && child.props?.icon === "Media/Glyphs/Length.svg");
+        if (slopeIndex >= 0 && lengthIndex >= 0 && children[slopeIndex]?.props) {
+          const display = "Rmin " + formatMinimumRadius(values[10], imperial);
+          const status = Math.max(values[12], radiusAdvice);
+          const styledSlope = children[slopeIndex].props!;
+          const row: WidgetData = {
+            ...children[slopeIndex],
+            path: "cenCourseRmin",
+            props: {
+              ...styledSlope,
+              __Type: "Game.UI.Tooltip.StringTooltip",
+              icon: "",
+              className: [styledSlope.className, status >= 1 && status <= 3 ? "cenRoadRadiusStatus" + status : ""].filter(Boolean).join(" "),
+              value: { __Type: "Game.UI.Localization.LocalizedString", id: null, value: display, args: null },
+            },
+          };
+          // Native world groups are length-first; the mouse group stores the
+          // slope first and displays it in reverse order. Keep Rmin below slope.
+          children.splice(lengthIndex < slopeIndex ? slopeIndex + 1 : slopeIndex, 0, row);
+        }
+      }
 
       return <Original {...props} children={children} />;
     };

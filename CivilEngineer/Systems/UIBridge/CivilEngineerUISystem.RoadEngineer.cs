@@ -598,11 +598,13 @@ namespace CivilEngineer.UI
                 result.TurnAngle.ToString("R", CultureInfo.InvariantCulture),
                 result.MinSampledRadius.ToString("R", CultureInfo.InvariantCulture),
                 ReadNativeSlopeStatus(selectedEntity, slopeLimit).ToString(CultureInfo.InvariantCulture),
-                (visible && netTool.GetPrefab() is TrackPrefab
+                ((visible || math.isfinite(result.MinSampledRadius)) && netTool.GetPrefab() is TrackPrefab
                     ? ReadNativeTrackCurveStatus(selectedEntity) : 0).ToString(CultureInfo.InvariantCulture));
             UpdateIfChanged(m_RoadEngineerCourse, snapshot);
             UpdateIfChanged(m_RoadClearance, visible ? ReadRoadClearance(selectedEntity) : string.Empty);
-            UpdateIfChanged(m_RoadEngineeringAdvice, visible && math.isfinite(slopeLimit)
+            // The floating slope/Rmin rows use the same advisory values as Stats,
+            // including when Stats is dismissed but native labels are visible.
+            UpdateIfChanged(m_RoadEngineeringAdvice, math.isfinite(slopeLimit)
                 ? ReadEngineeringAdvice(netTool, selectedEntity, result) : string.Empty);
         }
 

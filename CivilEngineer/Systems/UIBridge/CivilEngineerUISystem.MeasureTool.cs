@@ -114,7 +114,7 @@ namespace CivilEngineer.UI
             {
                 snapshot = string.Concat(m_MeasureTool.Horizontal.ToString("F3", CultureInfo.InvariantCulture),
                     "|", m_MeasureTool.Direct.ToString("F3", CultureInfo.InvariantCulture),
-                    "|", m_MeasureTool.ElevationChange.ToString("F3", CultureInfo.InvariantCulture));
+                    "|", (m_MeasureTool.Closed ? m_MeasureTool.ElevationRange : m_MeasureTool.ElevationChange).ToString("F3", CultureInfo.InvariantCulture));
             }
             UpdateIfChanged(m_MeasureDistance, snapshot);
             UpdateIfChanged(m_MeasurePointCount, active ? m_MeasureTool.PointCount : 0);
@@ -139,7 +139,14 @@ namespace CivilEngineer.UI
             if (camera == null || !m_MeasureTool.HasDistance) return string.Empty;
             FixedLabelPositions positions = default;
             m_MeasureLabelText.Clear();
-            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.MaxPoints; i--)
+            // The area label gets first choice of space; segment labels yield to it.
+            if (m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
+                && TryGetAreaLabelPosition(camera, out float2 areaPosition))
+            {
+                positions.ReserveArea(areaPosition);
+                AppendMeasureLabel(-1, areaPosition, m_MeasureTool.Area, float.NaN);
+            }
+            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.MaxPoints + 1; i--)
             {
                 m_MeasureTool.GetSegment(i, out float3 a, out float3 b);
                 float distance = math.distance(a.xz, b.xz);
@@ -149,26 +156,111 @@ namespace CivilEngineer.UI
                 if (!math.isfinite(point.x) || !math.isfinite(point.y) || !math.isfinite(point.z) || point.z <= 0f || point.x < 0.02f || point.x > 0.98f || point.y < 0.02f || point.y > 0.98f) continue;
                 float2 screen = new(point.x, 1f - point.y);
                 if (!positions.TryAdd(screen)) continue;
-                if (m_MeasureLabelText.Length > 0) m_MeasureLabelText.Append(';');
-                m_MeasureLabelText.Append(i).Append('|')
-                    .Append(screen.x.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
-                    .Append(screen.y.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
-                    .Append(distance.ToString("F2", CultureInfo.InvariantCulture)).Append('|')
-                    .Append(math.isfinite(slope) ? slope.ToString("F1", CultureInfo.InvariantCulture) : "NaN");
+                AppendMeasureLabel(i, screen, distance, slope);
             }
             return m_MeasureLabelText.ToString();
+        }
+
+        private void AppendMeasureLabel(int id, float2 screen, float value, float slope)
+        {
+            if (m_MeasureLabelText.Length > 0) m_MeasureLabelText.Append(';');
+            m_MeasureLabelText.Append(id).Append('|')
+                .Append(screen.x.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
+                .Append(screen.y.ToString("F4", CultureInfo.InvariantCulture)).Append('|')
+                .Append(value.ToString("F2", CultureInfo.InvariantCulture)).Append('|')
+                .Append(math.isfinite(slope) ? slope.ToString("F1", CultureInfo.InvariantCulture) : "NaN");
+        }
+
+        // Compute the visual centroid of the projected polygon, rather than
+        // the mean of its points. Concave shapes may have an exterior centroid.
+        private bool TryGetAreaLabelPosition(UnityEngine.Camera camera, out float2 screen)
+        {
+            screen = default;
+            Unity.Collections.FixedList512Bytes<float2> polygon = default;
+            float2 low = new(float.PositiveInfinity);
+            float2 high = new(float.NegativeInfinity);
+            for (int i = 0; i < m_MeasureTool.PointCount; i++)
+            {
+                UnityEngine.Vector3 point = camera.WorldToViewportPoint((UnityEngine.Vector3)m_MeasureTool.GetPoint(i));
+                if (!math.isfinite(point.x) || !math.isfinite(point.y) || !math.isfinite(point.z) || point.z <= 0f)
+                    return false;
+                float2 vertex = new(point.x, 1f - point.y);
+                polygon.Add(vertex);
+                low = math.min(low, vertex);
+                high = math.max(high, vertex);
+            }
+            if (polygon.Length < 3 || high.x < 0f || low.x > 1f || high.y < 0f || low.y > 1f)
+                return false;
+
+            double twiceArea = 0d;
+            double xSum = 0d;
+            double ySum = 0d;
+            for (int i = 0; i < polygon.Length; i++)
+            {
+                float2 a = polygon[i];
+                float2 b = polygon[(i + 1) % polygon.Length];
+                double cross = (double)a.x * b.y - (double)b.x * a.y;
+                twiceArea += cross;
+                xSum += (a.x + b.x) * cross;
+                ySum += (a.y + b.y) * cross;
+            }
+            if (System.Math.Abs(twiceArea) > 0.00000001d)
+            {
+                float2 centroid = new((float)(xSum / (3d * twiceArea)), (float)(ySum / (3d * twiceArea)));
+                if (math.all(math.isfinite(centroid))
+                    && centroid.x >= 0.09f && centroid.x <= 0.91f
+                    && centroid.y >= 0.05f && centroid.y <= 0.95f
+                    && IsInsideProjectedPolygon(polygon, centroid))
+                {
+                    screen = centroid;
+                    return true;
+                }
+            }
+
+            // When a centered label would be misleading or clipped, place it
+            // above the polygon, or below it if there is no room above.
+            float x = math.clamp((low.x + high.x) * 0.5f, 0.09f, 0.91f);
+            float y = low.y - 0.035f;
+            if (y < 0.05f) y = high.y + 0.035f;
+            if (y < 0.05f || y > 0.95f) return false;
+            screen = new float2(x, y);
+            return true;
+        }
+
+        private static bool IsInsideProjectedPolygon(Unity.Collections.FixedList512Bytes<float2> polygon, float2 point)
+        {
+            bool inside = false;
+            for (int i = 0; i < polygon.Length; i++)
+            {
+                float2 a = polygon[i];
+                float2 b = polygon[(i + 1) % polygon.Length];
+                if ((a.y > point.y) != (b.y > point.y)
+                    && point.x < a.x + (b.x - a.x) * (point.y - a.y) / (b.y - a.y))
+                    inside = !inside;
+            }
+            return inside;
         }
 
         private struct FixedLabelPositions
         {
             private Unity.Collections.FixedList512Bytes<float2> m_Positions;
+            private bool m_HasArea;
             internal int Count => m_Positions.Length;
+            internal void ReserveArea(float2 candidate)
+            {
+                m_HasArea = true;
+                m_Positions.Add(candidate);
+            }
             internal bool TryAdd(float2 candidate)
             {
                 for (int i = 0; i < m_Positions.Length; i++)
                 {
                     float2 delta = math.abs(m_Positions[i] - candidate);
-                    if (delta.x < 0.055f && delta.y < 0.035f) return false;
+                    if (m_HasArea && i == 0)
+                    {
+                        if (delta.x < 0.11f && delta.y < 0.055f) return false;
+                    }
+                    else if (delta.x < 0.055f && delta.y < 0.035f) return false;
                 }
                 m_Positions.Add(candidate);
                 return true;

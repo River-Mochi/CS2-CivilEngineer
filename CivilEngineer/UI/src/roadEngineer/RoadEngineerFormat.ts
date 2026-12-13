@@ -25,6 +25,12 @@ export const slopeStatus = (values: number[], signedSlope = values[4]) => {
     }
 };
 
+// Engineering radius uses metres or feet, independent of grid-unit lengths.
+export const formatMinimumRadius = (meters: number, imperial: boolean) => {
+    const value = imperial ? meters / 0.3048 : meters;
+    return value.toFixed(value < 1 ? 1 : 0) + (imperial ? " ft" : " m");
+};
+
 // Quadrant bearing in degrees, minutes, seconds. Round once, so 60 seconds
 // carries into minutes/degrees instead of displaying an invalid DMS value.
 export const quadrantBearing = (azimuth: number) => {

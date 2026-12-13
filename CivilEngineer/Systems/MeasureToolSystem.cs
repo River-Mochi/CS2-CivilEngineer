@@ -53,6 +53,26 @@ namespace CivilEngineer.Systems
         internal float Direct => m_Direct + (m_HasPreview ? math.distance(m_Points[m_Points.Length - 1], m_Preview) : 0f);
         internal float ElevationChange => HasDistance ? LastPoint.y - m_Points[0].y : 0f;
 
+        internal float3 GetPoint(int index) => m_Points[index];
+
+        // For a closed loop, the start/end elevation difference is zero.
+        // Report the range of measured vertices, not the intervening terrain.
+        internal float ElevationRange
+        {
+            get
+            {
+                if (m_Points.Length == 0) return 0f;
+                float low = m_Points[0].y;
+                float high = low;
+                for (int i = 1; i < m_Points.Length; i++)
+                {
+                    low = math.min(low, m_Points[i].y);
+                    high = math.max(high, m_Points[i].y);
+                }
+                return high - low;
+            }
+        }
+
         internal void GetSegment(int index, out float3 a, out float3 b)
         {
             a = m_Points[index];
