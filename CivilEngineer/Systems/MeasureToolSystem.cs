@@ -83,6 +83,7 @@ namespace CivilEngineer.Systems
         {
             base.OnCreate();
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
+            m_FillPrefabQuery = GetEntityQuery(ComponentType.ReadOnly<AreaTypeData>());
         }
 
         protected override void OnStartRunning()
@@ -97,6 +98,7 @@ namespace CivilEngineer.Systems
         protected override void OnStopRunning()
         {
             Clear();
+            ReleaseAreaFill();
             base.OnStopRunning();
         }
 
@@ -113,6 +115,7 @@ namespace CivilEngineer.Systems
 
         internal void Clear()
         {
+            m_RenderFill = false;
             m_Points.Clear();
             m_HasPreview = false;
             m_Finished = false;
@@ -139,6 +142,7 @@ namespace CivilEngineer.Systems
                 m_Horizontal = math.max(0f, m_Horizontal - math.length(closing.xz));
                 m_Direct = math.max(0f, m_Direct - math.length(closing));
                 m_Closed = false;
+                m_RenderFill = false;
                 m_Area = -1f;
                 m_Finished = count >= MaxPoints;
                 m_HasPreview = false;
@@ -164,6 +168,7 @@ namespace CivilEngineer.Systems
             m_Direct += math.length(closing);
             m_Closed = true;
             m_Area = CalculateArea();
+            PrepareAreaFill();
             Finish();
         }
 

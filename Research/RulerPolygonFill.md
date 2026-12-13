@@ -1,0 +1,38 @@
+# Ruler polygon fill research for CS2 1.7.0f1
+
+The vanilla area overlay is a viable path for a read-only Ruler fill. The installed managed code and D3D11 shader agree on the data contract. The proof of concept clones the surface overlay and submits the Ruler's own triangle data. Its visual result and lifecycle still need an in-game pass in City and Editor.
+
+## What the installed game confirms
+
+- The local Steam build reports CS2 **1.7.0f1 (1452.d68f), build 6384.36357**, with Unity **2022.3.71f1**. Game code was inspected in the installed `Game.dll` and the matching [decomp-game checkout](https://github.com/River-Mochi/decomp-game) at `512a812`. The [researchUnit checkout](https://github.com/River-Mochi/researchUnit) at `0181dfc` identifies the corresponding Unity assemblies. The installed `UnityEngine.CoreModule.dll` confirms the exact `Graphics.RenderMeshIndirect(in RenderParams, Mesh, GraphicsBuffer, ...)` API and the indexed argument record.
+- `AreaTypePrefab.m_Material` is the overlay template. `m_NameMaterial` is for area names. `AreaBufferSystem` clones the overlay at PreCulling, sets `colossal_AreaParameters`, packs triangle records and uploads them to a structured `ComputeBuffer`. Its public `GetAreaBuffer` can complete jobs, upload and release game-owned state. The prototype reads the Surface prefab and clones its template independently.
+- In the installed `resources.assets`, material object **74** is **Surface Area Material**. Its shader pointer resolves to object **628**, **Shader Graphs/AreaShader5**. The material has `COLOSSAL_HEIGHT_MODE_TERRAIN` and `_SURFACE_TYPE_TRANSPARENT`, queue **3898**, RGB and alpha factors **One / OneMinusSrcAlpha**, and `_ZWrite = 0`. It also retains the vanilla cull, depth and pass configuration. The Space Area Material uses the separate `COLOSSAL_HEIGHT_MODE_TRIANGLE` variant.
+- The Direct3D 11 shader programs for `AreaShader5` declare a **128-byte structured resource** and use the instance ID plus the call's base instance to index it. The vertex shader transforms a six-vertex prism, using its local X and Z to select triangle corners and its local Y to select the lower or upper bound. The fragment shader reconstructs the visible world position from camera depth, clips against the triangle in XZ and uses the terrain height texture in the terrain variant. Color loads are at offsets **92** and **108**, and highlight is at **124**. A generic transparent Unity material lacks this shader behavior. [Unity 2022.3 indirect draw API](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Graphics.RenderMeshIndirect.html)
+- `AreaRenderSystem` submits the overlay in `RenderPipelineManager.beginContextRendering` for `Game` and `SceneView` cameras when overlays are visible. It uses one procedural instance per triangle, a six-vertex, 24-index prism, and the supplied world bounds for culling and sorting. The separate `AreaBatchSystem` path uses `colossal_AreaBatchBuffer`, `colossal_AreaBatchColors` and `colossal_VisibleIndices`. The prototype uses the triangle path and its own argument command. [Unity 2022.3 RenderParams](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/RenderParams.html)
+- `AreaToolSystem` sets `requireAreas` for the selected prefab and emits entity creation definitions for preview/edit flows. [AreaBucket's polygon-to-definition job](https://github.com/Cmyna/AreaBucket/blob/master/Systems/AreaBucketToolJobs/Polylines2AreaDefinition.cs) also creates definition entities. [Hover Colors' district overlay path](https://github.com/River-Mochi/CS2-Mochi-HoverColors/blob/main/HoverColors/Systems/Rendering/DistrictColorSystem.cs) shows how the vanilla overlay consumes prefab fill and edge colors after rebuilds. The Ruler prototype uses only existing prefab and terrain reads, and draws independently of tool area masks or entity creation.
+
+## Triangle buffer
+
+The installed IL declares a sequential value type and allocates the buffer using its `sizeof`. These offsets also match the structured loads in the compiled shader. Values are 32-bit floats in world units or linear RGBA.
+
+| Bytes | Type | Field |
+| --- | --- | --- |
+| 0, 12, 24 | `float3` each | A, B, C world positions |
+| 36, 44, 52 | `float2` each | A, B, C previous polygon vertex XZ |
+| 60, 68, 76 | `float2` each | A, B, C next polygon vertex XZ |
+| 84 | `float2` | Absolute minimum and maximum prism Y |
+| 92 | `float4` | Fill color |
+| 108 | `float4` | Edge color |
+| 124 | `float` | Highlight |
+
+`colossal_AreaParameters` is a material vector. For Surface, vanilla sets **(0.0234375, 0.1875, 1.5, 0)** from the 0.75 m minimum node distance using **(d / 32, d / 4, 2d, 0)**. Its X and Y components contribute to the edge transition and its Z component controls the terrain height falloff. District and OverlayDistrict instead use outline settings and W values of **+1** and **−1**. The proof of concept uses Surface values, linearized cyan with input alpha **0.08**, a zero edge tint and zero highlight. The shader and HDRP determine the displayed opacity.
+
+Vanilla computes each triangle's vertical range using sampled terrain, area geometry and snap padding. The prototype takes a conservative range from the terrain system's playable height scale and offset, the backdrop extrema and the polygon vertices, then pads that range and the XZ bounds. It spends no time scanning or waiting on the CPU heightmap. The shader uses the existing camera and terrain globals. The wider bounds may increase rasterization cost on oblique views. Depth fade on terrain, roads, bridges, buildings and water should be checked visually.
+
+## Prototype and test
+
+`MeasureToolSystem.AreaFill.cs` reuses the Ruler's validity check and normalizes winding before clipping ears in XZ. It supports up to 36 vertices, including convex and simple concave loops, and removes exact collinear points from the fill geometry. The fill is prepared only when closing a valid loop. A full loop uses at most 34 triangle records (**4,352 bytes**), one 20-byte argument record, one private material and one prism. The callback submits once per eligible camera. Undoing closure or clearing disables the fill immediately. Tool stop, world preload and system destruction unsubscribe the callback, release both buffers and destroy the clone and mesh.
+
+Local checks covered 256 geometry cases, including convex and concave loops, both windings, a collinear edge, a repeated point, a bow tie and 36 vertices. The checks compared the area of the output triangles to the Ruler area and checked their winding. Roslyn source diagnostics checked both Ruler files with the installed game and Unity assemblies. The local checks did not deploy a mod or exercise the live render pipeline.
+
+Build **Release** from this research worktree. In City and the map Editor, close a square and a concave U-shaped loop across sloped terrain by clicking the first point. Check that the faint cyan follows the visible terrain, the U's notch stays clear, and no seams or excess opacity appear while rotating, zooming and crossing the polygon at low camera height. Close one loop in the opposite click order. Check that a crossed loop and an open line have no fill. Undo closure, close it again, clear, exit the Ruler and switch between City and Editor. Watch the game log for indirect draw, invalid buffer or graphics resource errors. The shader name, vertex/fragment record layout and material state were verified on the installed Windows data. Camera behavior, visual opacity, render ordering against other overlays and Editor availability are runtime acceptance checks.
