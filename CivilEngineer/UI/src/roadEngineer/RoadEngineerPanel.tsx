@@ -174,6 +174,8 @@ const MeasurePanel = () => {
         style={{ transform: "translate(" + panelOffset.x + "px," + panelOffset.y + "px)",
             backgroundColor: matchHC ? "transparent" : cssColor(20 / 255, 27 / 255, 34 / 255, panelAlpha),
             backgroundImage: matchHC ? "linear-gradient(" + cssColor(39 / 255, 61 / 255, 72 / 255, panelAlpha) + "," + cssColor(29 / 255, 42 / 255, 59 / 255, panelAlpha) + ")" : "none" }}>
+        <SideTooltipProvider anchorRef={panelElementRef} panelRef={panelElementRef}
+            disabled={!showSettings} preferOppositeSide={true} adaptivePanelWidth={true}>
         <div className={styles.header}>
             <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>{localize("CivilEngineer.UI.Measure.Title")}</div>
             <Button className={styles.iconButton} variant="icon"
@@ -222,11 +224,14 @@ const MeasurePanel = () => {
             {showSettings && <div className={styles.measureSettings}>
                 {option("CivilEngineer.UI.Measure.Surface", 0, surface)}
                 {option("CivilEngineer.UI.Measure.SnapNodes", 1, surface && snap, !surface)}
-                {option("CivilEngineer.UI.Measure.SegmentSlopes", 2, slopes)}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SlopesHint")} side="right">
+                    {option("CivilEngineer.UI.Measure.SegmentSlopes", 2, slopes)}
+                </SideTooltip>
                 {option("CivilEngineer.UI.Measure.LabelBackground", 3, background)}
                 {option("CivilEngineer.UI.Measure.LiveAngle", 4, liveAngle)}
             </div>}
         </div>
+        </SideTooltipProvider>
     </div>;
 };
 
