@@ -111,6 +111,7 @@ namespace CivilEngineer
             world.GetOrCreateSystemManaged<RoadAngleTooltipFilterSystem>().Enabled = true;
 
             updateSystem.UpdateAt<MeasureToolSystem>(SystemUpdatePhase.ToolUpdate);
+            updateSystem.UpdateAt<MeasureAngleTooltipSystem>(SystemUpdatePhase.UITooltip);
 
             world.GetOrCreateSystemManaged<CivilEngineerUISystem>();
             updateSystem.UpdateAt<CivilEngineerUISystem>(

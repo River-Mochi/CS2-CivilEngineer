@@ -84,6 +84,7 @@ namespace CivilEngineer.Systems
         {
             base.OnCreate();
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
+            InitializeAngleGuides();
         }
 
         protected override void OnStartRunning()
@@ -283,6 +284,7 @@ namespace CivilEngineer.Systems
 
         protected override JobHandle OnUpdate(JobHandle inputDeps)
         {
+            m_AngleTooltips.Clear();
             if (m_ToolSystem.activeTool != this) return inputDeps;
             if (cancelAction.WasPressedThisFrame())
             {
@@ -324,6 +326,11 @@ namespace CivilEngineer.Systems
 
             if (m_Points.Length == 0) return inputDeps;
             OverlayRenderSystem.Buffer buffer = m_Overlay.GetBuffer(out JobHandle overlayDeps);
+            if (Mod.Settings?.MeasureLiveAngle == true && m_HasPreview && !m_Closed && m_Points.Length >= 2)
+            {
+                JobHandle.CombineDependencies(inputDeps, overlayDeps).Complete();
+                DrawAngleGuides(buffer);
+            }
             DrawMeasurementJob job = new()
             {
                 Buffer = buffer,
