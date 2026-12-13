@@ -150,6 +150,7 @@
   "CivilEngineer.UI.Measure.SnapNodes": "Snap to nodes",
   "CivilEngineer.UI.Measure.SegmentSlopes": "Segment slopes",
   "CivilEngineer.UI.Measure.LabelBackground": "Label background",
+  "CivilEngineer.UI.Measure.LiveAngle": "Show live angle",
   "CivilEngineer.UI.Engineering.Clearance": "Clearance",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Estimated space between the upper network underside and lower network surface at a crossing. Red: the original vanilla edge clearance envelope is violated. Advisory only; junctions and other collision checks are not included."
 }

@@ -80,6 +80,8 @@ const measureSurface$ = bindValue<boolean>(CHANNEL, "MeasureSurface", true);
 const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", true);
 const measureSegmentSlopes$ = bindValue<boolean>(CHANNEL, "MeasureSegmentSlopes", false);
 const measureLabelBackground$ = bindValue<boolean>(CHANNEL, "MeasureLabelBackground", false);
+const measureLiveAngle$ = bindValue<boolean>(CHANNEL, "MeasureLiveAngle", false);
+const measureAngle$ = bindValue<string>(CHANNEL, "MeasureAngle", "");
 const measureLabels$ = bindValue<string>(CHANNEL, "MeasureLabels", "");
 const clearance$ = bindValue<string>(CHANNEL, "RoadClearance", "");
 const measureDistance$ = bindValue<string>(CHANNEL, "MeasureDistance", "");
@@ -135,6 +137,7 @@ const MeasurePanel = () => {
     const snap = useValue(measureSnapNodes$);
     const slopes = useValue(measureSegmentSlopes$);
     const background = useValue(measureLabelBackground$);
+    const liveAngle = useValue(measureLiveAngle$);
     const [showSettings, setShowSettings] = useState(false);
     const positionSet = useValue(positionSet$);
     const offsetX = useValue(offsetX$);
@@ -222,6 +225,7 @@ const MeasurePanel = () => {
                 {option("CivilEngineer.UI.Measure.SnapNodes", 1, surface && snap, !surface)}
                 {option("CivilEngineer.UI.Measure.SegmentSlopes", 2, slopes)}
                 {option("CivilEngineer.UI.Measure.LabelBackground", 3, background)}
+                {option("CivilEngineer.UI.Measure.LiveAngle", 4, liveAngle)}
             </div>}
         </div>
     </div>;
@@ -232,6 +236,7 @@ export const RulerLabels = () => {
     const localize = usePanelLocalization();
     const active = useValue(measureActive$);
     const snapshot = useValue(measureLabels$);
+    const angleSnapshot = useValue(measureAngle$);
     const slopes = useValue(measureSegmentSlopes$);
     const background = useValue(measureLabelBackground$);
     const units = useValue(units$);
@@ -241,7 +246,9 @@ export const RulerLabels = () => {
     const precise = useValue(preciseFloating$);
     const decimals = useValue(distanceDecimals$);
     const imperial = measurement === 2 || (measurement === 0 && gameImperial);
-    if (!active || !snapshot) return null;
+    if (!active || (!snapshot && !angleSnapshot)) return null;
+    const [angleX, angleY, angleDegrees] = angleSnapshot.split("|").map(Number);
+    const showAngle = angleSnapshot !== "" && [angleX, angleY, angleDegrees].every(Number.isFinite);
     return <div className={styles.rulerLabelOverlay} aria-hidden="true">{snapshot.split(";").map(segment => {
         const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
@@ -272,7 +279,12 @@ export const RulerLabels = () => {
                 <span>{slopeText}</span>
             </div>}
         </div>;
-    })}</div>;
+    })}
+        {showAngle && <div className={styles.rulerLiveAngle}
+            style={{ left: angleX * 100 + "%", top: angleY * 100 + "%", fontSize: 13 * fontPercent / 100 + "rem" }}>
+            {angleDegrees.toFixed(0)}°
+        </div>}
+    </div>;
 };
 
 const useSpeedUnits = (baselineImperial: boolean) => {

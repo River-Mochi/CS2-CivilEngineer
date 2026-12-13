@@ -30,6 +30,8 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_MeasureSnapNodes = null!;
         private ValueBinding<bool> m_MeasureSegmentSlopes = null!;
         private ValueBinding<bool> m_MeasureLabelBackground = null!;
+        private ValueBinding<bool> m_MeasureLiveAngle = null!;
+        private ValueBinding<string> m_MeasureAngle = null!;
         private readonly StringBuilder m_MeasureLabelText = new(1024);
 
         private void RegisterMeasureBindings()
@@ -48,6 +50,8 @@ namespace CivilEngineer.UI
             m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? true);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureLabelBackground = AddValueBinding("MeasureLabelBackground", Mod.Settings?.MeasureLabelBackground ?? false);
+            m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
+            m_MeasureAngle = AddValueBinding("MeasureAngle", string.Empty);
             AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Undo(); }));
@@ -66,6 +70,7 @@ namespace CivilEngineer.UI
                 case 1: Mod.Settings.MeasureSnapNodes = !Mod.Settings.MeasureSnapNodes; break;
                 case 2: Mod.Settings.MeasureSegmentSlopes = !Mod.Settings.MeasureSegmentSlopes; break;
                 case 3: Mod.Settings.MeasureLabelBackground = !Mod.Settings.MeasureLabelBackground; break;
+                case 4: Mod.Settings.MeasureLiveAngle = !Mod.Settings.MeasureLiveAngle; break;
                 default: return;
             }
             Mod.Settings.ApplyAndSave();
@@ -127,8 +132,32 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasureSnapNodes, Mod.Settings.MeasureSnapNodes);
                 UpdateIfChanged(m_MeasureSegmentSlopes, Mod.Settings.MeasureSegmentSlopes);
                 UpdateIfChanged(m_MeasureLabelBackground, Mod.Settings.MeasureLabelBackground);
+                UpdateIfChanged(m_MeasureLiveAngle, Mod.Settings.MeasureLiveAngle);
             }
             UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
+            UpdateIfChanged(m_MeasureAngle, active && Mod.Settings?.MeasureLiveAngle == true ? ReadMeasureAngle() : string.Empty);
+        }
+
+        private string ReadMeasureAngle()
+        {
+            if (m_MeasureTool.PointCount < 2 || !m_MeasureTool.HasPreview || m_MeasureTool.Closed)
+                return string.Empty;
+            float3 pivot = m_MeasureTool.GetPoint(m_MeasureTool.PointCount - 1);
+            float2 previous = m_MeasureTool.GetPoint(m_MeasureTool.PointCount - 2).xz - pivot.xz;
+            float2 next = m_MeasureTool.LastPoint.xz - pivot.xz;
+            float lengths = math.length(previous) * math.length(next);
+            if (lengths < 0.0001f) return string.Empty;
+            float angle = math.degrees(math.acos(math.clamp(math.dot(previous, next) / lengths, -1f, 1f)));
+            UnityEngine.Camera camera = m_MeasureCamera.activeCamera;
+            if (camera == null) camera = UnityEngine.Camera.main;
+            if (camera == null) return string.Empty;
+            UnityEngine.Vector3 projected = camera.WorldToViewportPoint((UnityEngine.Vector3)(pivot + new float3(0f, 0.3f, 0f)));
+            if (!math.isfinite(projected.x) || !math.isfinite(projected.y) || projected.z <= 0f
+                || projected.x < 0.04f || projected.x > 0.96f || projected.y < 0.04f || projected.y > 0.96f)
+                return string.Empty;
+            return string.Concat(projected.x.ToString("F4", CultureInfo.InvariantCulture), "|",
+                (1f - projected.y).ToString("F4", CultureInfo.InvariantCulture), "|",
+                angle.ToString("F0", CultureInfo.InvariantCulture));
         }
         // Project only the most recent visible segments, with a screen-space
         // separation check to keep densely placed points readable and UI bounded.

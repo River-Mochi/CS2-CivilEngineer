@@ -1008,6 +1008,23 @@
 .rulerLabelBackground {
     background-color: rgba(20, 27, 34, 0.78);
 }
+.rulerLiveAngle {
+    position: absolute;
+    transform: translate(12rem, -100%);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 5rem;
+    padding-right: 5rem;
+    border-top-left-radius: 4rem;
+    border-top-right-radius: 4rem;
+    border-bottom-left-radius: 4rem;
+    border-bottom-right-radius: 4rem;
+    color: #fff;
+    background-color: rgba(20, 27, 34, 0.85);
+    font-weight: 600;
+    pointer-events: none;
+    white-space: nowrap;
+}
 .measureSettings {
     margin-top: 5rem;
     padding-top: 4rem;

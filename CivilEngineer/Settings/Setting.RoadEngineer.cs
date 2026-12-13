@@ -163,6 +163,8 @@ namespace CivilEngineer
         public bool MeasureSegmentSlopes { get; set; }
         [SettingsUIHidden]
         public bool MeasureLabelBackground { get; set; }
+        [SettingsUIHidden]
+        public bool MeasureLiveAngle { get; set; }
 
         // 0 follows MeasurementSystem, 1 uses km/h, and 2 uses mph.
         [SettingsUIHidden]
@@ -283,6 +285,7 @@ namespace CivilEngineer
             MeasureSnapNodes = true;
             MeasureSegmentSlopes = false;
             MeasureLabelBackground = false;
+            MeasureLiveAngle = false;
             RoadEngineerPositionSet = false;
             RoadEngineerOffsetX = 0;
             RoadEngineerOffsetY = 0;
