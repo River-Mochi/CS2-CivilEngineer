@@ -31,6 +31,14 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_MeasureSegmentSlopes = null!;
         private ValueBinding<bool> m_MeasureLabelBackground = null!;
         private ValueBinding<bool> m_MeasureLiveAngle = null!;
+        private ValueBinding<bool> m_MeasureFollowNetwork = null!;
+        private ValueBinding<bool> m_MeasureCurvedBoundary = null!;
+        private ValueBinding<float> m_MeasureLineR = null!;
+        private ValueBinding<float> m_MeasureLineG = null!;
+        private ValueBinding<float> m_MeasureLineB = null!;
+        private ValueBinding<float> m_MeasureLineWidth = null!;
+        private bool m_MeasureStyleDirty;
+        private float m_MeasureStyleChangeTime;
         private readonly StringBuilder m_MeasureLabelText = new(1024);
 
         private void RegisterMeasureBindings()
@@ -50,6 +58,16 @@ namespace CivilEngineer.UI
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureLabelBackground = AddValueBinding("MeasureLabelBackground", Mod.Settings?.MeasureLabelBackground ?? false);
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
+            m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? false);
+            m_MeasureCurvedBoundary = AddValueBinding("MeasureCurvedBoundary", false);
+            m_MeasureLineR = AddValueBinding("MeasureLineR", CivilEngineerSettings.kDefaultMeasureLineR);
+            m_MeasureLineG = AddValueBinding("MeasureLineG", CivilEngineerSettings.kDefaultMeasureLineG);
+            m_MeasureLineB = AddValueBinding("MeasureLineB", CivilEngineerSettings.kDefaultMeasureLineB);
+            m_MeasureLineWidth = AddValueBinding("MeasureLineWidth", CivilEngineerSettings.kDefaultMeasureLineWidth);
+            AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetMeasureLineColor", SetMeasureLineColor));
+            AddBinding(new TriggerBinding<float>(Mod.ModId, "SetMeasureLineWidth", SetMeasureLineWidth));
+            AddBinding(new TriggerBinding(Mod.ModId, "SaveMeasureLineStyle", SaveMeasureLineStyle));
+            AddBinding(new TriggerBinding(Mod.ModId, "ResetMeasureLineStyle", ResetMeasureLineStyle));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Undo(); }));
@@ -69,9 +87,49 @@ namespace CivilEngineer.UI
                 case 2: Mod.Settings.MeasureSegmentSlopes = !Mod.Settings.MeasureSegmentSlopes; break;
                 case 3: Mod.Settings.MeasureLabelBackground = !Mod.Settings.MeasureLabelBackground; break;
                 case 4: Mod.Settings.MeasureLiveAngle = !Mod.Settings.MeasureLiveAngle; break;
+                case 5:
+                    if (!Mod.Settings.MeasureSurface || !Mod.Settings.MeasureSnapNodes) return;
+                    Mod.Settings.MeasureFollowNetwork = !Mod.Settings.MeasureFollowNetwork;
+                    break;
                 default: return;
             }
             Mod.Settings.ApplyAndSave();
+        }
+
+        private void SetMeasureLineColor(float r, float g, float b)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool
+                || !math.isfinite(r) || !math.isfinite(g) || !math.isfinite(b)) return;
+            settings.MeasureLineR = math.saturate(r);
+            settings.MeasureLineG = math.saturate(g);
+            settings.MeasureLineB = math.saturate(b);
+            m_MeasureStyleDirty = true;
+            m_MeasureStyleChangeTime = UnityEngine.Time.unscaledTime;
+        }
+
+        private void SetMeasureLineWidth(float width)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool || !math.isfinite(width)) return;
+            settings.MeasureLineWidth = math.round(math.clamp(width, 0.1f, 0.6f) * 100f) / 100f;
+            m_MeasureStyleDirty = true;
+            m_MeasureStyleChangeTime = UnityEngine.Time.unscaledTime;
+        }
+
+        private void SaveMeasureLineStyle()
+        {
+            if (!m_MeasureStyleDirty || Mod.Settings == null) return;
+            m_MeasureStyleDirty = false;
+            Mod.Settings.ApplyAndSave();
+        }
+
+        private void ResetMeasureLineStyle()
+        {
+            if (Mod.Settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            Mod.Settings.ResetMeasureLineStyle();
+            m_MeasureStyleDirty = true;
+            SaveMeasureLineStyle();
         }
 
         private void StartMeasure()
@@ -122,6 +180,9 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_MeasureDistance, snapshot);
             UpdateIfChanged(m_MeasurePointCount, active ? m_MeasureTool.PointCount : 0);
             UpdateIfChanged(m_MeasureClosed, active && m_MeasureTool.Closed);
+            UpdateIfChanged(m_MeasureCurvedBoundary, active && m_MeasureTool.CurvedBoundary);
+            if (!active || (m_MeasureStyleDirty && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
+                SaveMeasureLineStyle();
             UpdateIfChanged(m_MeasureArea, active && m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
                 ? m_MeasureTool.Area.ToString("F2", CultureInfo.InvariantCulture) : string.Empty);
             if (active && Mod.Settings != null)
@@ -131,6 +192,11 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasureSegmentSlopes, Mod.Settings.MeasureSegmentSlopes);
                 UpdateIfChanged(m_MeasureLabelBackground, Mod.Settings.MeasureLabelBackground);
                 UpdateIfChanged(m_MeasureLiveAngle, Mod.Settings.MeasureLiveAngle);
+                UpdateIfChanged(m_MeasureFollowNetwork, Mod.Settings.MeasureFollowNetwork);
+                UpdateIfChanged(m_MeasureLineR, Mod.Settings.MeasureLineR);
+                UpdateIfChanged(m_MeasureLineG, Mod.Settings.MeasureLineG);
+                UpdateIfChanged(m_MeasureLineB, Mod.Settings.MeasureLineB);
+                UpdateIfChanged(m_MeasureLineWidth, Mod.Settings.MeasureLineWidth);
             }
             UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
         }
@@ -155,12 +221,14 @@ namespace CivilEngineer.UI
             }
             for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.MaxPoints + 1; i--)
             {
-                m_MeasureTool.GetSegment(i, out float3 a, out float3 b);
-                float distance = math.distance(a.xz, b.xz);
-                if (math.distancesq(a, b) < 0.0001f) continue;
+                MeasureToolSystem.MeasuredSegment segment = m_MeasureTool.GetSegment(i);
+                float3 a = segment.Start;
+                float3 b = segment.End;
+                float distance = segment.Horizontal;
+                if (segment.Length < 0.01f) continue;
                 float slope = distance > 0.01f ? 100f * (b.y - a.y) / distance : float.NaN;
-                float3 anchor = (a + b) * 0.5f;
-                if (terrain != null)
+                float3 anchor = segment.Anchor;
+                if (!segment.Curved && terrain != null)
                 {
                     float groundA = Game.Simulation.TerrainUtils.SampleHeight(ref heightData, a);
                     float groundB = Game.Simulation.TerrainUtils.SampleHeight(ref heightData, b);

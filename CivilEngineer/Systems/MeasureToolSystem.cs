@@ -27,9 +27,11 @@ namespace CivilEngineer.Systems
         internal const int MaxPoints = 36;
         private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
-        private const float kLineWidth = 0.22f;
         private const float kMarkerSize = 0.65f;
         private FixedList512Bytes<float3> m_Points;
+        private FixedList512Bytes<Entity> m_PointNodes;
+        private FixedList4096Bytes<MeasuredSegment> m_Segments;
+        private MeasuredSegment m_PreviewSegment;
         private float3 m_Preview;
         private bool m_HasPreview;
         private bool m_Finished;
@@ -51,11 +53,21 @@ namespace CivilEngineer.Systems
         private bool CanClose => !m_Closed && m_Points.Length >= 3;
         internal bool HasDistance => SegmentCount > 0;
         internal float3 LastPoint => m_Closed ? m_Points[0] : m_HasPreview ? m_Preview : m_Points[m_Points.Length - 1];
-        internal float Horizontal => m_Horizontal + (m_HasPreview ? math.distance(m_Points[m_Points.Length - 1].xz, m_Preview.xz) : 0f);
-        internal float Direct => m_Direct + (m_HasPreview ? math.distance(m_Points[m_Points.Length - 1], m_Preview) : 0f);
+        internal float Horizontal => m_Horizontal + (m_HasPreview ? m_PreviewSegment.Horizontal : 0f);
+        internal float Direct => m_Direct + (m_HasPreview ? m_PreviewSegment.Length : 0f);
         internal float ElevationChange => HasDistance ? LastPoint.y - m_Points[0].y : 0f;
 
         internal float3 GetPoint(int index) => m_Points[index];
+        internal bool CurvedBoundary
+        {
+            get
+            {
+                if (!m_Closed) return false;
+                for (int i = 0; i < m_Segments.Length; i++)
+                    if (m_Segments[i].HasPlanarBend) return true;
+                return false;
+            }
+        }
 
         // For a closed loop, the start/end elevation difference is zero.
         // Report the range of measured vertices, not the intervening terrain.
@@ -75,17 +87,14 @@ namespace CivilEngineer.Systems
             }
         }
 
-        internal void GetSegment(int index, out float3 a, out float3 b)
-        {
-            a = m_Points[index];
-            b = index + 1 < m_Points.Length ? m_Points[index + 1] : m_Closed ? m_Points[0] : m_Preview;
-        }
+        internal MeasuredSegment GetSegment(int index) => index < m_Segments.Length ? m_Segments[index] : m_PreviewSegment;
 
         protected override void OnCreate()
         {
             base.OnCreate();
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
             InitializeAngleGuides();
+            m_NetworkSearch = World.GetOrCreateSystemManaged<Game.Net.SearchSystem>();
         }
 
         protected override void OnStartRunning()
@@ -117,6 +126,9 @@ namespace CivilEngineer.Systems
         internal void Clear()
         {
             m_Points.Clear();
+            m_PointNodes.Clear();
+            m_Segments.Clear();
+            ResetNodeSearch();
             m_HasPreview = false;
             m_Finished = false;
             m_Closed = false;
@@ -139,36 +151,45 @@ namespace CivilEngineer.Systems
             if (count == 0) return;
             if (m_Closed)
             {
-                float3 closing = m_Points[0] - m_Points[count - 1];
-                m_Horizontal = math.max(0f, m_Horizontal - math.length(closing.xz));
-                m_Direct = math.max(0f, m_Direct - math.length(closing));
+                RemoveLastSegment();
                 m_Closed = false;
                 m_Area = -1f;
                 m_Finished = count >= MaxPoints;
                 m_HasPreview = false;
                 return;
             }
-            if (count > 1)
-            {
-                float3 delta = m_Points[count - 1] - m_Points[count - 2];
-                m_Horizontal = math.max(0f, m_Horizontal - math.length(delta.xz));
-                m_Direct = math.max(0f, m_Direct - math.length(delta));
-            }
+            if (count > 1) RemoveLastSegment();
             m_Points.RemoveAt(count - 1);
+            m_PointNodes.RemoveAt(count - 1);
             m_Finished = false;
             m_HasPreview = false;
         }
 
-        private void CloseArea()
+        private void CloseArea(Entity hitEdge)
         {
             if (!CanClose) return;
-            float3 closing = m_Points[0] - m_Points[m_Points.Length - 1];
             // The closing edge is implicit; it does not consume a point slot.
-            m_Horizontal += math.length(closing.xz);
-            m_Direct += math.length(closing);
+            AppendSegment(CreateSegment(m_Points[0], m_PointNodes[0], hitEdge));
             m_Closed = true;
-            m_Area = CalculateArea();
+            // A chord polygon is not the area enclosed by a curved boundary.
+            m_Area = CurvedBoundary ? -1f : CalculateArea();
             Finish();
+        }
+
+        private void AppendSegment(MeasuredSegment segment)
+        {
+            m_Segments.Add(segment);
+            m_Horizontal += segment.Horizontal;
+            m_Direct += segment.Length;
+        }
+
+        private void RemoveLastSegment()
+        {
+            int index = m_Segments.Length - 1;
+            MeasuredSegment segment = m_Segments[index];
+            m_Horizontal = math.max(0f, m_Horizontal - segment.Horizontal);
+            m_Direct = math.max(0f, m_Direct - segment.Length);
+            m_Segments.RemoveAt(index);
         }
 
         private float CalculateArea()
@@ -216,43 +237,6 @@ namespace CivilEngineer.Systems
                 && ((cdA <= 0d && cdB >= 0d) || (cdA >= 0d && cdB <= 0d));
         }
 
-        private float3 SnapPoint(Entity entity, float3 point)
-        {
-            if (Mod.Settings?.MeasureSurface != true || Mod.Settings?.MeasureSnapNodes != true) return point;
-            float3 best = point;
-            float bestDistance = kSnapDistance * kSnapDistance;
-            // The hit entity (or its immediate owners) is the only search scope.
-            for (int i = 0; i < 3 && entity != Entity.Null; i++)
-            {
-                if (EntityManager.HasComponent<Game.Net.Node>(entity))
-                {
-                    ConsiderNode(entity, point, ref bestDistance, ref best);
-                    break;
-                }
-                if (EntityManager.HasComponent<Game.Net.Edge>(entity))
-                {
-                    Game.Net.Edge edge = EntityManager.GetComponentData<Game.Net.Edge>(entity);
-                    ConsiderNode(edge.m_Start, point, ref bestDistance, ref best);
-                    ConsiderNode(edge.m_End, point, ref bestDistance, ref best);
-                    break;
-                }
-                if (!EntityManager.HasComponent<Owner>(entity)) break;
-                entity = EntityManager.GetComponentData<Owner>(entity).m_Owner;
-            }
-            return best;
-        }
-
-        private void ConsiderNode(Entity entity, float3 point, ref float bestDistance, ref float3 best)
-        {
-            if (entity == Entity.Null || !EntityManager.HasComponent<Game.Net.Node>(entity)) return;
-            float3 position = EntityManager.GetComponentData<Game.Net.Node>(entity).m_Position;
-            if (!math.all(math.isfinite(position))) return;
-            float distance = math.distancesq(position, point);
-            if (distance > bestDistance) return;
-            bestDistance = distance;
-            best = position;
-        }
-
         private bool NearStart(float3 point)
         {
             if (!CanClose) return false;
@@ -263,17 +247,16 @@ namespace CivilEngineer.Systems
             return lastToStartSq > 0.0001f && math.distancesq(point, m_Points[0]) <= closeDistanceSq;
         }
 
-        private void AddPoint(float3 point)
+        private void AddPoint(float3 point, Entity node, Entity hitEdge)
         {
             if (m_Points.Length >= MaxPoints) return;
             if (m_Points.Length > 0)
             {
-                float3 delta = point - m_Points[m_Points.Length - 1];
-                if (math.lengthsq(delta) < 0.0001f) return;
-                m_Horizontal += math.length(delta.xz);
-                m_Direct += math.length(delta);
+                if (math.distancesq(point, m_Points[m_Points.Length - 1]) < 0.0001f) return;
+                AppendSegment(CreateSegment(point, node, hitEdge));
             }
             m_Points.Add(point);
+            m_PointNodes.Add(node);
             if (m_Points.Length >= MaxPoints) Finish();
         }
 
@@ -306,29 +289,45 @@ namespace CivilEngineer.Systems
             // Never commit a stale preview or accept UI clicks.
             m_HasPreview = false;
             m_ClosingPreview = false;
+            m_NearbyMarkers.Clear();
+            m_ActiveSnap = Entity.Null;
+            if (!CanSnap) ResetNodeSearch();
             // At the point limit, only closure is allowed; the closing edge
             // is implicit and does not use another point slot.
             bool atLimit = m_Points.Length >= MaxPoints && !m_Closed;
             if (valid && (!m_Finished || atLimit))
             {
-                float3 point = SnapPoint(entity, hit.m_HitPosition);
-                bool closing = NearStart(hit.m_HitPosition) || NearStart(point);
+                float3 point = SnapPoint(entity, hit.m_HitPosition, out Entity node, out Entity hitEdge);
+                bool closing = NearStart(hit.m_HitPosition);
+                // The 8 m network snap radius must not enlarge the 3 m closure target.
+                if (!closing && NearStart(point))
+                {
+                    point = hit.m_HitPosition;
+                    node = Entity.Null;
+                    m_ActiveSnap = Entity.Null;
+                }
                 m_ClosingPreview = closing;
-                if (closing) point = m_Points[0];
+                if (closing)
+                {
+                    point = m_Points[0];
+                    node = m_PointNodes[0];
+                    m_ActiveSnap = Entity.Null;
+                }
                 if (applyAction.WasPressedThisFrame())
                 {
-                    if (closing) CloseArea();
-                    else if (!m_Finished) AddPoint(point);
+                    if (closing) CloseArea(hitEdge);
+                    else if (!m_Finished) AddPoint(point, node, hitEdge);
                 }
 
                 if ((!m_Finished || (atLimit && closing && !m_Closed)) && m_Points.Length > 0)
                 {
                     m_Preview = point;
                     m_HasPreview = math.distancesq(m_Points[m_Points.Length - 1], point) >= 0.0001f;
+                    if (m_HasPreview) m_PreviewSegment = CreateSegment(point, node, hitEdge);
                 }
             }
 
-            if (m_Points.Length == 0) return inputDeps;
+            if (m_Points.Length == 0 && m_NearbyMarkers.Length == 0 && m_ActiveSnap == Entity.Null) return inputDeps;
             OverlayRenderSystem.Buffer buffer = m_Overlay.GetBuffer(out JobHandle overlayDeps);
             if (Mod.Settings?.MeasureLiveAngle == true && m_HasPreview && !m_Closed && m_Points.Length >= 2)
             {
@@ -339,9 +338,18 @@ namespace CivilEngineer.Systems
             {
                 Buffer = buffer,
                 Points = m_Points,
+                Segments = m_Segments,
                 Preview = m_Preview,
+                PreviewSegment = m_PreviewSegment,
+                NearbyMarkers = m_NearbyMarkers,
+                HasSnapTarget = m_ActiveSnap != Entity.Null,
+                SnapTarget = m_ActiveSnapPosition,
+                LineColor = new Color(Mod.Settings?.MeasureLineR ?? CivilEngineerSettings.kDefaultMeasureLineR,
+                    Mod.Settings?.MeasureLineG ?? CivilEngineerSettings.kDefaultMeasureLineG,
+                    Mod.Settings?.MeasureLineB ?? CivilEngineerSettings.kDefaultMeasureLineB, 1f),
+                LineWidth = math.clamp(Mod.Settings?.MeasureLineWidth ?? CivilEngineerSettings.kDefaultMeasureLineWidth, 0.1f, 0.6f),
                 HasPreview = m_HasPreview,
-                Closed = m_Closed,
+                Closed = m_Closed && !CurvedBoundary,
                 ClosingPreview = m_ClosingPreview,
             };
             JobHandle handle = job.Schedule(JobHandle.CombineDependencies(inputDeps, overlayDeps));
@@ -353,34 +361,62 @@ namespace CivilEngineer.Systems
         {
             public OverlayRenderSystem.Buffer Buffer;
             public FixedList512Bytes<float3> Points;
+            public FixedList4096Bytes<MeasuredSegment> Segments;
+            public FixedList4096Bytes<float3> NearbyMarkers;
+            public MeasuredSegment PreviewSegment;
             public float3 Preview;
+            public float3 SnapTarget;
+            public Color LineColor;
+            public float LineWidth;
+            public bool HasSnapTarget;
             public bool HasPreview;
             public bool Closed;
             public bool ClosingPreview;
 
             public void Execute()
             {
-                Color cyan = new(0.18f, 0.88f, 1f, 1f);
+                Color gold = new(1f, 0.83f, 0.25f, 1f);
                 float3 lift = new(0f, 0.3f, 0f);
-                for (int i = 0; i < Points.Length; i++)
+                for (int i = 0; i < NearbyMarkers.Length; i++)
                 {
-                    float3 point = Points[i] + lift;
-                    DrawMarker(i == 0 && ClosingPreview ? new Color(1f, 0.83f, 0.25f, 1f) : cyan, point);
-                    if (i > 0)
-                        Buffer.DrawDashedLine(cyan, new Line3.Segment(Points[i - 1] + lift, point), kLineWidth, 1.5f, 0.75f);
+                    float3 node = NearbyMarkers[i];
+                    if (HasSnapTarget && math.distancesq(node, SnapTarget) < 0.0001f) continue;
+                    if (Points.Length > 0 && ClosingPreview && math.distancesq(node, Points[0]) < 0.0001f) continue;
+                    Buffer.DrawCircle(LineColor, new Color(0f, 0f, 0f, 0f), 0.13f,
+                        (OverlayRenderSystem.StyleFlags)0, default, node + lift, 0.85f);
                 }
-                if (Closed)
-                    Buffer.DrawDashedLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Points[0] + lift), kLineWidth, 1.5f, 0.75f);
+                for (int i = 0; i < Segments.Length; i++)
+                    DrawSegment(Segments[i], lift, Closed);
+
+                for (int i = 0; i < Points.Length; i++)
+                    Buffer.DrawCircle(i == 0 && ClosingPreview ? gold : LineColor, Points[i] + lift, kMarkerSize);
+
                 if (HasPreview)
                 {
-                    DrawMarker(new Color(1f, 0.83f, 0.25f, 1f), Preview + lift);
-                    Buffer.DrawDashedLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Preview + lift), kLineWidth, 1.5f, 0.75f);
+                    DrawSegment(PreviewSegment, lift, false);
+                    Buffer.DrawCircle(gold, Preview + lift, kMarkerSize);
                 }
+                else if (HasSnapTarget)
+                    Buffer.DrawCircle(gold, SnapTarget + lift, kMarkerSize);
             }
 
-            private void DrawMarker(Color color, float3 point)
+            private void DrawSegment(MeasuredSegment segment, float3 lift, bool boundary)
             {
-                Buffer.DrawCircle(color, point, kMarkerSize);
+                if (segment.Curved)
+                {
+                    Bezier4x3 curve = segment.Curve;
+                    curve.a += lift;
+                    curve.b += lift;
+                    curve.c += lift;
+                    curve.d += lift;
+                    Buffer.DrawCurve(LineColor, curve, LineWidth);
+                }
+                else
+                {
+                    Line3.Segment line = new(segment.Curve.a + lift, segment.Curve.d + lift);
+                    if (boundary) Buffer.DrawLine(LineColor, line, LineWidth, cameraFacing: true);
+                    else Buffer.DrawDashedLine(LineColor, line, LineWidth, 1.5f, 0.75f);
+                }
             }
         }
     }

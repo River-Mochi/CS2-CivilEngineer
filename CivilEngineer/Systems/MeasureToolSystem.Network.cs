@@ -1,0 +1,363 @@
+// <copyright file="MeasureToolSystem.Network.cs" company="River-Mochi">
+// Copyright (C) 2026 River-Mochi.
+// Licensed under the GNU General Public License v3.0 or later,
+// with the Cities: Skylines II Linking Exception.
+// See LICENSE and LICENSE-EXCEPTION in the project root.
+// Copyright and license notices MUST be preserved.
+// ================= </copyright> ======================
+
+namespace CivilEngineer.Systems
+{
+    using Colossal.Collections;
+    using Colossal.Mathematics;
+    using Game.Common;
+    using Game.Prefabs;
+    using Game.Tools;
+    using Unity.Collections;
+    using Unity.Entities;
+    using Unity.Mathematics;
+
+    public partial class MeasureToolSystem
+    {
+        private const float kMarkerRadius = 60f;
+        private const float kRefreshDistance = 8f;
+        private const float kRefreshSeconds = 0.25f;
+        // A nearby unrelated network must be on roughly the same level.
+        // Directly hit network endpoints still use the full 3D snap radius.
+        private const float kNearbyHeightTolerance = 3f;
+        private const int kMaxMarkers = 64;
+        private const int kMaxSearchEntities = 384;
+        private const int kMaxCandidates = 192;
+        private const int kMaxConnectedEdges = 64;
+        private const Game.Net.Layer kEligibleLayers = Game.Net.Layer.Road | Game.Net.Layer.Pathway
+            | Game.Net.Layer.TrainTrack | Game.Net.Layer.TramTrack | Game.Net.Layer.SubwayTrack
+            | Game.Net.Layer.PublicTransportRoad;
+
+        private Game.Net.SearchSystem m_NetworkSearch = null!;
+        private FixedList4096Bytes<NodeCandidate> m_Candidates;
+        private FixedList4096Bytes<float3> m_NearbyMarkers;
+        private float2 m_SearchCenter;
+        private float m_SearchTime;
+        private bool m_SearchValid;
+        private Entity m_ActiveSnap;
+        private float3 m_ActiveSnapPosition;
+
+        private static bool CanSnap => Mod.Settings?.MeasureSurface == true && Mod.Settings?.MeasureSnapNodes == true;
+        private static bool CanFollow => CanSnap && Mod.Settings?.MeasureFollowNetwork == true;
+
+        private struct NodeCandidate
+        {
+            public Entity Node;
+            public float3 Position;
+        }
+
+        // Immutable geometry selected at click time. Not an ECS component.
+        // A fixed list stores at most 36 of these, including the closing edge.
+        internal struct MeasuredSegment
+        {
+            public Bezier4x3 Curve;
+            public bool Curved;
+            public float Horizontal;
+            public float Length;
+            public float3 Anchor;
+
+            public float3 Start => Curve.a;
+            public float3 End => Curve.d;
+            public float2 StartDirection => Curved ? MathUtils.Tangent(Curve.xz, 0f) : End.xz - Start.xz;
+            public float2 EndDirection => Curved ? MathUtils.Tangent(Curve.xz, 1f) : End.xz - Start.xz;
+
+            // A followed network can still be a straight line in plan.
+            // Accept only collinear, monotonically ordered control points.
+            public bool HasPlanarBend
+            {
+                get
+                {
+                    if (!Curved) return false;
+                    float2 delta = End.xz - Start.xz;
+                    float lengthSq = math.lengthsq(delta);
+                    if (lengthSq < 0.0001f) return true;
+                    float2 b = Curve.b.xz - Start.xz;
+                    float2 c = Curve.c.xz - Start.xz;
+                    float tB = math.dot(b, delta) / lengthSq;
+                    float tC = math.dot(c, delta) / lengthSq;
+                    return tB < 0f || tC > 1f || tC < tB
+                        || math.lengthsq(b - delta * tB) > 0.000001f
+                        || math.lengthsq(c - delta * tC) > 0.000001f;
+                }
+            }
+
+            public static MeasuredSegment Straight(float3 a, float3 b) => new()
+            {
+                Curve = new Bezier4x3(a, math.lerp(a, b, 1f / 3f), math.lerp(a, b, 2f / 3f), b),
+                Horizontal = math.distance(a.xz, b.xz),
+                Length = math.distance(a, b),
+                Anchor = (a + b) * 0.5f,
+            };
+
+            public static MeasuredSegment Network(Bezier4x3 curve)
+            {
+                float horizontal = MathUtils.Length(curve.xz);
+                Bounds1 half = new(0f, 1f);
+                float3 anchor = MathUtils.ClampLength(curve.xz, ref half, horizontal * 0.5f)
+                    ? MathUtils.Position(curve, half.max) : MathUtils.Position(curve, 0.5f);
+                return new MeasuredSegment
+                {
+                    Curve = curve,
+                    Curved = true,
+                    Horizontal = horizontal,
+                    Length = MathUtils.Length(curve),
+                    Anchor = anchor,
+                };
+            }
+        }
+
+        private void ResetNodeSearch()
+        {
+            m_Candidates.Clear();
+            m_NearbyMarkers.Clear();
+            m_SearchValid = false;
+            m_ActiveSnap = Entity.Null;
+        }
+
+        private bool IsLive(Entity entity) => entity != Entity.Null && EntityManager.Exists(entity)
+            && !EntityManager.HasComponent<Deleted>(entity) && !EntityManager.HasComponent<Temp>(entity)
+            && !EntityManager.HasComponent<Hidden>(entity) && !EntityManager.HasComponent<Game.Net.Marker>(entity);
+
+        private bool IsEligibleEdge(Entity entity)
+        {
+            if (!IsLive(entity) || !EntityManager.HasComponent<Game.Net.Edge>(entity)
+                || !EntityManager.HasComponent<Game.Net.Curve>(entity)
+                || !EntityManager.HasComponent<Game.Net.EdgeGeometry>(entity)
+                || !EntityManager.HasComponent<PrefabRef>(entity)) return false;
+            Entity prefab = EntityManager.GetComponentData<PrefabRef>(entity).m_Prefab;
+            return EntityManager.HasComponent<NetData>(prefab)
+                && (EntityManager.GetComponentData<NetData>(prefab).m_RequiredLayers & kEligibleLayers) != 0;
+        }
+
+        private bool TryReadNode(Entity entity, out float3 position)
+        {
+            position = default;
+            if (!IsLive(entity) || !EntityManager.HasComponent<Game.Net.Node>(entity)
+                || !EntityManager.HasBuffer<Game.Net.ConnectedEdge>(entity)) return false;
+            DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(entity, true);
+            if (edges.Length == 0 || edges.Length > kMaxConnectedEdges) return false;
+            for (int i = 0; i < edges.Length; i++)
+            {
+                Entity edgeEntity = edges[i].m_Edge;
+                if (!IsEligibleEdge(edgeEntity)) continue;
+                Game.Net.Edge edge = EntityManager.GetComponentData<Game.Net.Edge>(edgeEntity);
+                if (edge.m_Start != entity && edge.m_End != entity) continue;
+                position = EntityManager.GetComponentData<Game.Net.Node>(entity).m_Position;
+                return math.all(math.isfinite(position));
+            }
+            return false;
+        }
+
+        // Resolve the actual raycast target (including owned hit geometry) first.
+        // The cache is useful for nearby candidates, but is not required to snap
+        // directly to an eligible node or the endpoints of an eligible edge.
+        private void ResolveHitNetwork(Entity entity, out Entity hitNode, out Entity hitEdge)
+        {
+            hitNode = Entity.Null;
+            hitEdge = Entity.Null;
+            for (int i = 0; i < 4 && entity != Entity.Null && EntityManager.Exists(entity); i++)
+            {
+                if (TryReadNode(entity, out _))
+                {
+                    hitNode = entity;
+                    return;
+                }
+                if (IsEligibleEdge(entity))
+                {
+                    hitEdge = entity;
+                    return;
+                }
+                if (!EntityManager.HasComponent<Owner>(entity)) break;
+                entity = EntityManager.GetComponentData<Owner>(entity).m_Owner;
+            }
+        }
+
+        private void ConsiderSnap(Entity candidate, float3 point, bool sameLevel,
+            ref Entity bestNode, ref float3 best, ref float bestDistance)
+        {
+            if (!TryReadNode(candidate, out float3 position)) return;
+            if (sameLevel && math.abs(position.y - point.y) > kNearbyHeightTolerance) return;
+            float distance = math.distancesq(point, position);
+            if (distance > bestDistance || (bestNode != Entity.Null && distance >= bestDistance)) return;
+            bestNode = candidate;
+            best = position;
+            bestDistance = distance;
+        }
+
+        private float3 SnapPoint(Entity hit, float3 point, out Entity node, out Entity hitEdge)
+        {
+            node = Entity.Null;
+            hitEdge = Entity.Null;
+            if (!CanSnap) return point;
+
+            ResolveHitNetwork(hit, out Entity hitNode, out hitEdge);
+            float now = UnityEngine.Time.unscaledTime;
+            if (!m_SearchValid || now - m_SearchTime >= kRefreshSeconds
+                || math.distancesq(m_SearchCenter, point.xz) >= kRefreshDistance * kRefreshDistance)
+            {
+                m_SearchCenter = point.xz;
+                m_SearchTime = now;
+                m_SearchValid = true;
+                // The margin covers cursor movement between refreshes.
+                if (!CollectCandidates(point.xz, kMarkerRadius + kRefreshDistance))
+                {
+                    // Dense junctions must not return a misleading truncated nearest node.
+                    // Retry a smaller complete query, still with the movement margin.
+                    if (!CollectCandidates(point.xz, kSnapDistance + kRefreshDistance))
+                        m_Candidates.Clear();
+                }
+            }
+
+            float bestDistance = kSnapDistance * kSnapDistance;
+            float3 best = point;
+            ConsiderSnap(hitNode, point, false, ref node, ref best, ref bestDistance);
+            if (hitEdge != Entity.Null)
+            {
+                Game.Net.Edge hitEnds = EntityManager.GetComponentData<Game.Net.Edge>(hitEdge);
+                ConsiderSnap(hitEnds.m_Start, point, false, ref node, ref best, ref bestDistance);
+                ConsiderSnap(hitEnds.m_End, point, false, ref node, ref best, ref bestDistance);
+            }
+            bool directTarget = node != Entity.Null;
+
+            for (int i = 0; i < m_Candidates.Length; i++)
+            {
+                NodeCandidate candidate = m_Candidates[i];
+                float flatDistance = math.distancesq(candidate.Position.xz, point.xz);
+                // Markers are limited independently of the nearest-node calculation.
+                if (flatDistance <= kMarkerRadius * kMarkerRadius && m_NearbyMarkers.Length < kMaxMarkers
+                    && math.abs(candidate.Position.y - point.y) <= kMarkerRadius)
+                    m_NearbyMarkers.Add(candidate.Position);
+                // Prefer the network actually hit by the cursor at stacked
+                // crossings. Only fall back to nearby same-level nodes.
+                if (!directTarget && flatDistance <= kSnapDistance * kSnapDistance)
+                    ConsiderSnap(candidate.Node, point, true, ref node, ref best, ref bestDistance);
+            }
+            m_ActiveSnap = node;
+            m_ActiveSnapPosition = best;
+            return best;
+        }
+
+        private bool CollectCandidates(float2 center, float radius)
+        {
+            m_Candidates.Clear();
+            var tree = m_NetworkSearch.GetNetSearchTree(true, out var dependency);
+            // Read synchronously, as in the existing bounded clearance query.
+            // No tree reader survives this call.
+            dependency.Complete();
+            NodeSearchIterator iterator = new()
+            {
+                Bounds = new Bounds2 { min = center - radius, max = center + radius },
+            };
+            tree.Iterate(ref iterator);
+            if (iterator.Overflow) return false;
+
+            for (int i = 0; i < iterator.Entities.Length; i++)
+            {
+                Entity entity = iterator.Entities[i];
+                if (!IsLive(entity)) continue;
+                if (EntityManager.HasComponent<Game.Net.Node>(entity))
+                {
+                    if (!AddCandidate(entity, center, radius)) return false;
+                }
+                else if (IsEligibleEdge(entity))
+                {
+                    Game.Net.Edge edge = EntityManager.GetComponentData<Game.Net.Edge>(entity);
+                    if (!AddCandidate(edge.m_Start, center, radius) || !AddCandidate(edge.m_End, center, radius)) return false;
+                }
+            }
+            return true;
+        }
+
+        private bool AddCandidate(Entity node, float2 center, float radius)
+        {
+            for (int i = 0; i < m_Candidates.Length; i++)
+                if (m_Candidates[i].Node == node) return true;
+            if (!TryReadNode(node, out float3 position) || math.distancesq(position.xz, center) > radius * radius)
+                return true;
+            if (m_Candidates.Length >= kMaxCandidates) return false;
+            // Nearest markers first. This bounded insertion runs only on a
+            // cache refresh, independently of the nearest-node snap test.
+            NodeCandidate candidate = new() { Node = node, Position = position };
+            m_Candidates.Add(candidate);
+            int index = m_Candidates.Length - 1;
+            float distance = math.distancesq(position.xz, center);
+            while (index > 0 && math.distancesq(m_Candidates[index - 1].Position.xz, center) > distance)
+            {
+                m_Candidates[index] = m_Candidates[index - 1];
+                index--;
+            }
+            m_Candidates[index] = candidate;
+            return true;
+        }
+
+        private struct NodeSearchIterator : INativeQuadTreeIterator<Entity, QuadTreeBoundsXZ>, IUnsafeQuadTreeIterator<Entity, QuadTreeBoundsXZ>
+        {
+            public Bounds2 Bounds;
+            public FixedList4096Bytes<Entity> Entities;
+            public bool Overflow;
+
+            public bool Intersect(QuadTreeBoundsXZ bounds) => !Overflow && MathUtils.Intersect(bounds.m_Bounds.xz, Bounds);
+
+            public void Iterate(QuadTreeBoundsXZ bounds, Entity entity)
+            {
+                if (!Intersect(bounds)) return;
+                for (int i = 0; i < Entities.Length; i++)
+                    if (Entities[i] == entity) return;
+                if (Entities.Length >= kMaxSearchEntities)
+                {
+                    Overflow = true;
+                    return;
+                }
+                Entities.Add(entity);
+            }
+        }
+
+        private MeasuredSegment CreateSegment(float3 point, Entity node, Entity hitEdge)
+        {
+            int index = m_Points.Length - 1;
+            float3 start = m_Points[index];
+            Entity from = m_PointNodes[index];
+            if (!CanFollow || from == node || !TryReadNode(from, out float3 currentStart)
+                || !TryReadNode(node, out float3 currentEnd)
+                || math.distancesq(start, currentStart) > 0.01f || math.distancesq(point, currentEnd) > 0.01f)
+                return MeasuredSegment.Straight(start, point);
+
+            DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
+            Entity selected = Entity.Null;
+            bool ambiguous = false;
+            for (int i = 0; i < edges.Length; i++)
+            {
+                Entity candidate = edges[i].m_Edge;
+                if (!IsEligibleEdge(candidate)) continue;
+                Game.Net.Edge edge = EntityManager.GetComponentData<Game.Net.Edge>(candidate);
+                if (!((edge.m_Start == from && edge.m_End == node) || (edge.m_End == from && edge.m_Start == node))) continue;
+                if (candidate == hitEdge)
+                {
+                    selected = candidate;
+                    ambiguous = false;
+                    break;
+                }
+                if (selected != Entity.Null && selected != candidate) ambiguous = true;
+                selected = candidate;
+            }
+            if (selected == Entity.Null || ambiguous) return MeasuredSegment.Straight(start, point);
+
+            Game.Net.Edge ends = EntityManager.GetComponentData<Game.Net.Edge>(selected);
+            Bezier4x3 curve = EntityManager.GetComponentData<Game.Net.Curve>(selected).m_Bezier;
+            if (ends.m_Start != from) curve = MathUtils.Invert(curve);
+            if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.b))
+                || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d))
+                || math.distancesq(curve.a, start) > 0.01f || math.distancesq(curve.d, point) > 0.01f)
+                return MeasuredSegment.Straight(start, point);
+
+            MeasuredSegment segment = MeasuredSegment.Network(curve);
+            return math.isfinite(segment.Horizontal) && math.isfinite(segment.Length)
+                && segment.Length > 0.01f ? segment : MeasuredSegment.Straight(start, point);
+        }
+    }
+}

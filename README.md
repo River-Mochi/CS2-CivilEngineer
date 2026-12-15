@@ -11,7 +11,7 @@ A major expansion of Civil Engineer with independent precision measuring and rea
 - **Ruler:** measure horizontal and 3D distances, elevation changes, individual segment slopes, areas and perimeters with up to 36 points.
 - **Realistic Slope + Curves:** optional road and railway guidance inspired by five countries.
 - **Vertical Clearance:** estimate the gap between crossing road or rail networks while drawing.
-- **Network snapping:** measure terrain and elevated surfaces, with optional snapping to nearby network nodes.
+- **Network snapping:** reveal nearby road, rail and path nodes; follow connected network curves or measure straight distances.
 - Improved panel layout and support for game UI text scaling.
 
 Smart Labels, Smooth Glide and Network Stats remain available. The new guidance is advisory; it does not change vanilla construction restrictions.
@@ -44,9 +44,9 @@ Your current settings should save automatically. Use Save 1 / Load 1 for a favor
 
 - Open CEN and click the ruler icon in the Stats header.
 - Click to add points. The distances appear along each segment; slopes and label backgrounds are optional.
-- To measure an area, place at least three points and click the first point again. A closed loop automatically shows its horizontal area, perimeter and 3D perimeter.
+- To measure an area, place at least three points and click the first point again. A simple straight-sided loop automatically shows horizontal area, perimeter and 3D perimeter. Network-followed loops show perimeter; curved area is not yet supported.
 - **Done:** stop adding points and keep an open measurement visible. **Undo:** reopen a closed area or remove the most recent point. **Clear:** start again.
-- Ruler settings let you measure terrain only or include surfaces and bridges, and enable or disable node snapping.
+- Ruler settings include surface or terrain-only measurements, node snapping, Follow network, line color and thickness. With Follow network on, click successive directly connected nodes; solid lines follow curves, dashed lines measure direct distances.
 
 The Ruler is read-only: it does not build or change anything in the city.
 
@@ -54,7 +54,7 @@ The Ruler is read-only: it does not build or change anything in the city.
 
 Choose **Game Default** (the original CEN guidance) or one of five countries in Options > Civil Engineer > Realistic Slope + Curves.
 
-CEN automatically selects an approximate road, highway or conventional train reference using the selected network and its nominal speed. The Slope and Curve/R icons in CEN Stats show the stricter of the game's existing guidance and the selected country's reference. Hover over the rows for details. Floating drawing labels keep the game-based colors. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
+CEN automatically selects an approximate road, highway or conventional train reference using the selected network and its nominal speed. Select a profile in CEN Stats or Options. Stats and floating labels use its advisory colors; unsupported cases remain neutral. Hover over Stats rows for reference details. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
 
 ### Road examples
 

@@ -34,6 +34,7 @@ namespace CivilEngineer.UI
         private ValueBinding<float> m_RoadSelectedSlopeLimit = null!;
         private ValueBinding<string> m_RoadEngineerCourse = null!;
         private ValueBinding<string> m_RoadEngineeringAdvice = null!;
+        private ValueBinding<int> m_EngineeringProfile = null!;
         private ValueBinding<float> m_RoadBadgeR = null!;
         private ValueBinding<float> m_RoadBadgeG = null!;
         private ValueBinding<float> m_RoadBadgeB = null!;
@@ -89,6 +90,8 @@ namespace CivilEngineer.UI
             m_RoadSelectedSlopeLimit = AddValueBinding("RoadSelectedSlopeLimit", -1f);
             m_RoadEngineerCourse = AddValueBinding("RoadEngineerCourse", string.Empty);
             m_RoadEngineeringAdvice = AddValueBinding("RoadEngineeringAdvice", string.Empty);
+            m_EngineeringProfile = AddValueBinding("EngineeringProfile", Mod.Settings?.EngineeringProfile ?? 0);
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "SetEngineeringProfile", SetEngineeringProfile));
             m_RoadBadgeR = AddValueBinding("RoadBadgeR", CivilEngineerSettings.kDefaultRoadBadgeR);
             m_RoadBadgeG = AddValueBinding("RoadBadgeG", CivilEngineerSettings.kDefaultRoadBadgeG);
             m_RoadBadgeB = AddValueBinding("RoadBadgeB", CivilEngineerSettings.kDefaultRoadBadgeB);
@@ -140,6 +143,16 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding<bool, int>(Mod.ModId, "SetRoadPrecision", SetRoadPrecision));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadPreciseFloatingLabels", SetRoadPreciseFloatingLabels));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "SetRoadLabelFontPercent", SetRoadLabelFontPercent));
+        }
+
+        private void SetEngineeringProfile(int profile)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || profile < 0 || profile > 5 || settings.EngineeringProfile == profile) return;
+            settings.EngineeringProfile = profile;
+            settings.ApplyAndSave();
+            UpdateIfChanged(m_EngineeringProfile, settings.EngineeringProfile);
+            UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
         }
 
         private void SetRoadSmoothRecovery(bool enabled)
@@ -454,6 +467,7 @@ namespace CivilEngineer.UI
         private void SyncRoadEngineerSettings()
         {
             CivilEngineerSettings? settings = Mod.Settings;
+            UpdateIfChanged(m_EngineeringProfile, settings?.EngineeringProfile ?? 0);
             UpdateIfChanged(m_RoadSmoothRecovery, settings?.RoadSmoothRecovery ?? true);
             UpdateIfChanged(m_RoadLabelBold, settings?.RoadLabelBold ?? false);
             UpdateIfChanged(m_RoadQuadrantBearing, settings?.RoadQuadrantBearing ?? false);

@@ -69,8 +69,9 @@ namespace CivilEngineer.Systems
         {
             if (m_DrawNativeAngle == null || m_GuideSettings.IsEmptyIgnoreFilter) return;
             float3 pivot = m_Points[m_Points.Length - 1];
-            float2 back = m_Points[m_Points.Length - 2].xz - pivot.xz;
-            float2 forward = m_Preview.xz - pivot.xz;
+            MeasuredSegment previous = m_Segments[m_Segments.Length - 1];
+            float2 back = -previous.EndDirection;
+            float2 forward = m_PreviewSegment.StartDirection;
             float backLength = math.length(back);
             float length = math.length(forward);
             if (backLength < 0.01f || length < 0.01f) return;
@@ -83,7 +84,7 @@ namespace CivilEngineer.Systems
             // AreaToolGuideLinesJob.DrawAngles uses these Surface dimensions.
             float snapDistance = AreaUtils.GetMinNodeDistance(AreaType.Surface);
             float width = snapDistance * 0.125f;
-            float reach = math.min(length, snapDistance * 4f);
+            float reach = math.min(m_PreviewSegment.Horizontal, snapDistance * 4f);
             GuideLineSettingsData settings = m_GuideSettings.GetSingleton<GuideLineSettingsData>();
             float3 backEnd = pivot;
             float3 forwardEnd = pivot;
@@ -98,7 +99,7 @@ namespace CivilEngineer.Systems
             if (arc != null && arc.Length >= 3)
                 settings.m_HighPriorityColor = new Color(arc[0], arc[1], arc[2], settings.m_HighPriorityColor.a);
             m_DrawNativeAngle(buffer, m_AngleTooltips, settings, reference,
-                new Line3.Segment(pivot, m_Preview), -back, -forward,
+                new Line3.Segment(pivot, forwardEnd), -back, -forward,
                 reach * 0.5f, width, angle, m_AngleRightSide);
         }
     }

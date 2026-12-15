@@ -165,6 +165,20 @@ namespace CivilEngineer
         public bool MeasureLabelBackground { get; set; }
         [SettingsUIHidden]
         public bool MeasureLiveAngle { get; set; }
+        [SettingsUIHidden]
+        public bool MeasureFollowNetwork { get; set; }
+        internal const float kDefaultMeasureLineR = 0.18f;
+        internal const float kDefaultMeasureLineG = 0.88f;
+        internal const float kDefaultMeasureLineB = 1f;
+        internal const float kDefaultMeasureLineWidth = 0.22f;
+        [SettingsUIHidden]
+        public float MeasureLineR { get; set; } = kDefaultMeasureLineR;
+        [SettingsUIHidden]
+        public float MeasureLineG { get; set; } = kDefaultMeasureLineG;
+        [SettingsUIHidden]
+        public float MeasureLineB { get; set; } = kDefaultMeasureLineB;
+        [SettingsUIHidden]
+        public float MeasureLineWidth { get; set; } = kDefaultMeasureLineWidth;
 
         // 0 follows MeasurementSystem, 1 uses km/h, and 2 uses mph.
         [SettingsUIHidden]
@@ -256,6 +270,14 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public int RoadEngineerOffsetY { get; set; }
 
+        internal void ResetMeasureLineStyle()
+        {
+            MeasureLineR = kDefaultMeasureLineR;
+            MeasureLineG = kDefaultMeasureLineG;
+            MeasureLineB = kDefaultMeasureLineB;
+            MeasureLineWidth = kDefaultMeasureLineWidth;
+        }
+
         internal void ResetRoadEngineerAppearance()
         {
             RoadBadgeR = kDefaultRoadBadgeR;
@@ -286,6 +308,8 @@ namespace CivilEngineer
             MeasureSegmentSlopes = false;
             MeasureLabelBackground = false;
             MeasureLiveAngle = false;
+            MeasureFollowNetwork = false;
+            ResetMeasureLineStyle();
             RoadEngineerPositionSet = false;
             RoadEngineerOffsetX = 0;
             RoadEngineerOffsetY = 0;

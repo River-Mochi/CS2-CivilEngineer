@@ -17,6 +17,7 @@ const BADGE_CLASS = "cenRoadMeasurementBadge";
 const bold$ = bindValue<boolean>(CHANNEL, "RoadLabelBold", false);
 const course$ = bindValue<string>(CHANNEL, "RoadEngineerCourse", "");
 const engineeringAdvice$ = bindValue<string>(CHANNEL, "RoadEngineeringAdvice", "");
+const engineeringProfile$ = bindValue<number>(CHANNEL, "EngineeringProfile", 0);
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
 const distanceDecimals$ = bindValue<number>(CHANNEL, "RoadDistanceDecimals", 2);
 const angleDecimals$ = bindValue<number>(CHANNEL, "RoadAngleDecimals", 2);
@@ -57,6 +58,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
       const bold = useValue(bold$);
       const course = useValue(course$);
       const engineeringAdvice = useValue(engineeringAdvice$);
+      const engineeringProfile = useValue(engineeringProfile$);
       const units = useValue(units$);
       const preciseFloating = useValue(preciseFloating$) && filtered;
       const labelFontPercent = useValue(labelFontPercent$);
@@ -121,35 +123,41 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
         }
         if (styled.icon === "Media/Glyphs/Slope.svg" && isCourseGroup && validCourse) {
           const gradeValues = values.slice();
-          gradeValues[11] = Math.max(values[11], gradeAdvice);
+          gradeValues[11] = engineeringProfile === 0 ? values[11] : gradeAdvice;
           styled.icon = slopeStatus(gradeValues, typeof styled.value === "number" ? styled.value : undefined);
         }
         return { ...child, props: styled };
       });
 
-      // Only append a radius beside the actual course length/slope pair; never
-      // to a standalone guide angle, a warning, Replace, or a straight course.
-      if (validCourse && isCourseGroup && Number.isFinite(values[10]) && values[10] > 0) {
+      // Put the verified course pair in a consistent order. Preserve other
+      // native children and the original tooltip-group anchor.
+      if (validCourse && isCourseGroup) {
         const slopeIndex = rawChildren.findIndex(child => isMeasurement(child) && child.props?.icon === "Media/Glyphs/Slope.svg");
         const lengthIndex = rawChildren.findIndex(child => isMeasurement(child) && child.props?.icon === "Media/Glyphs/Length.svg");
         if (slopeIndex >= 0 && lengthIndex >= 0 && children[slopeIndex]?.props) {
-          const display = "Rmin " + formatMinimumRadius(values[10], imperial);
-          const status = Math.max(values[12], radiusAdvice);
-          const styledSlope = children[slopeIndex].props!;
-          const row: WidgetData = {
-            ...children[slopeIndex],
-            path: "cenCourseRmin",
-            props: {
+          const styledSlope = children[slopeIndex];
+          const styledLength = children[lengthIndex];
+          const pair: WidgetData[] = [styledSlope];
+          if (Number.isFinite(values[10]) && values[10] > 0) {
+            const display = "Rmin " + formatMinimumRadius(values[10], imperial);
+            const status = engineeringProfile === 0 ? values[12] : radiusAdvice;
+            const slopeProps = styledSlope.props!;
+            pair.push({
               ...styledSlope,
-              __Type: "Game.UI.Tooltip.StringTooltip",
-              icon: "",
-              className: [styledSlope.className, status >= 1 && status <= 3 ? "cenRoadRadiusStatus" + status : ""].filter(Boolean).join(" "),
-              value: { __Type: "Game.UI.Localization.LocalizedString", id: null, value: display, args: null },
-            },
-          };
-          // Native world groups are length-first; the mouse group stores the
-          // slope first and displays it in reverse order. Keep Rmin below slope.
-          children.splice(lengthIndex < slopeIndex ? slopeIndex + 1 : slopeIndex, 0, row);
+              path: "cenCourseRmin",
+              props: {
+                ...slopeProps,
+                __Type: "Game.UI.Tooltip.StringTooltip",
+                icon: "",
+                className: [slopeProps.className, status >= 1 && status <= 3 ? "cenRoadRadiusStatus" + status : ""].filter(Boolean).join(" "),
+                value: { __Type: "Game.UI.Localization.LocalizedString", id: null, value: display, args: null },
+              },
+            });
+          }
+          pair.push(styledLength);
+          const first = Math.min(slopeIndex, lengthIndex);
+          children.splice(Math.max(slopeIndex, lengthIndex), 1);
+          children.splice(first, 1, ...pair);
         }
       }
 

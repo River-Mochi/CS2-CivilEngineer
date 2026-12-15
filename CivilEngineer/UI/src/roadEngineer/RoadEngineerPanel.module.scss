@@ -1017,3 +1017,43 @@
     border-top-style: solid;
     border-top-color: rgba(205, 223, 232, 0.15);
 }
+
+/* Compact Ruler line style: native swatch, slider, value and one reset. */
+.measureLineRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: calc(26rem + 42rem * var(--fontScaleChange));
+    flex-shrink: 0;
+}
+.measureLineSlider {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 24rem;
+    margin-left: 5rem;
+    margin-right: 4rem;
+}
+.measureLineValue {
+    width: calc(27rem + 27rem * var(--fontScaleChange));
+    flex-shrink: 0;
+    text-align: right;
+    color: var(--textColorDim);
+    white-space: nowrap;
+}
+.profileToggle {
+    min-width: calc(29rem + 25rem * var(--fontScaleChange));
+    padding-left: 2rem;
+    padding-right: 2rem;
+    flex-shrink: 0;
+    color: #83dce9;
+    font-weight: 700;
+}
+.profileLogo {
+    width: calc(14rem + 14rem * var(--fontScaleChange));
+    height: calc(14rem + 14rem * var(--fontScaleChange));
+}
+.profileCode {
+    white-space: nowrap;
+    font-weight: 700;
+    color: #83dce9;
+}
