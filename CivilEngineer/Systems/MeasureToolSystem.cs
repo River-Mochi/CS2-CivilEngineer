@@ -25,7 +25,7 @@ namespace CivilEngineer.Systems
     {
         private OverlayRenderSystem m_Overlay = null!;
         internal const int MaxPoints = 36;
-        private const float kSnapDistance = 6f;
+        private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
         private const float kLineWidth = 0.22f;
         private const float kMarkerSize = 0.65f;
@@ -34,6 +34,7 @@ namespace CivilEngineer.Systems
         private bool m_HasPreview;
         private bool m_Finished;
         private bool m_Closed;
+        private bool m_ClosingPreview;
         private float m_Area = -1f;
         private float m_Horizontal;
         private float m_Direct;
@@ -119,6 +120,7 @@ namespace CivilEngineer.Systems
             m_HasPreview = false;
             m_Finished = false;
             m_Closed = false;
+            m_ClosingPreview = false;
             m_Area = -1f;
             m_Horizontal = 0f;
             m_Direct = 0f;
@@ -303,6 +305,7 @@ namespace CivilEngineer.Systems
                 && math.all(math.isfinite(hit.m_HitPosition));
             // Never commit a stale preview or accept UI clicks.
             m_HasPreview = false;
+            m_ClosingPreview = false;
             // At the point limit, only closure is allowed; the closing edge
             // is implicit and does not use another point slot.
             bool atLimit = m_Points.Length >= MaxPoints && !m_Closed;
@@ -310,6 +313,7 @@ namespace CivilEngineer.Systems
             {
                 float3 point = SnapPoint(entity, hit.m_HitPosition);
                 bool closing = NearStart(hit.m_HitPosition) || NearStart(point);
+                m_ClosingPreview = closing;
                 if (closing) point = m_Points[0];
                 if (applyAction.WasPressedThisFrame())
                 {
@@ -338,6 +342,7 @@ namespace CivilEngineer.Systems
                 Preview = m_Preview,
                 HasPreview = m_HasPreview,
                 Closed = m_Closed,
+                ClosingPreview = m_ClosingPreview,
             };
             JobHandle handle = job.Schedule(JobHandle.CombineDependencies(inputDeps, overlayDeps));
             m_Overlay.AddBufferWriter(handle);
@@ -351,6 +356,7 @@ namespace CivilEngineer.Systems
             public float3 Preview;
             public bool HasPreview;
             public bool Closed;
+            public bool ClosingPreview;
 
             public void Execute()
             {
@@ -359,16 +365,16 @@ namespace CivilEngineer.Systems
                 for (int i = 0; i < Points.Length; i++)
                 {
                     float3 point = Points[i] + lift;
-                    DrawMarker(cyan, point);
+                    DrawMarker(i == 0 && ClosingPreview ? new Color(1f, 0.83f, 0.25f, 1f) : cyan, point);
                     if (i > 0)
-                        Buffer.DrawLine(cyan, new Line3.Segment(Points[i - 1] + lift, point), kLineWidth, true);
+                        Buffer.DrawDashedLine(cyan, new Line3.Segment(Points[i - 1] + lift, point), kLineWidth, 1.5f, 0.75f);
                 }
                 if (Closed)
-                    Buffer.DrawLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Points[0] + lift), kLineWidth, true);
+                    Buffer.DrawDashedLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Points[0] + lift), kLineWidth, 1.5f, 0.75f);
                 if (HasPreview)
                 {
                     DrawMarker(new Color(1f, 0.83f, 0.25f, 1f), Preview + lift);
-                    Buffer.DrawLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Preview + lift), kLineWidth, true);
+                    Buffer.DrawDashedLine(cyan, new Line3.Segment(Points[Points.Length - 1] + lift, Preview + lift), kLineWidth, 1.5f, 0.75f);
                 }
             }
 

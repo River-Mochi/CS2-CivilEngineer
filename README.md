@@ -84,7 +84,6 @@ The USA, Germany and Japan railway examples do not establish maximum permitted s
 - **Yellow:** approaching the reference (CEN caution band), or existing native caution.
 - **Red:** outside the reference, or an existing native red warning. A country-based red icon does not necessarily mean the game prohibits construction.
 
-The optional Akruas-inspired railway profile uses provisional CEN gameplay targets (2% slope, 500 m radius), not confirmed recommendations from Akruas.
 
 These are simplified gameplay references, not universal country-wide limits or real-world engineering compliance checks. Terrain, banking, curvature, track type and local design requirements affect actual design.
 

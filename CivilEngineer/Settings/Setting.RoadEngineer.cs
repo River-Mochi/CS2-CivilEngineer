@@ -158,7 +158,7 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool MeasureSurface { get; set; } = true;
         [SettingsUIHidden]
-        public bool MeasureSnapNodes { get; set; } = true;
+        public bool MeasureSnapNodes { get; set; }
         [SettingsUIHidden]
         public bool MeasureSegmentSlopes { get; set; }
         [SettingsUIHidden]
@@ -282,7 +282,7 @@ namespace CivilEngineer
             RoadEngineerMatchHC = false;
             RoadEngineerPanelOpacity = 80;
             MeasureSurface = true;
-            MeasureSnapNodes = true;
+            MeasureSnapNodes = false;
             MeasureSegmentSlopes = false;
             MeasureLabelBackground = false;
             MeasureLiveAngle = false;

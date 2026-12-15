@@ -417,7 +417,6 @@
 .presetSlot, .presetSave {
     width: calc(46rem + 46rem * var(--fontScaleChange));
     min-width: 0;
-    max-width: none;
     flex-grow: 1;
     flex-shrink: 1;
     font-size: calc(11rem + 11rem * var(--fontScaleChange));
@@ -428,7 +427,6 @@
 .backupButton {
     width: calc(65rem + 65rem * var(--fontScaleChange));
     min-width: 0;
-    max-width: none;
     flex-grow: 1;
     flex-shrink: 1;
     font-size: calc(11rem + 11rem * var(--fontScaleChange));

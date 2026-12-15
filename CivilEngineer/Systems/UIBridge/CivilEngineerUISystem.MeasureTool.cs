@@ -46,7 +46,7 @@ namespace CivilEngineer.UI
             m_MeasureClosed = AddValueBinding("MeasureClosed", false);
             m_MeasureArea = AddValueBinding("MeasureArea", string.Empty);
             m_MeasureSurface = AddValueBinding("MeasureSurface", Mod.Settings?.MeasureSurface ?? true);
-            m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? true);
+            m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? false);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureLabelBackground = AddValueBinding("MeasureLabelBackground", Mod.Settings?.MeasureLabelBackground ?? false);
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
@@ -143,6 +143,8 @@ namespace CivilEngineer.UI
             if (camera == null) camera = UnityEngine.Camera.main;
             if (camera == null || !m_MeasureTool.HasDistance) return string.Empty;
             FixedLabelPositions positions = default;
+            var terrain = m_RoadEngineerTerrain;
+            var heightData = terrain != null ? terrain.GetHeightData() : default;
             m_MeasureLabelText.Clear();
             // The area label gets first choice of space; segment labels yield to it.
             if (m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
@@ -157,7 +159,16 @@ namespace CivilEngineer.UI
                 float distance = math.distance(a.xz, b.xz);
                 if (math.distancesq(a, b) < 0.0001f) continue;
                 float slope = distance > 0.01f ? 100f * (b.y - a.y) / distance : float.NaN;
-                UnityEngine.Vector3 point = camera.WorldToViewportPoint((UnityEngine.Vector3)((a + b) * 0.5f + new float3(0f, 0.3f, 0f)));
+                float3 anchor = (a + b) * 0.5f;
+                if (terrain != null)
+                {
+                    float groundA = Game.Simulation.TerrainUtils.SampleHeight(ref heightData, a);
+                    float groundB = Game.Simulation.TerrainUtils.SampleHeight(ref heightData, b);
+                    if (math.abs(a.y - groundA) < 2f && math.abs(b.y - groundB) < 2f)
+                        anchor.y = math.max(anchor.y, Game.Simulation.TerrainUtils.SampleHeight(ref heightData, anchor));
+                }
+                anchor.y += 1.5f;
+                UnityEngine.Vector3 point = camera.WorldToViewportPoint((UnityEngine.Vector3)anchor);
                 if (!math.isfinite(point.x) || !math.isfinite(point.y) || !math.isfinite(point.z) || point.z <= 0f || point.x < 0.02f || point.x > 0.98f || point.y < 0.02f || point.y > 0.98f) continue;
                 float2 screen = new(point.x, 1f - point.y);
                 if (!positions.TryAdd(screen)) continue;
@@ -212,7 +223,8 @@ namespace CivilEngineer.UI
             if (System.Math.Abs(twiceArea) > 0.00000001d)
             {
                 float2 centroid = new((float)(xSum / (3d * twiceArea)), (float)(ySum / (3d * twiceArea)));
-                if (math.all(math.isfinite(centroid))
+                if (high.x - low.x >= 0.18f && high.y - low.y >= 0.10f
+                    && math.all(math.isfinite(centroid))
                     && centroid.x >= 0.09f && centroid.x <= 0.91f
                     && centroid.y >= 0.05f && centroid.y <= 0.95f
                     && IsInsideProjectedPolygon(polygon, centroid))
@@ -223,10 +235,10 @@ namespace CivilEngineer.UI
             }
 
             // When a centered label would be misleading or clipped, place it
-            // above the polygon, or below it if there is no room above.
+            // below the polygon, or above it if there is no room below.
             float x = math.clamp((low.x + high.x) * 0.5f, 0.09f, 0.91f);
-            float y = low.y - 0.035f;
-            if (y < 0.05f) y = high.y + 0.035f;
+            float y = high.y + 0.035f;
+            if (y > 0.95f) y = low.y - 0.035f;
             if (y < 0.05f || y > 0.95f) return false;
             screen = new float2(x, y);
             return true;

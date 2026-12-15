@@ -77,7 +77,7 @@ const measureMaxPoints$ = bindValue<number>(CHANNEL, "MeasureMaxPoints", 36);
 const measureClosed$ = bindValue<boolean>(CHANNEL, "MeasureClosed", false);
 const measureArea$ = bindValue<string>(CHANNEL, "MeasureArea", "");
 const measureSurface$ = bindValue<boolean>(CHANNEL, "MeasureSurface", true);
-const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", true);
+const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", false);
 const measureSegmentSlopes$ = bindValue<boolean>(CHANNEL, "MeasureSegmentSlopes", false);
 const measureLabelBackground$ = bindValue<boolean>(CHANNEL, "MeasureLabelBackground", false);
 const measureLiveAngle$ = bindValue<boolean>(CHANNEL, "MeasureLiveAngle", false);
@@ -222,8 +222,12 @@ const MeasurePanel = () => {
                     onSelect={() => setShowSettings(!showSettings)}>{localize("CivilEngineer.UI.Measure.Settings")}</Button>
             </div>
             {showSettings && <div className={styles.measureSettings}>
-                {option("CivilEngineer.UI.Measure.Surface", 0, surface)}
-                {option("CivilEngineer.UI.Measure.SnapNodes", 1, surface && snap, !surface)}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SurfaceHint")} side="right">
+                    {option("CivilEngineer.UI.Measure.Surface", 0, surface)}
+                </SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SnapNodesHint")} side="right">
+                    {option("CivilEngineer.UI.Measure.SnapNodes", 1, surface && snap, !surface)}
+                </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SlopesHint")} side="right">
                     {option("CivilEngineer.UI.Measure.SegmentSlopes", 2, slopes)}
                 </SideTooltip>
@@ -424,13 +428,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const gradeKnown = Number.isFinite(selectedSlopeLimit) && selectedSlopeLimit > 0;
     const advice = engineeringAdvice.split("|");
     const adviceKnown = valid && advice.length === 5;
-    const akruas = adviceKnown && advice[0] === "AkruasRail";
     const gradeAdvice = adviceKnown ? Number(advice[3]) : 0;
     const radiusAdvice = adviceKnown ? Number(advice[4]) : 0;
     const gradeStatus = valid ? Math.max(values[11], gradeAdvice) : 0;
     const curveStatus = valid ? Math.max(values[12], radiusAdvice) : 0;
     const adviceCase = adviceKnown ? localize(("CivilEngineer.UI.Engineering." + advice[0]) as LocaleKey) : "";
-    const advisoryHint = adviceKnown ? " " + localize(akruas ? "CivilEngineer.UI.Engineering.AkruasHint" : "CivilEngineer.UI.Engineering.Hint").replace("{0}", adviceCase) : "";
+    const advisoryHint = adviceKnown ? " " + localize("CivilEngineer.UI.Engineering.Hint").replace("{0}", adviceCase) : "";
     const slopeHint = values[11] === 3 ? localize("CivilEngineer.UI.RoadEngineer.GradeRed")
         : values[11] === 2 ? localize("CivilEngineer.UI.RoadEngineer.GradeYellow")
         : values[11] === 1 ? localize("CivilEngineer.UI.RoadEngineer.GradeGreen")
@@ -447,7 +450,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
             : "—")
         : "—";
     const statusColor = (status: number) => status === 3 ? "#ff7777" : status === 2 ? "#f4dc45" : "#63db91";
-    const profileTag = adviceKnown ? (akruas ? "AK" : advice[0].startsWith("US") ? "US" : advice[0].startsWith("Germany") ? "DE"
+    const profileTag = adviceKnown ? (advice[0].startsWith("US") ? "US" : advice[0].startsWith("Germany") ? "DE"
         : advice[0].startsWith("China") ? "CN" : advice[0].startsWith("Japan") ? "JP" : advice[0].startsWith("India") ? "IN" : "") : "";
     const clearanceParts = clearance.split("|").map(Number);
     const clearanceKnown = valid && clearance.length > 0 && clearanceParts.length === 2 && clearanceParts.every(Number.isFinite);
@@ -460,10 +463,9 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         ["Height/depth", localize("CivilEngineer.UI.RoadEngineer.HeightDepth"), valid && Number.isFinite(values[5]) ? signed(values[5]) : "—", localize("CivilEngineer.UI.RoadEngineer.HeightDepthHint")],
         ["Relief", localize("CivilEngineer.UI.RoadEngineer.Relief"), valid ? (values[3] > 0 ? "+" : "") + vertical(values[3]) : "—", localize("CivilEngineer.UI.RoadEngineer.ReliefHint")],
         ...(clearanceKnown ? [["Clearance", localize("CivilEngineer.UI.Engineering.Clearance"), "≈" + vertical(clearanceParts[0]), localize("CivilEngineer.UI.Engineering.ClearanceHint")]] : []),
-        ["Slope", localize("CivilEngineer.UI.RoadEngineer.Slope") + (profileTag && (gradeAdvice > 0 || akruas) ? " " + profileTag : ""), valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
-        ["Curve/R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius") + (profileTag && (radiusAdvice > 0 || akruas) ? " " + profileTag : ""), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + (radiusAdvice > 0 && curveHint ? " " + localize("CivilEngineer.UI.Engineering.Native") : "") + curveHint
-            + (radiusAdvice > 0 || akruas ? advisoryHint + " " + localize("CivilEngineer.UI.Engineering.Radius").replace("{0}", (imperial ? Number(advice[2]) / 0.3048 : Number(advice[2])).toFixed(0) + (imperial ? " ft" : " m")) : "")
-            + (akruas ? " " + localize("CivilEngineer.UI.Engineering.AkruasGeometry") : "")],
+        ["Slope", localize("CivilEngineer.UI.RoadEngineer.Slope") + (profileTag && (gradeAdvice > 0) ? " " + profileTag : ""), valid ? (values[4] > 0 ? "+" : "") + values[4].toFixed(distanceDecimals) + "%" : "—", gradeHint],
+        ["Curve/R", localize("CivilEngineer.UI.RoadEngineer.TurnRadius") + (profileTag && (radiusAdvice > 0) ? " " + profileTag : ""), turn, localize("CivilEngineer.UI.RoadEngineer.TurnHint") + (radiusAdvice > 0 && curveHint ? " " + localize("CivilEngineer.UI.Engineering.Native") : "") + curveHint
+            + (radiusAdvice > 0 ? advisoryHint + " " + localize("CivilEngineer.UI.Engineering.Radius").replace("{0}", (imperial ? Number(advice[2]) / 0.3048 : Number(advice[2])).toFixed(0) + (imperial ? " ft" : " m")) : "")],
     ];
     if (showRoadSpeed) {
         const parts = typeof roadSpeed === "string" ? roadSpeed.split("|") : [];
