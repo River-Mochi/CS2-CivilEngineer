@@ -285,6 +285,7 @@ const MeasurePanel = () => {
                                 gamepadStep={0.01} onChange={v => trigger(CHANNEL, "SetMeasureLineWidth", Math.round(v * 100) / 100)}
                                 onDragEnd={saveLine} onMouseLeave={saveLine}
                                 style={{
+                                    width: "100%",
                                     "--backgroundColor": "rgba(176, 184, 188, 0.20)",
                                     "--sliderRangeColor": "rgba(140, 148, 154, 0.56)",
                                     "--sliderRangeColorFocused": "rgba(165, 173, 179, 0.66)",

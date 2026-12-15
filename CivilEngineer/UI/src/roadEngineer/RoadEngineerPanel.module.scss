@@ -1023,12 +1023,14 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    width: 100%;
     height: calc(26rem + 42rem * var(--fontScaleChange));
     flex-shrink: 0;
 }
 .measureLineSlider {
     flex-grow: 1;
     flex-shrink: 1;
+    flex-basis: 0;
     min-width: 24rem;
     margin-left: 5rem;
     margin-right: 4rem;

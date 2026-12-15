@@ -382,8 +382,13 @@ namespace CivilEngineer.Systems
                     float3 node = NearbyMarkers[i];
                     if (HasSnapTarget && math.distancesq(node, SnapTarget) < 0.0001f) continue;
                     if (Points.Length > 0 && ClosingPreview && math.distancesq(node, Points[0]) < 0.0001f) continue;
-                    Buffer.DrawCircle(LineColor, new Color(0f, 0f, 0f, 0f), 0.13f,
-                        (OverlayRenderSystem.StyleFlags)0, default, node + lift, 0.85f);
+                    // A dark rim behind the colored ring gives it contrast and
+                    // visual depth while retaining a clear center.
+                    Color clear = new(0f, 0f, 0f, 0f);
+                    Buffer.DrawCircle(new Color(0.02f, 0.12f, 0.16f, 0.85f), clear, 0.24f,
+                        (OverlayRenderSystem.StyleFlags)0, default, node + lift, 1.35f);
+                    Buffer.DrawCircle(LineColor, clear, 0.19f,
+                        (OverlayRenderSystem.StyleFlags)0, default, node + lift + new float3(0f, 0.03f, 0f), 1.15f);
                 }
                 for (int i = 0; i < Segments.Length; i++)
                     DrawSegment(Segments[i], lift, Closed);
