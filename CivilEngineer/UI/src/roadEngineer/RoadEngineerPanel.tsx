@@ -89,6 +89,7 @@ const measureLineG$ = bindValue<number>(CHANNEL, "MeasureLineG", 0.88);
 const measureLineB$ = bindValue<number>(CHANNEL, "MeasureLineB", 1);
 const measureLineWidth$ = bindValue<number>(CHANNEL, "MeasureLineWidth", 0.22);
 const measureLabels$ = bindValue<string>(CHANNEL, "MeasureLabels", "");
+const areaEdgeLabel$ = bindValue<string>(CHANNEL, "AreaEdgeLabel", "");
 const clearance$ = bindValue<string>(CHANNEL, "RoadClearance", "");
 const measureDistance$ = bindValue<string>(CHANNEL, "MeasureDistance", "");
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
@@ -314,8 +315,11 @@ const MeasurePanel = () => {
 export const RulerLabels = () => {
     const localize = usePanelLocalization();
     const active = useValue(measureActive$);
-    const snapshot = useValue(measureLabels$);
-    const slopes = useValue(measureSegmentSlopes$);
+    const rulerSnapshot = useValue(measureLabels$);
+    const areaSnapshot = useValue(areaEdgeLabel$);
+    const showSlopes = useValue(measureSegmentSlopes$);
+    const snapshot = active ? rulerSnapshot : areaSnapshot;
+    const slopes = active && showSlopes;
     const background = useValue(measureLabelBackground$);
     const units = useValue(units$);
     const measurement = useValue(measurementSystem$);
@@ -324,7 +328,7 @@ export const RulerLabels = () => {
     const precise = useValue(preciseFloating$);
     const decimals = useValue(distanceDecimals$);
     const imperial = measurement === 2 || (measurement === 0 && gameImperial);
-    if (!active || !snapshot) return null;
+    if (!snapshot) return null;
     return <div className={styles.rulerLabelOverlay} aria-hidden="true">{snapshot.split(";").map(segment => {
         const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
