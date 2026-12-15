@@ -830,14 +830,24 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
     const localize = usePanelLocalization();
     const codes = ["Vanilla", "US", "DE", "CN", "JP", "IN"];
     const tooltip = localize("CivilEngineer.UI.Engineering.Profile");
-    return <Dropdown alignment="right" content={codes.map((code, index) =>
+    const theme = {
+        ...VanillaComponentResolver.instance.commonDropdownTheme,
+        dropdownToggle: styles.profileToggle,
+        label: styles.profileLabel,
+        dropdownMenu: styles.profileMenu,
+        dropdownItem: styles.profileItem,
+        scrollable: styles.profileScroll,
+    };
+    return <Dropdown alignment="right" theme={theme} content={codes.map((code, index) =>
         <DropdownItem key={code} value={index} selected={profile === index}
+            className={profile === index ? styles.profileItemSelected : ""}
             onChange={value => trigger(CHANNEL, "SetEngineeringProfile", value)}>
             {index === 0 ? <span>{localize("CivilEngineer.UI.Engineering.Vanilla")}</span> : code}
         </DropdownItem>)}>
         <DropdownToggle className={styles.profileToggle} tooltip={tooltip} aria-label={tooltip}>
             {profile === 0 ? <img src="Media/Tutorials/GameLogo.svg" className={styles.profileLogo} alt={localize("CivilEngineer.UI.Engineering.Vanilla")} />
                 : <span className={styles.profileCode}>{codes[profile]}</span>}
+            <span className={styles.profileArrow}>▾</span>
         </DropdownToggle>
     </Dropdown>;
 };
