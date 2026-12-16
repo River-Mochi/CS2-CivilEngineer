@@ -17,6 +17,7 @@ import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/M
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
 import rulerIcon from "../../images/measure-ruler.svg";
+import chevronDownIcon from "../../images/chevron-down.svg";
 import protractorIcon from "../../images/protractor.svg";
 import arcAngleIcon from "../../images/arc-angle.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
@@ -557,6 +558,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         }
         rows.push(["Speed limit", speedLimit, speed, localize("CivilEngineer.UI.RoadEngineer.SpeedLimitRowHint")]);
     }
+    rows.push(["Engineering profile", localize("CivilEngineer.UI.Engineering.Profile"), "", ""]);
     if (showRoadDirection) rows.push(["Direction", localize("CivilEngineer.UI.RoadEngineer.Compass"), bearing, localize("CivilEngineer.UI.RoadEngineer.CompassHint")]);
     const setBadge = (value: Color) => {
         const c = normalizeColorFieldValue(value);
@@ -602,7 +604,6 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="above" align="center">
                     <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>{localize("CivilEngineer.UI.RoadEngineer.PanelTitle")}</div>
                 </SideTooltip>
-                <EngineeringProfileSelector profile={engineeringProfile} />
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Hint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
                         aria-label={localize("CivilEngineer.UI.Measure.Title")} onSelect={() => trigger(CHANNEL, "StartMeasure")}>
@@ -641,7 +642,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 </div>
             </div>}
             <div className={styles.summary}>
-                {rows.map(([id, label, value, hint]) => <SideTooltip key={id} tooltip={hint} side="left">
+                {rows.map(([id, label, value, hint]) => id === "Engineering profile"
+                    ? <div key={id} className={styles.row}>
+                        <span className={styles.label}>{label}</span>
+                        <EngineeringProfileSelector profile={engineeringProfile} />
+                    </div>
+                    : <SideTooltip key={id} tooltip={hint} side="left">
                     <div className={styles.row}>
                         <span className={`${styles.label} ${id === "Direction" ? styles.compass : ""}`}>
                             {id === "Clearance" && clearanceStatus > 0 &&
@@ -856,7 +862,7 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
         <DropdownToggle className={styles.profileToggle} tooltip={tooltip} aria-label={tooltip}>
             {profile === 0 ? <img src="Media/Tutorials/GameLogo.svg" className={styles.profileLogo} alt={localize("CivilEngineer.UI.Engineering.Vanilla")} />
                 : <span className={styles.profileCode}>{codes[profile]}</span>}
-            <span className={styles.profileArrow}>▾</span>
+            <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
         </DropdownToggle>
     </Dropdown>;
 };

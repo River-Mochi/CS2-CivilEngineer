@@ -1085,12 +1085,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: calc(36rem + 18rem * var(--fontScaleChange));
-    height: calc(22rem + 11rem * var(--fontScaleChange));
-    padding-left: 4rem;
-    padding-right: 4rem;
+    box-sizing: border-box;
+    width: calc(32rem + 16rem * var(--fontScaleChange));
+    min-width: calc(32rem + 16rem * var(--fontScaleChange));
+    max-width: calc(32rem + 16rem * var(--fontScaleChange));
+    height: calc(18rem + 9rem * var(--fontScaleChange));
+    min-height: calc(18rem + 9rem * var(--fontScaleChange));
+    max-height: calc(18rem + 9rem * var(--fontScaleChange));
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 2rem;
+    padding-right: 2rem;
     flex-shrink: 0;
-    background-color: rgba(40, 75, 87, 0.8);
+    background-color: rgba(29, 47, 57, 0.9);
     border-top-width: 1rem;
     border-right-width: 1rem;
     border-bottom-width: 1rem;
@@ -1120,9 +1127,12 @@
     justify-content: center;
 }
 .profileArrow {
-    margin-left: 4rem;
-    color: #d7f7fb;
-    font-size: var(--fontSizeXS);
+    width: calc(8rem + 4rem * var(--fontScaleChange));
+    height: calc(8rem + 4rem * var(--fontScaleChange));
+    margin-left: 2rem;
+    flex-shrink: 0;
+    opacity: 0.9;
+    pointer-events: none;
 }
 .profileMenu {
     min-width: calc(80rem + 40rem * var(--fontScaleChange));
@@ -1153,8 +1163,9 @@
     font-weight: 700;
 }
 .profileLogo {
-    width: calc(14rem + 14rem * var(--fontScaleChange));
-    height: calc(14rem + 14rem * var(--fontScaleChange));
+    width: calc(12rem + 6rem * var(--fontScaleChange));
+    height: calc(12rem + 6rem * var(--fontScaleChange));
+    flex-shrink: 0;
 }
 .profileCode {
     white-space: nowrap;
