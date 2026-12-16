@@ -109,7 +109,7 @@ namespace CivilEngineer
             return "Options[" + id + ".LauncherLocation." + valueName + "]";
         }
 
-        [SettingsUISection(Actions, kPanel)]
+        [SettingsUIHidden]
         public bool AreaEdgeLengths { get; set; }
 
         private int m_MeasurementSystem;

@@ -382,13 +382,7 @@ namespace CivilEngineer.Systems
                     float3 node = NearbyMarkers[i];
                     if (HasSnapTarget && math.distancesq(node, SnapTarget) < 0.0001f) continue;
                     if (Points.Length > 0 && ClosingPreview && math.distancesq(node, Points[0]) < 0.0001f) continue;
-                    // A dark rim behind the colored ring gives it contrast and
-                    // visual depth while retaining a clear center.
-                    Color clear = new(0f, 0f, 0f, 0f);
-                    Buffer.DrawCircle(new Color(0.02f, 0.12f, 0.16f, 0.85f), clear, 0.24f,
-                        (OverlayRenderSystem.StyleFlags)0, default, node + lift, 1.35f);
-                    Buffer.DrawCircle(LineColor, clear, 0.19f,
-                        (OverlayRenderSystem.StyleFlags)0, default, node + lift + new float3(0f, 0.03f, 0f), 1.15f);
+                    DrawNodeRing(node + lift, LineColor);
                 }
                 for (int i = 0; i < Segments.Length; i++)
                     DrawSegment(Segments[i], lift, Closed);
@@ -397,12 +391,24 @@ namespace CivilEngineer.Systems
                     Buffer.DrawCircle(i == 0 && ClosingPreview ? gold : LineColor, Points[i] + lift, kMarkerSize);
 
                 if (HasPreview)
-                {
                     DrawSegment(PreviewSegment, lift, false);
+
+                // A gold ring confirms an actual network snap; a gold dot
+                // is a free point (or the polygon closure target).
+                if (HasSnapTarget)
+                    DrawNodeRing(SnapTarget + lift, gold);
+                else if (HasPreview)
                     Buffer.DrawCircle(gold, Preview + lift, kMarkerSize);
-                }
-                else if (HasSnapTarget)
-                    Buffer.DrawCircle(gold, SnapTarget + lift, kMarkerSize);
+            }
+
+            private void DrawNodeRing(float3 position, Color color)
+            {
+                // A dark rim gives the ring contrast without covering the point.
+                Color clear = new(0f, 0f, 0f, 0f);
+                Buffer.DrawCircle(new Color(0.02f, 0.12f, 0.16f, 0.85f), clear, 0.24f,
+                    (OverlayRenderSystem.StyleFlags)0, default, position, 1.35f);
+                Buffer.DrawCircle(color, clear, 0.19f,
+                    (OverlayRenderSystem.StyleFlags)0, default, position + new float3(0f, 0.03f, 0f), 1.15f);
             }
 
             private void DrawSegment(MeasuredSegment segment, float3 lift, bool boundary)

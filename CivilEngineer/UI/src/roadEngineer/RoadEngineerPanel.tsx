@@ -90,6 +90,7 @@ const measureLineB$ = bindValue<number>(CHANNEL, "MeasureLineB", 1);
 const measureLineWidth$ = bindValue<number>(CHANNEL, "MeasureLineWidth", 0.22);
 const measureLabels$ = bindValue<string>(CHANNEL, "MeasureLabels", "");
 const areaEdgeLabel$ = bindValue<string>(CHANNEL, "AreaEdgeLabel", "");
+const areaEdgeLengths$ = bindValue<boolean>(CHANNEL, "AreaEdgeLengths", false);
 const clearance$ = bindValue<string>(CHANNEL, "RoadClearance", "");
 const measureDistance$ = bindValue<string>(CHANNEL, "MeasureDistance", "");
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
@@ -111,6 +112,7 @@ type PickerDirection = "up" | "down";
 export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }) => {
     const active = useValue(active$);
     const measureActive = useValue(measureActive$);
+    const [rulerSettingsOpen, setRulerSettingsOpen] = useState(true);
     const pinned = useValue(settingsPinned$);
     const textR = useValue(textR$);
     const textG = useValue(textG$);
@@ -129,11 +131,11 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
-    if (measureActive) return <MeasurePanel />;
+    if (measureActive) return <MeasurePanel showSettings={rulerSettingsOpen} setShowSettings={setRulerSettingsOpen} />;
     return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
 };
 
-const MeasurePanel = () => {
+const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean; setShowSettings: (open: boolean) => void }) => {
     const localize = usePanelLocalization();
     const state = useValue(measureState$);
     const pointCount = useValue(measurePointCount$);
@@ -146,6 +148,7 @@ const MeasurePanel = () => {
     const background = useValue(measureLabelBackground$);
     const liveAngle = useValue(measureLiveAngle$);
     const follow = useValue(measureFollowNetwork$);
+    const areaEdgeLengths = useValue(areaEdgeLengths$);
     const curvedBoundary = useValue(measureCurvedBoundary$);
     const lineR = useValue(measureLineR$);
     const lineG = useValue(measureLineG$);
@@ -159,7 +162,6 @@ const MeasurePanel = () => {
         return () => document.body.classList.remove("etkCompactPickerOpen");
     }, [picker]);
     const saveLine = () => trigger(CHANNEL, "SaveMeasureLineStyle");
-    const [showSettings, setShowSettings] = useState(false);
     useEffect(() => { if (!showSettings) { setPicker(null); saveLine(); } }, [showSettings]);
     const positionSet = useValue(positionSet$);
     const offsetX = useValue(offsetX$);
@@ -186,8 +188,8 @@ const MeasurePanel = () => {
     const areaText = (v: number) => (units ? v / 64 : imperial ? v / (0.9144 * 0.9144) : v).toFixed(decimals)
         + (units ? " U²" : imperial ? " yd²" : " m²");
     const option = (key: LocaleKey, optionId: number, checked: boolean, disabled = false) =>
-        <div className={styles.row}><span className={styles.label}>{localize(key)}</span>
-            <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`}
+        <div className={`${styles.row} ${styles.measureOptionRow}`}><span className={styles.label}>{localize(key)}</span>
+            <Button className={`${styles.toggle} ${styles.measureToggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`}
                 variant="icon" aria-label={localize(key)} aria-pressed={checked} disabled={disabled}
                 onSelect={() => trigger(CHANNEL, "ToggleMeasureOption", optionId)}>
                 <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
@@ -271,10 +273,13 @@ const MeasurePanel = () => {
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LiveAngleHint")} side="right">
                     {option("CivilEngineer.UI.Measure.LiveAngle", 4, liveAngle)}
                 </SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
+                    {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
+                </SideTooltip>
                 <div className={styles.measureLineRow}>
-                    <span className={styles.label}>{localize("CivilEngineer.UI.Measure.Line")}</span>
+                    <span className={`${styles.label} ${styles.measureLineLabel}`}>{localize("CivilEngineer.UI.Measure.Line")}</span>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LineColor")} side="right">
-                        <div><RoadColorField value={{r: lineR, g: lineG, b: lineB, a: 1}} alpha={false}
+                        <div className={styles.measureLineSwatch}><RoadColorField value={{r: lineR, g: lineG, b: lineB, a: 1}} alpha={false}
                             onChange={v => {
                                 const c = normalizeColorFieldValue(v);
                                 trigger(CHANNEL, "SetMeasureLineColor", c.r, c.g, c.b);
@@ -299,7 +304,7 @@ const MeasurePanel = () => {
                     </SideTooltip>
                     <span className={styles.measureLineValue}>{lineWidth.toFixed(2)}</span>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ResetLine")} side="right">
-                        <Button className={`${styles.choice} ${styles.squareControl}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
+                        <Button className={`${styles.choice} ${styles.squareControl} ${styles.measureLineReset}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
                             aria-label={localize("CivilEngineer.UI.Measure.ResetLine")} onSelect={() => trigger(CHANNEL, "ResetMeasureLineStyle")}>
                             <img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" />
                         </Button>

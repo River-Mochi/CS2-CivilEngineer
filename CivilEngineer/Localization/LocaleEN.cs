@@ -47,8 +47,6 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Same as game (default)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metric" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "US Imperial" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.AreaEdgeLengths)), "Area edge lengths" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.AreaEdgeLengths)), "Show lengths while drawing areas." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Realistic Slope + Curves" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Game Default uses CEN's original guidance based on game limits. Select a country for optional road and conventional train guidance in CEN Stats. Country profiles use approximate design speeds and reference classes. All guidance is advisory; game limits, units and vanilla warnings are unchanged." },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Game Default" },

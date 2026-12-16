@@ -24,6 +24,7 @@ namespace CivilEngineer.UI
         private ValueBinding<string> m_MeasureDistance = null!;
         private ValueBinding<string> m_MeasureLabels = null!;
         private ValueBinding<string> m_AreaEdgeLabel = null!;
+        private ValueBinding<bool> m_AreaEdgeLengths = null!;
         private ValueBinding<int> m_MeasurePointCount = null!;
         private ValueBinding<bool> m_MeasureClosed = null!;
         private ValueBinding<string> m_MeasureArea = null!;
@@ -51,6 +52,7 @@ namespace CivilEngineer.UI
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
             m_MeasureLabels = AddValueBinding("MeasureLabels", string.Empty);
             m_AreaEdgeLabel = AddValueBinding("AreaEdgeLabel", string.Empty);
+            m_AreaEdgeLengths = AddValueBinding("AreaEdgeLengths", Mod.Settings?.AreaEdgeLengths ?? false);
             m_MeasurePointCount = AddValueBinding("MeasurePointCount", 0);
             AddValueBinding("MeasureMaxPoints", MeasureToolSystem.MaxPoints);
             m_MeasureClosed = AddValueBinding("MeasureClosed", false);
@@ -93,6 +95,7 @@ namespace CivilEngineer.UI
                     if (!Mod.Settings.MeasureSurface || !Mod.Settings.MeasureSnapNodes) return;
                     Mod.Settings.MeasureFollowNetwork = !Mod.Settings.MeasureFollowNetwork;
                     break;
+                case 6: Mod.Settings.AreaEdgeLengths = !Mod.Settings.AreaEdgeLengths; break;
                 default: return;
             }
             Mod.Settings.ApplyAndSave();
@@ -201,6 +204,7 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasureLineWidth, Mod.Settings.MeasureLineWidth);
             }
             UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
+            UpdateIfChanged(m_AreaEdgeLengths, Mod.Settings?.AreaEdgeLengths == true);
             UpdateIfChanged(m_AreaEdgeLabel, ReadAreaEdgeLabel());
         }
 
