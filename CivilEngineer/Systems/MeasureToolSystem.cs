@@ -398,13 +398,13 @@ namespace CivilEngineer.Systems
                     DrawNodeRing(node + lift, LineColor);
                 }
                 for (int i = 0; i < Segments.Length; i++)
-                    DrawSegment(Segments[i], lift, Closed);
+                    DrawSegment(Segments[i], lift, false);
 
                 for (int i = 0; i < Points.Length; i++)
                     Buffer.DrawCircle(i == 0 && ClosingPreview ? gold : LineColor, Points[i] + lift, kMarkerSize);
 
                 if (HasPreview)
-                    DrawSegment(PreviewSegment, lift, false);
+                    DrawSegment(PreviewSegment, lift, true);
 
                 // A gold ring confirms an actual network snap; a gold dot
                 // is a free point (or the polygon closure target).
@@ -424,7 +424,22 @@ namespace CivilEngineer.Systems
                     (OverlayRenderSystem.StyleFlags)0, default, position + new float3(0f, 0.03f, 0f), 1.15f);
             }
 
-            private void DrawSegment(MeasuredSegment segment, float3 lift, bool boundary)
+            // Bound overlay primitives even for very long measurements.
+            private void DrawPattern(Bezier4x3 curve, bool dotted)
+            {
+                float length = MathUtils.Length(curve);
+                if (!math.isfinite(length) || length <= 0.01f) return;
+                int count = (int)math.clamp(math.ceil(length / (dotted ? 3f : 6f)), 1f, 48f);
+                float fraction = dotted ? 0.22f : 0.62f;
+                for (int i = 0; i < count; i++)
+                {
+                    float3 a = MathUtils.Position(curve, (float)i / count);
+                    float3 b = MathUtils.Position(curve, (i + fraction) / count);
+                    Buffer.DrawLine(LineColor, new Line3.Segment(a, b), LineWidth, cameraFacing: true);
+                }
+            }
+
+            private void DrawSegment(MeasuredSegment segment, float3 lift, bool preview)
             {
                 if (segment.Chain.Length > 0)
                 {
@@ -435,7 +450,8 @@ namespace CivilEngineer.Systems
                         part.b += lift;
                         part.c += lift;
                         part.d += lift;
-                        Buffer.DrawCurve(LineColor, part, LineWidth);
+                        if (preview) DrawPattern(part, true);
+                        else Buffer.DrawCurve(LineColor, part, LineWidth);
                     }
                 }
                 else if (segment.Curved)
@@ -445,12 +461,22 @@ namespace CivilEngineer.Systems
                     curve.b += lift;
                     curve.c += lift;
                     curve.d += lift;
-                    Buffer.DrawCurve(LineColor, curve, LineWidth);
+                    if (preview) DrawPattern(curve, true);
+                    else Buffer.DrawCurve(LineColor, curve, LineWidth);
                 }
                 else
                 {
                     Line3.Segment line = new(segment.Curve.a + lift, segment.Curve.d + lift);
-                    Buffer.DrawLine(LineColor, line, LineWidth, cameraFacing: true);
+                    if (preview || segment.IsFallback)
+                    {
+                        Bezier4x3 curve = segment.Curve;
+                        curve.a += lift;
+                        curve.b += lift;
+                        curve.c += lift;
+                        curve.d += lift;
+                        DrawPattern(curve, preview);
+                    }
+                    else Buffer.DrawLine(LineColor, line, LineWidth, cameraFacing: true);
                 }
             }
         }
