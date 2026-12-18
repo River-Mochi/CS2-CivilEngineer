@@ -625,30 +625,30 @@ namespace CivilEngineer.UI
         private string ReadEngineeringAdvice(NetToolSystem netTool, Entity selectedEntity, RoadEngineerCourseMeasurements result)
         {
             int profile = Mod.Settings?.EngineeringProfile ?? 0;
-            if (profile == 0 || selectedEntity == Entity.Null) return string.Empty;
-            float kmh = ReadSelectedRoadSpeed(netTool) * kNominalKmhPerSpeedUnit;
+            if (profile == 0 || selectedEntity == Entity.Null
+                || !TryGetSelectedNetworkEntity(netTool, out Entity networkEntity)) return string.Empty;
             EngineeringReference reference = default;
-            if (netTool.GetPrefab() is RoadPrefab road)
+            if (netTool.GetPrefab() is RoadPrefab && EntityManager.HasComponent<RoadData>(networkEntity))
             {
-                bool highway = road.m_HighwayRules;
+                RoadData road = EntityManager.GetComponentData<RoadData>(networkEntity);
+                float kmh = road.m_SpeedLimit * kNominalKmhPerSpeedUnit;
+                bool highway = (road.m_Flags & RoadFlags.UseHighwayRules) != 0;
                 bool narrowAccess = false;
-                if (TryGetSelectedNetworkEntity(netTool, out Entity networkEntity)
-                    && EntityManager.HasComponent<RoadData>(networkEntity))
+                if (profile == 4 && !highway && kmh <= 40.05f
+                    && EntityManager.HasComponent<NetGeometryData>(networkEntity))
                 {
-                    highway = (EntityManager.GetComponentData<RoadData>(networkEntity).m_Flags
-                        & RoadFlags.UseHighwayRules) != 0;
-                    if (!highway && kmh <= 40.05f && EntityManager.HasComponent<NetGeometryData>(networkEntity))
-                    {
-                        float width = EntityManager.GetComponentData<NetGeometryData>(networkEntity).m_DefaultWidth;
-                        // CS2 narrow-road proxy (one zoning cell), not a national width standard.
-                        narrowAccess = math.isfinite(width) && width > 0f && width <= 8.05f;
-                    }
+                    float width = EntityManager.GetComponentData<NetGeometryData>(networkEntity).m_DefaultWidth;
+                    // CS2 narrow-road proxy (one zoning cell), not a national width standard.
+                    narrowAccess = math.isfinite(width) && width > 0f && width <= 8.05f;
                 }
                 reference = EngineeringReference.Road(profile, kmh, highway, narrowAccess);
             }
-            else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(selectedEntity)
-                && EntityManager.GetComponentData<TrackData>(selectedEntity).m_TrackType == Game.Net.TrackTypes.Train)
-                reference = EngineeringReference.Train(profile, kmh);
+            else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(networkEntity))
+            {
+                TrackData track = EntityManager.GetComponentData<TrackData>(networkEntity);
+                if (track.m_TrackType == Game.Net.TrackTypes.Train)
+                    reference = EngineeringReference.Train(profile, track.m_SpeedLimit * kNominalKmhPerSpeedUnit);
+            }
             if (string.IsNullOrEmpty(reference.Case)) return string.Empty;
 
             return string.Join("|", reference.Case,
