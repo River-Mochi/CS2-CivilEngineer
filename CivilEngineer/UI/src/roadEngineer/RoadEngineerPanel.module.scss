@@ -1244,3 +1244,10 @@
     pointer-events: none;
     text-align: center;
 }
+
+.statsBackArrow {
+    width: calc(24rem + 12rem * var(--fontScaleChange));
+    height: calc(14rem + 7rem * var(--fontScaleChange));
+    margin-right: 5rem;
+    pointer-events: none;
+}
