@@ -676,6 +676,8 @@ namespace CivilEngineer.UI
                 Temp temp = EntityManager.GetComponentData<Temp>(edge);
                 if ((temp.m_Flags & kExcluded) != 0 || (temp.m_Flags & TempFlags.Essential) == 0
                     || EntityManager.GetComponentData<PrefabRef>(edge).m_Prefab != selectedPrefab
+                    || (EntityManager.HasComponent<Game.Common.Owner>(edge)
+                        && EntityManager.GetComponentData<Game.Common.Owner>(edge).m_Owner != Entity.Null)
                     || !EntityManager.HasComponent<Game.Net.Composition>(edge)) continue;
                 Entity composition = EntityManager.GetComponentData<Game.Net.Composition>(edge).m_Edge;
                 if (!EntityManager.HasComponent<NetCompositionData>(composition)) continue;
