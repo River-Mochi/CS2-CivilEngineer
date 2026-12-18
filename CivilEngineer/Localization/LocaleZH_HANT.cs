@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName + " (工程工具)" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – 土木工程工具" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "操作" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "快捷鍵" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "現實工程指引" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "面板" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "快捷鍵" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ 面板按鈕位置" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "跟隨遊戲（預設）" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "公制" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "美制" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ 現實坡度與曲線" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "預設使用原版限制的 CEN 指引。選擇國家，在 CEN 資料中顯示道路及一般鐵路的近似設計參考。僅供參考，不改變遊戲限制、單位或警告。" },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "原版（預設）" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "美國" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "德國" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "中國" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "日本" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "印度" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ 面板樣式" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "選擇黑色或原版藍灰色面板。不透明度僅影響背景。" },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "極簡黑色（預設）" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "開啟日誌" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "開啟 CivilEngineer.log；檔案不存在時開啟 Logs 資料夾。" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 在路網資料中顯示費用" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 在CEN 資料中顯示費用" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "在路網資料面板的最後一行顯示遊戲計算的建造費用。\n\n" +
+                    "在CEN 資料面板的最後一行顯示遊戲計算的建造費用。\n\n" +
                     "預設關閉。不增加浮動標籤。"
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 自動顯示面板" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "預設未綁定，可自行設定喜歡的快捷鍵。\n繪製路網（如道路、軌道）時即時顯示或隱藏測量標籤。" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "眼睛，顯示/隱藏標籤" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "平滑移回" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "開啟/關閉標籤平滑回位。需開啟智慧標籤。\n\n預設未綁定快捷鍵。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "開啟/關閉標籤平滑回位。需開啟智慧標籤。\n\n預設未綁定快捷鍵。\n不需要時可取消綁定。" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "平滑移回" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "開啟/關閉工程面板" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "開啟/關閉工程面板" },
