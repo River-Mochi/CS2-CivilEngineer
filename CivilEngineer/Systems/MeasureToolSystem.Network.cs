@@ -66,7 +66,7 @@ namespace CivilEngineer.Systems
         internal struct MeasuredSegment
         {
             public Bezier4x3 Curve;
-            public FixedList1024Bytes<Bezier4x3> Chain;
+            public FixedList4096Bytes<Bezier4x3> Chain;
             public bool Curved;
             public bool IsFallback;
             public float Horizontal;
@@ -120,7 +120,7 @@ namespace CivilEngineer.Systems
                 Anchor = (a + b) * 0.5f,
             };
 
-            public static MeasuredSegment NetworkChain(FixedList1024Bytes<Bezier4x3> chain)
+            public static MeasuredSegment NetworkChain(FixedList4096Bytes<Bezier4x3> chain)
             {
                 MeasuredSegment segment = new()
                 {
@@ -406,14 +406,14 @@ namespace CivilEngineer.Systems
             segment = default;
             DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
             if (edges.Length > kMaxConnectedEdges) return false;
-            FixedList1024Bytes<Bezier4x3> found = default;
+            FixedList4096Bytes<Bezier4x3> found = default;
             int remainingSteps = kMaxConnectedEdges;
             for (int i = 0; i < edges.Length; i++)
             {
                 Entity first = edges[i].m_Edge;
                 if (!IsEligibleEdge(first)) continue;
                 if (remainingSteps <= 0) return false;
-                if (!TryWalkChain(from, target, first, start, end, ref remainingSteps, out FixedList1024Bytes<Bezier4x3> chain)) continue;
+                if (!TryWalkChain(from, target, first, start, end, ref remainingSteps, out FixedList4096Bytes<Bezier4x3> chain)) continue;
                 if (found.Length != 0) return false;
                 found = chain;
             }
@@ -423,7 +423,7 @@ namespace CivilEngineer.Systems
         }
 
         private bool TryWalkChain(Entity from, Entity target, Entity edgeEntity, float3 start, float3 end,
-            ref int remainingSteps, out FixedList1024Bytes<Bezier4x3> chain)
+            ref int remainingSteps, out FixedList4096Bytes<Bezier4x3> chain)
         {
             chain = default;
             FixedList512Bytes<Entity> visited = default;
