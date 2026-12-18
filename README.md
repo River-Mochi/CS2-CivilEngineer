@@ -79,6 +79,25 @@ These development reference values are subject to revision before release. A nom
 
 For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrower use an exceptional urban-road grade reference (11%, 10% and 9% at 20, 30 and 40 km/h respectively). Width and nominal speed are gameplay proxies, not legal road classifications. Curve-radius references are unchanged.
 
+### 🇯🇵 Japan — road reference sources
+
+**Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Road Bureau:** [Road Structure Ordinance, Articles 15 (curve radius) and 20 (grade)](https://www.mlit.go.jp/road/road_e/q4_standard_2.html). See also the [2025 technical standards chart, section 3](https://www.mlit.go.jp/road/toukei_chousa/road_db/pdf/2025/13-2.pdf).
+
+| Design speed (km/h) | CEN standard max. slope | CEN narrow-road max. slope | CEN min. curve radius |
+| ---: | ---: | ---: | ---: |
+| 20 | 9% | 11% | 15 m |
+| 30 | 8% | 10% | 30 m |
+| 40 | 7% | 9% | 60 m |
+| 50 | 6% | — | 100 m |
+| 60 | 5% | — | 150 m |
+| 80 | 4% | — | 280 m |
+| 100 | 3% | — | 460 m |
+| 120 | 2% | — | 710 m |
+
+CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. The narrow-road slope column uses selected Type 4 exceptional grades as a gameplay approximation; the ordinance does not define this exception by an 8 m width threshold.
+
+Road references for the other four countries and railway references are still undergoing source verification.
+
 ### Conventional railway examples (provisional)
 
 | Country | Reference speed / applicability | Max. or reference slope | Min. or reference radius |
