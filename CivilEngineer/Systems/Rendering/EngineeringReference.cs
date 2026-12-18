@@ -87,7 +87,8 @@ namespace CivilEngineer.Systems
                     return new EngineeringReference("JapanRoad", japanGrade, s_JapanRadius[japan]);
                 case 5:
                     if (kmh > 120.05f) return default;
-                    if (highway && kmh > 100.05f) return new EngineeringReference("IndiaExpressway", 2f, 1000f);
+                    // IRC:SP:99-2013 Table 2.9, plain-terrain ruling grade.
+                    if (highway && kmh > 100.05f) return new EngineeringReference("IndiaExpressway", 2.5f, 1000f);
                     if (highway || kmh > 80.05f)
                         return new EngineeringReference("IndiaHighway", 2.5f, kmh <= 80.05f ? 250f : 400f);
                     if (kmh > 50.05f)
