@@ -75,7 +75,7 @@ These development reference values are provisional. The USA road table values ha
 | --- | --- | ---: | ---: | --- | ---: | ---: |
 | 🇺🇸 USA | 35 mph (56 km/h) | 7% | 155 m | 65 mph (105 km/h) | 3% | 506 m |
 | 🇩🇪 Germany | 50 km/h, urban arterial | 8% | 80 m | 100 km/h, motorway-like | 4.5% | 470 m |
-| 🇨🇳 China | 60 km/h | 6% | 150 m | 100 km/h | 4% | 400 m |
+| 🇨🇳 China | 50 km/h | 5.5% | 200 m | 100 km/h | 4% | 400 m |
 | 🇯🇵 Japan | 50 km/h | 6% | 100 m | 100 km/h | 3% | 460 m |
 | 🇮🇳 India | 50 km/h, district road | 3.3% | 90 m | 100 km/h, highway | 2.5% | 400 m |
 
@@ -154,7 +154,17 @@ German urban and rural road values, China and India road values, and all railway
 - [CJJ 37-2012 (2016 edition) — urban road horizontal alignment](https://gf.cabr-fire.com/m/article-47192.htm), section 6.2.
 - [CJJ 37-2012 (2016 edition) — urban road vertical alignment](https://gf.cabr-fire.com/m/article-47228.htm), section 6.3.
 
-Urban roads distinguish normal design values from exceptional limits and include a 50 km/h design-speed band. CEN currently shares the highway grade array with ordinary roads; separate urban grades and both radius arrays remain under review.
+Urban roads now use separate speed bands, normal maximum grades and normal banked radii from [CJJ 37-2012, Tables 6.2.2 and 6.3.1](https://zc.chd.edu.cn/_mediafile/zhangchi/2015/08/20/2fnx6pkxvp.pdf). This is a gameplay reference, not a check of actual banking. Highway radii and any changes to the urban tables in later editions remain under review.
+
+| Urban speed (km/h) | Max. slope | Min. banked radius (m) |
+| ---: | ---: | ---: |
+| 20 | 8% | 40 |
+| 30 | 7% | 85 |
+| 40 | 6% | 150 |
+| 50 | 5.5% | 200 |
+| 60 | 5% | 300 |
+| 80 | 4% | 400 |
+| 100 | 3% | 650 |
 
 ### Conventional railway examples (provisional)
 
