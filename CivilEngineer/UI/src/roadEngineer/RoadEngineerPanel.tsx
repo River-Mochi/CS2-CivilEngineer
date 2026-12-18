@@ -18,6 +18,11 @@ import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResol
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
 import rulerIcon from "../../images/measure-ruler.svg";
 import chevronDownIcon from "../../images/chevron-down.svg";
+import flagUS from "../../images/flag-us.svg";
+import flagDE from "../../images/flag-de.svg";
+import flagCN from "../../images/flag-cn.svg";
+import flagJP from "../../images/flag-jp.svg";
+import flagIN from "../../images/flag-in.svg";
 import arcAngleIcon from "../../images/arc-angle.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
@@ -835,6 +840,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
 const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
     const localize = usePanelLocalization();
     const codes = ["Vanilla", "US", "DE", "CN", "JP", "IN"];
+    const icons = ["Media/Tutorials/GameLogo.svg", flagUS, flagDE, flagCN, flagJP, flagIN];
     const tooltip = localize("CivilEngineer.UI.Engineering.Profile");
     const theme = {
         ...VanillaComponentResolver.instance.commonDropdownTheme,
@@ -848,7 +854,10 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
         <DropdownItem key={code} value={index} selected={profile === index}
             className={profile === index ? styles.profileItemSelected : ""}
             onChange={value => trigger(CHANNEL, "SetEngineeringProfile", value)}>
-            {index === 0 ? <span>{localize("CivilEngineer.UI.Engineering.Vanilla")}</span> : code}
+            <span style={{display: "flex", alignItems: "center"}}>
+                <img src={icons[index]} className={styles.profileLogo} style={{marginRight: "5rem"}} alt="" />
+                <span>{index === 0 ? localize("CivilEngineer.UI.Engineering.Vanilla") : code}</span>
+            </span>
         </DropdownItem>)}>
         <DropdownToggle className={styles.profileToggle} tooltip={tooltip} aria-label={tooltip}>
             {profile === 0 ? <img src="Media/Tutorials/GameLogo.svg" className={styles.profileLogo} alt={localize("CivilEngineer.UI.Engineering.Vanilla")} />
