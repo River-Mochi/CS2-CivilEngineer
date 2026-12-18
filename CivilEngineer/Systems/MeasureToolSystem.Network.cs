@@ -369,6 +369,74 @@ namespace CivilEngineer.Systems
             return MeasuredSegment.Straight(start, end);
         }
 
+        // Try both directions from the first node. Never choose a branch at
+        // an intermediate junction or guess between two successful routes.
+        private bool TryFollowChain(Entity from, Entity target, float3 start, float3 end, out MeasuredSegment segment)
+        {
+            segment = default;
+            DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
+            if (edges.Length > kMaxConnectedEdges) return false;
+            FixedList4096Bytes<Bezier4x3> found = default;
+            for (int i = 0; i < edges.Length; i++)
+            {
+                Entity first = edges[i].m_Edge;
+                if (!IsEligibleEdge(first)) continue;
+                if (!TryWalkChain(from, target, first, start, end, out FixedList4096Bytes<Bezier4x3> chain)) continue;
+                if (found.Length != 0) return false;
+                found = chain;
+            }
+            if (found.Length == 0) return false;
+            segment = MeasuredSegment.NetworkChain(found);
+            return math.isfinite(segment.Horizontal) && math.isfinite(segment.Length) && segment.Length > 0.01f;
+        }
+
+        private bool TryWalkChain(Entity from, Entity target, Entity edgeEntity, float3 start, float3 end,
+            out FixedList4096Bytes<Bezier4x3> chain)
+        {
+            chain = default;
+            FixedList512Bytes<Entity> visited = default;
+            visited.Add(from);
+            Entity current = from;
+            float3 position = start;
+            for (int step = 0; step < kMaxFollowEdges; step++)
+            {
+                if (!IsEligibleEdge(edgeEntity)) return false;
+                Game.Net.Edge edge = EntityManager.GetComponentData<Game.Net.Edge>(edgeEntity);
+                if (edge.m_Start != current && edge.m_End != current) return false;
+                Entity next = edge.m_Start == current ? edge.m_End : edge.m_Start;
+                for (int j = 0; j < visited.Length; j++)
+                    if (visited[j] == next) return false;
+                if (!TryReadNode(next, out float3 nextPosition)) return false;
+                Bezier4x3 curve = EntityManager.GetComponentData<Game.Net.Curve>(edgeEntity).m_Bezier;
+                if (edge.m_Start != current) curve = MathUtils.Invert(curve);
+                float toleranceSq = kCurveEndpointTolerance * kCurveEndpointTolerance;
+                if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.b))
+                    || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d))
+                    || math.distancesq(curve.a, position) > toleranceSq
+                    || math.distancesq(curve.d, nextPosition) > toleranceSq) return false;
+                chain.Add(curve);
+                if (next == target) return math.distancesq(nextPosition, end) <= toleranceSq;
+                visited.Add(next);
+                DynamicBuffer<Game.Net.ConnectedEdge> connected = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(next, true);
+                if (connected.Length > kMaxConnectedEdges) return false;
+                Entity continuation = Entity.Null;
+                for (int j = 0; j < connected.Length; j++)
+                {
+                    Entity candidate = connected[j].m_Edge;
+                    if (candidate == edgeEntity || !IsEligibleEdge(candidate)) continue;
+                    Game.Net.Edge candidateEnds = EntityManager.GetComponentData<Game.Net.Edge>(candidate);
+                    if (candidateEnds.m_Start != next && candidateEnds.m_End != next) continue;
+                    if (continuation != Entity.Null && continuation != candidate) return false;
+                    continuation = candidate;
+                }
+                if (continuation == Entity.Null) return false;
+                current = next;
+                position = nextPosition;
+                edgeEntity = continuation;
+            }
+            return false;
+        }
+
         private MeasuredSegment CreateSegment(float3 point, Entity node, Entity hitEdge)
         {
             int index = m_Points.Length - 1;
@@ -399,7 +467,12 @@ namespace CivilEngineer.Systems
                 if (selected != Entity.Null && selected != candidate) ambiguous = true;
                 selected = candidate;
             }
-            if (selected == Entity.Null) return FollowFallback(start, point, 2, "no direct edge");
+            if (selected == Entity.Null)
+            {
+                if (TryFollowChain(from, node, start, point, out MeasuredSegment chain))
+                    return chain;
+                return FollowFallback(start, point, 2, "no unambiguous connected chain");
+            }
             if (ambiguous) return FollowFallback(start, point, 3, "parallel edges ambiguous");
 
             Game.Net.Edge ends = EntityManager.GetComponentData<Game.Net.Edge>(selected);
