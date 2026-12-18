@@ -629,7 +629,14 @@ namespace CivilEngineer.UI
             float kmh = ReadSelectedRoadSpeed(netTool) * kNominalKmhPerSpeedUnit;
             EngineeringReference reference = default;
             if (netTool.GetPrefab() is RoadPrefab road)
-                reference = EngineeringReference.Road(profile, kmh, road.m_HighwayRules);
+            {
+                bool highway = road.m_HighwayRules;
+                if (TryGetSelectedNetworkEntity(netTool, out Entity networkEntity)
+                    && EntityManager.HasComponent<RoadData>(networkEntity))
+                    highway = (EntityManager.GetComponentData<RoadData>(networkEntity).m_Flags
+                        & RoadFlags.UseHighwayRules) != 0;
+                reference = EngineeringReference.Road(profile, kmh, highway);
+            }
             else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(selectedEntity)
                 && EntityManager.GetComponentData<TrackData>(selectedEntity).m_TrackType == Game.Net.TrackTypes.Train)
                 reference = EngineeringReference.Train(profile, kmh);
