@@ -155,7 +155,7 @@
   "CivilEngineer.UI.Engineering.ClearanceHint": "Gap between crossing networks · Red: below game clearance",
   "CivilEngineer.UI.Measure.FollowNetwork": "Follow the curve",
   "CivilEngineer.UI.Measure.FollowHint": "Follow curves between connected nodes.",
-  "CivilEngineer.UI.Measure.AreaEdgeLengths": "Area edge lengths",
+  "CivilEngineer.UI.Measure.AreaEdgeLengths": "Area border lengths",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Show lengths while drawing areas.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Area unavailable for curved loops.",
   "CivilEngineer.UI.Measure.BackgroundHint": "Add dark background",
