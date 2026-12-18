@@ -65,6 +65,8 @@ Choose **Game Default** (the original CEN guidance) or one of five countries in 
 
 CEN automatically selects an approximate road, highway or conventional train reference using the selected network and its nominal speed. Select a profile in CEN Stats or Options. Stats and floating labels use its advisory colors; unsupported cases remain neutral. Hover over Stats rows for reference details. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
 
+**Realism within CS2:** Real-world engineering standards consider road classification, design speed, terrain, banking and vehicle types. CEN approximates these standards using available game prefab information to provide practical slope and curve guidance. The goal is to encourage realistic designs while preserving the freedom to build. These are advisory thresholds, not construction restrictions or legal compliance checks.
+
 ### Road examples (provisional)
 
 These development reference values are subject to revision before release. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
