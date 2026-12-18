@@ -162,7 +162,6 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool MeasureSegmentSlopes { get; set; }
         [SettingsUIHidden]
-        public bool MeasureLabelBackground { get; set; }
         public float MeasureTextR { get; set; } = 1f;
         public float MeasureTextG { get; set; } = 227f / 255f;
         public float MeasureTextB { get; set; } = 74f / 255f;
@@ -327,7 +326,6 @@ namespace CivilEngineer
             MeasureSurface = true;
             MeasureSnapNodes = false;
             MeasureSegmentSlopes = false;
-            MeasureLabelBackground = false;
             ResetMeasureTextStyle();
             MeasureLiveAngle = false;
             MeasureExtraHints = true;
