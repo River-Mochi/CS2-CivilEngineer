@@ -71,7 +71,7 @@ These development reference values are subject to revision before release. A nom
 
 | Country | Ordinary road at 50 km/h: reference speed | Max. slope | Min. curve radius | Highway at 100 km/h: reference speed | Max. slope | Min. curve radius |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
-| 🇺🇸 USA | 35 mph (56 km/h) | 7% | 116 m | 65 mph (105 km/h) | 3% | 506 m |
+| 🇺🇸 USA | 35 mph (56 km/h) | 7% | 155 m | 65 mph (105 km/h) | 3% | 506 m |
 | 🇩🇪 Germany | 50 km/h, urban arterial | 8% | 80 m | 100 km/h, motorway-like | 4.5% | 470 m |
 | 🇨🇳 China | 60 km/h | 6% | 150 m | 100 km/h | 4% | 400 m |
 | 🇯🇵 Japan | 50 km/h | 6% | 100 m | 100 km/h | 3% | 460 m |
@@ -107,7 +107,25 @@ RAA specifies motorway grades by design class (EKA), not simply speed. CEN appro
 - [FHWA Self-Enforcing Roadways, Chapter 3](https://www.fhwa.dot.gov/publications/research/safety/17098/004.cfm), explains the speed, banking and friction relationship.
 - [Massachusetts DOT Project Development and Design Guide, Chapter 4](https://www.mass.gov/info-details/pddg-chapter-4-horizontal-and-vertical-alignment), Tables 4-2 and 4-3, provides publicly accessible AASHTO-derived radius examples.
 
-These references establish the design method, but the existing CEN US grade and radius arrays have not yet been fully matched to a specific published reference case. US values remain provisional.
+CEN uses MassDOT Tables 4-2 and 4-3 for radii and Tables 4-8, 4-12 and 4-13 for level-terrain grades. Ordinary roads use a normal crown through 35 mph and 4% banking thereafter; highways use 6% banking. These are representative US design cases, not nationwide legal limits.
+
+| Speed (mph) | Ordinary grade | Ordinary radius (ft) | Highway grade | Highway radius (ft) |
+| ---: | ---: | ---: | ---: | ---: |
+| 15 | 9% | 50 | — | 40 |
+| 20 | 8% | 110 | — | 85 |
+| 25 | 7% | 200 | — | 145 |
+| 30 | 7% | 335 | — | 235 |
+| 35 | 7% | 510 | — | 340 |
+| 40 | 7% | 535 | — | 485 |
+| 45 | 7% | 715 | — | 645 |
+| 50 | 6% | 930 | 4% | 835 |
+| 55 | 6% | 1190 | 4% | 1060 |
+| 60 | 5% | 1500 | 3% | 1330 |
+| 65 | — | — | 3% | 1660 |
+| 70 | — | — | 3% | 2040 |
+| 75 | — | — | 3% | 2500 |
+
+CEN rounds nominal speed up to the next supported band and converts feet to meters. Unsupported speeds and unavailable grades receive no realistic threshold. Actual road banking and terrain classification are not measured.
 
 ### 🇯🇵 Japan — road reference sources
 
@@ -126,7 +144,7 @@ These references establish the design method, but the existing CEN US grade and 
 
 CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
-Remaining US and German road bands, China and India road references, and railway references are still undergoing source verification.
+Remaining German road bands, China and India road references, and railway references are still undergoing source verification.
 
 ### Conventional railway examples (provisional)
 
