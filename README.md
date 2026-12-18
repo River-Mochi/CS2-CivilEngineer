@@ -69,7 +69,7 @@ CEN automatically selects an approximate road, highway or conventional train ref
 
 ### Road examples (provisional)
 
-These development reference values are provisional. The linked engineering documents are candidate sources; exact table values and applicability still require independent verification before release. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
+These development reference values are provisional. The USA road table values have been checked against MassDOT Chapter 4. Other linked engineering documents and the applicability of all gameplay classifications remain under review. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
 
 | Country | Ordinary road at 50 km/h: reference speed | Max. slope | Min. curve radius | Highway at 100 km/h: reference speed | Max. slope | Min. curve radius |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -109,7 +109,7 @@ RAA specifies motorway grades by design class (EKA), not simply speed. CEN appro
 - [FHWA Self-Enforcing Roadways, Chapter 3](https://www.fhwa.dot.gov/publications/research/safety/17098/004.cfm), explains the speed, banking and friction relationship.
 - [Massachusetts DOT Project Development and Design Guide, Chapter 4](https://www.mass.gov/info-details/pddg-chapter-4-horizontal-and-vertical-alignment), Tables 4-2 and 4-3, provides publicly accessible AASHTO-derived radius examples.
 
-The provisional CEN table below is intended to represent MassDOT radius and level-terrain grade examples. Exact correspondence to Tables 4-2, 4-3, 4-8, 4-12 and 4-13 has not yet been independently verified. Ordinary roads use a normal crown through 35 mph and 4% banking thereafter; highways use 6% banking. These are representative US design cases, not nationwide legal limits.
+The CEN values below have been checked against MassDOT Tables 4-2 and 4-3 (radii) and Tables 4-8, 4-12 and 4-13 (level-terrain grades). The local and collector grade cases represent rural or lower-intensity suburban settings; Table 4-11 provides different urban cases. CEN currently uses speed as a simplified proxy for these classes. Ordinary roads use a normal crown through 35 mph and 4% banking thereafter; highways use 6% banking. These are representative US design cases, not nationwide legal limits.
 
 | Speed (mph) | Ordinary grade | Ordinary radius (ft) | Highway grade | Highway radius (ft) |
 | ---: | ---: | ---: | ---: | ---: |
@@ -146,7 +146,7 @@ CEN rounds nominal speed up to the next supported band and converts feet to mete
 
 CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
-All country reference values and their applicability remain subject to source verification, including the USA, Germany and Japan tables above.
+Germany, Japan, China and India road values and all railway references remain subject to source verification. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
 
 ### Conventional railway examples (provisional)
 
