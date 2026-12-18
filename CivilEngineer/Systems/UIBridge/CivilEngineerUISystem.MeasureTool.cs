@@ -208,33 +208,40 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_AreaEdgeLabel, ReadAreaEdgeLabel());
         }
 
-        // The game's last point is the live snapped preview in Create state.
+        // Read vanilla's committed boundary and live preview without changing geometry.
         private string ReadAreaEdgeLabel()
         {
             if (Mod.Settings?.AreaEdgeLengths != true
                 || m_RoadMeasurementToolSystem?.activeTool is not Game.Tools.AreaToolSystem areaTool
+                || areaTool.prefab is not Game.Prefabs.SurfacePrefab
+                || areaTool.actualMode != Game.Tools.AreaToolSystem.Mode.Edit
                 || areaTool.state != Game.Tools.AreaToolSystem.State.Create) return string.Empty;
 
-            var points = areaTool.GetControlPoints(out _, out var dependency);
-            dependency.Complete();
-            if (points.Length < 2) return string.Empty;
-            var first = points[points.Length - 2];
-            var last = points[points.Length - 1];
-            if (first.Equals(default(Game.Tools.ControlPoint)) || last.Equals(default(Game.Tools.ControlPoint))
-                || !math.all(math.isfinite(first.m_Position)) || !math.all(math.isfinite(last.m_Position))) return string.Empty;
-            float distance = math.distance(first.m_Position.xz, last.m_Position.xz);
-            if (distance < 0.01f) return string.Empty;
             UnityEngine.Camera camera = m_MeasureCamera.activeCamera;
             if (camera == null) camera = UnityEngine.Camera.main;
             if (camera == null) return string.Empty;
-            float3 anchor = (first.m_Position + last.m_Position) * 0.5f + new float3(0f, 1.5f, 0f);
-            UnityEngine.Vector3 viewport = camera.WorldToViewportPoint((UnityEngine.Vector3)anchor);
-            if (!math.isfinite(viewport.x) || !math.isfinite(viewport.y) || !math.isfinite(viewport.z)
-                || viewport.z <= 0f || viewport.x < 0.02f || viewport.x > 0.98f
-                || viewport.y < 0.02f || viewport.y > 0.98f) return string.Empty;
-            return string.Concat("0|", viewport.x.ToString("F4", CultureInfo.InvariantCulture), "|",
-                (1f - viewport.y).ToString("F4", CultureInfo.InvariantCulture), "|",
-                distance.ToString("F2", CultureInfo.InvariantCulture), "|NaN");
+            Unity.Collections.NativeList<Game.Tools.ControlPoint> points = areaTool.GetControlPoints(out _, out Unity.Jobs.JobHandle dependency);
+            dependency.Complete();
+            if (points.Length < 2) return string.Empty;
+
+            m_MeasureLabelText.Clear();
+            int firstIndex = math.max(0, points.Length - 1 - MeasureToolSystem.MaxPoints);
+            for (int i = firstIndex; i < points.Length - 1; i++)
+            {
+                Game.Tools.ControlPoint first = points[i];
+                Game.Tools.ControlPoint last = points[i + 1];
+                if (first.Equals(default(Game.Tools.ControlPoint)) || last.Equals(default(Game.Tools.ControlPoint))
+                    || !math.all(math.isfinite(first.m_Position)) || !math.all(math.isfinite(last.m_Position))) continue;
+                float distance = math.distance(first.m_Position.xz, last.m_Position.xz);
+                if (distance < 0.01f) continue;
+                float3 anchor = (first.m_Position + last.m_Position) * 0.5f + new float3(0f, 1.5f, 0f);
+                UnityEngine.Vector3 viewport = camera.WorldToViewportPoint((UnityEngine.Vector3)anchor);
+                if (!math.isfinite(viewport.x) || !math.isfinite(viewport.y) || !math.isfinite(viewport.z)
+                    || viewport.z <= 0f || viewport.x < 0.02f || viewport.x > 0.98f
+                    || viewport.y < 0.02f || viewport.y > 0.98f) continue;
+                AppendMeasureLabel(i, new float2(viewport.x, 1f - viewport.y), distance, float.NaN);
+            }
+            return m_MeasureLabelText.ToString();
         }
 
         // Project only the most recent visible segments, with a screen-space
