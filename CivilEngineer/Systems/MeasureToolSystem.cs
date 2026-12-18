@@ -37,6 +37,7 @@ namespace CivilEngineer.Systems
         private bool m_HasPreview;
         private bool m_Finished;
         private bool m_Closed;
+        private bool m_CurvedBoundary;
         private bool m_ClosingPreview;
         private float m_Area = -1f;
         private float m_Horizontal;
@@ -59,16 +60,7 @@ namespace CivilEngineer.Systems
         internal float ElevationChange => HasDistance ? LastPoint.y - m_Points[0].y : 0f;
 
         internal float3 GetPoint(int index) => m_Points[index];
-        internal bool CurvedBoundary
-        {
-            get
-            {
-                if (!m_Closed) return false;
-                for (int i = 0; i < m_Segments.Length; i++)
-                    if (m_Segments[i].HasPlanarBend) return true;
-                return false;
-            }
-        }
+        internal bool CurvedBoundary => m_Closed && m_CurvedBoundary;
 
         // For a closed loop, the start/end elevation difference is zero.
         // Report the range of measured vertices, not the intervening terrain.
@@ -142,6 +134,7 @@ namespace CivilEngineer.Systems
             m_HasPreview = false;
             m_Finished = false;
             m_Closed = false;
+            m_CurvedBoundary = false;
             m_ClosingPreview = false;
             m_Area = -1f;
             m_Horizontal = 0f;
@@ -163,6 +156,7 @@ namespace CivilEngineer.Systems
             {
                 RemoveLastSegment();
                 m_Closed = false;
+                m_CurvedBoundary = false;
                 m_Area = -1f;
                 // At capacity, the first point can still close the loop again.
                 m_Finished = false;
@@ -182,6 +176,13 @@ namespace CivilEngineer.Systems
             // The closing edge is implicit; it does not consume a point slot.
             AppendSegment(CreateSegment(m_Points[0], m_PointNodes[0], hitEdge));
             m_Closed = true;
+            m_CurvedBoundary = false;
+            for (int i = 0; i < m_Segments.Length; i++)
+            {
+                if (!m_Segments[i].HasPlanarBend) continue;
+                m_CurvedBoundary = true;
+                break;
+            }
             // A chord polygon is not the area enclosed by a curved boundary.
             m_Area = CurvedBoundary ? -1f : CalculateArea();
             Finish();
