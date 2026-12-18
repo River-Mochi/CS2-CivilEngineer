@@ -688,7 +688,7 @@ namespace CivilEngineer.UI
                     return;
                 }
                 if (!narrowAccess) continue;
-                if (math.isfinite(data.m_Width) && data.m_Width > 8.05f)
+                if (!math.isfinite(data.m_Width) || data.m_Width <= 0f || data.m_Width > 8.05f)
                 {
                     narrowAccess = false;
                     continue;
@@ -713,6 +713,7 @@ namespace CivilEngineer.UI
                         break;
                     }
                 }
+                if (vehicleLanes == 0) narrowAccess = false;
             }
         }
 
