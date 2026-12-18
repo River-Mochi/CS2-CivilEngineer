@@ -94,6 +94,14 @@ const measureLineR$ = bindValue<number>(CHANNEL, "MeasureLineR", 0.18);
 const measureLineG$ = bindValue<number>(CHANNEL, "MeasureLineG", 0.88);
 const measureLineB$ = bindValue<number>(CHANNEL, "MeasureLineB", 1);
 const measureLineWidth$ = bindValue<number>(CHANNEL, "MeasureLineWidth", 0.22);
+const measureTextR$ = bindValue<number>(CHANNEL, "MeasureTextR", 1);
+const measureTextG$ = bindValue<number>(CHANNEL, "MeasureTextG", 0.8901960784313725);
+const measureTextB$ = bindValue<number>(CHANNEL, "MeasureTextB", 0.2901960784313726);
+const measureTextPercent$ = bindValue<number>(CHANNEL, "MeasureTextPercent", 120);
+const measureBackgroundR$ = bindValue<number>(CHANNEL, "MeasureBackgroundR", 0.06);
+const measureBackgroundG$ = bindValue<number>(CHANNEL, "MeasureBackgroundG", 0.08);
+const measureBackgroundB$ = bindValue<number>(CHANNEL, "MeasureBackgroundB", 0.1);
+const measureBackgroundA$ = bindValue<number>(CHANNEL, "MeasureBackgroundA", 0);
 const measureLabels$ = bindValue<string>(CHANNEL, "MeasureLabels", "");
 const areaEdgeLabel$ = bindValue<string>(CHANNEL, "AreaEdgeLabel", "");
 const areaEdgeLengths$ = bindValue<boolean>(CHANNEL, "AreaEdgeLengths", false);
@@ -322,11 +330,19 @@ export const RulerLabels = () => {
     const showSlopes = useValue(measureSegmentSlopes$);
     const snapshot = active ? rulerSnapshot : areaSnapshot;
     const slopes = active && showSlopes;
-    const background = useValue(measureLabelBackground$);
+    const textR = useValue(measureTextR$);
+    const textG = useValue(measureTextG$);
+    const textB = useValue(measureTextB$);
+    const backgroundR = useValue(measureBackgroundR$);
+    const backgroundG = useValue(measureBackgroundG$);
+    const backgroundB = useValue(measureBackgroundB$);
+    const backgroundA = useValue(measureBackgroundA$);
+    const backgroundColor = cssColor(backgroundR, backgroundG, backgroundB, backgroundA);
+    const textColor = cssColor(textR, textG, textB, 1);
     const units = useValue(units$);
     const measurement = useValue(measurementSystem$);
     const gameImperial = useGameImperialUnits();
-    const fontPercent = useValue(labelFontPercent$);
+    const fontPercent = useValue(measureTextPercent$);
     const precise = useValue(preciseFloating$);
     const decimals = useValue(distanceDecimals$);
     const imperial = measurement === 2 || (measurement === 0 && gameImperial);
@@ -341,8 +357,8 @@ export const RulerLabels = () => {
                 .toFixed(precise ? decimals : 1) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
             const title = localize("CivilEngineer.UI.Measure.Area");
             const width = Math.ceil(Math.max(title.length, areaText.length) * fontSize * 0.78 + 12);
-            return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel} ${background ? styles.rulerLabelBackground : ""}`}
-                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem" }}>
+            return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel}`}
+                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: textColor, backgroundColor }}>
                 <div className={styles.rulerLabelLine}>{title}</div>
                 <div className={styles.rulerLabelLine}>{areaText}</div>
             </div>;
@@ -353,8 +369,8 @@ export const RulerLabels = () => {
         // Cohtml absolute labels need an explicit width; auto sizing can wrap
         // the unit into its own line despite white-space: nowrap.
         const width = Math.ceil(Math.max(distanceText.length * fontSize * 0.78, slopes ? slopeText.length * fontSize * 0.78 + fontSize + 4 : 0) + 10);
-        return <div key={id} className={`${styles.rulerLabel} ${background ? styles.rulerLabelBackground : ""}`}
-            style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem" }}>
+        return <div key={id} className={`${styles.rulerLabel}`}
+            style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: textColor, backgroundColor }}>
             <div className={styles.rulerLabelLine}>{distanceText}</div>
             {slopes && <div className={`${styles.rulerLabelLine} ${styles.rulerSlopeLine}`}>
                 <img src={slopeStatus([], slope)} style={{ width: fontSize + "rem", height: fontSize + "rem" }} className={styles.rulerSlopeIcon} alt="" />
