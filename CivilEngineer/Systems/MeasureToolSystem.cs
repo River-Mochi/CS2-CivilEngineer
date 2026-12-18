@@ -164,7 +164,8 @@ namespace CivilEngineer.Systems
                 RemoveLastSegment();
                 m_Closed = false;
                 m_Area = -1f;
-                m_Finished = count >= MaxPoints;
+                // At capacity, the first point can still close the loop again.
+                m_Finished = false;
                 m_HasPreview = false;
                 return;
             }
