@@ -245,9 +245,9 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
             </div>
             <div className={styles.measureActions}>
-                <Button className={styles.measureAction} variant="icon"
+                <Button className={`${styles.measureAction} ${styles.measureNavigation}`} variant="icon"
                     onSelect={() => trigger(CHANNEL, "ReturnToStats")}>{localize("CivilEngineer.UI.Measure.BackToStats")}</Button>
-                <Button className={`${styles.measureAction} ${showSettings ? styles.choiceOn : ""}`} variant="icon" aria-pressed={showSettings}
+                <Button className={`${styles.measureAction} ${styles.measureNavigation} ${showSettings ? styles.choiceOn : ""}`} variant="icon" aria-pressed={showSettings}
                     onSelect={() => setShowSettings(!showSettings)}>{localize("CivilEngineer.UI.Measure.Settings")}</Button>
             </div>
             {showSettings && <div className={styles.measureSettings}>
