@@ -393,21 +393,23 @@ namespace CivilEngineer.Systems
             DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
             if (edges.Length > kMaxConnectedEdges) return false;
             FixedList1024Bytes<Bezier4x3> found = default;
+            int remainingSteps = kMaxConnectedEdges;
             for (int i = 0; i < edges.Length; i++)
             {
                 Entity first = edges[i].m_Edge;
                 if (!IsEligibleEdge(first)) continue;
-                if (!TryWalkChain(from, target, first, start, end, out FixedList1024Bytes<Bezier4x3> chain)) continue;
+                if (remainingSteps <= 0) return false;
+                if (!TryWalkChain(from, target, first, start, end, ref remainingSteps, out FixedList1024Bytes<Bezier4x3> chain)) continue;
                 if (found.Length != 0) return false;
                 found = chain;
             }
-            if (found.Length == 0) return false;
+            if (found.Length == 0 || remainingSteps <= 0) return false;
             segment = MeasuredSegment.NetworkChain(found);
             return math.isfinite(segment.Horizontal) && math.isfinite(segment.Length) && segment.Length > 0.01f;
         }
 
         private bool TryWalkChain(Entity from, Entity target, Entity edgeEntity, float3 start, float3 end,
-            out FixedList1024Bytes<Bezier4x3> chain)
+            ref int remainingSteps, out FixedList1024Bytes<Bezier4x3> chain)
         {
             chain = default;
             FixedList512Bytes<Entity> visited = default;
@@ -416,6 +418,8 @@ namespace CivilEngineer.Systems
             float3 position = start;
             for (int step = 0; step < kMaxFollowEdges; step++)
             {
+                if (remainingSteps <= 0) return false;
+                remainingSteps--;
                 if (!IsEligibleEdge(edgeEntity)) return false;
                 Game.Net.Edge edge = EntityManager.GetComponentData<Game.Net.Edge>(edgeEntity);
                 if (edge.m_Start != current && edge.m_End != current) return false;
