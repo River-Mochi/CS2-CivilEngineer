@@ -1012,11 +1012,27 @@
     background-color: rgba(20, 27, 34, 0.78);
 }
 .measureSettings {
-    margin-top: 5rem;
-    padding-top: 4rem;
+    margin-top: 7rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
     border-top-width: 1rem;
     border-top-style: solid;
-    border-top-color: rgba(205, 223, 232, 0.15);
+    border-top-color: rgba(230, 235, 240, 0.22);
+    border-right-width: 1rem;
+    border-right-style: solid;
+    border-right-color: rgba(230, 235, 240, 0.22);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(230, 235, 240, 0.22);
+    border-left-width: 1rem;
+    border-left-style: solid;
+    border-left-color: rgba(230, 235, 240, 0.22);
+    border-top-left-radius: 6rem;
+    border-top-right-radius: 6rem;
+    border-bottom-left-radius: 6rem;
+    border-bottom-right-radius: 6rem;
 }
 
 // Keep every Ruler pill the same size, including disabled options.
