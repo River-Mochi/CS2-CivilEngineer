@@ -125,7 +125,7 @@ namespace CivilEngineer.Systems
             return -1;
         }
 
-        internal int GradeStatus(float measured) => Grade <= 0f || !math.isfinite(measured) ? 0
+        internal int GradeStatus(float measured) => Grade <= 0f || !math.isfinite(measured) || measured < 0f ? 0
             : measured > Grade ? 3 : measured >= Grade * 0.8f ? 2 : 1;
 
         internal int RadiusStatus(float measured) => Radius <= 0f || !math.isfinite(measured) || measured <= 0f ? 0
