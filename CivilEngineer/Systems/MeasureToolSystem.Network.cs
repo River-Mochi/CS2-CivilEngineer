@@ -58,7 +58,7 @@ namespace CivilEngineer.Systems
         internal struct MeasuredSegment
         {
             public Bezier4x3 Curve;
-            public FixedList4096Bytes<Bezier4x3> Chain;
+            public FixedList1024Bytes<Bezier4x3> Chain;
             public bool Curved;
             public bool IsFallback;
             public float Horizontal;
@@ -76,19 +76,32 @@ namespace CivilEngineer.Systems
             {
                 get
                 {
-                    if (Chain.Length > 1) return true;
                     if (!Curved) return false;
                     float2 delta = End.xz - Start.xz;
                     float lengthSq = math.lengthsq(delta);
                     if (lengthSq < 0.0001f) return true;
-                    float2 b = Curve.b.xz - Start.xz;
-                    float2 c = Curve.c.xz - Start.xz;
-                    float tB = math.dot(b, delta) / lengthSq;
-                    float tC = math.dot(c, delta) / lengthSq;
-                    return tB < 0f || tC > 1f || tC < tB
-                        || math.lengthsq(b - delta * tB) > 0.000001f
-                        || math.lengthsq(c - delta * tC) > 0.000001f;
+                    float previous = 0f;
+                    int count = Chain.Length > 0 ? Chain.Length : 1;
+                    for (int i = 0; i < count; i++)
+                    {
+                        Bezier4x3 curve = Chain.Length > 0 ? Chain[i] : Curve;
+                        if (!CheckPlanarPoint(curve.a.xz, delta, lengthSq, ref previous)
+                            || !CheckPlanarPoint(curve.b.xz, delta, lengthSq, ref previous)
+                            || !CheckPlanarPoint(curve.c.xz, delta, lengthSq, ref previous)
+                            || !CheckPlanarPoint(curve.d.xz, delta, lengthSq, ref previous)) return true;
+                    }
+                    return false;
                 }
+            }
+
+            private bool CheckPlanarPoint(float2 point, float2 delta, float lengthSq, ref float previous)
+            {
+                float2 offset = point - Start.xz;
+                float t = math.dot(offset, delta) / lengthSq;
+                if (t < previous - 0.000001f || t > 1.000001f
+                    || math.lengthsq(offset - delta * t) > 0.000001f) return false;
+                previous = math.max(previous, t);
+                return true;
             }
 
             public static MeasuredSegment Straight(float3 a, float3 b) => new()
@@ -99,7 +112,7 @@ namespace CivilEngineer.Systems
                 Anchor = (a + b) * 0.5f,
             };
 
-            public static MeasuredSegment NetworkChain(FixedList4096Bytes<Bezier4x3> chain)
+            public static MeasuredSegment NetworkChain(FixedList1024Bytes<Bezier4x3> chain)
             {
                 MeasuredSegment segment = Network(chain[0]);
                 segment.Chain = chain;
@@ -379,12 +392,12 @@ namespace CivilEngineer.Systems
             segment = default;
             DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
             if (edges.Length > kMaxConnectedEdges) return false;
-            FixedList4096Bytes<Bezier4x3> found = default;
+            FixedList1024Bytes<Bezier4x3> found = default;
             for (int i = 0; i < edges.Length; i++)
             {
                 Entity first = edges[i].m_Edge;
                 if (!IsEligibleEdge(first)) continue;
-                if (!TryWalkChain(from, target, first, start, end, out FixedList4096Bytes<Bezier4x3> chain)) continue;
+                if (!TryWalkChain(from, target, first, start, end, out FixedList1024Bytes<Bezier4x3> chain)) continue;
                 if (found.Length != 0) return false;
                 found = chain;
             }
@@ -394,7 +407,7 @@ namespace CivilEngineer.Systems
         }
 
         private bool TryWalkChain(Entity from, Entity target, Entity edgeEntity, float3 start, float3 end,
-            out FixedList4096Bytes<Bezier4x3> chain)
+            out FixedList1024Bytes<Bezier4x3> chain)
         {
             chain = default;
             FixedList512Bytes<Entity> visited = default;
