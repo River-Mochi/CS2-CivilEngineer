@@ -161,6 +161,8 @@
   "CivilEngineer.UI.Measure.BackgroundHint": "Add dark background",
   "CivilEngineer.UI.Measure.LiveAngleHint": "Angle between segments",
   "CivilEngineer.UI.Measure.Line": "Line",
+    "CivilEngineer.UI.Measure.Text": "Text",
+    "CivilEngineer.UI.Measure.Background": "Background",
   "CivilEngineer.UI.Measure.LineColor": "Line color",
   "CivilEngineer.UI.Measure.LineThickness": "Line thickness",
   "CivilEngineer.UI.Measure.ResetLine": "Reset line style",
