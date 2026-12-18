@@ -166,6 +166,10 @@ Urban roads now use separate speed bands, normal maximum grades and normal banke
 | 80 | 4% | 400 |
 | 100 | 3% | 650 |
 
+### 🇮🇳 India — road reference sources (provisional)
+
+Candidate references: IRC:73-2023 (non-urban roads), IRC:86 (urban roads), IRC:SP:99-2013 (expressways), and IRC:SP:90-2023. CEN currently uses a plain-terrain expressway reference of 2.5% and 1,000 m for its upper speed band. District-road, highway and expressway classification uses nominal speed and highway flags rather than legal road classes. Exact table values, applicable editions and terrain assumptions require independent confirmation before release.
+
 ### Conventional railway examples (partly provisional)
 
 | Country | Reference speed / applicability | Max. or reference slope | Min. or reference radius |
