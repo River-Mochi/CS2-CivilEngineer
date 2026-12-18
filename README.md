@@ -61,11 +61,25 @@ Use the Ruler's gear to customize line thickness, line and text colors, text siz
 
 ## Realistic Slope + Curves (v2.0.0)
 
-Choose **Game Default** (the original CEN guidance) or one of five countries in Options > Civil Engineer > Realistic Slope + Curves.
+Choose **Vanilla** (the original CEN guidance) or one of five countries in Options > Civil Engineer > Realistic Slope + Curves.
 
 CEN automatically selects an approximate road, highway or conventional train reference using the selected network and its nominal speed. Select a profile in CEN Stats or Options. Stats and floating labels use its advisory colors; unsupported cases remain neutral. Hover over Stats rows for reference details. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
 
 **Realism within CS2:** Real-world engineering standards consider road classification, design speed, terrain, banking and vehicle types. CEN approximates these standards using available game prefab information to provide practical slope and curve guidance. The goal is to encourage realistic designs while preserving the freedom to build. These are advisory thresholds, not construction restrictions or legal compliance checks.
+
+### Why these five countries?
+
+The profiles were selected to explore different engineering traditions and terrain, not to rank countries by strictness.
+
+| Country | Engineering inspiration |
+| --- | --- |
+| 🇨🇳 China | Modern highways, conventional and high-speed rail |
+| 🇩🇪 Germany | Autobahn geometry, conventional rail, S-Bahn and urban transit |
+| 🇮🇳 India | Mountain and steep-terrain roads, broad-gauge rail |
+| 🇯🇵 Japan | Narrow urban roads, exceptional grades, mountainous terrain and rail |
+| 🇺🇸 USA | Highway design, speed-dependent curves and terrain classifications |
+
+These are reasons for selecting the countries, not a list of all currently implemented reference cases.
 
 ### Road examples (provisional)
 
