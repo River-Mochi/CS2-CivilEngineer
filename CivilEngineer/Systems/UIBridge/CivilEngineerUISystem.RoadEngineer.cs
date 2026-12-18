@@ -640,9 +640,10 @@ namespace CivilEngineer.UI
                     float width = EntityManager.GetComponentData<NetGeometryData>(networkEntity).m_DefaultWidth;
                     // CS2 narrow-road proxy (one zoning cell), not a national width standard.
                     narrowAccess = math.isfinite(width) && width > 0f && width <= 8.05f;
-                    if (narrowAccess)
-                        narrowAccess = IsNarrowRoadComposition(selectedEntity);
                 }
+                ReadRoadComposition(selectedEntity, ref narrowAccess, out bool gravel);
+                // No verified gravel-specific reference yet. Keep native guidance.
+                if (gravel) return string.Empty;
                 reference = EngineeringReference.Road(profile, kmh, highway, narrowAccess);
             }
             else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(networkEntity))
@@ -662,10 +663,11 @@ namespace CivilEngineer.UI
 
         // Refine the narrow-access proxy using essential preview edges only.
         // Missing composition data retains the prefab-width fallback.
-        private bool IsNarrowRoadComposition(Entity selectedPrefab)
+        private void ReadRoadComposition(Entity selectedPrefab, ref bool narrowAccess, out bool gravel)
         {
+            gravel = false;
             int count = m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount();
-            if (count <= 0 || count > 256) return true;
+            if (count <= 0 || count > 256) return;
             using NativeArray<Entity> edges = m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp);
             const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate | TempFlags.Optional;
             for (int i = 0; i < edges.Length; i++)
@@ -678,10 +680,24 @@ namespace CivilEngineer.UI
                 Entity composition = EntityManager.GetComponentData<Game.Net.Composition>(edge).m_Edge;
                 if (!EntityManager.HasComponent<NetCompositionData>(composition)) continue;
                 NetCompositionData data = EntityManager.GetComponentData<NetCompositionData>(composition);
-                if (math.isfinite(data.m_Width) && data.m_Width > 8.05f) return false;
+                if ((data.m_Flags.m_General & CompositionFlags.General.Gravel) != 0)
+                {
+                    gravel = true;
+                    return;
+                }
+                if (!narrowAccess) continue;
+                if (math.isfinite(data.m_Width) && data.m_Width > 8.05f)
+                {
+                    narrowAccess = false;
+                    continue;
+                }
                 if (!EntityManager.HasBuffer<NetCompositionLane>(composition)) continue;
                 DynamicBuffer<NetCompositionLane> lanes = EntityManager.GetBuffer<NetCompositionLane>(composition, true);
-                if (lanes.Length > 128) return false;
+                if (lanes.Length > 128)
+                {
+                    narrowAccess = false;
+                    continue;
+                }
                 int vehicleLanes = 0;
                 const LaneFlags kExcludedLanes = LaneFlags.Master | LaneFlags.Parking | LaneFlags.BicyclesOnly | LaneFlags.Virtual;
                 for (int j = 0; j < lanes.Length; j++)
@@ -689,10 +705,13 @@ namespace CivilEngineer.UI
                     NetCompositionLane lane = lanes[j];
                     if ((lane.m_Flags & LaneFlags.Road) == 0 || (lane.m_Flags & kExcludedLanes) != 0
                         || !EntityManager.HasComponent<CarLaneData>(lane.m_Lane)) continue;
-                    if (++vehicleLanes > 2) return false;
+                    if (++vehicleLanes > 2)
+                    {
+                        narrowAccess = false;
+                        break;
+                    }
                 }
             }
-            return true;
         }
 
         // Match the three slope comparisons in vanilla ValidateEdge for ordinary,
