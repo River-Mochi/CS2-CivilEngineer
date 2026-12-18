@@ -49,7 +49,7 @@ namespace CivilEngineer.Systems
             {
                 case 1:
                     float mph = kmh / 1.609344f;
-                    if (mph > (highway ? 75.05f : 60.05f) || mph < 14.95f) return default;
+                    if (mph > (highway ? 75.05f : 60.05f)) return default;
                     float[] radii = highway ? s_UsHighwayRadiusFeet : s_UsRoadRadiusFeet;
                     int i = math.clamp((int)math.ceil((mph - 0.05f) / 5f) - 3, 0, radii.Length - 1);
                     // Level terrain: local roads through 45 mph, collectors thereafter.
