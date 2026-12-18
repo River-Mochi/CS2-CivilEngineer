@@ -69,7 +69,7 @@ CEN automatically selects an approximate road, highway or conventional train ref
 
 ### Road examples (provisional)
 
-These development reference values are provisional. The USA road table values have been checked against MassDOT Chapter 4. Other linked engineering documents and the applicability of all gameplay classifications remain under review. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
+These development reference values are provisional. The USA road table values have been checked against MassDOT Chapter 4, and the Japanese road values against the MLIT English Road Structure Ordinance. Other references and the applicability of all gameplay classifications remain under review. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
 
 | Country | Ordinary road at 50 km/h: reference speed | Max. slope | Min. curve radius | Highway at 100 km/h: reference speed | Max. slope | Min. curve radius |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -144,9 +144,9 @@ CEN rounds nominal speed up to the next supported band and converts feet to mete
 | 100 | 3% | — | 460 m |
 | 120 | 2% | — | 710 m |
 
-CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
+The CEN radius and standard grade values match Articles 15 and 20 of the MLIT English ordinance. The narrow-road values match the exceptional Type 4 regular motor vehicle road grades at 20, 30 and 40 km/h. CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
-German urban and rural road values, Japan, China and India road values, and all railway references remain subject to source verification. German motorway grade and radius pairs have been verified against RAA. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
+German urban and rural road values, China and India road values, and all railway references remain subject to source verification. Japanese road values match the published MLIT English tables; current Japanese-language amendments remain to be checked. German motorway grade and radius pairs have been verified against RAA. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
 
 ### Conventional railway examples (provisional)
 
