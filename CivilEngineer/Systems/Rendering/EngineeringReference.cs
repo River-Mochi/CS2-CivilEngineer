@@ -47,10 +47,12 @@ namespace CivilEngineer.Systems
                 case 1:
                     float mph = kmh / 1.609344f;
                     if (mph > (highway ? 75.05f : 60.05f) || mph < 14.95f) return default;
-                    int i = (int)math.ceil((mph - 0.05f) / 5f) - 3;
+                    float[] radii = highway ? s_UsHighwayRadiusFeet : s_UsRoadRadiusFeet;
+                    int i = math.clamp((int)math.ceil((mph - 0.05f) / 5f) - 3, 0, radii.Length - 1);
                     // Level terrain: local roads through 45 mph, collectors thereafter.
-                    float grade = highway ? (i >= 7 ? (i < 9 ? 4f : 3f) : 0f) : s_UsLocalGrades[i];
-                    float radiusFeet = (highway ? s_UsHighwayRadiusFeet : s_UsRoadRadiusFeet)[i];
+                    float grade = highway ? (i >= 7 ? (i < 9 ? 4f : 3f) : 0f)
+                        : i < s_UsLocalGrades.Length ? s_UsLocalGrades[i] : 0f;
+                    float radiusFeet = radii[i];
                     return new EngineeringReference(highway ? "USFreeway" : "USLocal", grade, radiusFeet * 0.3048f);
                 case 2:
                     if (highway)
