@@ -19,6 +19,8 @@ namespace CivilEngineer.UI
     {
         private MeasureToolSystem m_MeasureTool = null!;
         private Game.Rendering.CameraUpdateSystem m_MeasureCamera = null!;
+        private bool m_SurfaceCompanion;
+        private ValueBinding<bool> m_SurfaceCompanionActive = null!;
         private ValueBinding<bool> m_MeasureActive = null!;
         private ValueBinding<int> m_MeasureState = null!;
         private ValueBinding<string> m_MeasureDistance = null!;
@@ -48,6 +50,7 @@ namespace CivilEngineer.UI
             m_MeasureTool = World.GetOrCreateSystemManaged<MeasureToolSystem>();
             m_MeasureCamera = World.GetOrCreateSystemManaged<Game.Rendering.CameraUpdateSystem>();
             m_MeasureActive = AddValueBinding("MeasureActive", false);
+            m_SurfaceCompanionActive = AddValueBinding("SurfaceCompanionActive", false);
             m_MeasureState = AddValueBinding("MeasureState", 0);
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
             m_MeasureLabels = AddValueBinding("MeasureLabels", string.Empty);
@@ -81,9 +84,12 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "ReturnToStats", ReturnToStats));
         }
 
+        private bool IsSurfaceTool() => m_RoadMeasurementToolSystem?.activeTool is Game.Tools.AreaToolSystem areaTool
+            && areaTool.prefab is Game.Prefabs.SurfacePrefab;
+
         private void ToggleMeasureOption(int option)
         {
-            if (Mod.Settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            if (Mod.Settings == null || (m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool && !(m_SurfaceCompanion && IsSurfaceTool() && option == 6))) return;
             switch (option)
             {
                 case 0: Mod.Settings.MeasureSurface = !Mod.Settings.MeasureSurface; break;
@@ -154,6 +160,12 @@ namespace CivilEngineer.UI
 
         private void ExitMeasure()
         {
+            if (m_SurfaceCompanion && IsSurfaceTool())
+            {
+                m_SurfaceCompanion = false;
+                CloseRoadEngineer();
+                return;
+            }
             if (m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
             m_MeasureTool.Exit();
             CloseRoadEngineer();
@@ -161,8 +173,9 @@ namespace CivilEngineer.UI
 
         private void ReturnToStats()
         {
-            if (m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
-            m_MeasureTool.Exit();
+            if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Exit();
+            else if (!(m_SurfaceCompanion && IsSurfaceTool())) return;
+            m_SurfaceCompanion = false;
             // Explicit return keeps Stats available even with the default tool active.
             m_RoadEngineerWasInRoadTool = false;
             m_RoadEngineerDismissed = false;
@@ -173,6 +186,9 @@ namespace CivilEngineer.UI
         private void UpdateMeasureBindings()
         {
             bool active = m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool;
+            if (active) m_SurfaceCompanion = true;
+            else if (!IsSurfaceTool()) m_SurfaceCompanion = false;
+            UpdateIfChanged(m_SurfaceCompanionActive, !active && m_SurfaceCompanion && IsSurfaceTool());
             UpdateIfChanged(m_MeasureActive, active);
             UpdateIfChanged(m_MeasureState, active ? m_MeasureTool.State : 0);
             string snapshot = string.Empty;
