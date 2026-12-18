@@ -154,7 +154,7 @@ German urban and rural road values, China and India road values, and railway ref
 - [CJJ 37-2012 (2016 edition) — urban road horizontal alignment](https://gf.cabr-fire.com/m/article-47192.htm), section 6.2.
 - [CJJ 37-2012 (2016 edition) — urban road vertical alignment](https://gf.cabr-fire.com/m/article-47228.htm), section 6.3.
 
-Urban roads now use separate speed bands, normal maximum grades and normal banked radii from [CJJ 37-2012, Tables 6.2.2 and 6.3.1](https://zc.chd.edu.cn/_mediafile/zhangchi/2015/08/20/2fnx6pkxvp.pdf). This is a gameplay reference, not a check of actual banking. Highway radii and any changes to the urban tables in later editions remain under review.
+Urban roads now use separate speed bands, normal maximum grades and normal banked radii from [CJJ 37-2012, Tables 6.2.2 and 6.3.1](https://zc.chd.edu.cn/_mediafile/zhangchi/2015/08/20/2fnx6pkxvp.pdf). This is a gameplay reference, not a check of actual banking. The highway radius array matches the constrained-design values at 8% maximum superelevation in [JTG D20-2017, Table 7.3.2](https://xxgk.mot.gov.cn/jigou/glj/202107/P020210706517905491391.pdf#page=59). Normal highway design radii are larger; CEN does not measure actual banking. Changes to the urban tables in later editions remain under review.
 
 | Urban speed (km/h) | Max. slope | Min. banked radius (m) |
 | ---: | ---: | ---: |
