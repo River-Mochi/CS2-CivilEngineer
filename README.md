@@ -4,21 +4,24 @@
 
 Better measurements. Fewer overlapping labels. Cleaner road guides.
 
-## Civil Engineer 2.0 — Beyond Smart Labels
+## Civil Engineer 2.0 — Beyond Smart Labels (in development)
 
 A major expansion of Civil Engineer with independent precision measuring and realistic engineering tools.
 
 - **Ruler:** measure horizontal and 3D distances, elevation changes, individual segment slopes, areas and perimeters with up to 36 points.
 - **Realistic Slope + Curves:** optional road and railway guidance inspired by five countries.
 - **Vertical Clearance:** estimate the gap between crossing road or rail networks while drawing.
-- **Network snapping:** reveal nearby road, rail and path nodes; follow connected network curves or measure straight distances.
+- **Network snapping:** measure along connected roads, rails and paths.
+- **Surface measurements:** see border lengths while drawing grass, pavement and other surfaces.
 - Improved panel layout and support for game UI text scaling.
 
 Smart Labels, Smooth Glide and Network Stats remain available. The new guidance is advisory; it does not change vanilla construction restrictions.
 
 ## Features
 
-- **Network Stats:** length, straight distance, slope, elevation, height/depth, relief, turn angle, approximate curve radius and compass.
+- **Network Stats:** length, distance, slope, elevation, height/depth, relief, turn angle, curve radius, speed limit and compass.
+- **Replace tool:** compare current and replacement speed limits.
+- **Invisible networks:** show or hide vanilla network and object markers.
 - **Smart Labels:** collision solver, fewer overlaps and less clutter. Keeps construction warnings.
 - **Smooth Glide:** labels glide back when space clears. Fewer jumps.
 - **Slope and rail curve indicators:** see when approaching or exceeding game limits.
@@ -38,17 +41,21 @@ Smart Labels, Smooth Glide and Network Stats remain available. The new guidance 
 
 With Auto show enabled, the panel opens when drawing roads, paths or tracks. The X closes it temporarily.
 
-Your current settings should save automatically. Use Save 1 / Load 1 for a favorite appearance. Restore last recovers the previous appearance after loading a preset.
+Settings save automatically. Use Save 1 / Load 1 for a favorite appearance, or Undo style to restore the previous look.
 
 ## Ruler
 
-- Open CEN and click the ruler icon in the Stats header.
-- Click to add points. The distances appear along each segment; slopes and label backgrounds are optional.
-- To measure an area, place at least three points and click the first point again. A simple straight-sided loop automatically shows horizontal area, perimeter and 3D perimeter. Network-followed loops show perimeter; curved area is not yet supported.
-- **Done:** stop adding points and keep an open measurement visible. **Undo:** reopen a closed area or remove the most recent point. **Clear:** start again.
-- Ruler settings include surface or terrain-only measurements, node snapping, Follow network, line color and thickness. With Follow network on, click successive directly connected nodes; solid lines follow curves, dashed lines measure direct distances.
+Measure anywhere without building anything.
 
-The Ruler is read-only: it does not build or change anything in the city.
+- Click the ruler icon in CEN Stats. Use **← Stats** to return.
+- Add up to 36 points to measure distances, elevation and slopes.
+- Click the first point again to close an area and measure its perimeter. Area is available for simple straight-sided loops.
+- **Done** keeps the measurement visible. **Undo** removes the last action. **Clear** starts again.
+- Snap to network nodes and follow connected curves. Ambiguous routes fall back to straight measurements.
+- Measure elevated roads and bridges, or the ground beneath them.
+- Show border lengths while drawing vanilla surfaces, without covering the surface with a measurement fill.
+
+Use the Ruler's gear to customize line thickness, line and text colors, text size, background opacity and extra hints. Measurement text grows gently as you zoom out. Ruler appearance is independent of Stats labels.
 
 ## Realistic Slope + Curves (v2.0.0)
 
@@ -56,9 +63,9 @@ Choose **Game Default** (the original CEN guidance) or one of five countries in 
 
 CEN automatically selects an approximate road, highway or conventional train reference using the selected network and its nominal speed. Select a profile in CEN Stats or Options. Stats and floating labels use its advisory colors; unsupported cases remain neutral. Hover over Stats rows for reference details. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
 
-### Road examples
+### Road examples (provisional)
 
-The values below are examples from the reference tables used by CEN. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
+These development reference values are subject to revision before release. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CEN selects the next supported reference band when necessary.
 
 | Country | Ordinary road at 50 km/h: reference speed | Max. slope | Min. curve radius | Highway at 100 km/h: reference speed | Max. slope | Min. curve radius |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -68,7 +75,7 @@ The values below are examples from the reference tables used by CEN. A nominal g
 | 🇯🇵 Japan | 50 km/h | 6% | 100 m | 100 km/h | 3% | 460 m |
 | 🇮🇳 India | 50 km/h, district road | 3.3% | 90 m | 100 km/h, highway | 2.5% | 400 m |
 
-### Conventional railway examples
+### Conventional railway examples (provisional)
 
 | Country | Reference speed / applicability | Max. or reference slope | Min. or reference radius |
 | --- | --- | ---: | ---: |
@@ -110,13 +117,6 @@ These are simplified gameplay references, not universal country-wide limits or r
 - **Please test on a copy of your saved city.**
 
 Feedback welcome on [Discord](https://discord.gg/gwXgvtyhjc). Include steps to reproduce and `CivilEngineer.log` when reporting a problem.
-
-## Future plans
-
-- Invisible network visibility and drawing support.
-- Custom angle snapping.
-
-Remaining planned features.
 
 ## License and credits
 
