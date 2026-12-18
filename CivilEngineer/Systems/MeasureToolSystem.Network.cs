@@ -122,20 +122,25 @@ namespace CivilEngineer.Systems
 
             public static MeasuredSegment NetworkChain(FixedList1024Bytes<Bezier4x3> chain)
             {
-                MeasuredSegment segment = Network(chain[0]);
-                segment.Chain = chain;
-                segment.Horizontal = 0f;
-                segment.Length = 0f;
+                MeasuredSegment segment = new()
+                {
+                    Curve = chain[0],
+                    Chain = chain,
+                    Curved = true,
+                };
+                FixedList128Bytes<float> horizontalLengths = default;
                 for (int i = 0; i < chain.Length; i++)
                 {
-                    segment.Horizontal += MathUtils.Length(chain[i].xz);
+                    float horizontal = MathUtils.Length(chain[i].xz);
+                    horizontalLengths.Add(horizontal);
+                    segment.Horizontal += horizontal;
                     segment.Length += MathUtils.Length(chain[i]);
                 }
                 float remaining = segment.Horizontal * 0.5f;
                 for (int i = 0; i < chain.Length; i++)
                 {
                     Bezier4x3 curve = chain[i];
-                    float length = MathUtils.Length(curve.xz);
+                    float length = horizontalLengths[i];
                     if (remaining <= length || i == chain.Length - 1)
                     {
                         Bounds1 half = new(0f, 1f);
