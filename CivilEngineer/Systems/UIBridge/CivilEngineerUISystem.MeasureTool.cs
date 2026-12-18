@@ -41,6 +41,14 @@ namespace CivilEngineer.UI
         private ValueBinding<float> m_MeasureLineG = null!;
         private ValueBinding<float> m_MeasureLineB = null!;
         private ValueBinding<float> m_MeasureLineWidth = null!;
+        private ValueBinding<float> m_MeasureTextR = null!;
+        private ValueBinding<float> m_MeasureTextG = null!;
+        private ValueBinding<float> m_MeasureTextB = null!;
+        private ValueBinding<int> m_MeasureTextPercent = null!;
+        private ValueBinding<float> m_MeasureBackgroundR = null!;
+        private ValueBinding<float> m_MeasureBackgroundG = null!;
+        private ValueBinding<float> m_MeasureBackgroundB = null!;
+        private ValueBinding<float> m_MeasureBackgroundA = null!;
         private bool m_MeasureStyleDirty;
         private float m_MeasureStyleChangeTime;
         private readonly StringBuilder m_MeasureLabelText = new(1024);
@@ -71,6 +79,18 @@ namespace CivilEngineer.UI
             m_MeasureLineG = AddValueBinding("MeasureLineG", CivilEngineerSettings.kDefaultMeasureLineG);
             m_MeasureLineB = AddValueBinding("MeasureLineB", CivilEngineerSettings.kDefaultMeasureLineB);
             m_MeasureLineWidth = AddValueBinding("MeasureLineWidth", CivilEngineerSettings.kDefaultMeasureLineWidth);
+            m_MeasureTextR = AddValueBinding("MeasureTextR", Mod.Settings?.MeasureTextR ?? 1f);
+            m_MeasureTextG = AddValueBinding("MeasureTextG", Mod.Settings?.MeasureTextG ?? 227f / 255f);
+            m_MeasureTextB = AddValueBinding("MeasureTextB", Mod.Settings?.MeasureTextB ?? 74f / 255f);
+            m_MeasureTextPercent = AddValueBinding("MeasureTextPercent", Mod.Settings?.MeasureTextPercent ?? 120);
+            m_MeasureBackgroundR = AddValueBinding("MeasureBackgroundR", Mod.Settings?.MeasureBackgroundR ?? 0.06f);
+            m_MeasureBackgroundG = AddValueBinding("MeasureBackgroundG", Mod.Settings?.MeasureBackgroundG ?? 0.08f);
+            m_MeasureBackgroundB = AddValueBinding("MeasureBackgroundB", Mod.Settings?.MeasureBackgroundB ?? 0.10f);
+            m_MeasureBackgroundA = AddValueBinding("MeasureBackgroundA", Mod.Settings?.MeasureBackgroundA ?? 0f);
+            AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetMeasureTextColor", SetMeasureTextColor));
+            AddBinding(new TriggerBinding<float, float, float, float>(Mod.ModId, "SetMeasureBackgroundColor", SetMeasureBackgroundColor));
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "SetMeasureTextPercent", SetMeasureTextPercent));
+            AddBinding(new TriggerBinding(Mod.ModId, "ResetMeasureTextStyle", ResetMeasureTextStyle));
             AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetMeasureLineColor", SetMeasureLineColor));
             AddBinding(new TriggerBinding<float>(Mod.ModId, "SetMeasureLineWidth", SetMeasureLineWidth));
             AddBinding(new TriggerBinding(Mod.ModId, "SaveMeasureLineStyle", SaveMeasureLineStyle));
@@ -105,6 +125,51 @@ namespace CivilEngineer.UI
                 default: return;
             }
             Mod.Settings.ApplyAndSave();
+        }
+
+        private bool CanEditMeasureAppearance => m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool
+            || (m_SurfaceCompanion && IsSurfaceTool());
+
+        private void MarkMeasureAppearanceDirty()
+        {
+            m_MeasureStyleDirty = true;
+            m_MeasureStyleChangeTime = UnityEngine.Time.unscaledTime;
+        }
+
+        private void SetMeasureTextColor(float r, float g, float b)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || !CanEditMeasureAppearance || !math.all(math.isfinite(new float3(r, g, b)))) return;
+            settings.MeasureTextR = math.saturate(r);
+            settings.MeasureTextG = math.saturate(g);
+            settings.MeasureTextB = math.saturate(b);
+            MarkMeasureAppearanceDirty();
+        }
+
+        private void SetMeasureBackgroundColor(float r, float g, float b, float a)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || !CanEditMeasureAppearance || !math.all(math.isfinite(new float4(r, g, b, a)))) return;
+            settings.MeasureBackgroundR = math.saturate(r);
+            settings.MeasureBackgroundG = math.saturate(g);
+            settings.MeasureBackgroundB = math.saturate(b);
+            settings.MeasureBackgroundA = math.saturate(a);
+            MarkMeasureAppearanceDirty();
+        }
+
+        private void SetMeasureTextPercent(int percent)
+        {
+            if (Mod.Settings == null || !CanEditMeasureAppearance) return;
+            Mod.Settings.MeasureTextPercent = math.clamp(percent, 70, 200);
+            MarkMeasureAppearanceDirty();
+        }
+
+        private void ResetMeasureTextStyle()
+        {
+            if (Mod.Settings == null || !CanEditMeasureAppearance) return;
+            Mod.Settings.ResetMeasureTextStyle();
+            MarkMeasureAppearanceDirty();
+            SaveMeasureLineStyle();
         }
 
         private void SetMeasureLineColor(float r, float g, float b)
@@ -202,7 +267,7 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_MeasurePointCount, active ? m_MeasureTool.PointCount : 0);
             UpdateIfChanged(m_MeasureClosed, active && m_MeasureTool.Closed);
             UpdateIfChanged(m_MeasureCurvedBoundary, active && m_MeasureTool.CurvedBoundary);
-            if (!active || (m_MeasureStyleDirty && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
+            if (!CanEditMeasureAppearance || (m_MeasureStyleDirty && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
                 SaveMeasureLineStyle();
             UpdateIfChanged(m_MeasureArea, active && m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
                 ? m_MeasureTool.Area.ToString("F2", CultureInfo.InvariantCulture) : string.Empty);
@@ -218,6 +283,17 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasureLineG, Mod.Settings.MeasureLineG);
                 UpdateIfChanged(m_MeasureLineB, Mod.Settings.MeasureLineB);
                 UpdateIfChanged(m_MeasureLineWidth, Mod.Settings.MeasureLineWidth);
+            }
+            if (CanEditMeasureAppearance && Mod.Settings != null)
+            {
+                UpdateIfChanged(m_MeasureTextR, Mod.Settings.MeasureTextR);
+                UpdateIfChanged(m_MeasureTextG, Mod.Settings.MeasureTextG);
+                UpdateIfChanged(m_MeasureTextB, Mod.Settings.MeasureTextB);
+                UpdateIfChanged(m_MeasureTextPercent, Mod.Settings.MeasureTextPercent);
+                UpdateIfChanged(m_MeasureBackgroundR, Mod.Settings.MeasureBackgroundR);
+                UpdateIfChanged(m_MeasureBackgroundG, Mod.Settings.MeasureBackgroundG);
+                UpdateIfChanged(m_MeasureBackgroundB, Mod.Settings.MeasureBackgroundB);
+                UpdateIfChanged(m_MeasureBackgroundA, Mod.Settings.MeasureBackgroundA);
             }
             UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
             UpdateIfChanged(m_AreaEdgeLengths, Mod.Settings?.AreaEdgeLengths == true);
