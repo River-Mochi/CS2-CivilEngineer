@@ -81,6 +81,12 @@ The profiles were selected to explore different engineering traditions and terra
 
 These are reasons for selecting the countries, not a list of all currently implemented reference cases.
 
+### Special Engineering Cases (planned)
+
+Optional overrides apply only when a country profile is selected. Vanilla disables all realistic guidance, including special cases. Native construction warnings remain independent of the selected guidance.
+
+San Francisco steep tram guidance will apply to standalone tram networks, not individual vehicle models. CS2 does not distinguish historic streetcars and cable cars as separate native track types. Roads with embedded tram tracks retain road guidance.
+
 ### Road examples (provisional)
 
 **Development audit status:** All numerical reference tables below are provisional until independently checked against the cited editions and applicable design conditions. Source links identify candidate references; they do not establish that every implemented value has been verified.
