@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – İnşaat mühendisliği" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Eylemler" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Kısayollar" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Gerçekçi tasarım rehberi" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Kısayollar" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Panel düğmesinin konumu" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Oyunla aynı (varsayılan)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metrik" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "ABD birimleri" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Gerçekçi eğimler ve kurplar" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Varsayılan profil oyun sınırlarına dayalı mevcut CEN rehberini kullanır. CEN Verileri panelinde yollar ve konvansiyonel demiryolları için isteğe bağlı referanslar görmek üzere ülke seçin. Profiller yaklaşık tasarım hızları ve sınıfları kullanır. Yalnızca tavsiye niteliğindedir; oyun sınırları, birimler ve uyarılar değişmez." },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Oyun varsayılanı" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "ABD" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Almanya" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "Çin" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "Japonya" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "Hindistan" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Panel stili" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "Siyah veya oyundaki mavi-gri panel. Opaklık yalnızca arka planı etkiler." },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist siyah (varsayılan)" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Günlüğü aç" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log dosyasını, yoksa Logs klasörünü açar." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Ağ verilerinde maliyeti göster" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ CEN Verilerinde maliyeti göster" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Oyunun inşaat maliyetini Ağ verileri panelinin son satırında gösterir.\n\n" +
+                    "Oyunun inşaat maliyetini CEN Verileri panelinin son satırında gösterir.\n\n" +
                     "Varsayılan kapalı. Ek yüzen etiket yok."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Paneli otomatik göster" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Varsayılan olarak atanmamış. İstediğin tuşu seç.\nAğları (ör. yollar, raylar) çizerken ölçüm etiketlerini anında gösterir veya gizler." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Göz, etiketleri göster/gizle" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Yumuşak dönüş" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Etiketlerin yumuşak dönüşünü açar/kapatır. Akıllı etiketler gerekir.\n\nVarsayılan kısayol yok." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Etiketlerin yumuşak dönüşünü açar/kapatır. Akıllı etiketler gerekir.\n\nVarsayılan kısayol yok.\nGereksiz kısayolları silebilirsiniz." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Yumuşak dönüş" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Mühendislik panelini aç/kapat" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Mühendislik panelini aç/kapat" },
