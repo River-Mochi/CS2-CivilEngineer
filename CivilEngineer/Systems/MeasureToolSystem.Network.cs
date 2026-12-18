@@ -60,6 +60,7 @@ namespace CivilEngineer.Systems
             public Bezier4x3 Curve;
             public FixedList4096Bytes<Bezier4x3> Chain;
             public bool Curved;
+            public bool IsFallback;
             public float Horizontal;
             public float Length;
             public float3 Anchor;
@@ -366,7 +367,9 @@ namespace CivilEngineer.Systems
                 m_FollowFallbackReported |= bit;
                 CS2Shared.RiverMochi.LogUtils.Info("[Ruler] Follow network fallback: " + description);
             }
-            return MeasuredSegment.Straight(start, end);
+            MeasuredSegment segment = MeasuredSegment.Straight(start, end);
+            segment.IsFallback = true;
+            return segment;
         }
 
         // Try both directions from the first node. Never choose a branch at
