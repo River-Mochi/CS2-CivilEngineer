@@ -146,7 +146,7 @@ CEN rounds nominal speed up to the next supported band and converts feet to mete
 
 The CEN radius and standard grade values match Articles 15 and 20 of the MLIT English ordinance. The narrow-road values match the exceptional Type 4 regular motor vehicle road grades at 20, 30 and 40 km/h. CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
-German urban and rural road values, China and India road values, and all railway references remain subject to source verification. Japanese road values match the published MLIT English tables; current Japanese-language amendments remain to be checked. German motorway grade and radius pairs have been verified against RAA. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
+German urban and rural road values, China and India road values, and railway references other than the German main-line example remain subject to source verification. Japanese road values match the published MLIT English tables; current Japanese-language amendments remain to be checked. German motorway grade and radius pairs have been verified against RAA. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
 
 ### 🇨🇳 China — road reference sources
 
@@ -166,15 +166,17 @@ Urban roads now use separate speed bands, normal maximum grades and normal banke
 | 80 | 4% | 400 |
 | 100 | 3% | 650 |
 
-### Conventional railway examples (provisional)
+### Conventional railway examples (partly provisional)
 
 | Country | Reference speed / applicability | Max. or reference slope | Min. or reference radius |
 | --- | --- | ---: | ---: |
 | 🇺🇸 USA | Historical Northeast Corridor mixed-traffic reference; not speed-specific | 2% | 436 m |
-| 🇩🇪 Germany | New main-line track; not speed-specific | 1.25% | 300 m |
+| 🇩🇪 Germany | New main-line track; EBO §§ 6–7; not speed-specific | 1.25% | 300 m |
 | 🇨🇳 China | Mixed traffic at 80 / 120 / 160 / 200 km/h | 0.6% (flat/rolling terrain) | 600 / 1,200 / 2,000 / 3,500 m |
 | 🇯🇵 Japan | Ordinary freight-compatible rail; not speed-specific | 2.5% | 160 m |
 | 🇮🇳 India | Broad-gauge project reference at 160 km/h | 0.67% (plains ruling grade) | 583 m (constrained curve) |
+
+German main-line reference sources: [EBO § 6 (curve radius)](https://www.gesetze-im-internet.de/ebo/__6.html) and [EBO § 7 (gradient)](https://www.gesetze-im-internet.de/ebo/__7.html). Secondary railway references are 180 m and 4%, but are not specifically S-Bahn standards. Urban rapid transit and tram design fall under separate [BOStrab requirements](https://www.gesetze-im-internet.de/strabbo_1987/BJNR026480987.html); CEN does not yet assign numerical references to those networks.
 
 The USA, Germany and Japan railway examples do not establish maximum permitted speeds; speed-dependent rail design also requires cant, service class and other data not determined by CEN. Trams, subways and unsupported networks retain game-based guidance; high-speed passenger-only rail is not a separately modeled class. CEN compares India's railway grade without curve compensation as an approximation.
 
