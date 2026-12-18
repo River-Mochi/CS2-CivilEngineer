@@ -30,7 +30,8 @@ namespace CivilEngineer.Systems
         private const float kMarkerSize = 0.65f;
         private FixedList512Bytes<float3> m_Points;
         private FixedList512Bytes<Entity> m_PointNodes;
-        private FixedList4096Bytes<MeasuredSegment> m_Segments;
+        private NativeList<MeasuredSegment> m_Segments;
+        private JobHandle m_SegmentReader;
         private MeasuredSegment m_PreviewSegment;
         private float3 m_Preview;
         private bool m_HasPreview;
@@ -92,9 +93,17 @@ namespace CivilEngineer.Systems
         protected override void OnCreate()
         {
             base.OnCreate();
+            m_Segments = new NativeList<MeasuredSegment>(MaxPoints, Allocator.Persistent);
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
             InitializeAngleGuides();
             m_NetworkSearch = World.GetOrCreateSystemManaged<Game.Net.SearchSystem>();
+        }
+
+        protected override void OnDestroy()
+        {
+            m_SegmentReader.Complete();
+            if (m_Segments.IsCreated) m_Segments.Dispose();
+            base.OnDestroy();
         }
 
         protected override void OnStartRunning()
@@ -127,6 +136,7 @@ namespace CivilEngineer.Systems
         {
             m_Points.Clear();
             m_PointNodes.Clear();
+            m_SegmentReader.Complete();
             m_Segments.Clear();
             ResetNodeSearch();
             m_HasPreview = false;
@@ -178,6 +188,7 @@ namespace CivilEngineer.Systems
 
         private void AppendSegment(MeasuredSegment segment)
         {
+            m_SegmentReader.Complete();
             m_Segments.Add(segment);
             m_Horizontal += segment.Horizontal;
             m_Direct += segment.Length;
@@ -185,6 +196,7 @@ namespace CivilEngineer.Systems
 
         private void RemoveLastSegment()
         {
+            m_SegmentReader.Complete();
             int index = m_Segments.Length - 1;
             MeasuredSegment segment = m_Segments[index];
             m_Horizontal = math.max(0f, m_Horizontal - segment.Horizontal);
@@ -338,7 +350,7 @@ namespace CivilEngineer.Systems
             {
                 Buffer = buffer,
                 Points = m_Points,
-                Segments = m_Segments,
+                Segments = m_Segments.AsArray(),
                 Preview = m_Preview,
                 PreviewSegment = m_PreviewSegment,
                 NearbyMarkers = m_NearbyMarkers,
@@ -353,6 +365,7 @@ namespace CivilEngineer.Systems
                 ClosingPreview = m_ClosingPreview,
             };
             JobHandle handle = job.Schedule(JobHandle.CombineDependencies(inputDeps, overlayDeps));
+            m_SegmentReader = JobHandle.CombineDependencies(m_SegmentReader, handle);
             m_Overlay.AddBufferWriter(handle);
             return handle;
         }
@@ -361,7 +374,7 @@ namespace CivilEngineer.Systems
         {
             public OverlayRenderSystem.Buffer Buffer;
             public FixedList512Bytes<float3> Points;
-            public FixedList4096Bytes<MeasuredSegment> Segments;
+            [ReadOnly] public NativeArray<MeasuredSegment> Segments;
             public FixedList4096Bytes<float3> NearbyMarkers;
             public MeasuredSegment PreviewSegment;
             public float3 Preview;
