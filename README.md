@@ -79,6 +79,36 @@ These development reference values are subject to revision before release. A nom
 
 For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrower use an exceptional urban-road grade reference (11%, 10% and 9% at 20, 30 and 40 km/h respectively). Width and nominal speed are gameplay proxies, not legal road classifications. Curve-radius references are unchanged.
 
+### 🇩🇪 Germany — road reference sources
+
+**FGSV (German Road and Transportation Research Association)**
+
+- [RAA 2008 — Guidelines for the Design of Motorways](https://www.fgsv-verlag.de/pub/media/pdf/202_E_PDF.v.pdf), Table 14 (grades).
+- [RASt 2006 — Guidelines for the Design of Urban Roads](https://www.fgsv-verlag.de/pub/media/pdf/200_E_PDF.v.pdf), Table 20 (main roads without frontage access).
+- [RAL — Guidelines for the Design of Rural Roads](https://www.fgsv-verlag.de/pub/media/pdf/201_E.v.pdf) (rural reference audit pending).
+- [PEGASUS technical report, Table 27](https://edocs.tib.eu/files/e01fb21/1750957779.pdf#page=93), motorway radius calculations based on RAA.
+
+| CEN reference | Speed (km/h) | Max. slope | Min. radius |
+| --- | ---: | ---: | ---: |
+| Urban arterial | 50 | 8% | 80 m |
+| Urban arterial | 70 | 6% | 190 m |
+| Motorway | 80 | 6% | 280 m |
+| Motorway | 100 | 4.5% | 470 m |
+| Motorway | 120 | 4.5% | 720 m |
+| Motorway | 130 | 4% | 900 m |
+
+RAA specifies motorway grades by design class (EKA), not simply speed. CEN approximates these classes using nominal speed. The radius calculations assume 6% crossfall and the report's friction assumptions. Low-speed urban and rural bands remain provisional.
+
+### 🇺🇸 USA — road reference sources
+
+**AASHTO (American Association of State Highway and Transportation Officials)** and **FHWA (Federal Highway Administration)**
+
+- [FHWA Highway Design, Chapter 9](https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/Chapter_09.pdf), section 9.3.5.1.4, refers to AASHTO Green Book horizontal curve criteria.
+- [FHWA Self-Enforcing Roadways, Chapter 3](https://www.fhwa.dot.gov/publications/research/safety/17098/004.cfm), explains the speed, banking and friction relationship.
+- [Massachusetts DOT Project Development and Design Guide, Chapter 4](https://www.mass.gov/info-details/pddg-chapter-4-horizontal-and-vertical-alignment), Tables 4-2 and 4-3, provides publicly accessible AASHTO-derived radius examples.
+
+These references establish the design method, but the existing CEN US grade and radius arrays have not yet been fully matched to a specific published reference case. US values remain provisional.
+
 ### 🇯🇵 Japan — road reference sources
 
 **Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Road Bureau:** [Road Structure Ordinance, Articles 15 (curve radius) and 20 (grade)](https://www.mlit.go.jp/road/road_e/q4_standard_2.html). See also the [2025 technical standards chart, section 3](https://www.mlit.go.jp/road/toukei_chousa/road_db/pdf/2025/13-2.pdf).
@@ -96,7 +126,7 @@ For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrowe
 
 CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
-Road references for the other four countries and railway references are still undergoing source verification.
+Remaining US and German road bands, China and India road references, and railway references are still undergoing source verification.
 
 ### Conventional railway examples (provisional)
 
