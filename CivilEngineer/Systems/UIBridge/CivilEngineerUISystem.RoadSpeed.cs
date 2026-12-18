@@ -154,19 +154,24 @@ namespace CivilEngineer.UI
                 range.y.ToString("R", CultureInfo.InvariantCulture));
         }
 
-        private float ReadSelectedRoadSpeed(NetToolSystem netTool)
+        private bool TryGetSelectedNetworkEntity(NetToolSystem netTool, out Entity entity)
         {
+            entity = Entity.Null;
             if (m_RoadEngineerPrefabs == null || netTool.GetPrefab() is not NetGeometryPrefab prefab
-                || !m_RoadEngineerPrefabs.TryGetEntity(prefab, out Entity entity))
-            {
-                return 0f;
-            }
+                || !m_RoadEngineerPrefabs.TryGetEntity(prefab, out entity))
+                return false;
 
             if (netTool.elevation < 0f && EntityManager.HasComponent<PlaceableNetData>(entity))
             {
                 Entity underground = EntityManager.GetComponentData<PlaceableNetData>(entity).m_UndergroundPrefab;
                 if (underground != Entity.Null) entity = underground;
             }
+            return entity != Entity.Null && EntityManager.Exists(entity);
+        }
+
+        private float ReadSelectedRoadSpeed(NetToolSystem netTool)
+        {
+            if (!TryGetSelectedNetworkEntity(netTool, out Entity entity)) return 0f;
 
             if (EntityManager.HasComponent<RoadData>(entity))
                 return EntityManager.GetComponentData<RoadData>(entity).m_SpeedLimit;
