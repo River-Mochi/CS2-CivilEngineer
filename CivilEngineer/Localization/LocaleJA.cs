@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName + " (工学ツール)" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – 土木計測ツール" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "操作" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "キー設定" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "現実の設計基準" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "パネル" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "キー設定" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ パネルボタンの位置" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "ゲームと同じ（既定）" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "メートル法" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "米国式" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ 現実的な勾配・曲線" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "ゲーム標準ではゲーム内制限に基づく従来のCENガイドを使用します。国を選択すると、道路と一般鉄道の参考値をCEN計測情報に表示します。各国の基準は概算の設計速度と道路・鉄道の分類に基づきます。参考情報のみで、ゲームの制限・単位・警告は変更しません。" },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "ゲーム標準" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "米国" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "ドイツ" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "中国" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "日本" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "インド" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ パネルスタイル" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "黒またはゲーム風の青灰色。不透明度は背景のみ変更。" },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "シンプルな黒（既定）" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "ログを開く" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log を開きます。なければ Logs フォルダーを開きます。" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ ネットワーク情報に費用を表示" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ CEN計測情報に費用を表示" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "ネットワーク情報の最下段にゲームの建設費を表示します。\n\n" +
+                    "CEN計測情報の最下段にゲームの建設費を表示します。\n\n" +
                     "初期設定はオフ。浮動ラベルは増えません。"
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ パネルを自動表示" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "初期設定は未割り当て。好きなキーを設定できます。\n道路や線路などのネットワーク作図中に計測ラベルを即座に表示・非表示にします。" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "目アイコン：ラベルの表示切替" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "スムーズ復帰" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "作図ラベルの滑らかな移動を切り替えます。スマートラベルが必要。\n\n初期設定は未割り当て。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "作図ラベルの滑らかな移動を切り替えます。スマートラベルが必要。\n\n初期設定は未割り当て。\n不要なショートカットは解除できます。" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "スムーズ復帰" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "計測パネルの表示切替" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "計測パネルの表示切替" },
