@@ -24,6 +24,7 @@ import flagCN from "../../images/flag-cn.svg";
 import flagJP from "../../images/flag-jp.svg";
 import flagIN from "../../images/flag-in.svg";
 import arcAngleIcon from "../../images/arc-angle.svg";
+import statsBackArrow from "../../images/stats-back-arrow.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
 import smartDrawingIcon from "../../images/smart-label-left.svg";
@@ -227,6 +228,13 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
         <div className={styles.header}>
             <img src={rulerIcon} className={styles.rulerTitleIcon} alt="" />
             <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>{localize("CivilEngineer.UI.Measure.Title")}</div>
+            <SideTooltip tooltip={localize(showSettings ? "CivilEngineer.UI.RoadEngineer.HideSettings" : "CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
+                <Button className={`${styles.iconButton} ${showSettings ? styles.gearActive : ""}`} variant="icon"
+                    aria-label={localize("CivilEngineer.UI.Measure.Settings")} aria-pressed={showSettings}
+                    onSelect={() => setShowSettings(!showSettings)}>
+                    <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
+                </Button>
+            </SideTooltip>
             <Button className={styles.iconButton} variant="icon"
                 aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}
                 onSelect={() => trigger(CHANNEL, "ExitMeasure")}>
@@ -270,9 +278,7 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
             </>}
             <div className={styles.measureActions}>
                 <Button className={`${styles.measureAction} ${styles.measureNavigation}`} variant="icon"
-                    onSelect={() => trigger(CHANNEL, "ReturnToStats")}>{localize("CivilEngineer.UI.Measure.BackToStats")}</Button>
-                <Button className={`${styles.measureAction} ${styles.measureNavigation} ${showSettings ? styles.choiceOn : ""}`} variant="icon" aria-pressed={showSettings}
-                    onSelect={() => setShowSettings(!showSettings)}>{localize("CivilEngineer.UI.Measure.Settings")}</Button>
+                    onSelect={() => trigger(CHANNEL, "ReturnToStats")}><img src={statsBackArrow} className={styles.statsBackArrow} alt="" />{localize("CivilEngineer.UI.Measure.BackToStats")}</Button>
             </div>
             {showSettings && <div className={styles.measureSettings}>
                 {!surfaceCompanion && <><SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SurfaceHint")} side="right">
