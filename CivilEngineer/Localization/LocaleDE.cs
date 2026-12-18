@@ -83,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Standard = nicht belegt. Wähle eine beliebige Taste.\nMaßangaben beim Netzbau (z. B. Straßen, Gleise) sofort ein- oder ausblenden." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Auge, Labels ein/aus" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Sanftes Gleiten" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Sanfte Rückkehr der Zeichenlabels ein/aus. Benötigt smarte Labels.\n\nStandardmäßig unbelegt.\\nDu kannst auch nicht benötigte Tastenkürzel löschen." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Sanfte Rückkehr der Zeichenlabels ein/aus. Benötigt smarte Labels.\n\nStandardmäßig unbelegt.\nDu kannst auch nicht benötigte Tastenkürzel löschen." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Sanftes Gleiten" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Technikpanel öffnen/schließen" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Technikpanel öffnen/schließen" },
