@@ -329,10 +329,11 @@ namespace CivilEngineer.Systems
                 if (applyAction.WasPressedThisFrame())
                 {
                     if (closing) CloseArea(hitEdge);
-                    else if (!m_Finished) AddPoint(point, node, hitEdge);
+                    else if (!m_Finished && !atLimit) AddPoint(point, node, hitEdge);
                 }
 
-                if ((!m_Finished || (atLimit && closing && !m_Closed)) && m_Points.Length > 0)
+                if (!m_Closed && m_Points.Length > 0
+                    && (m_Points.Length >= MaxPoints ? closing : !m_Finished))
                 {
                     m_Preview = point;
                     m_HasPreview = math.distancesq(m_Points[m_Points.Length - 1], point) >= 0.0001f;
