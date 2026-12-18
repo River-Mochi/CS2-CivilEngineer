@@ -361,11 +361,11 @@ namespace CivilEngineer.Systems
                     Mod.Settings?.MeasureLineB ?? CivilEngineerSettings.kDefaultMeasureLineB, 1f),
                 LineWidth = math.clamp(Mod.Settings?.MeasureLineWidth ?? CivilEngineerSettings.kDefaultMeasureLineWidth, 0.1f, 0.6f),
                 HasPreview = m_HasPreview,
-                Closed = m_Closed && !CurvedBoundary,
                 ClosingPreview = m_ClosingPreview,
             };
-            JobHandle handle = job.Schedule(JobHandle.CombineDependencies(inputDeps, overlayDeps));
-            m_SegmentReader = JobHandle.CombineDependencies(m_SegmentReader, handle);
+            JobHandle drawDeps = JobHandle.CombineDependencies(inputDeps, overlayDeps, m_SegmentReader);
+            JobHandle handle = job.Schedule(drawDeps);
+            m_SegmentReader = handle;
             m_Overlay.AddBufferWriter(handle);
             return handle;
         }
@@ -383,7 +383,6 @@ namespace CivilEngineer.Systems
             public float LineWidth;
             public bool HasSnapTarget;
             public bool HasPreview;
-            public bool Closed;
             public bool ClosingPreview;
 
             public void Execute()
@@ -425,11 +424,11 @@ namespace CivilEngineer.Systems
             }
 
             // Bound overlay primitives even for very long measurements.
-            private void DrawPattern(Bezier4x3 curve, bool dotted)
+            private void DrawPattern(Bezier4x3 curve, bool dotted, int maxSections = 48)
             {
                 float length = MathUtils.Length(curve);
                 if (!math.isfinite(length) || length <= 0.01f) return;
-                int count = (int)math.clamp(math.ceil(length / (dotted ? 3f : 6f)), 1f, 48f);
+                int count = (int)math.clamp(math.ceil(length / (dotted ? 3f : 6f)), 1f, (float)maxSections);
                 float fraction = dotted ? 0.22f : 0.62f;
                 for (int i = 0; i < count; i++)
                 {
@@ -450,7 +449,7 @@ namespace CivilEngineer.Systems
                         part.b += lift;
                         part.c += lift;
                         part.d += lift;
-                        if (preview) DrawPattern(part, true);
+                        if (preview) DrawPattern(part, true, math.max(1, 48 / segment.Chain.Length));
                         else Buffer.DrawCurve(LineColor, part, LineWidth);
                     }
                 }
