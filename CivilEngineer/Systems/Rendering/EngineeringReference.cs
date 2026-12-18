@@ -36,7 +36,7 @@ namespace CivilEngineer.Systems
         private static readonly float[] s_JapanGrades = { 9, 8, 7, 6, 5, 4, 3, 2 };
         private static readonly float[] s_JapanRadius = { 15, 30, 60, 100, 150, 280, 460, 710 };
 
-        internal static EngineeringReference Road(int profile, float kmh, bool highway)
+        internal static EngineeringReference Road(int profile, float kmh, bool highway, bool narrowAccess = false)
         {
             if (!math.isfinite(kmh) || kmh <= 0f) return default;
             switch (profile)
@@ -70,7 +70,11 @@ namespace CivilEngineer.Systems
                         s_ChinaGrades[china], (highway ? s_ChinaHighwayRadius : s_ChinaRoadRadius)[china]);
                 case 4:
                     int japan = SpeedIndex(s_JapanSpeeds, kmh);
-                    return japan < 0 ? default : new EngineeringReference("JapanRoad", s_JapanGrades[japan], s_JapanRadius[japan]);
+                    if (japan < 0) return default;
+                    // MLIT Road Structure Ordinance Art. 20, Type 4 exceptional grade.
+                    // Narrow low-speed access roads are a gameplay proxy, not a legal classification.
+                    float japanGrade = s_JapanGrades[japan] + (!highway && narrowAccess && japan <= 2 ? 2f : 0f);
+                    return new EngineeringReference("JapanRoad", japanGrade, s_JapanRadius[japan]);
                 case 5:
                     if (kmh > 120.05f) return default;
                     if (highway && kmh > 100.05f) return new EngineeringReference("IndiaExpressway", 2f, 1000f);
