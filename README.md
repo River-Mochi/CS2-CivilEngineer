@@ -53,7 +53,7 @@ Measure anywhere without building anything.
 - Add up to 36 points to measure distances, elevation and slopes.
 - Click the first point again to close an area and measure its perimeter. Area is available for simple straight-sided loops.
 - **Done** keeps the measurement visible. **Undo** removes the last action. **Clear** starts again.
-- Snap to network nodes and follow connected curves. Ambiguous routes fall back to straight measurements.
+- Snap to network nodes and follow connected curves. Solid lines show confirmed measurements, dashed lines show straight-distance fallback when a network route cannot be followed, and dotted lines show the live preview.
 - Measure elevated roads and bridges, or the ground beneath them.
 - Show border lengths while drawing vanilla surfaces, without covering the surface with a measurement fill.
 
@@ -76,6 +76,8 @@ These development reference values are subject to revision before release. A nom
 | 🇨🇳 China | 60 km/h | 6% | 150 m | 100 km/h | 4% | 400 m |
 | 🇯🇵 Japan | 50 km/h | 6% | 100 m | 100 km/h | 3% | 460 m |
 | 🇮🇳 India | 50 km/h, district road | 3.3% | 90 m | 100 km/h, highway | 2.5% | 400 m |
+
+For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrower use an exceptional urban-road grade reference (11%, 10% and 9% at 20, 30 and 40 km/h respectively). Width and nominal speed are gameplay proxies, not legal road classifications. Curve-radius references are unchanged.
 
 ### Conventional railway examples (provisional)
 
