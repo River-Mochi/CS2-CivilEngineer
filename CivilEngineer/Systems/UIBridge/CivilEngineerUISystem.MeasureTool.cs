@@ -297,7 +297,7 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasureLineB, Mod.Settings.MeasureLineB);
                 UpdateIfChanged(m_MeasureLineWidth, Mod.Settings.MeasureLineWidth);
             }
-            if (CanEditMeasureAppearance && Mod.Settings != null)
+            if ((CanEditMeasureAppearance || (IsSurfaceTool() && Mod.Settings?.AreaEdgeLengths == true)) && Mod.Settings != null)
             {
                 UpdateIfChanged(m_MeasureTextR, Mod.Settings.MeasureTextR);
                 UpdateIfChanged(m_MeasureTextG, Mod.Settings.MeasureTextG);
@@ -328,7 +328,7 @@ namespace CivilEngineer.UI
             if (camera == null) return string.Empty;
             Unity.Collections.NativeList<Game.Tools.ControlPoint> points = areaTool.GetControlPoints(out _, out Unity.Jobs.JobHandle dependency);
             dependency.Complete();
-            if (points.Length < 2) return string.Empty;
+            if (!points.IsCreated || points.Length < 2) return string.Empty;
 
             m_MeasureLabelText.Clear();
             int firstIndex = math.max(0, points.Length - 1 - MeasureToolSystem.MaxPoints);
