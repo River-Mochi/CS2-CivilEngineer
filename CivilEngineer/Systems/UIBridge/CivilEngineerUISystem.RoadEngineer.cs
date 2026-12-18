@@ -599,6 +599,10 @@ namespace CivilEngineer.UI
             }
 
             // Transmit raw values, not formatted or already-rounded tooltips.
+            int edgeCount = selectedEntity != Entity.Null && math.isfinite(slopeLimit)
+                ? m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount() : 0;
+            using NativeArray<Entity> previewEdges = edgeCount > 0 && edgeCount <= 256
+                ? m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp) : new NativeArray<Entity>(0, Allocator.Temp);
             string snapshot = string.Join("|",
                 result.TotalLength.ToString("R", CultureInfo.InvariantCulture),
                 result.Distance.ToString("R", CultureInfo.InvariantCulture),
@@ -611,7 +615,7 @@ namespace CivilEngineer.UI
                 slopeLimit.ToString("R", CultureInfo.InvariantCulture),
                 result.TurnAngle.ToString("R", CultureInfo.InvariantCulture),
                 result.MinSampledRadius.ToString("R", CultureInfo.InvariantCulture),
-                ReadNativeSlopeStatus(selectedEntity, slopeLimit).ToString(CultureInfo.InvariantCulture),
+                ReadNativeSlopeStatus(selectedEntity, slopeLimit, previewEdges).ToString(CultureInfo.InvariantCulture),
                 ((visible || math.isfinite(result.MinSampledRadius)) && netTool.GetPrefab() is TrackPrefab
                     ? ReadNativeTrackCurveStatus(selectedEntity) : 0).ToString(CultureInfo.InvariantCulture));
             UpdateIfChanged(m_RoadEngineerCourse, snapshot);
@@ -619,10 +623,10 @@ namespace CivilEngineer.UI
             // The floating slope/Rmin rows use the same advisory values as Stats,
             // including when Stats is dismissed but native labels are visible.
             UpdateIfChanged(m_RoadEngineeringAdvice, math.isfinite(slopeLimit)
-                ? ReadEngineeringAdvice(netTool, selectedEntity, result) : string.Empty);
+                ? ReadEngineeringAdvice(netTool, selectedEntity, result, previewEdges) : string.Empty);
         }
 
-        private string ReadEngineeringAdvice(NetToolSystem netTool, Entity selectedEntity, RoadEngineerCourseMeasurements result)
+        private string ReadEngineeringAdvice(NetToolSystem netTool, Entity selectedEntity, RoadEngineerCourseMeasurements result, NativeArray<Entity> previewEdges)
         {
             int profile = Mod.Settings?.EngineeringProfile ?? 0;
             if (profile == 0 || selectedEntity == Entity.Null
@@ -641,7 +645,7 @@ namespace CivilEngineer.UI
                     // CS2 narrow-road proxy (one zoning cell), not a national width standard.
                     narrowAccess = math.isfinite(width) && width > 0f && width <= 8.05f;
                 }
-                ReadRoadComposition(selectedEntity, ref narrowAccess, out bool gravel);
+                ReadRoadComposition(selectedEntity, previewEdges, ref narrowAccess, out bool gravel);
                 // No verified gravel-specific reference yet. Keep native guidance.
                 if (gravel) return string.Empty;
                 reference = EngineeringReference.Road(profile, kmh, highway, narrowAccess);
@@ -663,12 +667,10 @@ namespace CivilEngineer.UI
 
         // Refine the narrow-access proxy using essential preview edges only.
         // Missing composition data retains the prefab-width fallback.
-        private void ReadRoadComposition(Entity selectedPrefab, ref bool narrowAccess, out bool gravel)
+        private void ReadRoadComposition(Entity selectedPrefab, NativeArray<Entity> edges, ref bool narrowAccess, out bool gravel)
         {
             gravel = false;
-            int count = m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount();
-            if (count <= 0 || count > 256) return;
-            using NativeArray<Entity> edges = m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp);
+            if (edges.Length == 0) return;
             const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate | TempFlags.Optional;
             for (int i = 0; i < edges.Length; i++)
             {
@@ -721,19 +723,17 @@ namespace CivilEngineer.UI
         // essential, unowned temporary edges of the selected network prefab.
         // Read only; do not use or change the game's error suppression flags.
         // 0 unknown, 1 green, 2 yellow, 3 red.
-        private int ReadNativeSlopeStatus(Entity selectedPrefab, float slopeLimitPercent)
+        private int ReadNativeSlopeStatus(Entity selectedPrefab, float slopeLimitPercent, NativeArray<Entity> edges)
         {
             if (selectedPrefab == Entity.Null || !math.isfinite(slopeLimitPercent)
                 || slopeLimitPercent <= 0f) return 0;
 
-            int count = m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount();
-            if (count <= 0 || count > 256) return 0;
+            if (edges.Length == 0) return 0;
 
             if (!EntityManager.HasComponent<NetGeometryData>(selectedPrefab)) return 0;
             float limit = EntityManager.GetComponentData<NetGeometryData>(selectedPrefab).m_MaxSlopeSteepness;
             if (!math.isfinite(limit) || limit <= 0f) return 0;
 
-            using NativeArray<Entity> edges = m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp);
             bool found = false;
             bool uncertain = false;
             bool yellow = false;
