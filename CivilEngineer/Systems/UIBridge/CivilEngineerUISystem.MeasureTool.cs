@@ -34,6 +34,7 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_MeasureSnapNodes = null!;
         private ValueBinding<bool> m_MeasureSegmentSlopes = null!;
         private ValueBinding<bool> m_MeasureLabelBackground = null!;
+        private ValueBinding<bool> m_MeasureExtraHints = null!;
         private ValueBinding<bool> m_MeasureLiveAngle = null!;
         private ValueBinding<bool> m_MeasureFollowNetwork = null!;
         private ValueBinding<bool> m_MeasureCurvedBoundary = null!;
@@ -74,6 +75,7 @@ namespace CivilEngineer.UI
             m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? false);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureLabelBackground = AddValueBinding("MeasureLabelBackground", Mod.Settings?.MeasureLabelBackground ?? false);
+            m_MeasureExtraHints = AddValueBinding("MeasureExtraHints", Mod.Settings?.MeasureExtraHints ?? true);
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
             m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? false);
             m_MeasureCurvedBoundary = AddValueBinding("MeasureCurvedBoundary", false);
@@ -123,6 +125,7 @@ namespace CivilEngineer.UI
                     if (!Mod.Settings.MeasureSurface || !Mod.Settings.MeasureSnapNodes) return;
                     Mod.Settings.MeasureFollowNetwork = !Mod.Settings.MeasureFollowNetwork;
                     break;
+                case 7: Mod.Settings.MeasureExtraHints = !Mod.Settings.MeasureExtraHints; break;
                 case 6: Mod.Settings.AreaEdgeLengths = !Mod.Settings.AreaEdgeLengths; break;
                 default: return;
             }
@@ -306,6 +309,7 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasureBackgroundA, Mod.Settings.MeasureBackgroundA);
             }
             UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
+            UpdateIfChanged(m_MeasureExtraHints, Mod.Settings?.MeasureExtraHints ?? true);
             UpdateIfChanged(m_AreaEdgeLengths, Mod.Settings?.AreaEdgeLengths == true);
             UpdateIfChanged(m_AreaEdgeLabel, ReadAreaEdgeLabel());
         }
