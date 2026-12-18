@@ -18,7 +18,6 @@ import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResol
 import { CHANNEL, angleArcR$, angleArcG$, angleArcB$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
 import rulerIcon from "../../images/measure-ruler.svg";
 import chevronDownIcon from "../../images/chevron-down.svg";
-import protractorIcon from "../../images/protractor.svg";
 import arcAngleIcon from "../../images/arc-angle.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
@@ -203,12 +202,8 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
         <SideTooltipProvider anchorRef={panelElementRef} panelRef={panelElementRef}
             disabled={picker !== null} preferOppositeSide={true} adaptivePanelWidth={true}>
         <div className={styles.header}>
+            <img src={rulerIcon} className={styles.rulerTitleIcon} alt="" />
             <div className={styles.dragTitle} onMouseDown={handlePanelDragStart}>{localize("CivilEngineer.UI.Measure.Title")}</div>
-            <Button className={styles.iconButton} variant="icon"
-                aria-label={localize("CivilEngineer.UI.Measure.BackToStats")}
-                onSelect={() => trigger(CHANNEL, "ReturnToStats")}>
-                <img src={protractorIcon} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
-            </Button>
             <Button className={styles.iconButton} variant="icon"
                 aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}
                 onSelect={() => trigger(CHANNEL, "ExitMeasure")}>
