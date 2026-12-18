@@ -85,7 +85,7 @@ For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrowe
 
 **FGSV (German Road and Transportation Research Association)**
 
-- [RAA 2008 — Guidelines for the Design of Motorways](https://www.fgsv-verlag.de/pub/media/pdf/202_E_PDF.v.pdf), Table 14 (grades).
+- [RAA 2008 — Guidelines for the Design of Motorways](https://www.fgsv-verlag.de/pub/media/pdf/202_E_PDF.v.pdf), Tables 12 (curve radii) and 14 (grades); motorway values verified against the original English edition.
 - [RASt 2006 — Guidelines for the Design of Urban Roads](https://www.fgsv-verlag.de/pub/media/pdf/200_E_PDF.v.pdf), Table 20 (main roads without frontage access).
 - [RAL — Guidelines for the Design of Rural Roads](https://www.fgsv-verlag.de/pub/media/pdf/201_E.v.pdf) (rural reference audit pending).
 - [PEGASUS technical report, Table 27](https://edocs.tib.eu/files/e01fb21/1750957779.pdf#page=93), motorway radius calculations based on RAA.
@@ -99,7 +99,7 @@ For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrowe
 | Motorway | 120 | 4.5% | 720 m |
 | Motorway | 130 | 4% | 900 m |
 
-RAA specifies motorway grades by design class (EKA), not simply speed. CEN approximates these classes using nominal speed. The radius calculations assume 6% crossfall and the report's friction assumptions. Low-speed urban and rural bands remain provisional.
+RAA specifies motorway grades by design class (EKA), not simply speed. CEN approximates these classes using nominal speed. The four motorway grade and radius pairs match RAA Tables 14 and 12 respectively, with 6% crossfall for radii. CEN's speed-to-class mapping is a gameplay approximation. All urban and rural bands remain provisional.
 
 ### 🇺🇸 USA — road reference sources
 
@@ -146,7 +146,7 @@ CEN rounds nominal speed up to the next supported band and converts feet to mete
 
 CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
-Germany, Japan, China and India road values and all railway references remain subject to source verification. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
+German urban and rural road values, Japan, China and India road values, and all railway references remain subject to source verification. German motorway grade and radius pairs have been verified against RAA. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
 
 ### Conventional railway examples (provisional)
 
