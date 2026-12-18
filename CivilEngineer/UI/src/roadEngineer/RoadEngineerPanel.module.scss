@@ -1201,6 +1201,13 @@
 }
 
 .measureAction.measureNavigation {
+    min-width: calc(100rem + 50rem * var(--fontScaleChange));
+    padding-left: 8rem;
+    padding-right: 8rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
     background-color: transparent !important;
     box-shadow: inset 0 0 5rem rgba(215, 225, 230, 0.38) !important;
     border-top-color: rgba(215, 225, 230, 0.72) !important;
@@ -1246,8 +1253,9 @@
 }
 
 .statsBackArrow {
-    width: calc(24rem + 12rem * var(--fontScaleChange));
-    height: calc(14rem + 7rem * var(--fontScaleChange));
-    margin-right: 5rem;
+    width: calc(44rem + 22rem * var(--fontScaleChange));
+    height: calc(16rem + 8rem * var(--fontScaleChange));
+    margin-right: 6rem;
+    flex-shrink: 0;
     pointer-events: none;
 }
