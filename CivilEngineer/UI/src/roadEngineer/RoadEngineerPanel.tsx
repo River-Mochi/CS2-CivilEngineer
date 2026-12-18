@@ -101,6 +101,7 @@ const measureBackgroundR$ = bindValue<number>(CHANNEL, "MeasureBackgroundR", 0.0
 const measureBackgroundG$ = bindValue<number>(CHANNEL, "MeasureBackgroundG", 0.08);
 const measureBackgroundB$ = bindValue<number>(CHANNEL, "MeasureBackgroundB", 0.1);
 const measureBackgroundA$ = bindValue<number>(CHANNEL, "MeasureBackgroundA", 0);
+const measureZoomScale$ = bindValue<number>(CHANNEL, "MeasureZoomScale", 1);
 const measureLabels$ = bindValue<string>(CHANNEL, "MeasureLabels", "");
 const areaEdgeLabel$ = bindValue<string>(CHANNEL, "AreaEdgeLabel", "");
 const areaEdgeLengths$ = bindValue<boolean>(CHANNEL, "AreaEdgeLengths", false);
@@ -370,6 +371,7 @@ export const RulerLabels = () => {
     const measurement = useValue(measurementSystem$);
     const gameImperial = useGameImperialUnits();
     const fontPercent = useValue(measureTextPercent$);
+    const zoomScale = useValue(measureZoomScale$);
     const precise = useValue(preciseFloating$);
     const decimals = useValue(distanceDecimals$);
     const imperial = measurement === 2 || (measurement === 0 && gameImperial);
@@ -378,7 +380,7 @@ export const RulerLabels = () => {
         const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
         const isArea = id === -1;
-        const fontSize = 13 * fontPercent / 100;
+        const fontSize = 13 * fontPercent / 100 * Math.max(1, Math.min(1.4, zoomScale));
         if (isArea) {
             const areaText = (units ? meters / 64 : imperial ? meters / (0.9144 * 0.9144) : meters)
                 .toFixed(precise ? decimals : 1) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
