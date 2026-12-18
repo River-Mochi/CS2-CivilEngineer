@@ -719,8 +719,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                             {id === "Direction" ? (compass || <img src={compassIcon} className={styles.compassPlaceholder} alt={localize("CivilEngineer.UI.RoadEngineer.Compass")} />) : label}
                         </span>
                         <span className={styles.value} style={id === "Clearance" && clearanceStatus === 3 ? { color: statusColor(3) }
-                            : id === "Slope" && valid && gradeStatus > 0 ? { color: statusColor(gradeStatus), fontWeight: 700 }
-                            : id === "Curve/R" && curveStatus > 0 && value !== "—" ? { color: statusColor(curveStatus), fontWeight: 700 } : undefined}>
+                            : id === "Slope" && valid && gradeStatus >= 2 ? { color: statusColor(gradeStatus), fontWeight: 700 }
+                            : id === "Curve/R" && curveStatus >= 2 && value !== "—" ? { color: statusColor(curveStatus), fontWeight: 700 } : undefined}>
                             {value}
                             {id === "Speed limit" && <Button className={styles.speedUnitButton} variant="icon"
                                 focusKey={focus} aria-label={speedLimit + " (" + (speedImperial ? "mph" : "km/h") + " → " + alternateSpeedUnit + ")"}
