@@ -426,7 +426,19 @@ namespace CivilEngineer.Systems
 
             private void DrawSegment(MeasuredSegment segment, float3 lift, bool boundary)
             {
-                if (segment.Curved)
+                if (segment.Chain.Length > 0)
+                {
+                    for (int i = 0; i < segment.Chain.Length; i++)
+                    {
+                        Bezier4x3 part = segment.Chain[i];
+                        part.a += lift;
+                        part.b += lift;
+                        part.c += lift;
+                        part.d += lift;
+                        Buffer.DrawCurve(LineColor, part, LineWidth);
+                    }
+                }
+                else if (segment.Curved)
                 {
                     Bezier4x3 curve = segment.Curve;
                     curve.a += lift;
@@ -438,8 +450,7 @@ namespace CivilEngineer.Systems
                 else
                 {
                     Line3.Segment line = new(segment.Curve.a + lift, segment.Curve.d + lift);
-                    if (boundary) Buffer.DrawLine(LineColor, line, LineWidth, cameraFacing: true);
-                    else Buffer.DrawDashedLine(LineColor, line, LineWidth, 1.5f, 0.75f);
+                    Buffer.DrawLine(LineColor, line, LineWidth, cameraFacing: true);
                 }
             }
         }
