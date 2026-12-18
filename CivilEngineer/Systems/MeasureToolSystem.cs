@@ -204,6 +204,12 @@ namespace CivilEngineer.Systems
             m_Horizontal = math.max(0f, m_Horizontal - segment.Horizontal);
             m_Direct = math.max(0f, m_Direct - segment.Length);
             m_Segments.RemoveAt(index);
+            // Avoid residual floating-point distance after undoing the final segment.
+            if (m_Segments.Length == 0)
+            {
+                m_Horizontal = 0f;
+                m_Direct = 0f;
+            }
         }
 
         private float CalculateArea()
