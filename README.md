@@ -91,7 +91,7 @@ For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrowe
 
 The USA, Germany and Japan railway examples do not establish maximum permitted speeds; speed-dependent rail design also requires cant, service class and other data not determined by CEN. Trams, subways and unsupported networks retain game-based guidance; high-speed passenger-only rail is not a separately modeled class. CEN compares India's railway grade without curve compensation as an approximation.
 
-- **Green:** within the reference with margin, unless native guidance is stricter.
+- **Neutral:** within the reference with margin, unless native guidance is stricter.
 - **Yellow:** approaching the reference (CEN caution band), or existing native caution.
 - **Red:** outside the reference, or an existing native red warning. A country-based red icon does not necessarily mean the game prohibits construction.
 
