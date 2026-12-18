@@ -215,8 +215,15 @@ namespace CivilEngineer.Systems
 
             float bestDistance = kSnapDistance * kSnapDistance;
             float3 best = point;
-            ConsiderSnap(hitNode, point, false, ref node, ref best, ref bestDistance);
-            if (hitEdge != Entity.Null)
+            // An explicitly raycast node is a stronger target than a nearby
+            // node centre, particularly at wide junctions and elevated roads.
+            if (TryReadNode(hitNode, out float3 hitPosition))
+            {
+                node = hitNode;
+                best = hitPosition;
+                bestDistance = math.distancesq(point, hitPosition);
+            }
+            if (node == Entity.Null && hitEdge != Entity.Null)
             {
                 Game.Net.Edge hitEnds = EntityManager.GetComponentData<Game.Net.Edge>(hitEdge);
                 ConsiderSnap(hitEnds.m_Start, point, false, ref node, ref best, ref bestDistance);
