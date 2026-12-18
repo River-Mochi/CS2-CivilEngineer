@@ -33,7 +33,10 @@ namespace CivilEngineer.Systems
         private static readonly float[] s_UsLocalGrades = { 9, 8, 7, 7, 7, 7, 7, 6, 6, 5 };
         private static readonly float[] s_ChinaSpeeds = { 20, 30, 40, 60, 80, 100, 120 };
         private static readonly float[] s_ChinaGrades = { 9, 8, 7, 6, 5, 4, 3 };
-        private static readonly float[] s_ChinaRoadRadius = { 20, 40, 65, 150, 300, 500, 810 };
+        // CJJ 37-2012, Tables 6.2.2 and 6.3.1: normal banked radii and normal grades.
+        private static readonly float[] s_ChinaUrbanSpeeds = { 20, 30, 40, 50, 60, 80, 100 };
+        private static readonly float[] s_ChinaUrbanGrades = { 8, 7, 6, 5.5f, 5, 4, 3 };
+        private static readonly float[] s_ChinaRoadRadius = { 40, 85, 150, 200, 300, 400, 650 };
         private static readonly float[] s_ChinaHighwayRadius = { 15, 30, 60, 125, 250, 400, 650 };
         private static readonly float[] s_JapanSpeeds = { 20, 30, 40, 50, 60, 80, 100, 120 };
         private static readonly float[] s_JapanGrades = { 9, 8, 7, 6, 5, 4, 3, 2 };
@@ -71,9 +74,10 @@ namespace CivilEngineer.Systems
                     if (kmh <= 110.05f) return new EngineeringReference("GermanyRural", 4.5f, 500f);
                     return default;
                 case 3:
-                    int china = SpeedIndex(s_ChinaSpeeds, kmh);
+                    int china = SpeedIndex(highway ? s_ChinaSpeeds : s_ChinaUrbanSpeeds, kmh);
                     return china < 0 ? default : new EngineeringReference(highway ? "ChinaHighway" : "ChinaRoad",
-                        s_ChinaGrades[china], (highway ? s_ChinaHighwayRadius : s_ChinaRoadRadius)[china]);
+                        (highway ? s_ChinaGrades : s_ChinaUrbanGrades)[china],
+                        (highway ? s_ChinaHighwayRadius : s_ChinaRoadRadius)[china]);
                 case 4:
                     int japan = SpeedIndex(s_JapanSpeeds, kmh);
                     if (japan < 0) return default;
