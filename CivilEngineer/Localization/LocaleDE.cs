@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – Bauingenieur" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Aktionen" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Tastenkürzel" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistische Planungshilfe" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Tastenkürzel" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Position der Panel-Schaltfläche" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Wie im Spiel (Standard)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metrisch" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "US-Einheiten" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Realistische Steigungen + Kurven" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Spielstandard nutzt die ursprünglichen CEN-Hinweise anhand der Spielgrenzen. Wähle ein Land für zusätzliche Richtwerte für Straßen und konventionelle Bahnstrecken in der CEN-Statistik. Die Länderprofile verwenden ungefähre Entwurfsgeschwindigkeiten und Referenzklassen. Alle Hinweise dienen nur zur Orientierung; Spielgrenzen, Einheiten und Spielwarnungen bleiben unverändert." },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Spielstandard" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Deutschland" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "China" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "Japan" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "Indien" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Panelstil" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "Schwarzes oder blaugraues Panel. Die Deckkraft betrifft nur den Hintergrund." },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistisches Schwarz (Standard)" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Log öffnen" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Öffnet CivilEngineer.log oder, falls die Datei fehlt, den Logs-Ordner." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Kosten in Netzstatistik anzeigen" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Kosten in CEN-Statistik anzeigen" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Zeigt die Baukosten des Spiels in der letzten Zeile der Netzstatistik.\n\n" +
+                    "Zeigt die Baukosten des Spiels in der letzten Zeile der CEN-Statistik.\n\n" +
                     "Standardmäßig aus. Kein zusätzliches schwebendes Label."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Panel automatisch öffnen" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Standard = nicht belegt. Wähle eine beliebige Taste.\nMaßangaben beim Netzbau (z. B. Straßen, Gleise) sofort ein- oder ausblenden." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Auge, Labels ein/aus" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Sanftes Gleiten" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Sanfte Rückkehr der Zeichenlabels ein/aus. Benötigt smarte Labels.\n\nStandardmäßig unbelegt." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Sanfte Rückkehr der Zeichenlabels ein/aus. Benötigt smarte Labels.\n\nStandardmäßig unbelegt.\\nDu kannst auch nicht benötigte Tastenkürzel löschen." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Sanftes Gleiten" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Technikpanel öffnen/schließen" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Technikpanel öffnen/schließen" },
