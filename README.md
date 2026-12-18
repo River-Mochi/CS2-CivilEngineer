@@ -94,7 +94,7 @@ For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrowe
 | 100 | 3% | — | 460 m |
 | 120 | 2% | — | 710 m |
 
-CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. The narrow-road slope column uses selected Type 4 exceptional grades as a gameplay approximation; the ordinance does not define this exception by an 8 m width threshold.
+CEN uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CEN applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
 Road references for the other four countries and railway references are still undergoing source verification.
 
