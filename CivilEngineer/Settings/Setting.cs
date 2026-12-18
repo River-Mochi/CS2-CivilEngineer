@@ -149,11 +149,11 @@ namespace CivilEngineer
             return new[]
             {
                 new DropdownItem<int> { value = 0, displayName = GetEngineeringProfileLocaleID("Adaptive") },
-                new DropdownItem<int> { value = 1, displayName = GetEngineeringProfileLocaleID("USA") },
-                new DropdownItem<int> { value = 2, displayName = GetEngineeringProfileLocaleID("Germany") },
                 new DropdownItem<int> { value = 3, displayName = GetEngineeringProfileLocaleID("China") },
-                new DropdownItem<int> { value = 4, displayName = GetEngineeringProfileLocaleID("Japan") },
+                new DropdownItem<int> { value = 2, displayName = GetEngineeringProfileLocaleID("Germany") },
                 new DropdownItem<int> { value = 5, displayName = GetEngineeringProfileLocaleID("India") },
+                new DropdownItem<int> { value = 4, displayName = GetEngineeringProfileLocaleID("Japan") },
+                new DropdownItem<int> { value = 1, displayName = GetEngineeringProfileLocaleID("USA") },
             };
         }
 
