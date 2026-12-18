@@ -148,6 +148,14 @@ The CEN radius and standard grade values match Articles 15 and 20 of the MLIT En
 
 German urban and rural road values, China and India road values, and all railway references remain subject to source verification. Japanese road values match the published MLIT English tables; current Japanese-language amendments remain to be checked. German motorway grade and radius pairs have been verified against RAA. The USA road values match the selected MassDOT cases, but their mapping to CS2 networks remains an approximation.
 
+### 🇨🇳 China — road reference sources
+
+- [Ministry of Transport — JTG D20-2017 highway geometric design, official English edition](https://xxgk.mot.gov.cn/2020/jigou/glj/202107/t20210706_3611279.html). The existing CEN highway grades match Table 8.2.1 as reproduced in the English standard.
+- [CJJ 37-2012 (2016 edition) — urban road horizontal alignment](https://gf.cabr-fire.com/m/article-47192.htm), section 6.2.
+- [CJJ 37-2012 (2016 edition) — urban road vertical alignment](https://gf.cabr-fire.com/m/article-47228.htm), section 6.3.
+
+Urban roads distinguish normal design values from exceptional limits and include a 50 km/h design-speed band. CEN currently shares the highway grade array with ordinary roads; separate urban grades and both radius arrays remain under review.
+
 ### Conventional railway examples (provisional)
 
 | Country | Reference speed / applicability | Max. or reference slope | Min. or reference radius |
