@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName + " (เครื่องมือวิศวกรรม)" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – เครื่องมือวิศวกรรมโยธา" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "การทำงาน" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "ปุ่มลัด" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "แนวทางสมจริง" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "แผง" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "ปุ่มลัด" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ ตำแหน่งปุ่มแผง" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "ตามเกม (ค่าเริ่มต้น)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "เมตริก" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "หน่วยสหรัฐฯ" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ ความลาดชันและโค้งสมจริง" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "ค่าเริ่มต้นใช้แนวทางเดิมของ CEN ตามขีดจำกัดของเกม เลือกประเทศเพื่อแสดงค่าอ้างอิงสำหรับถนนและทางรถไฟทั่วไปใน CEN สถิติ เกณฑ์ใช้ความเร็วออกแบบและประเภททางโดยประมาณ เป็นเพียงคำแนะนำ ไม่เปลี่ยนขีดจำกัด หน่วย หรือคำเตือนของเกม" },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "ตามเกม (ค่าเริ่มต้น)" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "สหรัฐฯ" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "เยอรมนี" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "จีน" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "ญี่ปุ่น" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "อินเดีย" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ รูปแบบแผง" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "เลือกแผงสีดำหรือน้ำเงินเทา ความทึบมีผลเฉพาะพื้นหลัง" },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "ดำเรียบ (ค่าเริ่มต้น)" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "เปิดล็อก" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "เปิด CivilEngineer.log หรือโฟลเดอร์ Logs หากไม่มีไฟล์" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ แสดงราคาในสถิติเครือข่าย" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ แสดงราคาในCEN สถิติ" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "แสดงราคาก่อสร้างจากเกมในแถวสุดท้ายของสถิติเครือข่าย\n\n" +
+                    "แสดงราคาก่อสร้างจากเกมในแถวสุดท้ายของCEN สถิติ\n\n" +
                     "ค่าเริ่มต้นปิด ไม่เพิ่มป้ายลอย"
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ แสดงแผงอัตโนมัติ" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "ค่าเริ่มต้นไม่กำหนดปุ่มลัด เลือกปุ่มได้ตามต้องการ\nแสดงหรือซ่อนป้ายค่าการวัดทันทีขณะวาดเครือข่าย เช่น ถนนและราง" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "รูปตา แสดง/ซ่อนป้าย" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "เลื่อนกลับนุ่มนวล" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "เปิด/ปิดการเลื่อนกลับอย่างนุ่มนวลของป้าย ต้องเปิดป้ายอัจฉริยะ\n\nไม่มีปุ่มลัดเริ่มต้น" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "เปิด/ปิดการเลื่อนกลับอย่างนุ่มนวลของป้าย ต้องเปิดป้ายอัจฉริยะ\n\nไม่มีปุ่มลัดเริ่มต้น\nลบปุ่มลัดที่ไม่ต้องการได้" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "เลื่อนกลับนุ่มนวล" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "เปิด/ปิดแผงวิศวกรรม" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "เปิด/ปิดแผงวิศวกรรม" },
