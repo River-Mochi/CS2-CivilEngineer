@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – Kỹ thuật xây dựng" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Thao tác" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Phím tắt" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Hướng dẫn thực tế" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Bảng" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Phím tắt" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Vị trí nút bảng" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Theo trò chơi (mặc định)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Hệ mét" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "Đơn vị Mỹ" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Độ dốc và đường cong thực tế" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Mặc định dùng hướng dẫn CEN dựa trên giới hạn của game. Chọn quốc gia để hiện tham chiếu cho đường bộ và đường sắt thông thường trong CEN Số liệu. Các tiêu chuẩn dùng tốc độ thiết kế và phân loại gần đúng. Chỉ để tham khảo; không thay đổi giới hạn, đơn vị hay cảnh báo của game." },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Theo game (mặc định)" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "Mỹ" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Đức" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "Trung Quốc" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "Nhật Bản" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "Ấn Độ" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Kiểu bảng" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "Bảng màu đen hoặc xanh xám. Độ mờ chỉ ảnh hưởng đến nền." },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Đen tối giản (mặc định)" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Mở log" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Mở CivilEngineer.log hoặc thư mục Logs nếu thiếu tệp." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Hiện chi phí trong Số liệu mạng" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Hiện chi phí trong CEN Số liệu" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Hiện chi phí xây dựng của game ở hàng cuối bảng Số liệu mạng.\n\n" +
+                    "Hiện chi phí xây dựng của game ở hàng cuối bảng CEN Số liệu.\n\n" +
                     "Mặc định tắt. Không thêm nhãn nổi."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Tự hiện bảng" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Mặc định chưa gán phím. Chọn phím tùy thích.\nHiện hoặc ẩn ngay nhãn đo đạc khi vẽ mạng lưới (ví dụ: đường bộ, đường ray)." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Mắt, hiện/ẩn nhãn" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Trượt về" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Bật/tắt chuyển động mượt khi nhãn trở về. Cần nhãn thông minh.\n\nMặc định chưa gán phím." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Bật/tắt chuyển động mượt khi nhãn trở về. Cần nhãn thông minh.\n\nMặc định chưa gán phím.\nCó thể bỏ phím tắt không cần thiết." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Trượt về" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Mở/đóng bảng kỹ thuật" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Mở/đóng bảng kỹ thuật" },
