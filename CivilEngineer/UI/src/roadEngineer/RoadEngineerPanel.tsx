@@ -156,7 +156,6 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
     const lineWidth = useValue(measureLineWidth$);
     const [picker, setPicker] = useState<PickerDirection | null>(null);
     const resolver = VanillaComponentResolver.instance;
-    const Slider = resolver.Slider;
     useEffect(() => {
         document.body.classList.toggle("etkCompactPickerOpen", picker !== null);
         return () => document.body.classList.remove("etkCompactPickerOpen");
@@ -282,23 +281,16 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
                             }} onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
                     </SideTooltip>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LineThickness")} side="right">
-                        <div className={styles.measureLineSlider}>
-                            <Slider focusKey={resolver.FOCUS_DISABLED} value={lineWidth} start={0.1} end={0.6}
-                                gamepadStep={0.01} onChange={v => trigger(CHANNEL, "SetMeasureLineWidth", Math.round(v * 100) / 100)}
-                                onDragEnd={saveLine} onMouseLeave={saveLine}
-                                style={{
-                                    width: "100%",
-                                    "--backgroundColor": "rgba(176, 184, 188, 0.20)",
-                                    "--sliderRangeColor": "rgba(140, 148, 154, 0.56)",
-                                    "--sliderRangeColorFocused": "rgba(165, 173, 179, 0.66)",
-                                    "--sliderThumbColor": "rgba(235, 237, 239, 1)",
-                                    "--sliderThumbColorFocused": "rgba(255, 255, 255, 1)",
-                                    "--trackSize": "8rem",
-                                    "--focusedColor": "transparent",
-                                } as React.CSSProperties} />
+                        <div className={styles.measureLineStepper}>
+                            <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
+                                disabled={lineWidth <= 0.1} aria-label={localize("CivilEngineer.UI.Measure.LineThickness") + " −"}
+                                onSelect={() => { trigger(CHANNEL, "SetMeasureLineWidth", Math.max(0.1, Math.round((lineWidth - 0.02) * 100) / 100)); saveLine(); }}>−</Button>
+                            <span className={styles.measureLineValue}>{Math.round(lineWidth / 0.22 * 100)}%</span>
+                            <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
+                                disabled={lineWidth >= 0.6} aria-label={localize("CivilEngineer.UI.Measure.LineThickness") + " +"}
+                                onSelect={() => { trigger(CHANNEL, "SetMeasureLineWidth", Math.min(0.6, Math.round((lineWidth + 0.02) * 100) / 100)); saveLine(); }}>+</Button>
                         </div>
                     </SideTooltip>
-                    <span className={styles.measureLineValue}>{lineWidth.toFixed(2)}</span>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ResetLine")} side="right">
                         <Button className={`${styles.choice} ${styles.squareControl} ${styles.measureLineReset}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
                             aria-label={localize("CivilEngineer.UI.Measure.ResetLine")} onSelect={() => trigger(CHANNEL, "ResetMeasureLineStyle")}>
