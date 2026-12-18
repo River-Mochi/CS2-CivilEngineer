@@ -29,6 +29,7 @@ namespace CivilEngineer.Systems
         private const int kMaxSearchEntities = 384;
         private const int kMaxCandidates = 192;
         private const int kMaxConnectedEdges = 64;
+        private const int kMaxFollowEdges = 16;
         private const float kCurveEndpointTolerance = 0.5f;
         private const Game.Net.Layer kEligibleLayers = Game.Net.Layer.Road | Game.Net.Layer.Pathway
             | Game.Net.Layer.TrainTrack | Game.Net.Layer.TramTrack | Game.Net.Layer.SubwayTrack
@@ -53,19 +54,20 @@ namespace CivilEngineer.Systems
         }
 
         // Immutable geometry selected at click time. Not an ECS component.
-        // A fixed list stores at most 36 of these, including the closing edge.
+        // Persistent native storage holds at most 36 of these, including closure.
         internal struct MeasuredSegment
         {
             public Bezier4x3 Curve;
+            public FixedList4096Bytes<Bezier4x3> Chain;
             public bool Curved;
             public float Horizontal;
             public float Length;
             public float3 Anchor;
 
             public float3 Start => Curve.a;
-            public float3 End => Curve.d;
+            public float3 End => Chain.Length > 0 ? Chain[Chain.Length - 1].d : Curve.d;
             public float2 StartDirection => Curved ? MathUtils.Tangent(Curve.xz, 0f) : End.xz - Start.xz;
-            public float2 EndDirection => Curved ? MathUtils.Tangent(Curve.xz, 1f) : End.xz - Start.xz;
+            public float2 EndDirection => Curved ? MathUtils.Tangent(Chain.Length > 0 ? Chain[Chain.Length - 1].xz : Curve.xz, 1f) : End.xz - Start.xz;
 
             // A followed network can still be a straight line in plan.
             // Accept only collinear, monotonically ordered control points.
@@ -73,6 +75,7 @@ namespace CivilEngineer.Systems
             {
                 get
                 {
+                    if (Chain.Length > 1) return true;
                     if (!Curved) return false;
                     float2 delta = End.xz - Start.xz;
                     float lengthSq = math.lengthsq(delta);
@@ -94,6 +97,34 @@ namespace CivilEngineer.Systems
                 Length = math.distance(a, b),
                 Anchor = (a + b) * 0.5f,
             };
+
+            public static MeasuredSegment NetworkChain(FixedList4096Bytes<Bezier4x3> chain)
+            {
+                MeasuredSegment segment = Network(chain[0]);
+                segment.Chain = chain;
+                segment.Horizontal = 0f;
+                segment.Length = 0f;
+                for (int i = 0; i < chain.Length; i++)
+                {
+                    segment.Horizontal += MathUtils.Length(chain[i].xz);
+                    segment.Length += MathUtils.Length(chain[i]);
+                }
+                float remaining = segment.Horizontal * 0.5f;
+                for (int i = 0; i < chain.Length; i++)
+                {
+                    Bezier4x3 curve = chain[i];
+                    float length = MathUtils.Length(curve.xz);
+                    if (remaining <= length || i == chain.Length - 1)
+                    {
+                        Bounds1 half = new(0f, 1f);
+                        segment.Anchor = MathUtils.ClampLength(curve.xz, ref half, math.clamp(remaining, 0f, length))
+                            ? MathUtils.Position(curve, half.max) : MathUtils.Position(curve, 0.5f);
+                        break;
+                    }
+                    remaining -= length;
+                }
+                return segment;
+            }
 
             public static MeasuredSegment Network(Bezier4x3 curve)
             {
