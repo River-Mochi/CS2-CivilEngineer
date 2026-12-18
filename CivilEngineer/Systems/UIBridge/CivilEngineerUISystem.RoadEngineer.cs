@@ -631,11 +631,20 @@ namespace CivilEngineer.UI
             if (netTool.GetPrefab() is RoadPrefab road)
             {
                 bool highway = road.m_HighwayRules;
+                bool narrowAccess = false;
                 if (TryGetSelectedNetworkEntity(netTool, out Entity networkEntity)
                     && EntityManager.HasComponent<RoadData>(networkEntity))
+                {
                     highway = (EntityManager.GetComponentData<RoadData>(networkEntity).m_Flags
                         & RoadFlags.UseHighwayRules) != 0;
-                reference = EngineeringReference.Road(profile, kmh, highway);
+                    if (!highway && kmh <= 40.05f && EntityManager.HasComponent<NetGeometryData>(networkEntity))
+                    {
+                        float width = EntityManager.GetComponentData<NetGeometryData>(networkEntity).m_DefaultWidth;
+                        // CS2 narrow-road proxy (one zoning cell), not a national width standard.
+                        narrowAccess = math.isfinite(width) && width > 0f && width <= 8.05f;
+                    }
+                }
+                reference = EngineeringReference.Road(profile, kmh, highway, narrowAccess);
             }
             else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(selectedEntity)
                 && EntityManager.GetComponentData<TrackData>(selectedEntity).m_TrackType == Game.Net.TrackTypes.Train)
