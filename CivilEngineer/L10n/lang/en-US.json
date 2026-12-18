@@ -162,6 +162,8 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Angle between segments",
   "CivilEngineer.UI.Measure.Line": "Line",
     "CivilEngineer.UI.Measure.Text": "Text",
+    "CivilEngineer.UI.Measure.ExtraHints": "Extra hints",
+    "CivilEngineer.UI.Measure.ExtraHintsHint": "Show large instructions while measuring.",
     "CivilEngineer.UI.Measure.Background": "Background",
   "CivilEngineer.UI.Measure.LineColor": "Line color",
   "CivilEngineer.UI.Measure.LineThickness": "Line thickness",
