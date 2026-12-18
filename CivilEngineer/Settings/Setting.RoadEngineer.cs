@@ -163,6 +163,26 @@ namespace CivilEngineer
         public bool MeasureSegmentSlopes { get; set; }
         [SettingsUIHidden]
         public bool MeasureLabelBackground { get; set; }
+        public float MeasureTextR { get; set; } = 1f;
+        public float MeasureTextG { get; set; } = 227f / 255f;
+        public float MeasureTextB { get; set; } = 74f / 255f;
+        public int MeasureTextPercent { get; set; } = 120;
+        public float MeasureBackgroundR { get; set; } = 0.06f;
+        public float MeasureBackgroundG { get; set; } = 0.08f;
+        public float MeasureBackgroundB { get; set; } = 0.10f;
+        public float MeasureBackgroundA { get; set; } = 0f;
+
+        internal void ResetMeasureTextStyle()
+        {
+            MeasureTextR = 1f;
+            MeasureTextG = 227f / 255f;
+            MeasureTextB = 74f / 255f;
+            MeasureTextPercent = 120;
+            MeasureBackgroundR = 0.06f;
+            MeasureBackgroundG = 0.08f;
+            MeasureBackgroundB = 0.10f;
+            MeasureBackgroundA = 0f;
+        }
         [SettingsUIHidden]
         public bool MeasureLiveAngle { get; set; }
         [SettingsUIHidden]
@@ -307,6 +327,7 @@ namespace CivilEngineer
             MeasureSnapNodes = false;
             MeasureSegmentSlopes = false;
             MeasureLabelBackground = false;
+            ResetMeasureTextStyle();
             MeasureLiveAngle = false;
             MeasureFollowNetwork = false;
             ResetMeasureLineStyle();
