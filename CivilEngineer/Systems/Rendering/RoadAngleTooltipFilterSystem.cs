@@ -48,6 +48,14 @@ namespace CivilEngineer.Systems
                 return;
             }
 
+            // Surface layer guidance belongs beside the cursor, independently
+            // of road-label visibility. Preserve the native localized widget.
+            if (m_TooltipUISystem != null && m_ToolSystem?.activeTool is AreaToolSystem areaTool
+                && areaTool.GetPrefab() is SurfacePrefab)
+            {
+                MoveSurfaceLayerTooltip(m_TooltipUISystem);
+            }
+
             // Read vanilla's already-computed cost before either visibility filter removes it.
             // Absence means unavailable (vanilla emits no cost for zero or refunds).
             if (Mod.Settings.ShowNetworkCost && m_TooltipUISystem != null && IsEligibleTool(m_ToolSystem))
@@ -150,6 +158,19 @@ namespace CivilEngineer.Systems
                 LogUtils.Info(() => $"{Mod.ModTag} Road tooltip filter active: " +
                     $"removed {removedHints} Place/Undo, {removedModes} mode, " +
                     $"{removedCosts} cost; relocated {movedCourseGroups} slope/total-length pairs (angles retained)");
+            }
+        }
+
+        private static void MoveSurfaceLayerTooltip(TooltipUISystem tooltipUI)
+        {
+            for (int i = tooltipUI.groups.Count - 1; i >= 0; i--)
+            {
+                TooltipGroup group = tooltipUI.groups[i];
+                if (group.children.Count != 1 || group.children[0] is not StringTooltip layer
+                    || layer.path != "areaToolSurfaceLayer") continue;
+                if (!tooltipUI.mouseGroup.children.Contains(layer))
+                    tooltipUI.mouseGroup.children.Add(layer);
+                tooltipUI.groups.RemoveAt(i);
             }
         }
 
