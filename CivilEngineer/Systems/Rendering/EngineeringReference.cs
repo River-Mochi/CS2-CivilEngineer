@@ -26,7 +26,10 @@ namespace CivilEngineer.Systems
         }
 
         // Higher unsupported speeds fall back rather than silently extrapolate.
-        private static readonly float[] s_UsRadiusFeet = { 65, 115, 185, 275, 380, 510, 660, 835, 1065, 1340, 1660, 2050, 2510, 3060 };
+        // MassDOT PDDG Tables 4-2 and 4-3: normal crown through 35 mph,
+        // then 4% banking through 60 mph; freeway reference uses 6% banking.
+        private static readonly float[] s_UsRoadRadiusFeet = { 50, 110, 200, 335, 510, 535, 715, 930, 1190, 1500 };
+        private static readonly float[] s_UsHighwayRadiusFeet = { 40, 85, 145, 235, 340, 485, 645, 835, 1060, 1330, 1660, 2040, 2500 };
         private static readonly float[] s_UsLocalGrades = { 9, 8, 7, 7, 7, 7, 7, 6, 6, 5 };
         private static readonly float[] s_ChinaSpeeds = { 20, 30, 40, 60, 80, 100, 120 };
         private static readonly float[] s_ChinaGrades = { 9, 8, 7, 6, 5, 4, 3 };
@@ -43,11 +46,12 @@ namespace CivilEngineer.Systems
             {
                 case 1:
                     float mph = kmh / 1.609344f;
-                    if (mph > 80.05f || mph < 14.95f) return default;
-                    int i = math.clamp((int)math.ceil((mph - 0.05f) / 5f) - 3, 0, s_UsRadiusFeet.Length - 1);
-                    float grade = highway ? (i >= 7 && i <= 11 ? (i < 9 ? 4f : 3f) : 0f)
-                        : i < s_UsLocalGrades.Length ? s_UsLocalGrades[i] : 0f;
-                    return new EngineeringReference(highway ? "USFreeway" : "USLocal", grade, s_UsRadiusFeet[i] * 0.3048f);
+                    if (mph > (highway ? 75.05f : 60.05f) || mph < 14.95f) return default;
+                    int i = (int)math.ceil((mph - 0.05f) / 5f) - 3;
+                    // Level terrain: local roads through 45 mph, collectors thereafter.
+                    float grade = highway ? (i >= 7 ? (i < 9 ? 4f : 3f) : 0f) : s_UsLocalGrades[i];
+                    float radiusFeet = (highway ? s_UsHighwayRadiusFeet : s_UsRoadRadiusFeet)[i];
+                    return new EngineeringReference(highway ? "USFreeway" : "USLocal", grade, radiusFeet * 0.3048f);
                 case 2:
                     if (highway)
                     {
