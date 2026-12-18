@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – Ingeniería civil" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Acciones" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Atajos" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Guía realista" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Atajos" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Ubicación del botón del panel" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Como el juego (predeterminado)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Métrico" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "Unidades de EE. UU." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Pendientes y curvas realistas" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "El modo original usa las indicaciones de CEN basadas en los límites del juego. Elige un país para consultar referencias de carreteras y ferrocarriles convencionales en CEN Datos. Los perfiles usan velocidades de diseño y categorías aproximadas. Son solo orientativos; no cambian los límites, unidades ni advertencias del juego." },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Original del juego" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "EE. UU." },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Alemania" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "China" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "Japón" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "India" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Estilo del panel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "Panel negro o azul grisáceo como el juego. La opacidad solo afecta al fondo." },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Negro minimalista (predeterminado)" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abrir registro" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abre CivilEngineer.log o la carpeta Logs si falta el archivo." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Mostrar coste en Datos de red" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Mostrar coste en CEN Datos" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Muestra el coste de construcción del juego en la última fila de Datos de red.\n\n" +
+                    "Muestra el coste de construcción del juego en la última fila de CEN Datos.\n\n" +
                     "Desactivado por defecto. Sin etiqueta flotante adicional."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Mostrar panel automáticamente" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Sin asignar por defecto. Elige la tecla que prefieras.\nMuestra u oculta al instante las etiquetas de medición al trazar redes (p. ej., carreteras y vías férreas)." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Ojo, mostrar/ocultar etiquetas" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Retorno suave" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Activa o desactiva el movimiento suave de las etiquetas. Requiere etiquetas inteligentes.\n\nSin atajo predeterminado." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Activa o desactiva el movimiento suave de las etiquetas. Requiere etiquetas inteligentes.\n\nSin atajo predeterminado.\nPuedes borrar los atajos que no necesites." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Retorno suave" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Abrir/cerrar panel de ingeniería" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Abrir/cerrar panel de ingeniería" },
