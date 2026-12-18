@@ -42,6 +42,14 @@ namespace CivilEngineer.Systems
         private float m_SearchTime;
         private bool m_SearchValid;
         private Entity m_ActiveSnap;
+        private bool m_FollowPreviewValid;
+        private Entity m_FollowPreviewFrom;
+        private Entity m_FollowPreviewTo;
+        private Entity m_FollowPreviewHit;
+        private float3 m_FollowPreviewStart;
+        private float3 m_FollowPreviewEnd;
+        private float m_FollowPreviewTime;
+        private MeasuredSegment m_FollowPreview;
         private float3 m_ActiveSnapPosition;
 
         private static bool CanSnap => Mod.Settings?.MeasureSurface == true && Mod.Settings?.MeasureSnapNodes == true;
@@ -162,6 +170,7 @@ namespace CivilEngineer.Systems
             m_Candidates.Clear();
             m_NearbyMarkers.Clear();
             m_SearchValid = false;
+            m_FollowPreviewValid = false;
             m_ActiveSnap = Entity.Null;
         }
 
@@ -455,6 +464,36 @@ namespace CivilEngineer.Systems
                 edgeEntity = continuation;
             }
             return false;
+        }
+
+        // Cache only the live preview. Committed clicks always resolve current
+        // network geometry, so edits by other tools cannot commit stale curves.
+        private MeasuredSegment CreatePreviewSegment(float3 point, Entity node, Entity hitEdge)
+        {
+            int index = m_Points.Length - 1;
+            Entity from = m_PointNodes[index];
+            float3 start = m_Points[index];
+            if (!CanFollow || from == Entity.Null || node == Entity.Null || from == node)
+            {
+                m_FollowPreviewValid = false;
+                return MeasuredSegment.Straight(start, point);
+            }
+
+            float now = UnityEngine.Time.unscaledTime;
+            if (m_FollowPreviewValid && from == m_FollowPreviewFrom && node == m_FollowPreviewTo
+                && hitEdge == m_FollowPreviewHit && math.all(start == m_FollowPreviewStart)
+                && math.all(point == m_FollowPreviewEnd) && now - m_FollowPreviewTime < kRefreshSeconds)
+                return m_FollowPreview;
+
+            m_FollowPreview = CreateSegment(point, node, hitEdge);
+            m_FollowPreviewFrom = from;
+            m_FollowPreviewTo = node;
+            m_FollowPreviewHit = hitEdge;
+            m_FollowPreviewStart = start;
+            m_FollowPreviewEnd = point;
+            m_FollowPreviewTime = now;
+            m_FollowPreviewValid = true;
+            return m_FollowPreview;
         }
 
         private MeasuredSegment CreateSegment(float3 point, Entity node, Entity hitEdge)
