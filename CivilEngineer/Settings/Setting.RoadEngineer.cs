@@ -185,6 +185,7 @@ namespace CivilEngineer
         }
         [SettingsUIHidden]
         public bool MeasureLiveAngle { get; set; }
+        public bool MeasureExtraHints { get; set; } = true;
         [SettingsUIHidden]
         public bool MeasureFollowNetwork { get; set; }
         internal const float kDefaultMeasureLineR = 0.18f;
@@ -329,6 +330,7 @@ namespace CivilEngineer
             MeasureLabelBackground = false;
             ResetMeasureTextStyle();
             MeasureLiveAngle = false;
+            MeasureExtraHints = true;
             MeasureFollowNetwork = false;
             ResetMeasureLineStyle();
             RoadEngineerPositionSet = false;
