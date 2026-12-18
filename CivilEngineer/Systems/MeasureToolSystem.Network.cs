@@ -325,15 +325,30 @@ namespace CivilEngineer.Systems
             }
         }
 
+        private uint m_FollowFallbackReported;
+
+        private MeasuredSegment FollowFallback(float3 start, float3 end, int reason, string description)
+        {
+            uint bit = 1u << reason;
+            if ((m_FollowFallbackReported & bit) == 0)
+            {
+                m_FollowFallbackReported |= bit;
+                CS2Shared.RiverMochi.LogUtils.Info("[Ruler] Follow network fallback: " + description);
+            }
+            return MeasuredSegment.Straight(start, end);
+        }
+
         private MeasuredSegment CreateSegment(float3 point, Entity node, Entity hitEdge)
         {
             int index = m_Points.Length - 1;
             float3 start = m_Points[index];
             Entity from = m_PointNodes[index];
-            if (!CanFollow || from == node || !TryReadNode(from, out float3 currentStart)
-                || !TryReadNode(node, out float3 currentEnd)
-                || math.distancesq(start, currentStart) > 0.01f || math.distancesq(point, currentEnd) > 0.01f)
+            if (!CanFollow || from == node || from == Entity.Null || node == Entity.Null)
                 return MeasuredSegment.Straight(start, point);
+            if (!TryReadNode(from, out float3 currentStart) || !TryReadNode(node, out float3 currentEnd))
+                return FollowFallback(start, point, 0, "node unavailable");
+            if (math.distancesq(start, currentStart) > 0.01f || math.distancesq(point, currentEnd) > 0.01f)
+                return FollowFallback(start, point, 1, "node position changed");
 
             DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
             Entity selected = Entity.Null;
@@ -353,7 +368,8 @@ namespace CivilEngineer.Systems
                 if (selected != Entity.Null && selected != candidate) ambiguous = true;
                 selected = candidate;
             }
-            if (selected == Entity.Null || ambiguous) return MeasuredSegment.Straight(start, point);
+            if (selected == Entity.Null) return FollowFallback(start, point, 2, "no direct edge");
+            if (ambiguous) return FollowFallback(start, point, 3, "parallel edges ambiguous");
 
             Game.Net.Edge ends = EntityManager.GetComponentData<Game.Net.Edge>(selected);
             Bezier4x3 curve = EntityManager.GetComponentData<Game.Net.Curve>(selected).m_Bezier;
@@ -362,11 +378,11 @@ namespace CivilEngineer.Systems
                 || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d))
                 || math.distancesq(curve.a, start) > kCurveEndpointTolerance * kCurveEndpointTolerance
                 || math.distancesq(curve.d, point) > kCurveEndpointTolerance * kCurveEndpointTolerance)
-                return MeasuredSegment.Straight(start, point);
+                return FollowFallback(start, point, 4, "invalid curve or endpoint mismatch");
 
             MeasuredSegment segment = MeasuredSegment.Network(curve);
             return math.isfinite(segment.Horizontal) && math.isfinite(segment.Length)
-                && segment.Length > 0.01f ? segment : MeasuredSegment.Straight(start, point);
+                && segment.Length > 0.01f ? segment : FollowFallback(start, point, 5, "invalid curve length");
         }
     }
 }
