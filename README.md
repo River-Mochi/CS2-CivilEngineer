@@ -4,9 +4,11 @@
 
 Better measurements. Fewer overlapping labels. Cleaner road guides.
 
-## Civil Engineer 2.0 — Beyond Smart Labels (in development)
+## Civil Engineer 2.0 — Total Ruler (in development)
 
-A major expansion of Civil Engineer with independent precision measuring and realistic engineering tools.
+**Measure everything — roads, rails, paths, terrain, bridges and areas.**
+
+The new Ruler lets you measure anywhere without building anything.
 
 - **Ruler:** measure horizontal and 3D distances, elevation changes, individual segment slopes, areas and perimeters with up to 36 points.
 - **Realistic Slope + Curves:** optional road and railway guidance inspired by five countries.
@@ -43,7 +45,7 @@ With Auto show enabled, the panel opens when drawing roads, paths or tracks. The
 
 Settings save automatically. Use Save 1 / Load 1 for a favorite appearance, or Undo style to restore the previous look.
 
-## Ruler
+## Total Ruler
 
 Measure anywhere without building anything.
 
