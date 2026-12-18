@@ -29,7 +29,7 @@ namespace CivilEngineer.Systems
         private const int kMaxSearchEntities = 384;
         private const int kMaxCandidates = 192;
         private const int kMaxConnectedEdges = 64;
-        private const int kMaxFollowEdges = 16;
+        private const int kMaxFollowEdges = 32;
         private const float kCurveEndpointTolerance = 0.5f;
         private const Game.Net.Layer kEligibleLayers = Game.Net.Layer.Road | Game.Net.Layer.Pathway
             | Game.Net.Layer.TrainTrack | Game.Net.Layer.TramTrack | Game.Net.Layer.SubwayTrack
@@ -128,7 +128,7 @@ namespace CivilEngineer.Systems
                     Chain = chain,
                     Curved = true,
                 };
-                FixedList128Bytes<float> horizontalLengths = default;
+                FixedList512Bytes<float> horizontalLengths = default;
                 for (int i = 0; i < chain.Length; i++)
                 {
                     float horizontal = MathUtils.Length(chain[i].xz);
