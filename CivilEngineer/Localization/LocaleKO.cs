@@ -30,9 +30,10 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName + " (공학 도구)" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – 토목 측정 도구" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "동작" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "키 설정" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "현실적인 설계 안내" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "패널" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "키 설정" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ 패널 버튼 위치" },
@@ -47,6 +48,14 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "게임과 동일 (기본)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "미터법" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "미국식 단위" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ 현실적인 경사와 곡선" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "게임 기본값은 게임 제한에 따른 기존 CEN 안내를 사용합니다. 국가를 선택하면 CEN 측정 정보에 도로와 일반 철도의 참고 기준을 표시합니다. 국가별 기준은 대략적인 설계 속도와 분류를 사용합니다. 참고용 안내이며 게임 제한, 단위 및 기본 경고는 변경되지 않습니다." },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "게임 기본값" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "미국" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "독일" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "중국" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "일본" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "인도" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ 패널 스타일" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "검은색 또는 게임과 같은 청회색 패널. 불투명도는 배경에만 적용됩니다." },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "미니멀 블랙 (기본)" },
@@ -60,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "로그 열기" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log를 엽니다. 없으면 Logs 폴더를 엽니다." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 네트워크 정보에 비용 표시" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ CEN 측정 정보에 비용 표시" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "네트워크 정보 마지막 줄에 게임의 건설 비용을 표시합니다.\n\n" +
+                    "CEN 측정 정보 마지막 줄에 게임의 건설 비용을 표시합니다.\n\n" +
                     "기본값은 꺼짐. 떠 있는 라벨은 추가되지 않습니다."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 패널 자동 표시" },
@@ -74,7 +83,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "기본값은 미설정. 원하는 키를 지정하세요.\n도로, 선로 등의 네트워크를 그릴 때 측정 라벨을 즉시 표시하거나 숨깁니다." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "눈 아이콘, 라벨 표시/숨기기" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "부드러운 복귀" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "그리기 라벨의 부드러운 복귀를 켜거나 끕니다. 스마트 라벨 필요.\n\n기본 단축키 없음." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "그리기 라벨의 부드러운 복귀를 켜거나 끕니다. 스마트 라벨 필요.\n\n기본 단축키 없음.\n필요 없는 단축키는 해제할 수 있습니다." },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "부드러운 복귀" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "측정 패널 열기/닫기" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "측정 패널 열기/닫기" },
