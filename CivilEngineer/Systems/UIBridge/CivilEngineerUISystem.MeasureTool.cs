@@ -33,7 +33,6 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_MeasureSurface = null!;
         private ValueBinding<bool> m_MeasureSnapNodes = null!;
         private ValueBinding<bool> m_MeasureSegmentSlopes = null!;
-        private ValueBinding<bool> m_MeasureLabelBackground = null!;
         private ValueBinding<bool> m_MeasureExtraHints = null!;
         private ValueBinding<bool> m_MeasureLiveAngle = null!;
         private ValueBinding<bool> m_MeasureFollowNetwork = null!;
@@ -74,7 +73,6 @@ namespace CivilEngineer.UI
             m_MeasureSurface = AddValueBinding("MeasureSurface", Mod.Settings?.MeasureSurface ?? true);
             m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? false);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
-            m_MeasureLabelBackground = AddValueBinding("MeasureLabelBackground", Mod.Settings?.MeasureLabelBackground ?? false);
             m_MeasureExtraHints = AddValueBinding("MeasureExtraHints", Mod.Settings?.MeasureExtraHints ?? true);
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
             m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? false);
@@ -119,7 +117,6 @@ namespace CivilEngineer.UI
                 case 0: Mod.Settings.MeasureSurface = !Mod.Settings.MeasureSurface; break;
                 case 1: Mod.Settings.MeasureSnapNodes = !Mod.Settings.MeasureSnapNodes; break;
                 case 2: Mod.Settings.MeasureSegmentSlopes = !Mod.Settings.MeasureSegmentSlopes; break;
-                case 3: Mod.Settings.MeasureLabelBackground = !Mod.Settings.MeasureLabelBackground; break;
                 case 4: Mod.Settings.MeasureLiveAngle = !Mod.Settings.MeasureLiveAngle; break;
                 case 5:
                     if (!Mod.Settings.MeasureSurface || !Mod.Settings.MeasureSnapNodes) return;
@@ -289,7 +286,6 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasureSurface, Mod.Settings.MeasureSurface);
                 UpdateIfChanged(m_MeasureSnapNodes, Mod.Settings.MeasureSnapNodes);
                 UpdateIfChanged(m_MeasureSegmentSlopes, Mod.Settings.MeasureSegmentSlopes);
-                UpdateIfChanged(m_MeasureLabelBackground, Mod.Settings.MeasureLabelBackground);
                 UpdateIfChanged(m_MeasureLiveAngle, Mod.Settings.MeasureLiveAngle);
                 UpdateIfChanged(m_MeasureFollowNetwork, Mod.Settings.MeasureFollowNetwork);
                 UpdateIfChanged(m_MeasureLineR, Mod.Settings.MeasureLineR);
