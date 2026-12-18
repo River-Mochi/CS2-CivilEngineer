@@ -49,6 +49,7 @@ namespace CivilEngineer.UI
         private ValueBinding<float> m_MeasureBackgroundG = null!;
         private ValueBinding<float> m_MeasureBackgroundB = null!;
         private ValueBinding<float> m_MeasureBackgroundA = null!;
+        private ValueBinding<float> m_MeasureZoomScale = null!;
         private bool m_MeasureStyleDirty;
         private float m_MeasureStyleChangeTime;
         private readonly StringBuilder m_MeasureLabelText = new(1024);
@@ -58,6 +59,7 @@ namespace CivilEngineer.UI
             m_MeasureTool = World.GetOrCreateSystemManaged<MeasureToolSystem>();
             m_MeasureCamera = World.GetOrCreateSystemManaged<Game.Rendering.CameraUpdateSystem>();
             m_MeasureActive = AddValueBinding("MeasureActive", false);
+            m_MeasureZoomScale = AddValueBinding("MeasureZoomScale", 1f);
             m_SurfaceCompanionActive = AddValueBinding("SurfaceCompanionActive", false);
             m_MeasureState = AddValueBinding("MeasureState", 0);
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
@@ -255,6 +257,14 @@ namespace CivilEngineer.UI
             else if (!IsSurfaceTool()) m_SurfaceCompanion = false;
             UpdateIfChanged(m_SurfaceCompanionActive, !active && m_SurfaceCompanion && IsSurfaceTool());
             UpdateIfChanged(m_MeasureActive, active);
+            if (active || (IsSurfaceTool() && Mod.Settings?.AreaEdgeLengths == true))
+            {
+                float zoom = m_MeasureCamera.zoom;
+                float scale = math.isfinite(zoom)
+                    ? 1f + 0.4f * math.pow(math.saturate((zoom - 1000f) / 13000f), 0.6f)
+                    : 1f;
+                UpdateIfChanged(m_MeasureZoomScale, math.round(scale * 100f) / 100f);
+            }
             UpdateIfChanged(m_MeasureState, active ? m_MeasureTool.State : 0);
             string snapshot = string.Empty;
             if (active && m_MeasureTool.HasDistance)
