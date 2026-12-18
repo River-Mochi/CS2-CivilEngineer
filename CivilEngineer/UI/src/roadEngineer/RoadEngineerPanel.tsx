@@ -73,6 +73,7 @@ const settingsOpen$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsOpen", fa
 const settingsPinned$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsPinned", false);
 const measureActive$ = bindValue<boolean>(CHANNEL, "MeasureActive", false);
 const measureState$ = bindValue<number>(CHANNEL, "MeasureState", 0);
+const surfaceCompanionActive$ = bindValue<boolean>(CHANNEL, "SurfaceCompanionActive", false);
 const measurePointCount$ = bindValue<number>(CHANNEL, "MeasurePointCount", 0);
 const measureMaxPoints$ = bindValue<number>(CHANNEL, "MeasureMaxPoints", 36);
 const measureClosed$ = bindValue<boolean>(CHANNEL, "MeasureClosed", false);
@@ -112,6 +113,7 @@ type PickerDirection = "up" | "down";
 export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }) => {
     const active = useValue(active$);
     const measureActive = useValue(measureActive$);
+    const surfaceCompanion = useValue(surfaceCompanionActive$);
     const [rulerSettingsOpen, setRulerSettingsOpen] = useState(true);
     const pinned = useValue(settingsPinned$);
     const textR = useValue(textR$);
@@ -131,11 +133,11 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
-    if (measureActive) return <MeasurePanel showSettings={rulerSettingsOpen} setShowSettings={setRulerSettingsOpen} />;
+    if (measureActive || surfaceCompanion) return <MeasurePanel surfaceCompanion={surfaceCompanion} showSettings={rulerSettingsOpen} setShowSettings={setRulerSettingsOpen} />;
     return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
 };
 
-const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean; setShowSettings: (open: boolean) => void }) => {
+const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { surfaceCompanion: boolean; showSettings: boolean; setShowSettings: (open: boolean) => void }) => {
     const localize = usePanelLocalization();
     const state = useValue(measureState$);
     const pointCount = useValue(measurePointCount$);
@@ -210,7 +212,7 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
             </Button>
         </div>
         <div className={styles.summary}>
-            <div className={styles.measureStatus}>
+            {!surfaceCompanion && <><div className={styles.measureStatus}>
                 <span className={styles.measureInstruction}>{localize(state === 0 ? "CivilEngineer.UI.Measure.PointA"
                     : closed ? "CivilEngineer.UI.Measure.AreaClosed"
                     : pointCount === maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
@@ -243,6 +245,7 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
             </div>
+            </>}
             <div className={styles.measureActions}>
                 <Button className={`${styles.measureAction} ${styles.measureNavigation}`} variant="icon"
                     onSelect={() => trigger(CHANNEL, "ReturnToStats")}>{localize("CivilEngineer.UI.Measure.BackToStats")}</Button>
@@ -250,7 +253,7 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
                     onSelect={() => setShowSettings(!showSettings)}>{localize("CivilEngineer.UI.Measure.Settings")}</Button>
             </div>
             {showSettings && <div className={styles.measureSettings}>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SurfaceHint")} side="right">
+                {!surfaceCompanion && <><SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SurfaceHint")} side="right">
                     {option("CivilEngineer.UI.Measure.Surface", 0, surface)}
                 </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SnapNodesHint")} side="right">
@@ -268,10 +271,11 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LiveAngleHint")} side="right">
                     {option("CivilEngineer.UI.Measure.LiveAngle", 4, liveAngle)}
                 </SideTooltip>
+                </>}
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
                     {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
                 </SideTooltip>
-                <div className={styles.measureLineRow}>
+                {!surfaceCompanion && <div className={styles.measureLineRow}>
                     <span className={`${styles.label} ${styles.measureLineLabel}`}>{localize("CivilEngineer.UI.Measure.Line")}</span>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LineColor")} side="right">
                         <div className={styles.measureLineSwatch}><RoadColorField value={{r: lineR, g: lineG, b: lineB, a: 1}} alpha={false}
@@ -297,7 +301,7 @@ const MeasurePanel = ({ showSettings, setShowSettings }: { showSettings: boolean
                             <img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" />
                         </Button>
                     </SideTooltip>
-                </div>
+                </div>}
             </div>}
         </div>
         </SideTooltipProvider>
