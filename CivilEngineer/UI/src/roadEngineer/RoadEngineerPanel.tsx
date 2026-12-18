@@ -918,13 +918,13 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
         dropdownItem: styles.profileItem,
         scrollable: styles.profileScroll,
     };
-    return <Dropdown alignment="right" theme={theme} content={codes.map((code, index) =>
-        <DropdownItem key={code} value={index} selected={profile === index}
+    return <Dropdown alignment="right" theme={theme} content={[0, 3, 2, 5, 4, 1].map(index =>
+        <DropdownItem key={codes[index]} value={index} selected={profile === index}
             className={profile === index ? styles.profileItemSelected : ""}
             onChange={value => trigger(CHANNEL, "SetEngineeringProfile", value)}>
             <span style={{display: "flex", alignItems: "center"}}>
                 <img src={icons[index]} className={styles.profileLogo} style={{marginRight: "5rem"}} alt="" />
-                <span>{index === 0 ? localize("CivilEngineer.UI.Engineering.Vanilla") : code}</span>
+                <span>{index === 0 ? localize("CivilEngineer.UI.Engineering.Vanilla") : codes[index]}</span>
             </span>
         </DropdownItem>)}>
         <DropdownToggle className={styles.profileToggle} tooltip={tooltip} aria-label={tooltip}>
