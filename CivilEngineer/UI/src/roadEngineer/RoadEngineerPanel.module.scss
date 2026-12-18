@@ -1223,3 +1223,24 @@
 .measureSettings .measureToggle.toggleOn {
     background-color: rgba(24, 32, 39, 0.78) !important;
 }
+
+.rulerExtraHint {
+    position: absolute;
+    top: 88rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #75e8ff;
+    background-color: rgba(16, 25, 32, 0.88);
+    font-size: 22rem;
+    font-weight: bold;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+    padding-left: 18rem;
+    padding-right: 18rem;
+    border-top-left-radius: 6rem;
+    border-top-right-radius: 6rem;
+    border-bottom-left-radius: 6rem;
+    border-bottom-right-radius: 6rem;
+    pointer-events: none;
+    text-align: center;
+}
