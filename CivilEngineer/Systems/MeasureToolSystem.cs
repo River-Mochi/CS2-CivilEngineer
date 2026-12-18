@@ -335,7 +335,7 @@ namespace CivilEngineer.Systems
                 {
                     m_Preview = point;
                     m_HasPreview = math.distancesq(m_Points[m_Points.Length - 1], point) >= 0.0001f;
-                    if (m_HasPreview) m_PreviewSegment = CreateSegment(point, node, hitEdge);
+                    if (m_HasPreview) m_PreviewSegment = CreatePreviewSegment(point, node, hitEdge);
                 }
             }
 
