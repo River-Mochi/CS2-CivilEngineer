@@ -29,6 +29,7 @@ namespace CivilEngineer.Systems
         private const int kMaxSearchEntities = 384;
         private const int kMaxCandidates = 192;
         private const int kMaxConnectedEdges = 64;
+        private const float kCurveEndpointTolerance = 0.5f;
         private const Game.Net.Layer kEligibleLayers = Game.Net.Layer.Road | Game.Net.Layer.Pathway
             | Game.Net.Layer.TrainTrack | Game.Net.Layer.TramTrack | Game.Net.Layer.SubwayTrack
             | Game.Net.Layer.PublicTransportRoad;
@@ -359,7 +360,8 @@ namespace CivilEngineer.Systems
             if (ends.m_Start != from) curve = MathUtils.Invert(curve);
             if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.b))
                 || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d))
-                || math.distancesq(curve.a, start) > 0.01f || math.distancesq(curve.d, point) > 0.01f)
+                || math.distancesq(curve.a, start) > kCurveEndpointTolerance * kCurveEndpointTolerance
+                || math.distancesq(curve.d, point) > kCurveEndpointTolerance * kCurveEndpointTolerance)
                 return MeasuredSegment.Straight(start, point);
 
             MeasuredSegment segment = MeasuredSegment.Network(curve);
