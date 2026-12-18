@@ -86,6 +86,7 @@ const measureArea$ = bindValue<string>(CHANNEL, "MeasureArea", "");
 const measureSurface$ = bindValue<boolean>(CHANNEL, "MeasureSurface", true);
 const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", false);
 const measureSegmentSlopes$ = bindValue<boolean>(CHANNEL, "MeasureSegmentSlopes", false);
+const measureExtraHints$ = bindValue<boolean>(CHANNEL, "MeasureExtraHints", true);
 const measureLiveAngle$ = bindValue<boolean>(CHANNEL, "MeasureLiveAngle", false);
 const measureFollowNetwork$ = bindValue<boolean>(CHANNEL, "MeasureFollowNetwork", false);
 const measureCurvedBoundary$ = bindValue<boolean>(CHANNEL, "MeasureCurvedBoundary", false);
@@ -169,6 +170,7 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
     const backgroundB = useValue(measureBackgroundB$);
     const backgroundA = useValue(measureBackgroundA$);
     const liveAngle = useValue(measureLiveAngle$);
+    const extraHints = useValue(measureExtraHints$);
     const follow = useValue(measureFollowNetwork$);
     const areaEdgeLengths = useValue(areaEdgeLengths$);
     const curvedBoundary = useValue(measureCurvedBoundary$);
@@ -288,6 +290,9 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LiveAngleHint")} side="right">
                     {option("CivilEngineer.UI.Measure.LiveAngle", 4, liveAngle)}
                 </SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ExtraHintsHint")} side="right">
+                    {option("CivilEngineer.UI.Measure.ExtraHints", 7, extraHints)}
+                </SideTooltip>
                 </>}
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
                     {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
@@ -353,6 +358,16 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
 export const RulerLabels = () => {
     const localize = usePanelLocalization();
     const active = useValue(measureActive$);
+    const extraHints = useValue(measureExtraHints$);
+    const state = useValue(measureState$);
+    const count = useValue(measurePointCount$);
+    const maxPoints = useValue(measureMaxPoints$);
+    const closed = useValue(measureClosed$);
+    const hint = active && extraHints && state !== 2 && !closed
+        ? localize(state === 0 ? "CivilEngineer.UI.Measure.PointA"
+            : count >= maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
+            : count >= 3 ? "CivilEngineer.UI.Measure.AddAreaPoints" : "CivilEngineer.UI.Measure.AddPoints")
+        : "";
     const rulerSnapshot = useValue(measureLabels$);
     const areaSnapshot = useValue(areaEdgeLabel$);
     const showSlopes = useValue(measureSegmentSlopes$);
@@ -375,8 +390,10 @@ export const RulerLabels = () => {
     const precise = useValue(preciseFloating$);
     const decimals = useValue(distanceDecimals$);
     const imperial = measurement === 2 || (measurement === 0 && gameImperial);
-    if (!snapshot) return null;
-    return <div className={styles.rulerLabelOverlay} aria-hidden="true">{snapshot.split(";").map(segment => {
+    if (!snapshot && !hint) return null;
+    return <div className={styles.rulerLabelOverlay} aria-hidden="true">
+        {hint && <div className={styles.rulerExtraHint}>{hint}</div>}
+        {snapshot.split(";").filter(Boolean).map(segment => {
         const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
         const isArea = id === -1;
