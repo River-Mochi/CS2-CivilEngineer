@@ -602,7 +602,7 @@ namespace CivilEngineer.UI
             int edgeCount = selectedEntity != Entity.Null && math.isfinite(slopeLimit)
                 ? m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount() : 0;
             using NativeArray<Entity> previewEdges = edgeCount > 0 && edgeCount <= 256
-                ? m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp) : new NativeArray<Entity>(0, Allocator.Temp);
+                ? m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp) : default;
             string snapshot = string.Join("|",
                 result.TotalLength.ToString("R", CultureInfo.InvariantCulture),
                 result.Distance.ToString("R", CultureInfo.InvariantCulture),
@@ -670,7 +670,7 @@ namespace CivilEngineer.UI
         private void ReadRoadComposition(Entity selectedPrefab, NativeArray<Entity> edges, ref bool narrowAccess, out bool gravel)
         {
             gravel = false;
-            if (edges.Length == 0) return;
+            if (!edges.IsCreated || edges.Length == 0) return;
             const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate | TempFlags.Optional;
             for (int i = 0; i < edges.Length; i++)
             {
@@ -728,7 +728,7 @@ namespace CivilEngineer.UI
             if (selectedPrefab == Entity.Null || !math.isfinite(slopeLimitPercent)
                 || slopeLimitPercent <= 0f) return 0;
 
-            if (edges.Length == 0) return 0;
+            if (!edges.IsCreated || edges.Length == 0) return 0;
 
             if (!EntityManager.HasComponent<NetGeometryData>(selectedPrefab)) return 0;
             float limit = EntityManager.GetComponentData<NetGeometryData>(selectedPrefab).m_MaxSlopeSteepness;
