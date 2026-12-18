@@ -86,7 +86,6 @@ const measureArea$ = bindValue<string>(CHANNEL, "MeasureArea", "");
 const measureSurface$ = bindValue<boolean>(CHANNEL, "MeasureSurface", true);
 const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", false);
 const measureSegmentSlopes$ = bindValue<boolean>(CHANNEL, "MeasureSegmentSlopes", false);
-const measureLabelBackground$ = bindValue<boolean>(CHANNEL, "MeasureLabelBackground", false);
 const measureLiveAngle$ = bindValue<boolean>(CHANNEL, "MeasureLiveAngle", false);
 const measureFollowNetwork$ = bindValue<boolean>(CHANNEL, "MeasureFollowNetwork", false);
 const measureCurvedBoundary$ = bindValue<boolean>(CHANNEL, "MeasureCurvedBoundary", false);
@@ -160,7 +159,14 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
     const surface = useValue(measureSurface$);
     const snap = useValue(measureSnapNodes$);
     const slopes = useValue(measureSegmentSlopes$);
-    const background = useValue(measureLabelBackground$);
+    const textR = useValue(measureTextR$);
+    const textG = useValue(measureTextG$);
+    const textB = useValue(measureTextB$);
+    const textPercent = useValue(measureTextPercent$);
+    const backgroundR = useValue(measureBackgroundR$);
+    const backgroundG = useValue(measureBackgroundG$);
+    const backgroundB = useValue(measureBackgroundB$);
+    const backgroundA = useValue(measureBackgroundA$);
     const liveAngle = useValue(measureLiveAngle$);
     const follow = useValue(measureFollowNetwork$);
     const areaEdgeLengths = useValue(areaEdgeLengths$);
@@ -278,9 +284,6 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.SlopesHint")} side="right">
                     {option("CivilEngineer.UI.Measure.SegmentSlopes", 2, slopes)}
                 </SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.BackgroundHint")} side="right">
-                    {option("CivilEngineer.UI.Measure.LabelBackground", 3, background)}
-                </SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LiveAngleHint")} side="right">
                     {option("CivilEngineer.UI.Measure.LiveAngle", 4, liveAngle)}
                 </SideTooltip>
@@ -288,6 +291,30 @@ const MeasurePanel = ({ surfaceCompanion, showSettings, setShowSettings }: { sur
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
                     {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
                 </SideTooltip>
+                <div className={styles.measureLineRow}>
+                    <span className={styles.label}>{localize("CivilEngineer.UI.Measure.Text")}</span>
+                    <div className={styles.measureLineSwatch}><RoadColorField value={{r: textR, g: textG, b: textB, a: 1}} alpha={false}
+                        onChange={v => { const c = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureTextColor", c.r, c.g, c.b); }}
+                        onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
+                    <div className={styles.measureLineStepper}>
+                        <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" disabled={textPercent <= 70}
+                            onSelect={() => { trigger(CHANNEL, "SetMeasureTextPercent", Math.max(70, textPercent - 10)); saveLine(); }}>−</Button>
+                        <span className={styles.measureLineValue}>{textPercent}%</span>
+                        <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" disabled={textPercent >= 200}
+                            onSelect={() => { trigger(CHANNEL, "SetMeasureTextPercent", Math.min(200, textPercent + 10)); saveLine(); }}>+</Button>
+                    </div>
+                    <Button className={`${styles.iconButton} ${styles.measureLineReset}`} variant="icon"
+                        onSelect={() => trigger(CHANNEL, "ResetMeasureTextStyle")}>
+                        <img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" />
+                    </Button>
+                </div>
+                <div className={styles.measureLineRow}>
+                    <span className={styles.label}>{localize("CivilEngineer.UI.Measure.Background")}</span>
+                    <div className={styles.measureLineSwatch}><RoadColorField value={{r: backgroundR, g: backgroundG, b: backgroundB, a: backgroundA}} alpha={true}
+                        onChange={v => { const c = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureBackgroundColor", c.r, c.g, c.b, c.a); }}
+                        onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
+                    <span className={styles.measureLineValue}>{Math.round(backgroundA * 100)}%</span>
+                </div>
                 {!surfaceCompanion && <div className={styles.measureLineRow}>
                     <span className={`${styles.label} ${styles.measureLineLabel}`}>{localize("CivilEngineer.UI.Measure.Line")}</span>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.LineColor")} side="right">
