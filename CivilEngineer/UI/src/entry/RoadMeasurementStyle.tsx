@@ -123,7 +123,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
         }
         if (styled.icon === "Media/Glyphs/Slope.svg" && isCourseGroup && validCourse) {
           const gradeValues = values.slice();
-          gradeValues[11] = engineeringProfile === 0 ? values[11] : gradeAdvice;
+          gradeValues[11] = engineeringProfile === 0 || !(gradeAdvice > 0) ? values[11] : gradeAdvice;
           styled.icon = slopeStatus(gradeValues, typeof styled.value === "number" ? styled.value : undefined);
         }
         return { ...child, props: styled };
@@ -140,7 +140,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
           const pair: WidgetData[] = [styledSlope];
           if (Number.isFinite(values[10]) && values[10] > 0) {
             const display = "Rmin " + formatMinimumRadius(values[10], imperial);
-            const status = engineeringProfile === 0 ? values[12] : radiusAdvice;
+            const status = engineeringProfile === 0 || !(radiusAdvice > 0) ? values[12] : radiusAdvice;
             const slopeProps = styledSlope.props!;
             pair.push({
               ...styledSlope,
