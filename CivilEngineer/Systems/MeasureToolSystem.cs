@@ -95,6 +95,7 @@ namespace CivilEngineer.Systems
         {
             m_SegmentReader.Complete();
             if (m_Segments.IsCreated) m_Segments.Dispose();
+            DisposeAngleGuides();
             base.OnDestroy();
         }
 
