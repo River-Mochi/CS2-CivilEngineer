@@ -98,6 +98,20 @@ namespace CivilEngineer.Systems
             }
         }
 
+        // Exact track types only: mixed networks must not inherit an unrelated reference.
+        internal static EngineeringReference Track(int profile, float kmh, Game.Net.TrackTypes trackType)
+        {
+            switch (trackType)
+            {
+                case Game.Net.TrackTypes.Train:
+                    return Train(profile, kmh);
+                case Game.Net.TrackTypes.Tram:
+                case Game.Net.TrackTypes.Subway:
+                default:
+                    return default;
+            }
+        }
+
         internal static EngineeringReference Train(int profile, float kmh)
         {
             if (!math.isfinite(kmh) || kmh <= 0f) return default;
