@@ -578,11 +578,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const gradeStatus = valid ? (engineeringProfile === 0 || !(gradeAdvice > 0) ? values[11] : gradeAdvice) : 0;
     const curveStatus = valid ? (engineeringProfile === 0 || !(radiusAdvice > 0) ? values[12] : radiusAdvice) : 0;
     const adviceCase = adviceKnown ? localize(("CivilEngineer.UI.Engineering." + advice[0]) as LocaleKey) : "";
+    const nativeGradeHint = localize("CivilEngineer.UI.RoadEngineer.AverageGrade") + (selectedSlopeLimit > 0 ? " " + localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) : "");
     const gradeHint = engineeringProfile === 0
-        ? localize("CivilEngineer.UI.RoadEngineer.AverageGrade") + (selectedSlopeLimit > 0 ? " " + localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) : "")
+        ? nativeGradeHint
         : gradeAdvice > 0
             ? adviceCase + " · " + localize("CivilEngineer.UI.Engineering.Grade").replace("{0}", String(Number(Number(advice[1]).toFixed(2))))
-            : localize("CivilEngineer.UI.Engineering.Unavailable");
+            : localize("CivilEngineer.UI.Engineering.Unavailable") + " · " + nativeGradeHint;
     const turn = valid && Number.isFinite(values[9]) && values[9] >= 0.5
         ? values[9].toFixed(0) + "° / " + (Number.isFinite(values[10])
             ? formatMinimumRadius(values[10], imperial)
