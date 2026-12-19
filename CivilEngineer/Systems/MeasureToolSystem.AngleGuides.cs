@@ -50,10 +50,9 @@ namespace CivilEngineer.Systems
             }
         }
 
-        protected override void OnDestroy()
+        private void DisposeAngleGuides()
         {
             if (m_AngleTooltips.IsCreated) m_AngleTooltips.Dispose();
-            base.OnDestroy();
         }
 
         internal bool TryGetAngleTooltip(out GuideLinesSystem.TooltipInfo tooltip)
