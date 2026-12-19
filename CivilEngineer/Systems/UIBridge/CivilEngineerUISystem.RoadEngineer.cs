@@ -653,8 +653,7 @@ namespace CivilEngineer.UI
             else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(networkEntity))
             {
                 TrackData track = EntityManager.GetComponentData<TrackData>(networkEntity);
-                if (track.m_TrackType == Game.Net.TrackTypes.Train)
-                    reference = EngineeringReference.Train(profile, track.m_SpeedLimit * kNominalKmhPerSpeedUnit);
+                reference = EngineeringReference.Track(profile, track.m_SpeedLimit * kNominalKmhPerSpeedUnit, track.m_TrackType);
             }
             if (string.IsNullOrEmpty(reference.Case)) return string.Empty;
 
