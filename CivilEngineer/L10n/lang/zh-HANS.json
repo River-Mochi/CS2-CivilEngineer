@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "起点与终点之间的直线距离。",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "游戏平均坡度。",
   "CivilEngineer.UI.Engineering.USFreeway": "美国 — 平坦地形高速公路",
-  "CivilEngineer.UI.Engineering.USLocal": "美国 — 乡村地方道路 / 6% 超高半径",
+  "CivilEngineer.UI.Engineering.USLocal": "美国 — 地方道路或集散道路",
   "CivilEngineer.UI.Engineering.USRail": "美国 — 客货混运铁路历史参考",
   "CivilEngineer.UI.Engineering.GermanyUrban": "德国 — 城市接入道路",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "德国 — 城市主干道",

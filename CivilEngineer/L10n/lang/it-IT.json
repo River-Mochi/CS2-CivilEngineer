@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Distanza in linea retta tra gli estremi.",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "Pendenza media.",
   "CivilEngineer.UI.Engineering.USFreeway": "USA — autostrada in pianura",
-  "CivilEngineer.UI.Engineering.USLocal": "USA — strada locale rurale / raggio con sopraelevazione del 6%",
+  "CivilEngineer.UI.Engineering.USLocal": "USA — strada locale o di raccolta",
   "CivilEngineer.UI.Engineering.USRail": "USA — riferimento storico per traffico misto",
   "CivilEngineer.UI.Engineering.GermanyUrban": "Germania — strada urbana di accesso",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "Germania — arteria urbana",

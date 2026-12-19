@@ -49,7 +49,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metrik" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "ABD birimleri" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Gerçekçi eğimler ve kurplar" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla, oyun sınırlarına dayalı özgün CEN rehberliğini kullanır. Yol ve geleneksel demiryolu rehberliği için bir ülke seçin. Profiller yaklaşık tasarım hızları ve referans sınıfları kullanır. Oyunun inşaat uyarıları değişmez." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla oyun sınırlarını izler. Yol ve geleneksel demiryolu referansları için bir ülke seçin. Varsayılan nominal hız, tasarım hızının yaklaşık değeri olarak kullanılır; sonradan yapılan hız değişiklikleri hesaba katılmaz. Oyun uyarıları değişmez." },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "ABD" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Almanya" },

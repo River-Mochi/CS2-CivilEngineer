@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "始点と終点の直線距離。",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "ゲームの平均勾配。",
   "CivilEngineer.UI.Engineering.USFreeway": "米国 — 平坦地の高速道路",
-  "CivilEngineer.UI.Engineering.USLocal": "米国 — 地方の生活道路 / 横断勾配6%の半径",
+  "CivilEngineer.UI.Engineering.USLocal": "米国 — 生活道路・集散道路",
   "CivilEngineer.UI.Engineering.USRail": "米国 — 旅客・貨物混用の歴史的基準",
   "CivilEngineer.UI.Engineering.GermanyUrban": "ドイツ — 市街地のアクセス道路",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "ドイツ — 都市幹線道路",

@@ -49,7 +49,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Métrico" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "Unidades de EE. UU." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Pendientes y curvas realistas" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla usa las indicaciones originales de CEN basadas en los límites del juego. Elige un país para recibir indicaciones opcionales de carreteras y ferrocarril convencional. Los perfiles usan velocidades de diseño y clases de referencia aproximadas. Las advertencias de construcción del juego no cambian." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla usa los límites del juego. Elige un país para obtener referencias de carreteras y ferrocarril convencional. Se aproxima la velocidad de diseño con la velocidad nominal predeterminada, no con cambios posteriores. Los avisos del juego no cambian." },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "EE. UU." },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Alemania" },

@@ -49,7 +49,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Hệ mét" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "Đơn vị Mỹ" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Độ dốc và đường cong thực tế" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla dùng hướng dẫn CEN ban đầu dựa trên giới hạn của trò chơi. Chọn quốc gia để nhận hướng dẫn cho đường bộ và đường sắt thông thường. Hồ sơ dùng tốc độ thiết kế và phân loại tham chiếu gần đúng. Cảnh báo xây dựng của trò chơi không thay đổi." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla dùng giới hạn của trò chơi. Chọn quốc gia để xem giá trị tham chiếu cho đường bộ và đường sắt thông thường. Tốc độ danh định mặc định được dùng để ước tính tốc độ thiết kế, không tính các thay đổi tốc độ sau đó. Cảnh báo của trò chơi không thay đổi." },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "Mỹ" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Đức" },

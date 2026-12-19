@@ -49,7 +49,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "メートル法" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "米国式" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ 現実的な勾配・曲線" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "バニラはゲームの制限に基づく従来のCENガイドを使用します。国を選ぶと道路と在来鉄道のガイドが利用できます。設計速度と参照区分は概算です。ゲームの建設警告は変更されません。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "バニラはゲームの制限に基づきます。国を選ぶと道路と在来鉄道の参考値を利用できます。設計速度の目安には初期設定の公称速度を使用し、個別の速度変更は反映しません。ゲームの警告は変わりません。" },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "バニラ" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "米国" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "ドイツ" },

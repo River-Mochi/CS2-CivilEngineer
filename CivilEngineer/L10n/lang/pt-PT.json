@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Distância em linha reta entre extremos.",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "Incl. média do jogo.",
   "CivilEngineer.UI.Engineering.USFreeway": "EUA — autoestrada em terreno plano",
-  "CivilEngineer.UI.Engineering.USLocal": "EUA — estrada rural local / raio com sobreelevação de 6%",
+  "CivilEngineer.UI.Engineering.USLocal": "EUA — via local ou coletora",
   "CivilEngineer.UI.Engineering.USRail": "EUA — referência histórica de tráfego misto",
   "CivilEngineer.UI.Engineering.GermanyUrban": "Alemanha — via urbana de acesso",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "Alemanha — via arterial urbana",

@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Odległość w linii prostej między końcami.",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "Śr. nachylenie gry.",
   "CivilEngineer.UI.Engineering.USFreeway": "USA — autostrada na terenie płaskim",
-  "CivilEngineer.UI.Engineering.USLocal": "USA — lokalna droga wiejska / promień przy przechyłce 6%",
+  "CivilEngineer.UI.Engineering.USLocal": "USA — droga lokalna lub zbiorcza",
   "CivilEngineer.UI.Engineering.USRail": "USA — historyczne odniesienie dla ruchu mieszanego",
   "CivilEngineer.UI.Engineering.GermanyUrban": "Niemcy — miejska droga dojazdowa",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "Niemcy — miejska arteria",

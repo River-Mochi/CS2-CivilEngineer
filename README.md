@@ -63,7 +63,7 @@ Use the Ruler's gear to customize line thickness, line and text colors, text siz
 
 Choose **Vanilla** (the original CEN guidance) or one of five countries in Options > Civil Engineer > Realistic Slope + Curves.
 
-CEN automatically selects an approximate road, highway or conventional train reference using the selected network and its nominal speed. Select a profile in CEN Stats or Options. Stats and floating labels use its advisory colors; unsupported cases remain neutral. Hover over Stats rows for reference details. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
+CEN automatically selects an approximate road, highway or conventional train reference using the selected prefab and its default nominal speed (matching ASL's normal speed display, not its optional double-speed display). Live lane speed changes are shown separately in Replace mode and do not change the design reference. Select a profile in CEN Stats or Options. Stats and floating labels use its advisory colors; unsupported cases retain game-based guidance. Red native warnings are never overridden. Hover over Stats rows for reference details. This is advisory only: CEN does not change build restrictions, speed limits or the measured geometry.
 
 **Realism within CS2:** Real-world engineering standards consider road classification, design speed, terrain, banking and vehicle types. CEN approximates these standards using available game prefab information to provide practical slope and curve guidance. The goal is to encourage realistic designs while preserving the freedom to build. These are advisory thresholds, not construction restrictions or legal compliance checks.
 
@@ -85,7 +85,7 @@ These are reasons for selecting the countries, not a list of all currently imple
 
 Optional overrides apply only when a country profile is selected. Vanilla disables all realistic guidance, including special cases. Native construction warnings remain independent of the selected guidance.
 
-San Francisco steep tram guidance will apply to standalone tram networks, not individual vehicle models. CS2 does not distinguish historic streetcars and cable cars as separate native track types. Roads with embedded tram tracks retain road guidance.
+San Francisco steep tram guidance will apply to standalone tram networks, not individual vehicle models. CS2 does not distinguish historic streetcars and cable cars as separate native track types. Roads with embedded tram tracks retain road guidance, with native track curve warnings when eligible preview lanes are available.
 
 ### Road examples (provisional)
 
@@ -204,7 +204,7 @@ Candidate references: IRC:73-2023 (non-urban roads), IRC:86 (urban roads), IRC:S
 
 German main-line reference sources: [EBO § 6 (curve radius)](https://www.gesetze-im-internet.de/ebo/__6.html) and [EBO § 7 (gradient)](https://www.gesetze-im-internet.de/ebo/__7.html). Secondary railway references are 180 m and 4%, but are not specifically S-Bahn standards. Urban rapid transit and tram design fall under separate [BOStrab requirements](https://www.gesetze-im-internet.de/strabbo_1987/BJNR026480987.html); CEN does not yet assign numerical references to those networks.
 
-The USA, Germany and Japan railway examples do not establish maximum permitted speeds; speed-dependent rail design also requires cant, service class and other data not determined by CEN. Trams, subways and unsupported networks retain game-based guidance; high-speed passenger-only rail is not a separately modeled class. CEN compares India's railway grade without curve compensation as an approximation.
+The USA, Germany and Japan railway examples do not establish maximum permitted speeds; speed-dependent rail design also requires cant, service class and other data not determined by CEN. Trams, subways and unsupported networks retain game-based guidance; high-speed passenger-only rail is not a separately modeled class. Train prefabs above 200 km/h nominal speed fall back to native guidance rather than extrapolating the conventional references. CEN compares India's railway grade without curve compensation as an approximation.
 
 - **Neutral:** within the reference with margin, unless native guidance is stricter.
 - **Yellow:** approaching the reference (CEN caution band), or existing native caution.

@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Uç noktalar arasındaki düz mesafe.",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "Oyun ort. eğimi.",
   "CivilEngineer.UI.Engineering.USFreeway": "ABD — düz arazide otoyol",
-  "CivilEngineer.UI.Engineering.USLocal": "ABD — kırsal yerel yol / %6 deverli yarıçap",
+  "CivilEngineer.UI.Engineering.USLocal": "ABD — yerel veya toplayıcı yol",
   "CivilEngineer.UI.Engineering.USRail": "ABD — karma trafik için tarihsel referans",
   "CivilEngineer.UI.Engineering.GermanyUrban": "Almanya — kentsel erişim yolu",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "Almanya — kent ana yolu",

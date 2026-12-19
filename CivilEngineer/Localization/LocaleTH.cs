@@ -49,7 +49,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "เมตริก" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "หน่วยสหรัฐฯ" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ ความลาดชันและโค้งสมจริง" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "วานิลลาใช้คำแนะนำเดิมของ CEN ตามข้อจำกัดของเกม เลือกประเทศเพื่อใช้คำแนะนำสำหรับถนนและรถไฟทั่วไป โปรไฟล์ใช้ความเร็วออกแบบและประเภทอ้างอิงโดยประมาณ คำเตือนการก่อสร้างของเกมไม่เปลี่ยนแปลง" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "วานิลลาใช้ข้อจำกัดของเกม เลือกประเทศเพื่อดูค่าอ้างอิงสำหรับถนนและรถไฟทั่วไป ใช้ความเร็วปกติเริ่มต้นเป็นค่าประมาณของความเร็วออกแบบ โดยไม่นับการเปลี่ยนความเร็วภายหลัง คำเตือนของเกมไม่เปลี่ยนแปลง" },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "วานิลลา" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "สหรัฐฯ" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "เยอรมนี" },

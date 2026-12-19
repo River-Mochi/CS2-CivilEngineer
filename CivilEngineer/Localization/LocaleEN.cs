@@ -48,7 +48,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metric" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "US Imperial" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Realistic Slope + Curves" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla follows CEN's original guidance based on game limits. Select a country for optional road and conventional train guidance. Country profiles use approximate design speeds and reference classes. Guidance is advisory; vanilla construction warnings remain unchanged." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla uses game-based guidance. Choose a country for road and conventional rail references. Design speeds are approximated using default nominal speeds, not live speed changes. Native warnings remain unchanged." },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Germany" },

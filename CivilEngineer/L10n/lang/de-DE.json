@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Luftlinie zwischen den Endpunkten.",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "Spiel: Ø Steigung.",
   "CivilEngineer.UI.Engineering.USFreeway": "USA — Autobahn im Flachland",
-  "CivilEngineer.UI.Engineering.USLocal": "USA — ländliche Ortsstraße / Radius bei 6 % Querneigung",
+  "CivilEngineer.UI.Engineering.USLocal": "USA — Orts- und Sammelstraße",
   "CivilEngineer.UI.Engineering.USRail": "USA — historischer Richtwert für Mischverkehr",
   "CivilEngineer.UI.Engineering.GermanyUrban": "Deutschland — städtische Erschließungsstraße",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "Deutschland — städtische Hauptverkehrsstraße",

@@ -49,7 +49,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "미터법" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "미국식 단위" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ 현실적인 경사와 곡선" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "바닐라는 게임 제한을 기반으로 기존 CEN 안내를 사용합니다. 국가를 선택하면 도로와 일반 철도 안내를 사용할 수 있습니다. 설계 속도와 참조 분류는 근사값입니다. 게임의 건설 경고는 변경되지 않습니다." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "바닐라는 게임 제한을 따릅니다. 국가를 선택하면 도로와 일반 철도의 참고값을 확인할 수 있습니다. 기본 공칭 속도를 설계 속도의 근사값으로 사용하며 개별 속도 변경은 반영하지 않습니다. 게임 경고는 그대로 유지됩니다." },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "바닐라" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "미국" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "독일" },

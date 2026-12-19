@@ -49,7 +49,7 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "公制" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "美制" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ 現實坡度與曲線" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "原版使用基於遊戲限制的原有 CEN 指導。選擇國家即可獲得道路和一般鐵路的參考指導。設計速度和參考類別均為近似值，不改變遊戲的建造警告。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "原版遵循遊戲限制。選擇國家可查看道路和一般鐵路的參考值。以預設標稱速度近似設計速度，不受後續速限調整影響。遊戲警告維持不變。" },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "原版" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "美國" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "德國" },

@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Straight endpoint distance",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "Average grade.",
   "CivilEngineer.UI.Engineering.USFreeway": "USA — level freeway",
-  "CivilEngineer.UI.Engineering.USLocal": "USA — rural local road / 6% banking radius",
+  "CivilEngineer.UI.Engineering.USLocal": "USA — local/collector road",
   "CivilEngineer.UI.Engineering.USRail": "USA — historical mixed-traffic reference",
   "CivilEngineer.UI.Engineering.GermanyUrban": "Germany — urban frontage road",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "Germany — urban arterial",

@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "양 끝점 사이의 직선거리.",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "게임 평균 경사.",
   "CivilEngineer.UI.Engineering.USFreeway": "미국 — 평지 고속도로",
-  "CivilEngineer.UI.Engineering.USLocal": "미국 — 지방 생활도로 / 편경사 6% 기준 반경",
+  "CivilEngineer.UI.Engineering.USLocal": "미국 — 생활도로·집산도로",
   "CivilEngineer.UI.Engineering.USRail": "미국 — 여객·화물 혼용 철도의 역사적 기준",
   "CivilEngineer.UI.Engineering.GermanyUrban": "독일 — 도시 진입도로",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "독일 — 도시 간선도로",

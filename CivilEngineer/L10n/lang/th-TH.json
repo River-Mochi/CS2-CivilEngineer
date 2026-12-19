@@ -45,7 +45,7 @@
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "ระยะเส้นตรงระหว่างปลายทั้งสอง",
   "CivilEngineer.UI.RoadEngineer.AverageGrade": "ความชันเฉลี่ยของเกม",
   "CivilEngineer.UI.Engineering.USFreeway": "สหรัฐฯ — ทางด่วนบนพื้นที่ราบ",
-  "CivilEngineer.UI.Engineering.USLocal": "สหรัฐฯ — ถนนท้องถิ่นชนบท / รัศมีที่ความเอียงขวาง 6%",
+  "CivilEngineer.UI.Engineering.USLocal": "สหรัฐฯ — ถนนท้องถิ่นหรือถนนรวบรวมการจราจร",
   "CivilEngineer.UI.Engineering.USRail": "สหรัฐฯ — เกณฑ์อ้างอิงเดิมสำหรับรถไฟโดยสารและสินค้า",
   "CivilEngineer.UI.Engineering.GermanyUrban": "เยอรมนี — ถนนบริการในเมือง",
   "CivilEngineer.UI.Engineering.GermanyUrbanArterial": "เยอรมนี — ถนนสายหลักในเมือง",
