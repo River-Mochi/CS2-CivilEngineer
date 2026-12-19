@@ -36,15 +36,16 @@ namespace CivilEngineer.UI
         // Only check existing road/track crossings against essential temporary
         // edges. Use the spatial tree and the already throttled Stats update.
         // This is an edge-level advisory, not a replacement for ValidationSystem.
-        private string ReadRoadClearance(Entity selectedPrefab)
+        private string ReadRoadClearance(Entity selectedPrefab, NativeArray<Entity> edges)
         {
-            if (selectedPrefab == Entity.Null || m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount() > kClearanceMaxEdges)
+            if (selectedPrefab == Entity.Null || !edges.IsCreated || edges.Length == 0 || edges.Length > kClearanceMaxEdges)
                 return string.Empty;
 
             bool found = false;
             bool violation = false;
             float minimum = float.MaxValue;
-            using NativeArray<Entity> edges = m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp);
+            NativeQuadTree<Entity, QuadTreeBoundsXZ> tree = default;
+            bool treeReady = false;
             using NativeList<Entity> candidates = new(kClearanceMaxCandidates, Allocator.Temp);
             for (int i = 0; i < edges.Length; i++)
             {
@@ -61,8 +62,13 @@ namespace CivilEngineer.UI
                 Bounds2 bounds = previewGeometry.m_Bounds.xz;
                 if (math.any(bounds.max - bounds.min > 2048f)) return string.Empty;
                 candidates.Clear();
-                var tree = m_ClearanceSearch.GetNetSearchTree(true, out var dependency);
-                dependency.Complete();
+                // Synchronize once, only if there is an eligible preview edge.
+                if (!treeReady)
+                {
+                    tree = m_ClearanceSearch.GetNetSearchTree(true, out Unity.Jobs.JobHandle dependency);
+                    dependency.Complete();
+                    treeReady = true;
+                }
                 ClearanceIterator iterator = new() { Bounds = bounds, Candidates = candidates };
                 tree.Iterate(ref iterator);
                 if (iterator.Overflow) return string.Empty;
@@ -135,7 +141,9 @@ namespace CivilEngineer.UI
         private bool IsClearanceNetwork(Entity entity) => EntityManager.HasComponent<Game.Net.Road>(entity)
             || EntityManager.HasComponent<Game.Net.TrainTrack>(entity)
             || EntityManager.HasComponent<Game.Net.TramTrack>(entity)
-            || EntityManager.HasComponent<Game.Net.SubwayTrack>(entity);
+            || EntityManager.HasComponent<Game.Net.SubwayTrack>(entity)
+            || (EntityManager.HasComponent<PrefabRef>(entity)
+                && EntityManager.HasComponent<TrackData>(EntityManager.GetComponentData<PrefabRef>(entity).m_Prefab));
 
         private bool SharesNode(Edge a, Edge b)
         {

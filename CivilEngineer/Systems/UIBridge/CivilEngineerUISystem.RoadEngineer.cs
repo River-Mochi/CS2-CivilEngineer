@@ -599,7 +599,7 @@ namespace CivilEngineer.UI
             }
 
             // Transmit raw values, not formatted or already-rounded tooltips.
-            int edgeCount = selectedEntity != Entity.Null && math.isfinite(slopeLimit)
+            int edgeCount = selectedEntity != Entity.Null && (visible || math.isfinite(slopeLimit))
                 ? m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount() : 0;
             using NativeArray<Entity> previewEdges = edgeCount > 0 && edgeCount <= 256
                 ? m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp) : default;
@@ -616,10 +616,11 @@ namespace CivilEngineer.UI
                 result.TurnAngle.ToString("R", CultureInfo.InvariantCulture),
                 result.MinSampledRadius.ToString("R", CultureInfo.InvariantCulture),
                 ReadNativeSlopeStatus(selectedEntity, slopeLimit, previewEdges).ToString(CultureInfo.InvariantCulture),
-                ((visible || math.isfinite(result.MinSampledRadius)) && netTool.GetPrefab() is TrackPrefab
+                ((visible || math.isfinite(result.MinSampledRadius))
+                    && (netTool.GetPrefab() is TrackPrefab || netTool.GetPrefab() is RoadPrefab)
                     ? ReadNativeTrackCurveStatus(selectedEntity) : 0).ToString(CultureInfo.InvariantCulture));
             UpdateIfChanged(m_RoadEngineerCourse, snapshot);
-            UpdateIfChanged(m_RoadClearance, visible ? ReadRoadClearance(selectedEntity) : string.Empty);
+            UpdateIfChanged(m_RoadClearance, visible ? ReadRoadClearance(selectedEntity, previewEdges) : string.Empty);
             // The floating slope/Rmin rows use the same advisory values as Stats,
             // including when Stats is dismissed but native labels are visible.
             UpdateIfChanged(m_RoadEngineeringAdvice, math.isfinite(slopeLimit)
@@ -784,6 +785,8 @@ namespace CivilEngineer.UI
         // Match the blocking edge-lane TightCurve comparison in vanilla ValidateLane.
         // Node connection warnings are a separate native test and are not inferred here.
         // 0 unavailable, 1 below advisory threshold, 2 approaching limit, 3 exceeds limit.
+        // Actual preview track lanes also cover roads with embedded tram tracks.
+        // Do not depend on a TramTrack marker on the owning road edge.
         private int ReadNativeTrackCurveStatus(Entity selectedPrefab)
         {
             if (selectedPrefab == Entity.Null) return 0;
@@ -791,7 +794,7 @@ namespace CivilEngineer.UI
             if (count <= 0 || count > 512) return 0;
 
             using NativeArray<Entity> lanes = m_RoadEngineerTrackLaneQuery.ToEntityArray(Allocator.Temp);
-            const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate;
+            const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate | TempFlags.Optional;
             bool found = false;
             bool uncertain = false;
             bool yellow = false;
@@ -806,7 +809,9 @@ namespace CivilEngineer.UI
                     || EntityManager.HasComponent<Game.Common.Deleted>(owner)) continue;
                 Temp temp = EntityManager.GetComponentData<Temp>(owner);
                 if ((temp.m_Flags & TempFlags.Essential) == 0 || (temp.m_Flags & kExcluded) != 0
-                    || EntityManager.GetComponentData<PrefabRef>(owner).m_Prefab != selectedPrefab) continue;
+                    || EntityManager.GetComponentData<PrefabRef>(owner).m_Prefab != selectedPrefab
+                    || (EntityManager.HasComponent<Game.Common.Owner>(owner)
+                        && EntityManager.GetComponentData<Game.Common.Owner>(owner).m_Owner != Entity.Null)) continue;
 
                 Entity prefab = EntityManager.GetComponentData<PrefabRef>(entity).m_Prefab;
                 if (!EntityManager.HasComponent<TrackLaneData>(prefab))

@@ -36,7 +36,7 @@ import compactViewIcon from "../../images/settings-compact-view.svg";
 import swatchStyles from "./RoadSwatches.module.scss";
 import styles from "./RoadEngineerPanel.module.scss";
 import { LocaleKey, usePanelLocalization } from "../localization";
-import { formatMinimumRadius, quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
+import { engineeringStatus, formatMinimumRadius, quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
 import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
@@ -575,8 +575,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const adviceKnown = valid && advice.length === 5;
     const gradeAdvice = adviceKnown ? Number(advice[3]) : 0;
     const radiusAdvice = adviceKnown ? Number(advice[4]) : 0;
-    const gradeStatus = valid ? (engineeringProfile === 0 || !(gradeAdvice > 0) ? values[11] : gradeAdvice) : 0;
-    const curveStatus = valid ? (engineeringProfile === 0 || !(radiusAdvice > 0) ? values[12] : radiusAdvice) : 0;
+    const gradeStatus = valid ? engineeringStatus(engineeringProfile, values[11], gradeAdvice) : 0;
+    const curveStatus = valid ? engineeringStatus(engineeringProfile, values[12], radiusAdvice) : 0;
     const adviceCase = adviceKnown ? localize(("CivilEngineer.UI.Engineering." + advice[0]) as LocaleKey) : "";
     const nativeGradeHint = localize("CivilEngineer.UI.RoadEngineer.AverageGrade") + (selectedSlopeLimit > 0 ? " " + localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) : "");
     const gradeHint = engineeringProfile === 0

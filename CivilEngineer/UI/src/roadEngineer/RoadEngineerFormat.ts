@@ -22,6 +22,10 @@ export const slopeStatus = (values: number[], signedSlope = values[4]) => {
     }
 };
 
+// Country advice may refine the native advisory, but must never mask a native red warning.
+export const engineeringStatus = (profile: number, native: number, advice: number): number =>
+    native === 3 ? 3 : profile !== 0 && (advice === 1 || advice === 2 || advice === 3) ? advice : native;
+
 // Engineering radius uses metres or feet, independent of grid-unit lengths.
 export const formatMinimumRadius = (meters: number, imperial: boolean) => {
     const value = imperial ? meters / 0.3048 : meters;

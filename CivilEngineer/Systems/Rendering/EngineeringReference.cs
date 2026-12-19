@@ -114,7 +114,9 @@ namespace CivilEngineer.Systems
 
         internal static EngineeringReference Train(int profile, float kmh)
         {
-            if (!math.isfinite(kmh) || kmh <= 0f) return default;
+            // Conventional references only. Speed does not identify a native
+            // high-speed rail class; above 200 km/h use native guidance alone.
+            if (!math.isfinite(kmh) || kmh <= 0f || kmh > 200.05f) return default;
             switch (profile)
             {
                 case 1: return new EngineeringReference("USRail", 2f, 436f);
