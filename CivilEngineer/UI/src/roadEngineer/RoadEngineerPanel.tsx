@@ -575,8 +575,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     const adviceKnown = valid && advice.length === 5;
     const gradeAdvice = adviceKnown ? Number(advice[3]) : 0;
     const radiusAdvice = adviceKnown ? Number(advice[4]) : 0;
-    const gradeStatus = valid ? (engineeringProfile === 0 ? values[11] : gradeAdvice) : 0;
-    const curveStatus = valid ? (engineeringProfile === 0 ? values[12] : radiusAdvice) : 0;
+    const gradeStatus = valid ? (engineeringProfile === 0 || !(gradeAdvice > 0) ? values[11] : gradeAdvice) : 0;
+    const curveStatus = valid ? (engineeringProfile === 0 || !(radiusAdvice > 0) ? values[12] : radiusAdvice) : 0;
     const adviceCase = adviceKnown ? localize(("CivilEngineer.UI.Engineering." + advice[0]) as LocaleKey) : "";
     const gradeHint = engineeringProfile === 0
         ? localize("CivilEngineer.UI.RoadEngineer.AverageGrade") + (selectedSlopeLimit > 0 ? " " + localize("CivilEngineer.UI.RoadEngineer.SlopeLimit").replace("{0}", String(Number(selectedSlopeLimit.toFixed(2)))) : "")
