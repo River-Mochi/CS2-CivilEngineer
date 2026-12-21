@@ -135,7 +135,7 @@ const byte = (v: number) => Math.round(Math.max(0, Math.min(1, Number.isFinite(v
 const cssColor = (r: number, g: number, b: number, a: number) => "rgba(" + byte(r) + "," + byte(g) + "," + byte(b) + "," + Math.max(0, Math.min(1, Number.isFinite(a) ? a : 1)) + ")";
 
 const nativeBackground$ = bindValue<boolean>(CHANNEL, "RoadBadgeNativeBackground", false);
-const PANEL_WIDTH = 190;
+const PANEL_WIDTH = 200;
 type PickerDirection = "up" | "down";
 
 export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }) => {
@@ -378,10 +378,10 @@ const MeasurePanel = () => {
                     <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
             </SideTooltip>
             {closed && !area && <div className={styles.measureInstruction}>{localize(curvedBoundary ? "CivilEngineer.UI.Measure.CurvedAreaUnavailable" : "CivilEngineer.UI.Measure.InvalidArea")}</div>}
-            <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
+            <div className={`${styles.measureActions} ${styles.measurePrimaryActions} ${!measureActive ? styles.measureActionsPaused : ""}`}>
                 {!measureActive && <SideTooltip tooltip={localize(areaKind
                     ? "CivilEngineer.UI.Measure.SwitchToolHint" : "CivilEngineer.UI.Measure.Hint")} side="left">
-                    <Button className={styles.measureAction} variant="icon" onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
+                    <Button className={`${styles.measureAction} ${styles.measureResumeAction}`} variant="icon" onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
                         {localize(areaKind ? "CivilEngineer.UI.Measure.SwitchTool"
                             : pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}
                     </Button>
@@ -524,7 +524,7 @@ export const RulerLabels = () => {
     return <div className={styles.rulerLabelOverlay} aria-hidden="true">
         {hint && <div className={styles.rulerExtraHint}>{hint}</div>}
         {snapshot.split(";").filter(Boolean).map(segment => {
-        const [id, x, y, meters, slope, directMeters] = segment.split("|").map(Number);
+        const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
         const isArea = id === -1;
         const fontSize = 13 * fontPercent / 100 * Math.max(1, Math.min(1.4, zoomScale));
@@ -532,11 +532,10 @@ export const RulerLabels = () => {
             const areaText = (units ? meters / 64 : imperial ? meters / (0.9144 * 0.9144) : meters)
                 .toFixed(precise ? decimals : 1) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
             const title = localize("CivilEngineer.UI.Measure.Area");
-            const width = Math.ceil(Math.max(title.length, areaText.length) * fontSize * 0.78 + 12);
+            const width = Math.ceil((title.length + 1 + areaText.length) * fontSize * 0.78 + 12);
             return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel}`}
                 style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: textColor, backgroundColor }}>
-                <div className={styles.rulerLabelLine}>{title}</div>
-                <div className={styles.rulerLabelLine}>{areaText}</div>
+                <div className={styles.rulerLabelLine}>{title}{" "}{areaText}</div>
             </div>;
         }
         const value = units ? meters / 8 : imperial ? meters / 0.9144 : meters;
@@ -544,16 +543,12 @@ export const RulerLabels = () => {
         const slopeText = Number.isFinite(slope) ? (slope > 0 ? "+" : "") + slope.toFixed(1) + "%" : "—";
         // Cohtml absolute labels need an explicit width; auto sizing can wrap
         // the unit into its own line despite white-space: nowrap.
-        const nativeDetail = !active && Number.isFinite(directMeters) && Number.isFinite(slope)
-            ? "3D " + (units ? directMeters / 8 : imperial ? directMeters / 0.9144 : directMeters)
-                .toFixed(precise ? decimals : 1) + (units ? " U" : imperial ? " yd" : " m") + " · " + slopeText
-            : "";
-        const width = Math.ceil(Math.max(distanceText.length * fontSize * 0.78, nativeDetail.length * fontSize * 0.78,
+        const width = Math.ceil(Math.max(distanceText.length * fontSize * 0.78,
             slopes ? slopeText.length * fontSize * 0.78 + fontSize + 4 : 0) + 10);
         return <div key={id} className={`${styles.rulerLabel}`}
             style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: textColor, backgroundColor }}>
             <div className={styles.rulerLabelLine}>{distanceText}</div>
-            {nativeDetail && <div className={styles.rulerLabelLine}>{nativeDetail}</div>}
+
             {slopes && <div className={`${styles.rulerLabelLine} ${styles.rulerSlopeLine}`}>
                 <img src={slopeStatus([], slope)} style={{ width: fontSize + "rem", height: fontSize + "rem" }} className={styles.rulerSlopeIcon} alt="" />
                 <span>{slopeText}</span>
@@ -920,7 +915,6 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
-                <div className={styles.smartRow}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
@@ -931,7 +925,6 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
                 </div></div>
-                </div>
                 <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelFont")}</span><div className={styles.buttons}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.FontHint")} side="right"><div className={styles.buttons}>
                         {choice("−", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent - 10), labelFontPercent <= 100, true)}
@@ -967,14 +960,6 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         </div>
                     </SideTooltip>
                 </div>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.AutoShowHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel")}</span>
-                        {toggle(localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel"), enabled, () => {
-                            if (enabled) setConfirmOff(true);
-                            else trigger(CHANNEL, "SetRoadEngineerEnabled", true);
-                        })}
-                    </div>
-                </SideTooltip>
                 <div className={styles.primaryTools}>
                     <SideTooltip tooltip={speedHint} side="right">
                         <div className={styles.settingRow}><span>{speedLimit}</span>
@@ -994,6 +979,14 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         {choice(imperial ? "yd" : "m", !units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", false))}
                         {choice("U", units, () => trigger(CHANNEL, "SetRoadEngineerUseUnits", true))}
                     </div></div>
+                </SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.AutoShowHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.AutoShowPanel"), enabled, () => {
+                            if (enabled) setConfirmOff(true);
+                            else trigger(CHANNEL, "SetRoadEngineerEnabled", true);
+                        })}
+                    </div>
                 </SideTooltip>
 
                 </div>
@@ -1017,7 +1010,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
 
 const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
     const localize = usePanelLocalization();
-    const codes = ["Vanilla", "USA", "DE", "CN", "JP", "IN"];
+    const codes = ["Vanilla", "US", "DE", "CN", "JP", "IN"];
     const icons = ["Media/Tutorials/GameLogo.svg", flagUS, flagDE, flagCN, flagJP, flagIN];
     const tooltip = localize("CivilEngineer.UI.Engineering.Profile");
     const theme = {
