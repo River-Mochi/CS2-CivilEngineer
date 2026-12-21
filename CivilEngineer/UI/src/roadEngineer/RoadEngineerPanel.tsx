@@ -12,6 +12,7 @@ import { Button, Dropdown, DropdownToggle, DropdownItem, Scrollable } from "cs2/
 import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
 import { Color } from "cs2/bindings";
 import { usePanelDrag } from "../panel/hooks/usePanelDrag";
+import { useRepeatStep } from "../panel/hooks/useRepeatStep";
 import { SideTooltip, SideTooltipProvider } from "../panel/tooltip/SideTooltip";
 import { compactSwatchStyle, normalizeColorFieldValue } from "../panel/helpers/MochiPanelColorUtils";
 import { VanillaComponentResolver } from "../utils/vanilla/VanillaComponentResolver";
@@ -220,6 +221,28 @@ const CompactToggle = ({ label, checked, onSelect, disabled = false, focusKey }:
         <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
     </Button>;
 
+// Match Hover Colors' press-and-hold behavior without relying on binding latency.
+const RepeatStepButton = ({ label, value, step, min, max, onChange, className, focusKey }: {
+    label: string; value: number; step: number; min: number; max: number;
+    onChange: (next: number) => void; className: string;
+    focusKey?: React.ComponentProps<typeof Button>["focusKey"];
+}) => {
+    const current = useRef(value);
+    useEffect(() => { current.current = value; }, [value]);
+    const action = () => {
+        const next = Math.max(min, Math.min(max, current.current + step));
+        if (next === current.current) return false;
+        current.current = next;
+        onChange(next);
+        return next > min && next < max;
+    };
+    const inactive = step < 0 ? value <= min : value >= max;
+    const { select, ...mouse } = useRepeatStep(action, inactive);
+    return <Button className={className} variant="icon" focusKey={focusKey}
+        aria-label={label + (step < 0 ? " −" : " +")}
+        disabled={inactive} {...mouse} onSelect={select}>{step < 0 ? "−" : "+"}</Button>;
+};
+
 const MeasurePanel = () => {
     const areaKind = useValue(activeAreaKind$);
     const showSettings = useValue(rulerSettingsOpen$);
@@ -312,14 +335,16 @@ const MeasurePanel = () => {
         const set = (next: number) => trigger(CHANNEL, setter, next);
         return <div className={styles.measureLineRow}>
             <span className={styles.label}>{label}</span>
-            <div className={styles.measureLineStepper}>
-                <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
-                    disabled={value <= min} aria-label={label + " −"} onSelect={() => set(Math.max(min, value - 10))}>−</Button>
-                <span className={styles.measureLineValue}>{value}%</span>
-                <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
-                    disabled={value >= 300} aria-label={label + " +"} onSelect={() => set(Math.min(300, value + 10))}>+</Button>
+            <div className={styles.measureLineControls}>
+                <div className={styles.measureLineStepper}>
+                    <RepeatStepButton label={label} value={value} step={-10} min={min} max={300}
+                        onChange={set} className={`${styles.choice} ${styles.fontStep}`} focusKey={resolver.FOCUS_DISABLED} />
+                    <span className={styles.measureLineValue}>{value}%</span>
+                    <RepeatStepButton label={label} value={value} step={10} min={min} max={300}
+                        onChange={set} className={`${styles.choice} ${styles.fontStep}`} focusKey={resolver.FOCUS_DISABLED} />
+                </div>
+                {resetButton(localize("CivilEngineer.UI.Measure.ResetSize") + " " + label, () => set(100))}
             </div>
-            {resetButton(localize("CivilEngineer.UI.Measure.ResetSize") + " " + label, () => set(100))}
         </div>;
     };
     const [lastKind, ...lastReading] = lastAreaSummary.split("|");
@@ -927,9 +952,13 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 </div></div>
                 <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelFont")}</span><div className={styles.buttons}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.FontHint")} side="right"><div className={styles.buttons}>
-                        {choice("−", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent - 10), labelFontPercent <= 100, true)}
+                        <RepeatStepButton label={localize("CivilEngineer.UI.RoadEngineer.LabelFont")} value={labelFontPercent} step={-10} min={100} max={120}
+                            onChange={next => trigger(CHANNEL, "SetRoadLabelFontPercent", next)}
+                            className={`${styles.choice} ${styles.fontStep}`} focusKey={focus} />
                         <span className={styles.sizeValue}>{labelFontPercent}%</span>
-                        {choice("+", false, () => trigger(CHANNEL, "SetRoadLabelFontPercent", labelFontPercent + 10), labelFontPercent >= 120, true)}
+                        <RepeatStepButton label={localize("CivilEngineer.UI.RoadEngineer.LabelFont")} value={labelFontPercent} step={10} min={100} max={120}
+                            onChange={next => trigger(CHANNEL, "SetRoadLabelFontPercent", next)}
+                            className={`${styles.choice} ${styles.fontStep}`} focusKey={focus} />
                     </div></SideTooltip>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BoldHint")} side="right">
                         <Button className={`${styles.choice} ${styles.squareControl} ${styles.boldChoice} ${bold ? styles.choiceOn : ""}`} variant="icon" focusKey={focus} aria-pressed={bold} aria-label={localize("CivilEngineer.UI.RoadEngineer.BoldHint")} onSelect={() => trigger(CHANNEL, "ToggleRoadLabelBold")}>B</Button>
