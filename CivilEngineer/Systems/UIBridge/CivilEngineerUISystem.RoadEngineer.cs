@@ -227,8 +227,7 @@ namespace CivilEngineer.UI
 
         private void CloseRoadEngineer()
         {
-            m_AreaCompanionRequested = false;
-            m_AreaCompanionWasVisible = false;
+            m_MeasurePanelRequested = false;
             // Temporary dismissal: reset on leaving the road/path tool.
             // Do not call SetRoadEngineerEnabled or save settings here.
             m_RoadEngineerDismissed = true;

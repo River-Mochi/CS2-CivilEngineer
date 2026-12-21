@@ -111,12 +111,13 @@ namespace CivilEngineer.UI
             SetRoadSmoothRecovery(!settings.RoadSmoothRecovery);
         }
 
-        private bool IsPanelVisible() => m_MeasureActive.value || m_AreaCompanionKind.value != 0 || m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;
+        private bool IsPanelVisible() => m_MeasurePanelRequested || m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;
 
         private void ToggleEngineeringSettings()
         {
             if (!Handoff.Acquired || Mod.Settings == null) return;
-            if (m_MeasureActive.value || m_AreaCompanionKind.value != 0) ExitMeasure();
+            if (m_MeasurePanelRequested) ExitMeasure();
+            else if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) OpenMeasure();
             else if (IsPanelVisible() && m_RoadEngineerSettingsOpen) CloseRoadEngineer();
             else OpenRoadEngineerSettings();
         }
@@ -124,14 +125,15 @@ namespace CivilEngineer.UI
         private void TogglePanel()
         {
             if (!Handoff.Acquired || Mod.Settings == null) return;
-            if (m_MeasureActive.value || m_AreaCompanionKind.value != 0)
+            if (m_MeasurePanelRequested)
             {
                 ExitMeasure();
                 return;
             }
-            if (m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
+            if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool
+                || m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
             {
-                OpenAreaCompanion();
+                OpenMeasure();
                 return;
             }
             if (m_RoadEngineerSettingsPinned || m_RoadEngineerActive.value)
@@ -142,6 +144,14 @@ namespace CivilEngineer.UI
             m_RoadEngineerDismissed = false;
             m_RoadEngineerSettingsPinned = true;
             SetRoadEngineerSettingsOpen(Mod.Settings.RoadEngineerExpandSettings);
+        }
+
+        protected override void OnGamePreload(Colossal.Serialization.Entities.Purpose purpose, Game.GameMode mode)
+        {
+            m_MeasurePanelRequested = false;
+            m_PendingArea = Unity.Entities.Entity.Null;
+            m_PendingAreaReading = m_ConfirmedAreaReading = string.Empty;
+            base.OnGamePreload(purpose, mode);
         }
 
         protected override void OnDestroy()

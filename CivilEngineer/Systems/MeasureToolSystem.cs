@@ -105,15 +105,23 @@ namespace CivilEngineer.Systems
         {
             base.OnStartRunning();
             applyMode = ApplyMode.None;
-            Clear();
             applyAction.shouldBeEnabled = true;
             cancelAction.shouldBeEnabled = true;
         }
 
         protected override void OnStopRunning()
         {
-            Clear();
+            // Keep placed measurements when the player switches tools.
+            m_HasPreview = false;
+            m_ClosingPreview = false;
+            ResetNodeSearch();
             base.OnStopRunning();
+        }
+
+        protected override void OnGamePreload(Colossal.Serialization.Entities.Purpose purpose, Game.GameMode mode)
+        {
+            Clear();
+            base.OnGamePreload(purpose, mode);
         }
 
         public override void InitializeRaycast()
@@ -285,7 +293,6 @@ namespace CivilEngineer.Systems
 
         internal void Exit()
         {
-            Clear();
             if (m_ToolSystem.activeTool == this)
                 m_ToolSystem.activeTool = m_DefaultToolSystem;
         }

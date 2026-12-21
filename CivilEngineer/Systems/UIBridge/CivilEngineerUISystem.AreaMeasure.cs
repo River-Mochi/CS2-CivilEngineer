@@ -25,12 +25,15 @@ namespace CivilEngineer.UI
         private enum AreaToolKind { None, Surface, Extractor, District, ParkDistrict, Unsupported }
 
         private EntityQuery m_AreaPreviewQuery;
-        private bool m_AreaCompanionRequested;
-        private bool m_AreaCompanionWasVisible;
+        private bool m_MeasurePanelRequested;
         private ValueBinding<int> m_ActiveAreaKind = null!;
         private ValueBinding<int> m_AreaCompanionKind = null!;
         private ValueBinding<string> m_AreaEdgeLabel = null!;
         private ValueBinding<string> m_AreaSummary = null!;
+        private ValueBinding<string> m_LastAreaSummary = null!;
+        private string m_ConfirmedAreaReading = string.Empty;
+        private string m_PendingAreaReading = string.Empty;
+        private Entity m_PendingArea;
         private ValueBinding<bool> m_AreaEdgeLengths = null!;
         private ValueBinding<bool> m_AreaTotals = null!;
 
@@ -46,13 +49,14 @@ namespace CivilEngineer.UI
             m_AreaCompanionKind = AddValueBinding("AreaCompanionKind", 0);
             m_AreaEdgeLabel = AddValueBinding("AreaEdgeLabel", string.Empty);
             m_AreaSummary = AddValueBinding("AreaSummary", string.Empty);
+            m_LastAreaSummary = AddValueBinding("LastAreaSummary", string.Empty);
             m_AreaEdgeLengths = AddValueBinding("AreaEdgeLengths", Mod.Settings?.AreaEdgeLengths == true);
             m_AreaTotals = AddValueBinding("AreaTotals", Mod.Settings?.AreaTotals ?? true);
         }
 
         private void OpenAreaCompanion()
         {
-            m_AreaCompanionRequested = true;
+            m_MeasurePanelRequested = true;
             m_RoadEngineerDismissed = false;
             m_RoadEngineerSettingsPinned = true;
             SetRoadEngineerSettingsOpen(false);
@@ -72,7 +76,7 @@ namespace CivilEngineer.UI
             };
         }
 
-        private bool UpdateAreaMeasureBindings(bool rulerActive)
+        private bool UpdateAreaMeasureBindings()
         {
             var areaTool = m_RoadMeasurementToolSystem?.activeTool as AreaToolSystem;
             Entity prefab = Entity.Null;
@@ -80,25 +84,20 @@ namespace CivilEngineer.UI
                 m_RoadEngineerPrefabs.TryGetEntity(areaTool.prefab, out prefab);
 
             AreaToolKind kind = areaTool == null ? AreaToolKind.None : GetAreaToolKind(prefab);
-            bool visible = areaTool != null && m_AreaCompanionRequested;
-            if (m_AreaCompanionWasVisible && !visible && !rulerActive)
-            {
-                // Keep Stats available through the palette's DefaultTool transition.
-                m_RoadEngineerDismissed = false;
-                m_RoadEngineerSettingsPinned = true;
-                SetRoadEngineerSettingsOpen(false);
-            }
-            if (!visible && !rulerActive && m_RoadMeasurementToolSystem?.activeTool is not DefaultToolSystem)
-                m_AreaCompanionRequested = false;
-            m_AreaCompanionWasVisible = visible;
+            bool visible = areaTool != null && m_MeasurePanelRequested;
 
             bool supported = kind != AreaToolKind.None && kind != AreaToolKind.Unsupported;
             bool labels = supported && Mod.Settings?.AreaEdgeLengths == true;
             bool totals = supported && visible && Mod.Settings?.AreaTotals == true;
             string summary = string.Empty;
             string edgeLabels = string.Empty;
+            ConfirmAppliedArea();
             if (areaTool != null && areaTool.actualMode == AreaToolSystem.Mode.Edit && (labels || totals))
-                ReadNativeArea(areaTool, prefab, kind, labels, totals, out edgeLabels, out summary);
+            {
+                ReadNativeArea(areaTool, prefab, kind, labels, totals, out edgeLabels, out summary, out Entity measuredArea);
+                if (measuredArea != Entity.Null) RememberAreaReading(measuredArea, kind, summary);
+            }
+            UpdateIfChanged(m_LastAreaSummary, m_ConfirmedAreaReading);
 
             UpdateIfChanged(m_ActiveAreaKind, (int)kind);
             UpdateIfChanged(m_AreaCompanionKind, visible ? (int)kind : 0);
@@ -109,10 +108,40 @@ namespace CivilEngineer.UI
             return labels;
         }
 
+        private void ConfirmAppliedArea()
+        {
+            if (m_PendingArea == Entity.Null) return;
+            if (EntityManager.Exists(m_PendingArea) && !EntityManager.HasComponent<Deleted>(m_PendingArea))
+            {
+                if (EntityManager.HasComponent<Temp>(m_PendingArea)) return;
+                // Vanilla applies a new area by removing Temp from the same entity.
+                m_ConfirmedAreaReading = m_PendingAreaReading;
+            }
+            m_PendingArea = Entity.Null;
+            m_PendingAreaReading = string.Empty;
+        }
+
+        private void RememberAreaReading(Entity area, AreaToolKind kind, string summary)
+        {
+            string reading = ((int)kind).ToString(CultureInfo.InvariantCulture) + "|" + summary;
+            if (!EntityManager.HasComponent<Temp>(area))
+            {
+                m_ConfirmedAreaReading = reading;
+                return;
+            }
+            Temp temp = EntityManager.GetComponentData<Temp>(area);
+            if (temp.m_Original == Entity.Null && (temp.m_Flags & TempFlags.Create) != 0)
+            {
+                m_PendingArea = area;
+                m_PendingAreaReading = reading;
+            }
+        }
+
         private void ReadNativeArea(AreaToolSystem tool, Entity prefab, AreaToolKind kind, bool labels, bool totals,
-            out string edgeLabels, out string summary)
+            out string edgeLabels, out string summary, out Entity measuredArea)
         {
             edgeLabels = summary = string.Empty;
+            measuredArea = Entity.Null;
             var points = tool.GetControlPoints(out var moveStartPositions, out var dependency);
             dependency.Complete();
             if (!points.IsCreated || points.Length == 0) return;
@@ -209,6 +238,7 @@ namespace CivilEngineer.UI
                 || EntityManager.GetBuffer<Triangle>(area, isReadOnly: true).Length == 0) return;
             float squareMeters = EntityManager.GetComponentData<Geometry>(area).m_SurfaceArea;
             if (!math.isfinite(squareMeters) || squareMeters <= 0f) return;
+            measuredArea = area;
             summary = string.Concat(hovering ? "0" : "1", "|", Metric(horizontal), "|", Metric(squareMeters),
                 "|", hasHeights ? Metric(spatial) : "", "|", hasHeights ? Metric(high - low) : "");
         }

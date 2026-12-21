@@ -78,10 +78,12 @@ const fullView$ = bindValue<boolean>(CHANNEL, "RoadEngineerFullView", true);
 const settingsOpen$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsOpen", false);
 const settingsPinned$ = bindValue<boolean>(CHANNEL, "RoadEngineerSettingsPinned", false);
 const measureActive$ = bindValue<boolean>(CHANNEL, "MeasureActive", false);
+const rulerPanelOpen$ = bindValue<boolean>(CHANNEL, "RulerPanelOpen", false);
 const measureState$ = bindValue<number>(CHANNEL, "MeasureState", 0);
 const activeAreaKind$ = bindValue<number>(CHANNEL, "ActiveAreaKind", 0);
 const areaCompanionKind$ = bindValue<number>(CHANNEL, "AreaCompanionKind", 0);
 const areaSummary$ = bindValue<string>(CHANNEL, "AreaSummary", "");
+const lastAreaSummary$ = bindValue<string>(CHANNEL, "LastAreaSummary", "");
 const areaTotals$ = bindValue<boolean>(CHANNEL, "AreaTotals", true);
 const areaContextKeys: LocaleKey[] = [
     "CivilEngineer.UI.Measure.AreaUnsupported",
@@ -140,7 +142,7 @@ type PickerDirection = "up" | "down";
 
 export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }) => {
     const active = useValue(active$);
-    const measureActive = useValue(measureActive$);
+    const rulerOpen = useValue(rulerPanelOpen$);
     const areaKind = useValue(areaCompanionKind$);
     const [rulerSettingsOpen, setRulerSettingsOpen] = useState(true);
     const pinned = useValue(settingsPinned$);
@@ -161,14 +163,16 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
         document.documentElement.style.setProperty("--cen-road-text-color", cssColor(textR, textG, textB, 1));
     }, [textR, textG, textB]);
 
-    if (measureActive || areaKind !== 0) return <MeasurePanel key={areaKind} areaKind={areaKind} showSettings={rulerSettingsOpen} setShowSettings={setRulerSettingsOpen} />;
+    if (rulerOpen || areaKind !== 0) return <MeasurePanel key={areaKind} areaKind={areaKind} showSettings={rulerSettingsOpen} setShowSettings={setRulerSettingsOpen} />;
     return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
 };
 
 const MeasurePanel = ({ areaKind, showSettings, setShowSettings }: { areaKind: number; showSettings: boolean; setShowSettings: (open: boolean) => void }) => {
     const areaCompanion = areaKind !== 0;
+    const measureActive = useValue(measureActive$);
     const supportedArea = areaKind > 0 && areaKind < 5;
     const areaSummary = useValue(areaSummary$);
+    const lastAreaSummary = useValue(lastAreaSummary$);
     const showAreaTotals = useValue(areaTotals$);
     const [geometryOpen, setGeometryOpen] = useState(false);
     const localize = usePanelLocalization();
@@ -268,7 +272,8 @@ const MeasurePanel = ({ areaKind, showSettings, setShowSettings }: { areaKind: n
             {resetButton(localize("CivilEngineer.UI.Measure.ResetSize") + " " + label, () => set(100))}
         </div>;
     };
-    const [preview, perimeter, squareMeters, direct, elevation] = areaSummary.split("|");
+    const [lastKind, ...lastReading] = lastAreaSummary.split("|");
+    const [preview, perimeter, squareMeters, direct, elevation] = areaCompanion ? areaSummary.split("|") : lastReading;
     const nativeMetric = (key: LocaleKey, value: string) =>
         <div className={styles.row}><span className={styles.label}>{localize(key)}</span>
             <span className={styles.value}>{value}</span></div>;
@@ -298,15 +303,18 @@ const MeasurePanel = ({ areaKind, showSettings, setShowSettings }: { areaKind: n
             {areaCompanion && <div className={styles.measureStatus}>
                 <span className={styles.measureInstruction}>{localize(areaContextKeys[areaKind] ?? areaContextKeys[0])}</span>
             </div>}
-            {supportedArea && showAreaTotals && areaSummary && <>
-                {preview === "1" && <div className={styles.measureInstruction}>{localize("CivilEngineer.UI.Measure.AreaPreview")}</div>}
+            {showAreaTotals && (areaCompanion ? supportedArea && Boolean(areaSummary) : Boolean(lastAreaSummary)) && <>
+                {areaCompanion && preview === "1" && <div className={styles.measureInstruction}>{localize("CivilEngineer.UI.Measure.AreaPreview")}</div>}
+                {!areaCompanion && <div className={styles.measureInstruction}>{localize("CivilEngineer.UI.Measure.LastArea")}
+                    {" · "}{localize(areaContextKeys[Number(lastKind)] ?? areaContextKeys[0])}</div>}
                 {nativeMetric("CivilEngineer.UI.Measure.Perimeter", distance(Number(perimeter)))}
                 {nativeMetric("CivilEngineer.UI.Measure.Area", Number(squareMeters).toFixed(decimals) + " m²")}
                 {direct && nativeMetric("CivilEngineer.UI.Measure.VertexPerimeter3D", distance(Number(direct)))}
                 {elevation && nativeMetric("CivilEngineer.UI.Measure.ElevationRange", height(Number(elevation)))}
             </>}
             {!areaCompanion && <><div className={styles.measureStatus}>
-                <span className={styles.measureInstruction}>{localize(state === 0 ? "CivilEngineer.UI.Measure.PointA"
+                <span className={styles.measureInstruction}>{localize(!measureActive ? "CivilEngineer.UI.Measure.Paused"
+                    : state === 0 ? "CivilEngineer.UI.Measure.PointA"
                     : closed ? "CivilEngineer.UI.Measure.AreaClosed"
                     : pointCount === maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
                     : state === 2 ? "CivilEngineer.UI.Measure.Finished"
@@ -331,10 +339,14 @@ const MeasurePanel = ({ areaKind, showSettings, setShowSettings }: { areaKind: n
             </SideTooltip>
             {closed && !area && <div className={styles.measureInstruction}>{localize(curvedBoundary ? "CivilEngineer.UI.Measure.CurvedAreaUnavailable" : "CivilEngineer.UI.Measure.InvalidArea")}</div>}
             <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                {!measureActive && <Button className={styles.measureAction} variant="icon"
+                    onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
+                    {localize(pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}
+                </Button>}
+                {measureActive && <><SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button></SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : ""}`} variant="icon" disabled={state !== 1 || pointCount < 2}
-                    onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip>
+                    onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip></>}
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
             </div>

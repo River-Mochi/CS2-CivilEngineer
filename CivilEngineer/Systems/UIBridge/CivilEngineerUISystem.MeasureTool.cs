@@ -20,6 +20,7 @@ namespace CivilEngineer.UI
         private MeasureToolSystem m_MeasureTool = null!;
         private Game.Rendering.CameraUpdateSystem m_MeasureCamera = null!;
         private ValueBinding<bool> m_MeasureActive = null!;
+        private ValueBinding<bool> m_RulerPanelOpen = null!;
         private ValueBinding<int> m_MeasureState = null!;
         private ValueBinding<string> m_MeasureDistance = null!;
         private ValueBinding<string> m_MeasureLabels = null!;
@@ -57,6 +58,7 @@ namespace CivilEngineer.UI
             m_MeasureTool = World.GetOrCreateSystemManaged<MeasureToolSystem>();
             m_MeasureCamera = World.GetOrCreateSystemManaged<Game.Rendering.CameraUpdateSystem>();
             m_MeasureActive = AddValueBinding("MeasureActive", false);
+            m_RulerPanelOpen = AddValueBinding("RulerPanelOpen", false);
             m_MeasureZoomScale = AddValueBinding("MeasureZoomScale", 1f);
             RegisterAreaMeasureBindings();
             m_MeasureState = AddValueBinding("MeasureState", 0);
@@ -101,6 +103,7 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Undo(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "OpenMeasure", OpenMeasure));
+            AddBinding(new TriggerBinding(Mod.ModId, "ResumeMeasure", ResumeMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ClearMeasure", ClearMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ExitMeasure", ExitMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ReturnToStats", ReturnToStats));
@@ -109,9 +112,8 @@ namespace CivilEngineer.UI
         private void ToggleMeasureOption(int option)
         {
             if (Mod.Settings == null) return;
-            bool rulerActive = m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool;
-            if (!rulerActive && (!m_AreaCompanionRequested || m_RoadMeasurementToolSystem?.activeTool is not Game.Tools.AreaToolSystem)) return;
-            if (option != 6 && option != 8 && !rulerActive) return;
+            if (!m_MeasurePanelRequested) return;
+            if (option != 6 && option != 8 && !HasRulerPanel) return;
             switch (option)
             {
                 case 0: Mod.Settings.MeasureSurface = !Mod.Settings.MeasureSurface; break;
@@ -130,8 +132,8 @@ namespace CivilEngineer.UI
             Mod.Settings.ApplyAndSave();
         }
 
-        private bool CanEditMeasureAppearance => m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool
-            || (m_AreaCompanionRequested && m_RoadMeasurementToolSystem?.activeTool is Game.Tools.AreaToolSystem);
+        private bool HasRulerPanel => m_MeasurePanelRequested
+            && m_RoadMeasurementToolSystem?.activeTool is not Game.Tools.AreaToolSystem;
 
         private void MarkMeasureAppearanceDirty()
         {
@@ -142,7 +144,7 @@ namespace CivilEngineer.UI
         private void SetMeasureTextColor(float r, float g, float b)
         {
             CivilEngineerSettings? settings = Mod.Settings;
-            if (settings == null || !CanEditMeasureAppearance || !math.all(math.isfinite(new float3(r, g, b)))) return;
+            if (settings == null || !m_MeasurePanelRequested || !math.all(math.isfinite(new float3(r, g, b)))) return;
             settings.MeasureTextR = math.saturate(r);
             settings.MeasureTextG = math.saturate(g);
             settings.MeasureTextB = math.saturate(b);
@@ -152,7 +154,7 @@ namespace CivilEngineer.UI
         private void SetMeasureBackgroundColor(float r, float g, float b, float a)
         {
             CivilEngineerSettings? settings = Mod.Settings;
-            if (settings == null || !CanEditMeasureAppearance || !math.all(math.isfinite(new float4(r, g, b, a)))) return;
+            if (settings == null || !m_MeasurePanelRequested || !math.all(math.isfinite(new float4(r, g, b, a)))) return;
             settings.MeasureBackgroundR = math.saturate(r);
             settings.MeasureBackgroundG = math.saturate(g);
             settings.MeasureBackgroundB = math.saturate(b);
@@ -162,14 +164,14 @@ namespace CivilEngineer.UI
 
         private void SetMeasureTextPercent(int percent)
         {
-            if (Mod.Settings == null || !CanEditMeasureAppearance) return;
+            if (Mod.Settings == null || !m_MeasurePanelRequested) return;
             Mod.Settings.MeasureTextPercent = math.clamp(percent, 70, 200);
             MarkMeasureAppearanceDirty();
         }
 
         private void ResetMeasureTextStyle()
         {
-            if (Mod.Settings == null || !CanEditMeasureAppearance) return;
+            if (Mod.Settings == null || !m_MeasurePanelRequested) return;
             Mod.Settings.ResetMeasureTextStyle();
             MarkMeasureAppearanceDirty();
             SaveMeasureLineStyle();
@@ -178,7 +180,7 @@ namespace CivilEngineer.UI
         private void SetMeasureLineColor(float r, float g, float b)
         {
             CivilEngineerSettings? settings = Mod.Settings;
-            if (settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool
+            if (settings == null || !HasRulerPanel
                 || !math.isfinite(r) || !math.isfinite(g) || !math.isfinite(b)) return;
             settings.MeasureLineR = math.saturate(r);
             settings.MeasureLineG = math.saturate(g);
@@ -189,7 +191,7 @@ namespace CivilEngineer.UI
 
         private void SetMeasureLineWidthPercent(int percent)
         {
-            if (Mod.Settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            if (Mod.Settings == null || !HasRulerPanel) return;
             Mod.Settings.MeasureLineWidth = CivilEngineerSettings.kDefaultMeasureLineWidth * (math.clamp(percent, 10, 300) / 100f);
             MarkMeasureAppearanceDirty();
             SaveMeasureLineStyle();
@@ -197,7 +199,7 @@ namespace CivilEngineer.UI
 
         private void SetMeasurePointPercent(int percent)
         {
-            if (Mod.Settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            if (Mod.Settings == null || !HasRulerPanel) return;
             Mod.Settings.MeasurePointPercent = math.clamp(percent, 0, 300);
             MarkMeasureAppearanceDirty();
             SaveMeasureLineStyle();
@@ -205,7 +207,7 @@ namespace CivilEngineer.UI
 
         private void SetMeasureGeometryScaleWithZoom(bool enabled)
         {
-            if (Mod.Settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            if (Mod.Settings == null || !HasRulerPanel) return;
             Mod.Settings.MeasureGeometryScaleWithZoom = enabled;
             MarkMeasureAppearanceDirty();
             SaveMeasureLineStyle();
@@ -220,7 +222,7 @@ namespace CivilEngineer.UI
 
         private void ResetMeasureLineColor()
         {
-            if (Mod.Settings == null || m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
+            if (Mod.Settings == null || !HasRulerPanel) return;
             Mod.Settings.MeasureLineR = CivilEngineerSettings.kDefaultMeasureLineR;
             Mod.Settings.MeasureLineG = CivilEngineerSettings.kDefaultMeasureLineG;
             Mod.Settings.MeasureLineB = CivilEngineerSettings.kDefaultMeasureLineB;
@@ -231,43 +233,32 @@ namespace CivilEngineer.UI
         private void OpenMeasure()
         {
             if (!Handoff.Acquired || Mod.Settings == null || m_RoadMeasurementToolSystem == null
-                || (m_RoadMeasurementToolSystem.actionMode & GameMode.GameOrEditor) == 0
-                || m_RoadMeasurementToolSystem.activeTool == m_MeasureTool) return;
+                || (m_RoadMeasurementToolSystem.actionMode & GameMode.GameOrEditor) == 0) return;
             if (m_RoadMeasurementToolSystem.activeTool is Game.Tools.AreaToolSystem)
             {
                 OpenAreaCompanion();
                 return;
             }
-            m_MeasureTool.Clear();
-            m_AreaCompanionRequested = true;
+            m_MeasurePanelRequested = true;
+        }
+
+        private void ResumeMeasure()
+        {
+            if (!HasRulerPanel || !Handoff.Acquired || Mod.Settings == null || m_RoadMeasurementToolSystem == null
+                || (m_RoadMeasurementToolSystem.actionMode & GameMode.GameOrEditor) == 0) return;
             m_RoadMeasurementToolSystem.activeTool = m_MeasureTool;
         }
 
         private void ClearMeasure()
         {
-            if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool)
-                m_MeasureTool.Clear();
+            if (HasRulerPanel) m_MeasureTool.Clear();
         }
 
-        private void ExitMeasure()
-        {
-            if (m_RoadMeasurementToolSystem?.activeTool is Game.Tools.AreaToolSystem)
-            {
-                CloseRoadEngineer();
-                return;
-            }
-            if (m_RoadMeasurementToolSystem?.activeTool != m_MeasureTool) return;
-            m_MeasureTool.Exit();
-            CloseRoadEngineer();
-        }
+        private void ExitMeasure() => CloseRoadEngineer();
 
         private void ReturnToStats()
         {
-            if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Exit();
-            else if (!m_AreaCompanionRequested || m_RoadMeasurementToolSystem?.activeTool is not Game.Tools.AreaToolSystem) return;
-            m_AreaCompanionRequested = false;
-            m_AreaCompanionWasVisible = false;
-            // Explicit return keeps Stats available even with the default tool active.
+            m_MeasurePanelRequested = false;
             m_RoadEngineerWasInRoadTool = false;
             m_RoadEngineerDismissed = false;
             m_RoadEngineerSettingsPinned = true;
@@ -277,8 +268,10 @@ namespace CivilEngineer.UI
         private void UpdateMeasureBindings()
         {
             bool active = m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool;
-            bool areaLabels = UpdateAreaMeasureBindings(active);
+            bool areaLabels = UpdateAreaMeasureBindings();
+            bool showRuler = HasRulerPanel;
             UpdateIfChanged(m_MeasureActive, active);
+            UpdateIfChanged(m_RulerPanelOpen, showRuler);
             if (active || areaLabels)
             {
                 float zoom = m_MeasureCamera.zoom;
@@ -287,23 +280,23 @@ namespace CivilEngineer.UI
                     : 1f;
                 UpdateIfChanged(m_MeasureZoomScale, math.round(scale * 100f) / 100f);
             }
-            UpdateIfChanged(m_MeasureState, active ? m_MeasureTool.State : 0);
+            UpdateIfChanged(m_MeasureState, showRuler ? m_MeasureTool.State : 0);
             string snapshot = string.Empty;
-            if (active && m_MeasureTool.HasDistance)
+            if (showRuler && m_MeasureTool.HasDistance)
             {
                 snapshot = string.Concat(m_MeasureTool.Horizontal.ToString("F3", CultureInfo.InvariantCulture),
                     "|", m_MeasureTool.Direct.ToString("F3", CultureInfo.InvariantCulture),
                     "|", (m_MeasureTool.Closed ? m_MeasureTool.ElevationRange : m_MeasureTool.ElevationChange).ToString("F3", CultureInfo.InvariantCulture));
             }
             UpdateIfChanged(m_MeasureDistance, snapshot);
-            UpdateIfChanged(m_MeasurePointCount, active ? m_MeasureTool.PointCount : 0);
-            UpdateIfChanged(m_MeasureClosed, active && m_MeasureTool.Closed);
-            UpdateIfChanged(m_MeasureCurvedBoundary, active && m_MeasureTool.CurvedBoundary);
-            if (!CanEditMeasureAppearance || (m_MeasureStyleDirty && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
+            UpdateIfChanged(m_MeasurePointCount, showRuler ? m_MeasureTool.PointCount : 0);
+            UpdateIfChanged(m_MeasureClosed, showRuler && m_MeasureTool.Closed);
+            UpdateIfChanged(m_MeasureCurvedBoundary, showRuler && m_MeasureTool.CurvedBoundary);
+            if (!m_MeasurePanelRequested || (m_MeasureStyleDirty && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
                 SaveMeasureLineStyle();
-            UpdateIfChanged(m_MeasureArea, active && m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
+            UpdateIfChanged(m_MeasureArea, showRuler && m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
                 ? m_MeasureTool.Area.ToString("F2", CultureInfo.InvariantCulture) : string.Empty);
-            if (active && Mod.Settings != null)
+            if (showRuler && Mod.Settings != null)
             {
                 UpdateIfChanged(m_MeasureSurface, Mod.Settings.MeasureSurface);
                 UpdateIfChanged(m_MeasureSnapNodes, Mod.Settings.MeasureSnapNodes);
@@ -317,7 +310,7 @@ namespace CivilEngineer.UI
                 UpdateIfChanged(m_MeasurePointPercent, Mod.Settings.MeasurePointPercent);
                 UpdateIfChanged(m_MeasureGeometryScaleWithZoom, Mod.Settings.MeasureGeometryScaleWithZoom);
             }
-            if ((CanEditMeasureAppearance || areaLabels) && Mod.Settings != null)
+            if ((m_MeasurePanelRequested || areaLabels) && Mod.Settings != null)
             {
                 UpdateIfChanged(m_MeasureTextR, Mod.Settings.MeasureTextR);
                 UpdateIfChanged(m_MeasureTextG, Mod.Settings.MeasureTextG);
