@@ -38,21 +38,11 @@
     border-bottom-color: rgba(205,223,232,0.15);
     padding-left: 2rem;
     padding-right: 1rem;
+    cursor: grab;
+    user-select: none;
     background-color: #141b22;
     border-top-left-radius: 6rem;
     border-top-right-radius: 6rem;
-}
-.tabDrag {
-    width: 12rem;
-    height: 26rem;
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    cursor: grab;
-}
-.tabDrag img {
-    width: 9rem;
-    height: 18rem;
 }
 .panelTabs {
     display: flex;
@@ -67,6 +57,7 @@
     justify-content: center;
     flex-basis: auto;
     flex-grow: 1;
+    cursor: inherit;
     padding-top: 0;
     padding-right: 0;
     padding-bottom: 0;
@@ -77,6 +68,9 @@
     border-bottom-width: 2rem;
     border-bottom-style: solid;
     border-bottom-color: transparent;
+}
+.panelTab:hover {
+    background-color: rgba(56, 130, 165, 0.16);
 }
 .panelTab img {
     width: calc(18rem + 4rem * var(--fontScaleChange));

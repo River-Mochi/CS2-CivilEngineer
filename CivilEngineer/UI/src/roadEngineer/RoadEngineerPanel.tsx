@@ -165,31 +165,47 @@ export const RoadEngineerEntry = ({ cityPanel = false }: { cityPanel?: boolean }
     return active || pinned ? <RoadEngineerPanel cityPanel={cityPanel} badge={{ r, g, b, a }} textColor={{ r: textR, g: textG, b: textB, a: 1 }} /> : null;
 };
 
-const PanelTabs = ({ ruler, onDrag }: { ruler: boolean; onDrag: (event: React.MouseEvent<HTMLDivElement>) => void }) => {
+type PanelDragStart = ReturnType<typeof usePanelDrag>["handlePanelDragStart"];
+
+const panelHeaderDrag = (event: React.MouseEvent<HTMLDivElement>, onDrag: PanelDragStart) => {
+    if (!(event.target as Element).closest("." + styles.iconButton)) onDrag(event);
+};
+
+const PanelTabs = ({ ruler, onDrag }: { ruler: boolean; onDrag: PanelDragStart }) => {
     const localize = usePanelLocalization();
-    return <>
-        <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="above">
-            <div className={styles.tabDrag} onMouseDown={onDrag}>
-                <img src={dragGripIcon} alt="" />
+    const tab = (isRuler: boolean, label: string, title: string, icon: string) => {
+        const selected = ruler === isRuler;
+        const select = () => {
+            if (!selected) trigger(CHANNEL, isRuler ? "SelectRulerTab" : "SelectStatsTab");
+        };
+        return <SideTooltip tooltip={title} side="above">
+            <div className={`${styles.panelTab} ${selected ? styles.panelTabSelected : ""}`}
+                role="tab" tabIndex={0} aria-selected={selected} aria-label={title}
+                onMouseDown={event => onDrag(event, select)}
+                onKeyDown={event => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        select();
+                    }
+                }}>
+                <span>{label}</span><img src={icon} alt="" />
             </div>
-        </SideTooltip>
-        <div className={styles.panelTabs} role="tablist" aria-label="Civil Engineer">
-            <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.PanelTitle")} side="above">
-                <Button className={`${styles.panelTab} ${!ruler ? styles.panelTabSelected : ""}`} variant="icon"
-                    role="tab" aria-selected={!ruler} aria-label={localize("CivilEngineer.UI.RoadEngineer.PanelTitle")}
-                    onSelect={() => { if (ruler) trigger(CHANNEL, "SelectStatsTab"); }}>
-                    <span>CEN</span><img src={statsIcon} alt="" />
-                </Button>
-            </SideTooltip>
-            <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Title")} side="above">
-                <Button className={`${styles.panelTab} ${ruler ? styles.panelTabSelected : ""}`} variant="icon"
-                    role="tab" aria-selected={ruler} aria-label={localize("CivilEngineer.UI.Measure.Title")}
-                    onSelect={() => { if (!ruler) trigger(CHANNEL, "SelectRulerTab"); }}>
-                    <span>{localize("CivilEngineer.UI.Measure.TabLabel")}</span><img src={rulerIcon} alt="" />
-                </Button>
-            </SideTooltip>
+        </SideTooltip>;
+    };
+    return <div className={styles.panelTabs} role="tablist" aria-label="Civil Engineer">
+        {tab(false, "CEN", localize("CivilEngineer.UI.RoadEngineer.PanelTitle"), statsIcon)}
+        {tab(true, localize("CivilEngineer.UI.Measure.TabLabel"), localize("CivilEngineer.UI.Measure.Title"), rulerIcon)}
+    </div>;
+};
+
+const PanelDragGrip = ({ dragging, onDrag }: { dragging: boolean; onDrag: PanelDragStart }) => {
+    const localize = usePanelLocalization();
+    return <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="right">
+        <div className={`${styles.dragGrip} ${dragging ? styles.dragging : ""}`} onMouseDown={onDrag}>
+            <img src={dragGripIcon} className={styles.gripNormal} alt="" />
+            <img src={dragGripHoverIcon} className={styles.gripHover} alt="" />
         </div>
-    </>;
+    </SideTooltip>;
 };
 
 const MeasurePanel = () => {
@@ -250,7 +266,7 @@ const MeasurePanel = () => {
     const savePosition = useCallback((x: number, y: number) => {
         trigger(CHANNEL, "SetRoadEngineerPosition", Math.round(x), Math.round(y));
     }, []);
-    const { panelElementRef, panelOffset, handlePanelDragStart } = usePanelDrag(
+    const { panelElementRef, panelOffset, panelDragging, handlePanelDragStart } = usePanelDrag(
         "road", { left: 0, top: 0 }, positionSet ? { left: offsetX, top: offsetY } : null, savePosition,
         !showSettings ? false : geometryOpen ? undefined : true);
     const snapshot = useValue(measureDistance$);
@@ -311,7 +327,7 @@ const MeasurePanel = () => {
             backgroundImage: matchHC ? "linear-gradient(" + cssColor(39 / 255, 61 / 255, 72 / 255, panelAlpha) + "," + cssColor(29 / 255, 42 / 255, 59 / 255, panelAlpha) + ")" : "none" }}>
         <SideTooltipProvider anchorRef={panelElementRef} panelRef={panelElementRef}
             disabled={picker !== null} preferOppositeSide={true} adaptivePanelWidth={true}>
-        <div className={styles.header}>
+        <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
             <PanelTabs ruler onDrag={handlePanelDragStart} />
             <SideTooltip tooltip={localize(showSettings ? "CivilEngineer.UI.RoadEngineer.HideSettings" : "CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
                 <Button className={`${styles.iconButton} ${showSettings ? styles.gearActive : ""}`} variant="icon"
@@ -451,6 +467,9 @@ const MeasurePanel = () => {
                     </div>}
                 </div>
             </div>}
+        </div>
+        <div className={styles.footer}>
+            <PanelDragGrip dragging={panelDragging} onDrag={handlePanelDragStart} />
         </div>
         </SideTooltipProvider>
     </div>;
@@ -767,7 +786,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
         }}>
         <SideTooltipProvider anchorRef={panelElementRef} panelRef={panelElementRef} panelWidthRem={PANEL_WIDTH}
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
-            <div className={styles.header}>
+            <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
                 <PanelTabs ruler={false} onDrag={handlePanelDragStart} />
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}
@@ -891,14 +910,14 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.PreviewHint")} side="right">
                     <div className={`${styles.settingRow} ${styles.previewRow}`}><span>{localize("CivilEngineer.UI.RoadEngineer.Preview")}</span>{preview}</div>
                 </SideTooltip>
-                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("CivilEngineer.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
-                    <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
-                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
-                </div></div>
                 <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelText")}</span><div className={styles.buttons}>
                     <RoadColorField value={customText ? textColor : {r:1,g:1,b:1,a:1}} alpha={false}
                         onChange={v => trigger(CHANNEL, "SetRoadBadgeTextColor", v.r, v.g, v.b)} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetText"), () => trigger(CHANNEL, "ResetRoadBadgeTextColor"))}
+                </div></div>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.BackgroundHint")} side="right"><span>{localize("CivilEngineer.UI.RoadEngineer.Background")}</span></SideTooltip><div className={styles.buttons}>
+                    <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
+                    {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
                 <div className={styles.smartRow}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
@@ -989,12 +1008,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         <img src={fullView ? compactViewIcon : fullViewIcon} className={styles.settingIcon} alt="" />
                     </Button>
                 </SideTooltip>}
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DragPanel")} side="right">
-                    <div className={`${styles.dragGrip} ${panelDragging ? styles.dragging : ""}`} onMouseDown={handlePanelDragStart}>
-                        <img src={dragGripIcon} className={styles.gripNormal} alt="" />
-                        <img src={dragGripHoverIcon} className={styles.gripHover} alt="" />
-                    </div>
-                </SideTooltip>
+                <PanelDragGrip dragging={panelDragging} onDrag={handlePanelDragStart} />
             </div>
         </SideTooltipProvider>
     </div>;
@@ -1002,7 +1016,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
 
 const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
     const localize = usePanelLocalization();
-    const codes = ["Vanilla", "US", "DE", "CN", "JP", "IN"];
+    const codes = ["Vanilla", "USA", "DE", "CN", "JP", "IN"];
     const icons = ["Media/Tutorials/GameLogo.svg", flagUS, flagDE, flagCN, flagJP, flagIN];
     const tooltip = localize("CivilEngineer.UI.Engineering.Profile");
     const theme = {
@@ -1013,7 +1027,7 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
         dropdownItem: styles.profileItem,
         scrollable: styles.profileScroll,
     };
-    return <Dropdown alignment="right" theme={theme} content={[0, 3, 2, 5, 4, 1].map(index =>
+    return <Dropdown alignment="right" theme={theme} content={[0, 1, 3, 2, 5, 4].map(index =>
         <DropdownItem key={codes[index]} value={index} selected={profile === index}
             className={profile === index ? styles.profileItemSelected : ""}
             onChange={value => trigger(CHANNEL, "SetEngineeringProfile", value)}>

@@ -25,7 +25,6 @@ type PanelDragState = {
     originTop: number;
     originWidth: number;
     originHeight: number;
-    moved: boolean;
 };
 
 type PanelDragContext = "game" | "editor" | "road";
@@ -54,10 +53,10 @@ export const usePanelDrag = (
     const panelElementRef = useRef<HTMLDivElement | null>(null);
     const panelDragFrameRef = useRef<number | null>(null);
     const panelDragPendingOffsetRef = useRef(panelOffset);
-    const panelDragRef = useRef<PanelDragState | null>(null);
+    const dragCleanupRef = useRef<(() => void) | null>(null);
 
     useEffect(() => {
-        if (context === "editor" || savedPosition === null || panelDragRef.current !== null) return;
+        if (context === "editor" || savedPosition === null || dragCleanupRef.current !== null) return;
         const restored = { x: savedPosition.left - origin.left, y: savedPosition.top - origin.top };
         sessionPanelOffsets[context] = restored;
         panelDragPendingOffsetRef.current = restored;
@@ -67,7 +66,7 @@ export const usePanelDrag = (
     useEffect(() => {
         const clamp = () => {
             const rect = panelElementRef.current?.getBoundingClientRect();
-            if (rect === undefined || panelDragRef.current !== null) return;
+            if (rect === undefined || dragCleanupRef.current !== null) return;
             const x = panelDragPendingOffsetRef.current.x + Math.min(0, window.innerWidth - rect.right) - Math.min(0, rect.left);
             const y = panelDragPendingOffsetRef.current.y + Math.min(0, window.innerHeight - rect.bottom) - Math.min(0, rect.top);
             if (x !== panelDragPendingOffsetRef.current.x || y !== panelDragPendingOffsetRef.current.y) {
@@ -86,108 +85,96 @@ export const usePanelDrag = (
         };
     }, [context, origin.left, origin.top, savedPosition?.left, savedPosition?.top, layoutRevision]);
 
-    useEffect(() => {
-        if (!panelDragging) {
-            return;
-        }
+    useEffect(() => () => dragCleanupRef.current?.(), []);
 
-        const onMove = (event: MouseEvent) => {
-            const dragState = panelDragRef.current;
-            if (dragState === null) {
-                return;
-            }
-
-            const deltaX = event.clientX - dragState.pointerX;
-            const deltaY = event.clientY - dragState.pointerY;
-            if (deltaX !== 0 || deltaY !== 0) dragState.moved = true;
-            let nextX = dragState.originX + deltaX;
-            let nextY = dragState.originY + deltaY;
-            const nextLeft = dragState.originLeft + deltaX;
-            const nextTop = dragState.originTop + deltaY;
-            const nextRight = nextLeft + dragState.originWidth;
-            const nextBottom = nextTop + dragState.originHeight;
-
-            if (nextLeft < 0) {
-                nextX -= nextLeft;
-            }
-            if (nextTop < 0) {
-                nextY -= nextTop;
-            }
-            if (nextRight > window.innerWidth) {
-                nextX -= nextRight - window.innerWidth;
-            }
-            if (nextBottom > window.innerHeight) {
-                nextY -= nextBottom - window.innerHeight;
-            }
-
-            panelDragPendingOffsetRef.current = { x: nextX, y: nextY };
-            if (panelDragFrameRef.current === null) {
-                panelDragFrameRef.current = window.requestAnimationFrame(() => {
-                    panelDragFrameRef.current = null;
-                    sessionPanelOffsets[context] = panelDragPendingOffsetRef.current;
-                    setPanelOffset(panelDragPendingOffsetRef.current);
-                });
-            }
-        };
-
-        const onUp = () => {
-            const moved = panelDragRef.current?.moved ?? false;
-            if (panelDragFrameRef.current !== null) {
-                window.cancelAnimationFrame(panelDragFrameRef.current);
-                panelDragFrameRef.current = null;
-            }
-
-            panelDragRef.current = null;
-            setPanelDragging(false);
-            sessionPanelOffsets[context] = panelDragPendingOffsetRef.current;
-            setPanelOffset(panelDragPendingOffsetRef.current);
-            if (context !== "editor" && moved) {
-                onPositionChanged(
-                    origin.left + panelDragPendingOffsetRef.current.x,
-                    origin.top + panelDragPendingOffsetRef.current.y,
-                );
-            }
-        };
-
-        window.addEventListener("mousemove", onMove);
-        window.addEventListener("mouseup", onUp);
-
-        return () => {
-            window.removeEventListener("mousemove", onMove);
-            window.removeEventListener("mouseup", onUp);
-      };
-    }, [panelDragging, context, onPositionChanged, origin.left, origin.top]);
-
-    useEffect(() => () => {
-        if (panelDragFrameRef.current !== null) {
-            window.cancelAnimationFrame(panelDragFrameRef.current);
-            panelDragFrameRef.current = null;
-        }
-    }, []);
-
-    const handlePanelDragStart = useCallback((event: ReactMouseEvent<HTMLDivElement>) => {
+    const handlePanelDragStart = useCallback((event: ReactMouseEvent<HTMLDivElement>, onTap?: () => void) => {
+        if (event.button !== 0) return;
         event.preventDefault();
         event.stopPropagation();
 
         const rect = panelElementRef.current?.getBoundingClientRect();
-        if (rect === undefined) {
-            return;
-        }
+        if (rect === undefined) return;
+        dragCleanupRef.current?.();
 
-        panelDragPendingOffsetRef.current = panelOffset;
-        panelDragRef.current = {
+        const target = event.currentTarget.getBoundingClientRect();
+        const offset = panelDragPendingOffsetRef.current;
+        const dragState: PanelDragState = {
             pointerX: event.clientX,
             pointerY: event.clientY,
-            originX: panelOffset.x,
-            originY: panelOffset.y,
+            originX: offset.x,
+            originY: offset.y,
             originLeft: rect.left,
             originTop: rect.top,
             originWidth: rect.width,
             originHeight: rect.height,
-            moved: false,
         };
-        setPanelDragging(true);
-    }, [panelOffset]);
+        let moved = false;
+
+        const applyOffset = () => {
+            sessionPanelOffsets[context] = panelDragPendingOffsetRef.current;
+            setPanelOffset(panelDragPendingOffsetRef.current);
+        };
+        const onMove = (mouse: MouseEvent) => {
+            const dx = mouse.clientX - dragState.pointerX;
+            const dy = mouse.clientY - dragState.pointerY;
+            if (!moved) {
+                if (dx * dx + dy * dy < 25) return;
+                moved = true;
+                setPanelDragging(true);
+            }
+            const left = dragState.originLeft + dx;
+            const top = dragState.originTop + dy;
+            const right = left + dragState.originWidth;
+            const bottom = top + dragState.originHeight;
+            panelDragPendingOffsetRef.current = {
+                x: dragState.originX + dx + Math.min(0, window.innerWidth - right) - Math.min(0, left),
+                y: dragState.originY + dy + Math.min(0, window.innerHeight - bottom) - Math.min(0, top),
+            };
+            if (panelDragFrameRef.current === null) {
+                panelDragFrameRef.current = window.requestAnimationFrame(() => {
+                    panelDragFrameRef.current = null;
+                    applyOffset();
+                });
+            }
+        };
+        const cleanup = () => {
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseup", onUp);
+            window.removeEventListener("blur", onBlur);
+            if (panelDragFrameRef.current !== null) {
+                window.cancelAnimationFrame(panelDragFrameRef.current);
+                panelDragFrameRef.current = null;
+            }
+            dragCleanupRef.current = null;
+        };
+        const finish = (tap: boolean) => {
+            cleanup();
+            if (moved) {
+                setPanelDragging(false);
+                applyOffset();
+                if (context !== "editor") {
+                    onPositionChanged(
+                        origin.left + panelDragPendingOffsetRef.current.x,
+                        origin.top + panelDragPendingOffsetRef.current.y,
+                    );
+                }
+            } else if (tap) {
+                onTap?.();
+            }
+        };
+        const onUp = (mouse: MouseEvent) => {
+            if (mouse.button !== 0) return;
+            onMove(mouse);
+            finish(mouse.clientX >= target.left && mouse.clientX <= target.right
+                && mouse.clientY >= target.top && mouse.clientY <= target.bottom);
+        };
+        const onBlur = () => finish(false);
+
+        dragCleanupRef.current = cleanup;
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+        window.addEventListener("blur", onBlur);
+    }, [context, onPositionChanged, origin.left, origin.top]);
 
     return {
         panelOffset,
