@@ -10,9 +10,9 @@
     position: fixed;
     top: 72rem;
     right: 18rem;
-    width: calc(190rem + 300rem * var(--fontScaleChange));
-    min-width: calc(190rem + 300rem * var(--fontScaleChange));
-    max-width: calc(190rem + 300rem * var(--fontScaleChange));
+    width: calc(200rem + 300rem * var(--fontScaleChange));
+    min-width: calc(200rem + 300rem * var(--fontScaleChange));
+    max-width: calc(200rem + 300rem * var(--fontScaleChange));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -129,8 +129,8 @@
     transform: scale(1.10);
 }
 .roadLabelEye {
-    width: calc(15rem + 7.5rem * var(--fontScaleChange));
-    height: calc(15rem + 7.5rem * var(--fontScaleChange));
+    width: calc(19rem + 9.5rem * var(--fontScaleChange));
+    height: calc(19rem + 9.5rem * var(--fontScaleChange));
     margin-right: 4rem;
     flex-shrink: 0;
 }
@@ -962,6 +962,15 @@
     padding-left: 3rem;
     padding-right: 3rem;
 }
+.measureActionsPaused {
+    flex-wrap: wrap;
+}
+// Keep Resume/Switch tool readable instead of squeezing four actions together.
+.measureActionsPaused .measureResumeAction {
+    flex-basis: 100%;
+    flex-grow: 1;
+    min-width: 100%;
+}
 .measureAction.controlDisabled:hover {
     color: rgba(255,255,255,0.52) !important;
 }
@@ -1035,6 +1044,8 @@
 }
 .measureSettings {
     margin-top: 7rem;
+    margin-left: -2rem;
+    margin-right: -2rem;
     padding-top: 5rem;
     padding-bottom: 5rem;
     padding-left: 4rem;
@@ -1057,6 +1068,19 @@
     border-bottom-right-radius: 6rem;
 }
 
+// Separate appearance controls without introducing another dropdown.
+.formatSection {
+    margin-top: 6rem;
+    margin-bottom: 6rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(205, 223, 232, 0.22);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(205, 223, 232, 0.22);
+}
 // Keep every settings switch the same size, including disabled options.
 .measureOptionRow {
     align-self: stretch;
@@ -1085,6 +1109,23 @@
     align-self: stretch;
     height: calc(28rem + 42rem * var(--fontScaleChange));
     flex-shrink: 0;
+}
+.measureLineRow > .label {
+    min-width: 0;
+    flex-shrink: 1;
+}
+.measureLineControls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.measureLineControls .measureLineReset {
+    margin-left: 4rem;
+    margin-right: 0;
 }
 .measureLineSwatch {
     flex-grow: 0;
@@ -1121,13 +1162,20 @@
 }
 .geometryLauncher {
     margin-left: auto;
+    width: calc(52rem + 26rem * var(--fontScaleChange));
+    min-width: calc(52rem + 26rem * var(--fontScaleChange));
+    max-width: calc(52rem + 26rem * var(--fontScaleChange));
+}
+.geometryLauncher .icon {
+    width: calc(22rem + 11rem * var(--fontScaleChange));
+    height: calc(22rem + 11rem * var(--fontScaleChange));
 }
 .geometryPanel {
     margin-top: 2rem;
-    padding-top: 2rem;
-    padding-right: 4rem;
-    padding-bottom: 3rem;
-    padding-left: 4rem;
+    padding-top: 4rem;
+    padding-right: 2rem;
+    padding-bottom: 4rem;
+    padding-left: 2rem;
     background-color: rgba(9, 16, 24, 0.55);
     border-top-left-radius: 4rem;
     border-top-right-radius: 4rem;
