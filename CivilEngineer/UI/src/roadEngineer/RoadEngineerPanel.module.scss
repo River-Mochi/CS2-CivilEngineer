@@ -36,8 +36,8 @@
     border-bottom-width: 1rem;
     border-bottom-style: solid;
     border-bottom-color: rgba(205,223,232,0.15);
-    padding-left: 5rem;
-    padding-right: 2rem;
+    padding-left: 2rem;
+    padding-right: 1rem;
     background-color: #141b22;
     border-top-left-radius: 6rem;
     border-top-right-radius: 6rem;
@@ -62,23 +62,26 @@
     min-width: 0;
 }
 .panelTabs .panelTab {
-    flex-basis: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-basis: auto;
     flex-grow: 1;
     padding-top: 0;
-    padding-right: 2rem;
+    padding-right: 0;
     padding-bottom: 0;
-    padding-left: 2rem;
+    padding-left: 0;
     color: #d7e5ed;
-    font-size: var(--fontSizeXS);
+    font-size: calc(11rem * var(--fontScale) + 12.65rem * var(--fontScaleChange));
     white-space: nowrap;
     border-bottom-width: 2rem;
     border-bottom-style: solid;
     border-bottom-color: transparent;
 }
 .panelTab img {
-    width: 14rem;
-    height: 14rem;
-    margin-left: 3rem;
+    width: calc(18rem + 4rem * var(--fontScaleChange));
+    height: calc(18rem + 4rem * var(--fontScaleChange));
+    margin-left: 2rem;
     flex-shrink: 0;
 }
 .panelTabs .panelTabSelected {
@@ -103,6 +106,9 @@
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
+}
+.header .iconButton {
+    margin-left: 1rem;
 }
 .icon {
     width: calc(18rem + 9rem * var(--fontScaleChange));

@@ -24,7 +24,7 @@ import flagCN from "../../images/flag-cn.svg";
 import flagJP from "../../images/flag-jp.svg";
 import flagIN from "../../images/flag-in.svg";
 import arcAngleIcon from "../../images/arc-angle.svg";
-import statsIcon from "../../images/stats-tab.svg";
+import statsIcon from "../../images/stats-curve-radius.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
 import smartDrawingIcon from "../../images/smart-label-left.svg";
@@ -185,7 +185,7 @@ const PanelTabs = ({ ruler, onDrag }: { ruler: boolean; onDrag: (event: React.Mo
                 <Button className={`${styles.panelTab} ${ruler ? styles.panelTabSelected : ""}`} variant="icon"
                     role="tab" aria-selected={ruler} aria-label={localize("CivilEngineer.UI.Measure.Title")}
                     onSelect={() => { if (!ruler) trigger(CHANNEL, "SelectRulerTab"); }}>
-                    <span>CEN</span><img src={rulerIcon} alt="" />
+                    <span>{localize("CivilEngineer.UI.Measure.TabLabel")}</span><img src={rulerIcon} alt="" />
                 </Button>
             </SideTooltip>
         </div>

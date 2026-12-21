@@ -119,6 +119,7 @@
   "CivilEngineer.UI.RoadEngineer.On": "ON",
   "CivilEngineer.UI.RoadEngineer.Off": "OFF",
   "CivilEngineer.UI.Measure.Title": "CEN Ruler",
+  "CivilEngineer.UI.Measure.TabLabel": "Ruler",
   "CivilEngineer.UI.Measure.Paused": "Ruler paused",
   "CivilEngineer.UI.Measure.Start": "Start Ruler",
   "CivilEngineer.UI.Measure.Resume": "Resume Ruler",
