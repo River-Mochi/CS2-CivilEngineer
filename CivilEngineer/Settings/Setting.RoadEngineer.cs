@@ -200,6 +200,12 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public float MeasureLineWidth { get; set; } = kDefaultMeasureLineWidth;
 
+        [SettingsUIHidden]
+        public int MeasurePointPercent { get; set; } = 100;
+
+        [SettingsUIHidden]
+        public bool MeasureGeometryScaleWithZoom { get; set; }
+
         // 0 follows MeasurementSystem, 1 uses km/h, and 2 uses mph.
         [SettingsUIHidden]
         public int SpeedDisplayUnits { get; set; }
@@ -296,6 +302,8 @@ namespace CivilEngineer
             MeasureLineG = kDefaultMeasureLineG;
             MeasureLineB = kDefaultMeasureLineB;
             MeasureLineWidth = kDefaultMeasureLineWidth;
+            MeasurePointPercent = 100;
+            MeasureGeometryScaleWithZoom = false;
         }
 
         internal void ResetRoadEngineerAppearance()

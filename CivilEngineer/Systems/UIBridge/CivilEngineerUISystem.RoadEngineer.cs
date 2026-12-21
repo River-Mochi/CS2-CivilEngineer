@@ -167,6 +167,11 @@ namespace CivilEngineer.UI
 
         private void OpenRoadEngineerSettings()
         {
+            if (m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
+            {
+                OpenAreaCompanion();
+                return;
+            }
             // Opening explicitly outside a road session keeps the summary available
             // even after the gear is collapsed. Within a road session, close on tool exit.
             m_RoadEngineerDismissed = false;
@@ -176,6 +181,11 @@ namespace CivilEngineer.UI
 
         private void SetRoadEngineerSettingsPreference(bool open)
         {
+            if (open && m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
+            {
+                OpenAreaCompanion();
+                return;
+            }
             CivilEngineerSettings? settings = Mod.Settings;
             if (settings != null && settings.RoadEngineerExpandSettings != open)
             {
@@ -217,6 +227,8 @@ namespace CivilEngineer.UI
 
         private void CloseRoadEngineer()
         {
+            m_AreaCompanionRequested = false;
+            m_AreaCompanionWasVisible = false;
             // Temporary dismissal: reset on leaving the road/path tool.
             // Do not call SetRoadEngineerEnabled or save settings here.
             m_RoadEngineerDismissed = true;

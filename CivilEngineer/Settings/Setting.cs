@@ -112,6 +112,9 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool AreaEdgeLengths { get; set; }
 
+        [SettingsUIHidden]
+        public bool AreaTotals { get; set; } = true;
+
         private int m_MeasurementSystem;
         // 0 = game preference, 1 = metric, 2 = US customary.
         [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetMeasurementSystemItems))]
@@ -197,6 +200,7 @@ namespace CivilEngineer
             LauncherLocation = kLauncherTopRight;
             MeasurementSystem = 0;
             AreaEdgeLengths = false;
+            AreaTotals = true;
             EngineeringProfile = 0;
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;

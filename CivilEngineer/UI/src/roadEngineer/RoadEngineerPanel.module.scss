@@ -1061,10 +1061,6 @@
     height: calc(28rem + 42rem * var(--fontScaleChange));
     flex-shrink: 0;
 }
-.measureLineLabel {
-    flex-shrink: 0;
-    margin-right: 3rem;
-}
 .measureLineSwatch {
     flex-grow: 0;
     flex-shrink: 0;
@@ -1094,6 +1090,24 @@
     flex-shrink: 0;
     margin-left: auto;
     margin-right: 0;
+}
+.geometrySection {
+    margin-top: 4rem;
+}
+.geometryLauncher {
+    margin-left: auto;
+}
+.geometryPanel {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    padding-right: 4rem;
+    padding-bottom: 3rem;
+    padding-left: 4rem;
+    background-color: rgba(9, 16, 24, 0.55);
+    border-top-left-radius: 4rem;
+    border-top-right-radius: 4rem;
+    border-bottom-left-radius: 4rem;
+    border-bottom-right-radius: 4rem;
 }
 .profileToggle {
     display: flex;

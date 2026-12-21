@@ -111,18 +111,29 @@ namespace CivilEngineer.UI
             SetRoadSmoothRecovery(!settings.RoadSmoothRecovery);
         }
 
-        private bool IsPanelVisible() => m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;
+        private bool IsPanelVisible() => m_MeasureActive.value || m_AreaCompanionKind.value != 0 || m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;
 
         private void ToggleEngineeringSettings()
         {
             if (!Handoff.Acquired || Mod.Settings == null) return;
-            if (IsPanelVisible() && m_RoadEngineerSettingsOpen) CloseRoadEngineer();
+            if (m_MeasureActive.value || m_AreaCompanionKind.value != 0) ExitMeasure();
+            else if (IsPanelVisible() && m_RoadEngineerSettingsOpen) CloseRoadEngineer();
             else OpenRoadEngineerSettings();
         }
 
         private void TogglePanel()
         {
             if (!Handoff.Acquired || Mod.Settings == null) return;
+            if (m_MeasureActive.value || m_AreaCompanionKind.value != 0)
+            {
+                ExitMeasure();
+                return;
+            }
+            if (m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
+            {
+                OpenAreaCompanion();
+                return;
+            }
             if (m_RoadEngineerSettingsPinned || m_RoadEngineerActive.value)
             {
                 CloseRoadEngineer();

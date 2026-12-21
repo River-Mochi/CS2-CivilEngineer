@@ -24,6 +24,7 @@ namespace CivilEngineer.Systems
     public partial class MeasureToolSystem : ToolBaseSystem
     {
         private OverlayRenderSystem m_Overlay = null!;
+        private CameraUpdateSystem m_Camera = null!;
         internal const int MaxPoints = 36;
         private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
@@ -87,6 +88,7 @@ namespace CivilEngineer.Systems
             base.OnCreate();
             m_Segments = new NativeList<MeasuredSegment>(MaxPoints, Allocator.Persistent);
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
+            m_Camera = World.GetOrCreateSystemManaged<CameraUpdateSystem>();
             InitializeAngleGuides();
             m_NetworkSearch = World.GetOrCreateSystemManaged<Game.Net.SearchSystem>();
         }
@@ -356,6 +358,7 @@ namespace CivilEngineer.Systems
                 JobHandle.CombineDependencies(inputDeps, overlayDeps).Complete();
                 DrawAngleGuides(buffer);
             }
+            float lineWidth = Mod.Settings?.MeasureLineWidth ?? CivilEngineerSettings.kDefaultMeasureLineWidth;
             DrawMeasurementJob job = new()
             {
                 Buffer = buffer,
@@ -369,7 +372,10 @@ namespace CivilEngineer.Systems
                 LineColor = new Color(Mod.Settings?.MeasureLineR ?? CivilEngineerSettings.kDefaultMeasureLineR,
                     Mod.Settings?.MeasureLineG ?? CivilEngineerSettings.kDefaultMeasureLineG,
                     Mod.Settings?.MeasureLineB ?? CivilEngineerSettings.kDefaultMeasureLineB, 1f),
-                LineWidth = math.clamp(Mod.Settings?.MeasureLineWidth ?? CivilEngineerSettings.kDefaultMeasureLineWidth, 0.1f, 0.6f),
+                LineWidth = math.clamp(math.select(CivilEngineerSettings.kDefaultMeasureLineWidth, lineWidth, math.isfinite(lineWidth)),
+                    CivilEngineerSettings.kDefaultMeasureLineWidth * 0.1f, CivilEngineerSettings.kDefaultMeasureLineWidth * 3f),
+                PointScale = math.clamp(Mod.Settings?.MeasurePointPercent ?? 100, 0, 300) / 100f,
+                Zoom = ReadOverlayZoom(),
                 HasPreview = m_HasPreview,
                 ClosingPreview = m_ClosingPreview,
             };
@@ -378,6 +384,37 @@ namespace CivilEngineer.Systems
             m_SegmentReader = handle;
             m_Overlay.AddBufferWriter(handle);
             return handle;
+        }
+
+        private OverlayZoom ReadOverlayZoom()
+        {
+            if (Mod.Settings?.MeasureGeometryScaleWithZoom != true) return default;
+            Camera camera = m_Camera.activeCamera;
+            if (camera == null || camera.orthographic) return default;
+            Transform view = camera.transform;
+            float3 position = (float3)view.position;
+            float3 forward = (float3)view.forward;
+            float projection = 2f * math.tan(math.radians(camera.fieldOfView) * 0.5f) / 1080f;
+            if (!math.all(math.isfinite(position)) || !math.all(math.isfinite(forward))
+                || !math.isfinite(projection) || projection <= 0f) return default;
+            return new OverlayZoom { Position = position, Forward = forward, WorldPerPixelAtUnitDepth = projection };
+        }
+
+        private struct OverlayZoom
+        {
+            public float3 Position;
+            public float3 Forward;
+            public float WorldPerPixelAtUnitDepth;
+
+            public float Scale(float3 anchor, float baseline, float referencePixels)
+            {
+                if (WorldPerPixelAtUnitDepth <= 0f) return 1f;
+                float depth = math.dot(Forward, anchor - Position);
+                if (!math.isfinite(depth) || depth <= 80f) return 1f;
+                float blend = math.smoothstep(80f, 260f, depth);
+                float factor = referencePixels * WorldPerPixelAtUnitDepth * depth / baseline;
+                return math.lerp(1f, math.clamp(factor, 1f, 12f), blend);
+            }
         }
 
         private struct DrawMeasurementJob : IJob
@@ -391,6 +428,8 @@ namespace CivilEngineer.Systems
             public float3 SnapTarget;
             public Color LineColor;
             public float LineWidth;
+            public float PointScale;
+            public OverlayZoom Zoom;
             public bool HasSnapTarget;
             public bool HasPreview;
             public bool ClosingPreview;
@@ -399,7 +438,7 @@ namespace CivilEngineer.Systems
             {
                 Color gold = new(1f, 0.83f, 0.25f, 1f);
                 float3 lift = new(0f, 0.3f, 0f);
-                for (int i = 0; i < NearbyMarkers.Length; i++)
+                for (int i = 0; PointScale > 0f && i < NearbyMarkers.Length; i++)
                 {
                     float3 node = NearbyMarkers[i];
                     if (HasSnapTarget && math.distancesq(node, SnapTarget) < 0.0001f) continue;
@@ -409,28 +448,38 @@ namespace CivilEngineer.Systems
                 for (int i = 0; i < Segments.Length; i++)
                     DrawSegment(Segments[i], lift, false);
 
-                for (int i = 0; i < Points.Length; i++)
-                    Buffer.DrawCircle(i == 0 && ClosingPreview ? gold : LineColor, Points[i] + lift, kMarkerSize);
+                for (int i = 0; PointScale > 0f && i < Points.Length; i++)
+                    DrawPoint(i == 0 && ClosingPreview ? gold : LineColor, Points[i] + lift);
 
                 if (HasPreview)
                     DrawSegment(PreviewSegment, lift, true);
 
                 // A gold ring confirms an actual network snap; a gold dot
                 // is a free point (or the polygon closure target).
+                if (PointScale <= 0f) return;
                 if (HasSnapTarget)
                     DrawNodeRing(SnapTarget + lift, gold);
                 else if (HasPreview)
-                    Buffer.DrawCircle(gold, Preview + lift, kMarkerSize);
+                    DrawPoint(gold, Preview + lift);
             }
+
+            private void DrawPoint(Color color, float3 position)
+            {
+                Buffer.DrawCircle(color, position, kMarkerSize * PointScale * Zoom.Scale(position, kMarkerSize, 5f));
+            }
+
+            private float WidthAt(float3 position) =>
+                LineWidth * Zoom.Scale(position, CivilEngineerSettings.kDefaultMeasureLineWidth, 3f);
 
             private void DrawNodeRing(float3 position, Color color)
             {
                 // A dark rim gives the ring contrast without covering the point.
                 Color clear = new(0f, 0f, 0f, 0f);
-                Buffer.DrawCircle(new Color(0.02f, 0.12f, 0.16f, 0.85f), clear, 0.24f,
-                    (OverlayRenderSystem.StyleFlags)0, default, position, 1.35f);
-                Buffer.DrawCircle(color, clear, 0.19f,
-                    (OverlayRenderSystem.StyleFlags)0, default, position + new float3(0f, 0.03f, 0f), 1.15f);
+                float scale = PointScale * Zoom.Scale(position, 1.35f, 7f);
+                Buffer.DrawCircle(new Color(0.02f, 0.12f, 0.16f, 0.85f), clear, 0.24f * scale,
+                    (OverlayRenderSystem.StyleFlags)0, default, position, 1.35f * scale);
+                Buffer.DrawCircle(color, clear, 0.19f * scale,
+                    (OverlayRenderSystem.StyleFlags)0, default, position + new float3(0f, 0.03f, 0f), 1.15f * scale);
             }
 
             // Bound overlay primitives even for very long measurements.
@@ -444,7 +493,7 @@ namespace CivilEngineer.Systems
                 {
                     float3 a = MathUtils.Position(curve, (float)i / count);
                     float3 b = MathUtils.Position(curve, (i + fraction) / count);
-                    Buffer.DrawLine(LineColor, new Line3.Segment(a, b), LineWidth, cameraFacing: true);
+                    Buffer.DrawLine(LineColor, new Line3.Segment(a, b), WidthAt((a + b) * 0.5f), cameraFacing: true);
                 }
             }
 
@@ -460,7 +509,7 @@ namespace CivilEngineer.Systems
                         part.c += lift;
                         part.d += lift;
                         if (preview) DrawPattern(part, true, math.max(1, 48 / segment.Chain.Length));
-                        else Buffer.DrawCurve(LineColor, part, LineWidth);
+                        else Buffer.DrawCurve(LineColor, part, WidthAt(MathUtils.Position(part, 0.5f)));
                     }
                 }
                 else if (segment.Curved)
@@ -471,7 +520,7 @@ namespace CivilEngineer.Systems
                     curve.c += lift;
                     curve.d += lift;
                     if (preview) DrawPattern(curve, true);
-                    else Buffer.DrawCurve(LineColor, curve, LineWidth);
+                    else Buffer.DrawCurve(LineColor, curve, WidthAt(MathUtils.Position(curve, 0.5f)));
                 }
                 else
                 {
@@ -485,7 +534,7 @@ namespace CivilEngineer.Systems
                         curve.d += lift;
                         DrawPattern(curve, preview);
                     }
-                    else Buffer.DrawLine(LineColor, line, LineWidth, cameraFacing: true);
+                    else Buffer.DrawLine(LineColor, line, WidthAt((line.a + line.b) * 0.5f), cameraFacing: true);
                 }
             }
         }
