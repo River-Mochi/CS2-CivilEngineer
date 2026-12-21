@@ -450,49 +450,62 @@ const MeasurePanel = () => {
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ExtraHintsHint")} side="right">
                     {option("CivilEngineer.UI.Measure.ExtraHints", 7, extraHints)}
                 </SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
-                    {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
-                </SideTooltip>
-                {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                <div className={styles.formatSection}>
                 <div className={styles.measureLineRow}>
                     <span className={styles.label}>{localize("CivilEngineer.UI.Measure.LineColor")}</span>
-                    <div className={styles.measureLineSwatch}><RoadColorField value={{r: lineR, g: lineG, b: lineB, a: 1}} alpha={false}
-                        onChange={v => { const c = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureLineColor", c.r, c.g, c.b); }}
-                        onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
-                    {resetButton(localize("CivilEngineer.UI.Measure.ResetLineColor"), () => trigger(CHANNEL, "ResetMeasureLineColor"))}
+                    <div className={styles.measureLineControls}>
+                        <div className={styles.measureLineSwatch}><RoadColorField value={{r: lineR, g: lineG, b: lineB, a: 1}} alpha={false}
+                            onChange={v => { const color = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureLineColor", color.r, color.g, color.b); }}
+                            onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
+                        {resetButton(localize("CivilEngineer.UI.Measure.ResetLineColor"), () => trigger(CHANNEL, "ResetMeasureLineColor"))}
+                    </div>
                 </div>
                 <div className={styles.measureLineRow}>
                     <span className={styles.label}>{localize("CivilEngineer.UI.Measure.TextColor")}</span>
-                    <div className={styles.measureLineSwatch}><RoadColorField value={{r: textR, g: textG, b: textB, a: 1}} alpha={false}
-                        onChange={v => { const c = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureTextColor", c.r, c.g, c.b); }}
-                        onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
-                    <div className={styles.measureLineStepper}>
-                        <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" disabled={textPercent <= 70}
-                            onSelect={() => { trigger(CHANNEL, "SetMeasureTextPercent", Math.max(70, textPercent - 10)); saveLine(); }}>−</Button>
-                        <span className={styles.measureLineValue}>{textPercent}%</span>
-                        <Button className={`${styles.choice} ${styles.fontStep}`} variant="icon" disabled={textPercent >= 200}
-                            onSelect={() => { trigger(CHANNEL, "SetMeasureTextPercent", Math.min(200, textPercent + 10)); saveLine(); }}>+</Button>
+                    <div className={styles.measureLineControls}>
+                        <div className={styles.measureLineSwatch}><RoadColorField value={{r: textR, g: textG, b: textB, a: 1}} alpha={false}
+                            onChange={v => { const color = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureTextColor", color.r, color.g, color.b); }}
+                            onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
+                        <div className={styles.measureLineStepper}>
+                            <RepeatStepButton label={localize("CivilEngineer.UI.Measure.TextColor")} value={textPercent} step={-10} min={70} max={200}
+                                onChange={next => trigger(CHANNEL, "SetMeasureTextPercent", next)}
+                                className={`${styles.choice} ${styles.fontStep}`} focusKey={resolver.FOCUS_DISABLED} />
+                            <span className={styles.measureLineValue}>{textPercent}%</span>
+                            <RepeatStepButton label={localize("CivilEngineer.UI.Measure.TextColor")} value={textPercent} step={10} min={70} max={200}
+                                onChange={next => trigger(CHANNEL, "SetMeasureTextPercent", next)}
+                                className={`${styles.choice} ${styles.fontStep}`} focusKey={resolver.FOCUS_DISABLED} />
+                        </div>
+                        {resetButton(localize("CivilEngineer.UI.Measure.ResetSize") + " " + localize("CivilEngineer.UI.Measure.TextColor"),
+                            () => trigger(CHANNEL, "ResetMeasureTextStyle"))}
                     </div>
-                    <Button className={`${styles.iconButton} ${styles.measureLineReset}`} variant="icon"
-                        onSelect={() => trigger(CHANNEL, "ResetMeasureTextStyle")}>
-                        <img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" />
-                    </Button>
                 </div>
                 <div className={styles.measureLineRow}>
                     <span className={styles.label}>{localize("CivilEngineer.UI.Measure.BackgroundColor")}</span>
-                    <div className={styles.measureLineSwatch}><RoadColorField value={{r: backgroundR, g: backgroundG, b: backgroundB, a: backgroundA}} alpha={true}
-                        onChange={v => { const c = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureBackgroundColor", c.r, c.g, c.b, c.a); }}
-                        onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
-                    <span className={styles.measureLineValue}>{Math.round(backgroundA * 100)}%</span>
+                    <div className={styles.measureLineControls}>
+                        <div className={styles.measureLineSwatch}><RoadColorField value={{r: backgroundR, g: backgroundG, b: backgroundB, a: backgroundA}} alpha={true}
+                            onChange={v => { const color = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureBackgroundColor", color.r, color.g, color.b, color.a); }}
+                            onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
+                        <span className={styles.measureLineValue}>{Math.round(backgroundA * 100)}%</span>
+                        {resetButton(localize("CivilEngineer.UI.Measure.ResetSize") + " " + localize("CivilEngineer.UI.Measure.BackgroundColor"),
+                            () => trigger(CHANNEL, "ResetMeasureBackgroundColor"))}
+                    </div>
+                </div>
                 </div>
                 <div className={styles.geometrySection}>
-                    <Button className={`${styles.profileToggle} ${styles.geometryLauncher}`} variant="icon"
-                        focusKey={resolver.FOCUS_DISABLED} aria-label={localize("CivilEngineer.UI.Measure.Geometry")}
-                        aria-expanded={geometryOpen} onSelect={() => setGeometryOpen(!geometryOpen)}>
-                        <img src="Media/Game/Icons/SurfaceAreaTool.svg" className={styles.icon} alt="" />
-                        <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
-                    </Button>
+                    <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Geometry")} side="right">
+                        <Button className={`${styles.profileToggle} ${styles.geometryLauncher}`} variant="icon"
+                            focusKey={resolver.FOCUS_DISABLED} aria-label={localize("CivilEngineer.UI.Measure.Geometry")}
+                            aria-expanded={geometryOpen} onSelect={() => setGeometryOpen(!geometryOpen)}>
+                            <img src="Media/Game/Icons/SurfaceAreaTool.svg" className={styles.icon} alt="" />
+                            <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
+                        </Button>
+                    </SideTooltip>
                     {geometryOpen && <div className={styles.geometryPanel}>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
+                            {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
+                        </SideTooltip>
+                        {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                        <div className={styles.sectionDivider} />
                         {sizeStepper("CivilEngineer.UI.Measure.LineThickness", linePercent, 10, "SetMeasureLineWidthPercent")}
                         {sizeStepper("CivilEngineer.UI.Measure.PointSize", pointPercent, 0, "SetMeasurePointPercent")}
                         <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.GeometryZoomHint")} side="right">
