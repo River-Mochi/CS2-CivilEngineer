@@ -27,8 +27,6 @@ import arcAngleIcon from "../../images/arc-angle.svg";
 import statsIcon from "../../images/stats-curve-radius.svg";
 import gearIconSrc from "../../images/GearLargeHole.svg";
 import closeIconSrc from "../../images/Close.svg";
-import smartDrawingIcon from "../../images/smart-label-left.svg";
-import smoothMovementIcon from "../../images/smooth-glide.svg";
 import dragGripIcon from "../../images/mochi-drag-grip.svg";
 import dragGripHoverIcon from "../../images/mochi-drag-grip-hover.svg";
 import fullViewIcon from "../../images/settings-full-view.svg";
@@ -208,6 +206,20 @@ const PanelDragGrip = ({ dragging, onDrag }: { dragging: boolean; onDrag: PanelD
     </SideTooltip>;
 };
 
+type CompactToggleProps = {
+    label: string;
+    checked: boolean;
+    onSelect: () => void;
+    disabled?: boolean;
+    focusKey?: React.ComponentProps<typeof Button>["focusKey"];
+};
+
+const CompactToggle = ({ label, checked, onSelect, disabled = false, focusKey }: CompactToggleProps) =>
+    <Button className={`${styles.toggle} ${styles.compactToggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`}
+        variant="icon" aria-label={label} aria-pressed={checked} disabled={disabled} focusKey={focusKey} onSelect={onSelect}>
+        <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
+    </Button>;
+
 const MeasurePanel = () => {
     const areaKind = useValue(activeAreaKind$);
     const showSettings = useValue(rulerSettingsOpen$);
@@ -285,11 +297,8 @@ const MeasurePanel = () => {
         + (units ? " U²" : imperial ? " yd²" : " m²");
     const option = (key: LocaleKey, action: number | (() => void), checked: boolean, disabled = false) =>
         <div className={`${styles.row} ${styles.measureOptionRow}`}><span className={styles.label}>{localize(key)}</span>
-            <Button className={`${styles.toggle} ${styles.measureToggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`}
-                variant="icon" aria-label={localize(key)} aria-pressed={checked} disabled={disabled}
-                onSelect={() => typeof action === "number" ? trigger(CHANNEL, "ToggleMeasureOption", action) : action()}>
-                <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
-            </Button>
+            <CompactToggle label={localize(key)} checked={checked} disabled={disabled}
+                onSelect={() => typeof action === "number" ? trigger(CHANNEL, "ToggleMeasureOption", action) : action()} />
         </div>;
     const resetButton = (label: string, reset: () => void) =>
         <SideTooltip tooltip={label} side="right">
@@ -763,15 +772,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
     }}><img src="Media/Glyphs/Angle.svg" alt="" className={styles.previewIcon} /><span style={{ fontSize: labelFontPercent + "%", fontWeight: bold ? 700 : 400 }}>{(82.347).toFixed(filtered && preciseFloating ? angleDecimals : 0)}°</span></span>;
 
     const toggle = (label: string, checked: boolean, action: () => void, disabled = false) =>
-        <Button className={`${styles.toggle} ${checked ? styles.toggleOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
-            aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
-            <span className={`${styles.toggleDot} ${checked ? styles.toggleDotOn : ""}`} />
-        </Button>;
-    const iconToggle = (label: string, src: string, checked: boolean, action: () => void, disabled = false) =>
-        <Button className={`${styles.choice} ${styles.iconChoice} ${checked ? styles.choiceOn : ""} ${disabled ? styles.controlDisabled : ""}`} variant="icon" focusKey={focus}
-            aria-pressed={checked} aria-label={label} disabled={disabled} onSelect={action}>
-            <img src={src} className={styles.settingIcon} alt="" />
-        </Button>;
+        <CompactToggle label={label} checked={checked} onSelect={action} disabled={disabled} focusKey={focus} />;
     const resetColor = (label: string, action: () => void) =>
         <SideTooltip tooltip={label} side="right"><Button className={`${styles.choice} ${styles.squareControl}`} variant="icon" focusKey={focus}
             aria-label={label} onSelect={action}><img src="Media/Game/Icons/NewUI/Reset_Button.svg" className={styles.settingIcon} alt="" /></Button></SideTooltip>;
@@ -788,13 +789,6 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
             <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
                 <PanelTabs ruler={false} onDrag={handlePanelDragStart} />
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} side="above">
-                    <Button className={`${roundButton} ${styles.iconButton} ${hidden ? styles.iconActive : ""}`}
-                        variant="icon" focusKey={focus} aria-pressed={hidden}
-                        aria-label={localize("CivilEngineer.UI.RoadEngineer.EyeHint")} onSelect={() => trigger(CHANNEL, "ToggleRoadLabels")}>
-                        <img src={hidden ? eyeOff : eyeOn} className={`${styles.icon} ${styles.eyeIcon}`} alt="" />
-                    </Button>
-                </SideTooltip>
                 <SideTooltip tooltip={expanded ? localize("CivilEngineer.UI.RoadEngineer.HideSettings") : localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
                     <Button className={`${roundButton} ${styles.iconButton} ${expanded ? styles.gearActive : ""}`}
                         variant="icon" focusKey={focus} onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", !expanded)}
@@ -858,6 +852,13 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 </SideTooltip>}
             </div>
             {expanded && <div className={styles.settings}>
+                <div className={styles.settingRow}>
+                    <span className={styles.label}>
+                        <img src={hidden ? eyeOff : eyeOn} className={styles.roadLabelEye} alt="" />
+                        {localize("CivilEngineer.UI.RoadEngineer.HideRoadLabels")}
+                    </span>
+                    {toggle(localize("CivilEngineer.UI.RoadEngineer.HideRoadLabels"), hidden, () => trigger(CHANNEL, "ToggleRoadLabels"))}
+                </div>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
                     <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks")}</span>
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks, () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks))}
@@ -866,12 +867,12 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <div className={styles.primaryTools}>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
                     <div className={styles.settingRow}>
-                        <span>{localize("CivilEngineer.UI.RoadEngineer.SmartLabels")}</span>{iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmartLabels"), smartDrawingIcon, filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
+                        <span>{localize("CivilEngineer.UI.RoadEngineer.SmartLabels")}</span>{toggle(localize("CivilEngineer.UI.RoadEngineer.SmartLabels"), filtered, () => trigger(CHANNEL, "ToggleRoadAngleTooltips"))}
                     </div>
                 </SideTooltip>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmoothHint2")}</div></>} side="right">
                     <div className={`${styles.settingRow} ${styles.glideRow}`}>
-                        <span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>{iconToggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), smoothMovementIcon, filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
+                        <span>{localize("CivilEngineer.UI.RoadEngineer.SmoothMovement")}</span>{toggle(localize("CivilEngineer.UI.RoadEngineer.SmoothMovement"), filtered && smoothRecovery, () => trigger(CHANNEL, "SetRoadSmoothRecovery", !smoothRecovery), !filtered)}
                     </div>
                 </SideTooltip>
                 </div>

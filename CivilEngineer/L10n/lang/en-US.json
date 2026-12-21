@@ -78,6 +78,7 @@
   "CivilEngineer.UI.RoadEngineer.CurveGreen": "Track curvature within limit.",
   "CivilEngineer.UI.RoadEngineer.CompassHint": "Compass, map-relative North.",
   "CivilEngineer.UI.RoadEngineer.EyeHint": "Show/hide drawing labels.",
+  "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "Hide road labels",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "Show settings",
   "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Close for now. Auto show reopens next tool session.",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "Close panel",

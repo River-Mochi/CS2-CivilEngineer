@@ -115,8 +115,7 @@
 .whiteIcon {
     filter: brightness(0) invert(1);
 }
-.iconButton:hover .icon,
-.iconActive .icon {
+.iconButton:hover .icon {
     opacity: 1;
     transform: scale(1.12);
 }
@@ -129,23 +128,17 @@
     opacity: 1;
     transform: scale(1.10);
 }
-.eyeIcon {
-    width: calc(21rem + 10.5rem * var(--fontScaleChange));
-    height: calc(21rem + 10.5rem * var(--fontScaleChange));
+.roadLabelEye {
+    width: calc(15rem + 7.5rem * var(--fontScaleChange));
+    height: calc(15rem + 7.5rem * var(--fontScaleChange));
+    margin-right: 4rem;
+    flex-shrink: 0;
 }
 .gearIcon {
     width: calc(21rem + 10.5rem * var(--fontScaleChange));
     height: calc(21rem + 10.5rem * var(--fontScaleChange));
     position: relative;
     top: -0.5rem;
-}
-.iconButton.iconActive {
-    background-color: rgba(56, 130, 165, 0.45) !important;
-    background-image: none !important;
-    border-top-left-radius: 4rem;
-    border-top-right-radius: 4rem;
-    border-bottom-left-radius: 4rem;
-    border-bottom-right-radius: 4rem;
 }
 .iconButton.gearActive {
     background-color: rgba(42,92,110,0.80) !important;
@@ -279,11 +272,6 @@
     min-height: calc(24rem + 24rem * var(--fontScaleChange));
     max-height: calc(24rem + 24rem * var(--fontScaleChange));
     margin-left: 0;
-}
-.iconChoice {
-    width: calc(24rem + 24rem * var(--fontScaleChange));
-    min-width: calc(24rem + 24rem * var(--fontScaleChange));
-    max-width: calc(24rem + 24rem * var(--fontScaleChange));
 }
 .squareControl {
     width: calc(24rem + 24rem * var(--fontScaleChange));
@@ -731,7 +719,6 @@
     white-space: nowrap;
 }
 
-.smartRow .iconChoice { margin-left: 0; margin-right: 3rem; }
 
 
 .choice:hover .settingIcon {
@@ -1070,11 +1057,11 @@
     border-bottom-right-radius: 6rem;
 }
 
-// Keep every Ruler pill the same size, including disabled options.
+// Keep every settings switch the same size, including disabled options.
 .measureOptionRow {
     align-self: stretch;
 }
-.measureSettings .measureToggle {
+.toggle.compactToggle {
     width: calc(30rem + 15rem * var(--fontScaleChange)) !important;
     min-width: calc(30rem + 15rem * var(--fontScaleChange)) !important;
     max-width: calc(30rem + 15rem * var(--fontScaleChange)) !important;
@@ -1241,7 +1228,7 @@
 }
 
 
-.measureSettings .measureToggle.toggleOn {
+.toggle.compactToggle.toggleOn {
     background-color: rgba(24, 32, 39, 0.78) !important;
 }
 
