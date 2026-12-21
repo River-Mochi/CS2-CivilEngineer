@@ -42,18 +42,56 @@
     border-top-left-radius: 6rem;
     border-top-right-radius: 6rem;
 }
-.dragTitle {
+.tabDrag {
+    width: 12rem;
+    height: 26rem;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    cursor: grab;
+}
+.tabDrag img {
+    width: 9rem;
+    height: 18rem;
+}
+.panelTabs {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
     flex-grow: 1;
     min-width: 0;
-    font-size: calc(12rem + 12rem * var(--fontScaleChange));
-    font-weight: 600;
+}
+.panelTabs .panelTab {
+    flex-basis: 0;
+    flex-grow: 1;
+    padding-top: 0;
+    padding-right: 2rem;
+    padding-bottom: 0;
+    padding-left: 2rem;
     color: #d7e5ed;
+    font-size: var(--fontSizeXS);
     white-space: nowrap;
-    overflow-x: hidden;
-    overflow-y: hidden;
-    text-overflow: ellipsis;
-    cursor: grab;
-    user-select: none;
+    border-bottom-width: 2rem;
+    border-bottom-style: solid;
+    border-bottom-color: transparent;
+}
+.panelTab img {
+    width: 14rem;
+    height: 14rem;
+    margin-left: 3rem;
+    flex-shrink: 0;
+}
+.panelTabs .panelTabSelected {
+    color: #ffffff;
+    background-color: rgba(56, 130, 165, 0.28);
+    border-bottom-color: #8ddde9;
+}
+.nativeMeasurement {
+    margin-top: 6rem;
+    padding-top: 4rem;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(205, 223, 232, 0.2);
 }
 .iconButton {
     width: calc(26rem + 13rem * var(--fontScaleChange));
@@ -1202,42 +1240,7 @@
     color: #83dce9;
 }
 
-.rulerTitleIcon {
-    width: calc(18rem + 9rem * var(--fontScaleChange));
-    height: calc(18rem + 9rem * var(--fontScaleChange));
-    margin-left: 3rem;
-    margin-right: 5rem;
-    flex-shrink: 0;
-    pointer-events: none;
-}
 
-.measureAction.measureNavigation {
-    min-width: calc(100rem + 50rem * var(--fontScaleChange));
-    padding-left: 8rem;
-    padding-right: 8rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent !important;
-    box-shadow: inset 0 0 5rem rgba(215, 225, 230, 0.38) !important;
-    border-top-color: rgba(215, 225, 230, 0.72) !important;
-    border-right-color: rgba(215, 225, 230, 0.72) !important;
-    border-bottom-color: rgba(215, 225, 230, 0.72) !important;
-    border-left-color: rgba(215, 225, 230, 0.72) !important;
-}
-.measureAction.measureNavigation.choiceOn {
-    background-color: rgba(215, 225, 230, 0.09) !important;
-    box-shadow: inset 0 0 6rem rgba(215, 225, 230, 0.65) !important;
-    color: #ffffff !important;
-}
-.measureAction.measureNavigation:hover {
-    background-color: rgba(215, 225, 230, 0.15) !important;
-    border-top-color: #ffffff !important;
-    border-right-color: #ffffff !important;
-    border-bottom-color: #ffffff !important;
-    border-left-color: #ffffff !important;
-}
 .measureSettings .measureToggle.toggleOn {
     background-color: rgba(24, 32, 39, 0.78) !important;
 }
@@ -1261,12 +1264,4 @@
     border-bottom-right-radius: 6rem;
     pointer-events: none;
     text-align: center;
-}
-
-.statsBackArrow {
-    width: calc(44rem + 22rem * var(--fontScaleChange));
-    height: calc(16rem + 8rem * var(--fontScaleChange));
-    margin-right: 6rem;
-    flex-shrink: 0;
-    pointer-events: none;
 }

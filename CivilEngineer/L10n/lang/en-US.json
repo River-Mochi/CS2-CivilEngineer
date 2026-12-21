@@ -122,6 +122,8 @@
   "CivilEngineer.UI.Measure.Paused": "Ruler paused",
   "CivilEngineer.UI.Measure.Start": "Start Ruler",
   "CivilEngineer.UI.Measure.Resume": "Resume Ruler",
+  "CivilEngineer.UI.Measure.SwitchTool": "Switch to Ruler",
+  "CivilEngineer.UI.Measure.SwitchToolHint": "Switch from the current area tool to CEN Ruler.",
   "CivilEngineer.UI.Measure.AreaTitle": "CEN Area tools",
   "CivilEngineer.UI.Measure.AreaSurface": "Surface",
   "CivilEngineer.UI.Measure.AreaExtractor": "Extractor",

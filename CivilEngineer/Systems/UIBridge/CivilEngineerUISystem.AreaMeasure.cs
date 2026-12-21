@@ -8,6 +8,7 @@
 
 namespace CivilEngineer.UI
 {
+    using System.Collections.Generic;
     using System.Globalization;
     using CivilEngineer.Systems;
     using Colossal.UI.Binding;
@@ -25,15 +26,15 @@ namespace CivilEngineer.UI
         private enum AreaToolKind { None, Surface, Extractor, District, ParkDistrict, Unsupported }
 
         private EntityQuery m_AreaPreviewQuery;
-        private bool m_MeasurePanelRequested;
         private ValueBinding<int> m_ActiveAreaKind = null!;
-        private ValueBinding<int> m_AreaCompanionKind = null!;
         private ValueBinding<string> m_AreaEdgeLabel = null!;
         private ValueBinding<string> m_AreaSummary = null!;
         private ValueBinding<string> m_LastAreaSummary = null!;
         private string m_ConfirmedAreaReading = string.Empty;
         private string m_PendingAreaReading = string.Empty;
         private Entity m_PendingArea;
+        private Entity m_PendingAreaOriginal;
+        private readonly List<float3> m_PendingAreaNodes = new();
         private ValueBinding<bool> m_AreaEdgeLengths = null!;
         private ValueBinding<bool> m_AreaTotals = null!;
 
@@ -46,20 +47,11 @@ namespace CivilEngineer.UI
                 None = new[] { ComponentType.ReadOnly<Deleted>() },
             });
             m_ActiveAreaKind = AddValueBinding("ActiveAreaKind", 0);
-            m_AreaCompanionKind = AddValueBinding("AreaCompanionKind", 0);
             m_AreaEdgeLabel = AddValueBinding("AreaEdgeLabel", string.Empty);
             m_AreaSummary = AddValueBinding("AreaSummary", string.Empty);
             m_LastAreaSummary = AddValueBinding("LastAreaSummary", string.Empty);
             m_AreaEdgeLengths = AddValueBinding("AreaEdgeLengths", Mod.Settings?.AreaEdgeLengths == true);
             m_AreaTotals = AddValueBinding("AreaTotals", Mod.Settings?.AreaTotals ?? true);
-        }
-
-        private void OpenAreaCompanion()
-        {
-            m_MeasurePanelRequested = true;
-            m_RoadEngineerDismissed = false;
-            m_RoadEngineerSettingsPinned = true;
-            SetRoadEngineerSettingsOpen(false);
         }
 
         private AreaToolKind GetAreaToolKind(Entity prefab)
@@ -84,11 +76,9 @@ namespace CivilEngineer.UI
                 m_RoadEngineerPrefabs.TryGetEntity(areaTool.prefab, out prefab);
 
             AreaToolKind kind = areaTool == null ? AreaToolKind.None : GetAreaToolKind(prefab);
-            bool visible = areaTool != null && m_MeasurePanelRequested;
-
             bool supported = kind != AreaToolKind.None && kind != AreaToolKind.Unsupported;
             bool labels = supported && Mod.Settings?.AreaEdgeLengths == true;
-            bool totals = supported && visible && Mod.Settings?.AreaTotals == true;
+            bool totals = supported && m_RulerOpen && Mod.Settings?.AreaTotals == true;
             string summary = string.Empty;
             string edgeLabels = string.Empty;
             ConfirmAppliedArea();
@@ -100,7 +90,6 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_LastAreaSummary, m_ConfirmedAreaReading);
 
             UpdateIfChanged(m_ActiveAreaKind, (int)kind);
-            UpdateIfChanged(m_AreaCompanionKind, visible ? (int)kind : 0);
             UpdateIfChanged(m_AreaEdgeLabel, edgeLabels);
             UpdateIfChanged(m_AreaSummary, summary);
             UpdateIfChanged(m_AreaEdgeLengths, Mod.Settings?.AreaEdgeLengths == true);
@@ -111,30 +100,58 @@ namespace CivilEngineer.UI
         private void ConfirmAppliedArea()
         {
             if (m_PendingArea == Entity.Null) return;
-            if (EntityManager.Exists(m_PendingArea) && !EntityManager.HasComponent<Deleted>(m_PendingArea))
-            {
-                if (EntityManager.HasComponent<Temp>(m_PendingArea)) return;
-                // Vanilla applies a new area by removing Temp from the same entity.
+            bool previewExists = EntityManager.Exists(m_PendingArea)
+                && !EntityManager.HasComponent<Deleted>(m_PendingArea);
+            if (previewExists && EntityManager.HasComponent<Temp>(m_PendingArea)) return;
+
+            // Vanilla promotes a new area in place and copies edited nodes onto the original.
+            Entity committed = m_PendingAreaOriginal == Entity.Null ? m_PendingArea : m_PendingAreaOriginal;
+            if (EntityManager.Exists(committed) && !EntityManager.HasComponent<Deleted>(committed)
+                && !EntityManager.HasComponent<Hidden>(committed) && !EntityManager.HasComponent<Temp>(committed)
+                && MatchesPendingBoundary(committed))
                 m_ConfirmedAreaReading = m_PendingAreaReading;
-            }
+            ResetPendingArea();
+        }
+
+        private void ResetPendingArea()
+        {
             m_PendingArea = Entity.Null;
+            m_PendingAreaOriginal = Entity.Null;
             m_PendingAreaReading = string.Empty;
+            m_PendingAreaNodes.Clear();
         }
 
         private void RememberAreaReading(Entity area, AreaToolKind kind, string summary)
         {
-            string reading = ((int)kind).ToString(CultureInfo.InvariantCulture) + "|" + summary;
-            if (!EntityManager.HasComponent<Temp>(area))
+            if (!EntityManager.HasComponent<Temp>(area)) return;
+            Temp temp = EntityManager.GetComponentData<Temp>(area);
+            if ((temp.m_Flags & (TempFlags.Create | TempFlags.Modify)) == 0) return;
+
+            m_PendingAreaNodes.Clear();
+            var nodes = EntityManager.GetBuffer<Node>(area, isReadOnly: true);
+            for (int i = 0; i < nodes.Length; i++)
+                m_PendingAreaNodes.Add(nodes[i].m_Position);
+
+            // Cancel and apply are indistinguishable if the proposed edit leaves every vertex unchanged.
+            if (MatchesPendingBoundary(temp.m_Original))
             {
-                m_ConfirmedAreaReading = reading;
+                ResetPendingArea();
                 return;
             }
-            Temp temp = EntityManager.GetComponentData<Temp>(area);
-            if (temp.m_Original == Entity.Null && (temp.m_Flags & TempFlags.Create) != 0)
-            {
-                m_PendingArea = area;
-                m_PendingAreaReading = reading;
-            }
+
+            m_PendingArea = area;
+            m_PendingAreaOriginal = temp.m_Original;
+            m_PendingAreaReading = ((int)kind).ToString(CultureInfo.InvariantCulture) + "|" + summary;
+        }
+
+        private bool MatchesPendingBoundary(Entity area)
+        {
+            if (area == Entity.Null || !EntityManager.HasBuffer<Node>(area)) return false;
+            var nodes = EntityManager.GetBuffer<Node>(area, isReadOnly: true);
+            if (nodes.Length != m_PendingAreaNodes.Count) return false;
+            for (int i = 0; i < nodes.Length; i++)
+                if (!nodes[i].m_Position.Equals(m_PendingAreaNodes[i])) return false;
+            return true;
         }
 
         private void ReadNativeArea(AreaToolSystem tool, Entity prefab, AreaToolKind kind, bool labels, bool totals,

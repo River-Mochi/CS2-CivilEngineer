@@ -128,12 +128,10 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "SaveRoadCustomPreset", SaveRoadCustomPreset));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadStyleColorEditing", SetRoadStyleColorEditing));
             AddBinding(new TriggerBinding(Mod.ModId, "RestoreRoadAutomaticPresetBackup", RestoreRoadAutomaticPresetBackup));
-            AddBinding(new TriggerBinding(Mod.ModId, "CloseRoadEngineer", CloseRoadEngineer));
             AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetRoadBadgeTextColor", SetRoadBadgeTextColor));
             AddBinding(new TriggerBinding(Mod.ModId, "ResetRoadBadgeTextColor", ResetRoadBadgeTextColor));
             AddBinding(new TriggerBinding(Mod.ModId, "ResetRoadBadgeBackground", ResetRoadBadgeBackground));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "ResetRoadAppearance", ResetRoadAppearance));
-            AddBinding(new TriggerBinding(Mod.ModId, "OpenRoadEngineerSettings", OpenRoadEngineerSettings));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerSettingsOpen", SetRoadEngineerSettingsPreference));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerFullView", SetRoadEngineerFullView));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerEnabled", SetRoadEngineerEnabled));
@@ -167,11 +165,6 @@ namespace CivilEngineer.UI
 
         private void OpenRoadEngineerSettings()
         {
-            if (m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
-            {
-                OpenAreaCompanion();
-                return;
-            }
             // Opening explicitly outside a road session keeps the summary available
             // even after the gear is collapsed. Within a road session, close on tool exit.
             m_RoadEngineerDismissed = false;
@@ -181,11 +174,6 @@ namespace CivilEngineer.UI
 
         private void SetRoadEngineerSettingsPreference(bool open)
         {
-            if (open && m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
-            {
-                OpenAreaCompanion();
-                return;
-            }
             CivilEngineerSettings? settings = Mod.Settings;
             if (settings != null && settings.RoadEngineerExpandSettings != open)
             {
@@ -227,7 +215,6 @@ namespace CivilEngineer.UI
 
         private void CloseRoadEngineer()
         {
-            m_MeasurePanelRequested = false;
             // Temporary dismissal: reset on leaving the road/path tool.
             // Do not call SetRoadEngineerEnabled or save settings here.
             m_RoadEngineerDismissed = true;
