@@ -254,7 +254,12 @@ namespace CivilEngineer.UI
             if (HasRulerPanel) m_MeasureTool.Clear();
         }
 
-        private void ExitMeasure() => CloseRoadEngineer();
+        private void ExitMeasure()
+        {
+            if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool)
+                m_MeasureTool.Exit();
+            CloseRoadEngineer();
+        }
 
         private void ReturnToStats()
         {
