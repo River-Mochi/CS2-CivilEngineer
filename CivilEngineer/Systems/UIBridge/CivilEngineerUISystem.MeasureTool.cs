@@ -95,6 +95,7 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding<float, float, float, float>(Mod.ModId, "SetMeasureBackgroundColor", SetMeasureBackgroundColor));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "SetMeasureTextPercent", SetMeasureTextPercent));
             AddBinding(new TriggerBinding(Mod.ModId, "ResetMeasureTextStyle", ResetMeasureTextStyle));
+            AddBinding(new TriggerBinding(Mod.ModId, "ResetMeasureBackgroundColor", ResetMeasureBackgroundColor));
             AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetMeasureLineColor", SetMeasureLineColor));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "SetMeasureLineWidthPercent", SetMeasureLineWidthPercent));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "SetMeasurePointPercent", SetMeasurePointPercent));
@@ -174,6 +175,18 @@ namespace CivilEngineer.UI
             SaveMeasureLineStyle();
         }
 
+        private void ResetMeasureBackgroundColor()
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || !m_RulerOpen) return;
+            settings.MeasureBackgroundR = 0.06f;
+            settings.MeasureBackgroundG = 0.08f;
+            settings.MeasureBackgroundB = 0.10f;
+            settings.MeasureBackgroundA = 0f;
+            MarkMeasureAppearanceDirty();
+            SaveMeasureLineStyle();
+        }
+
         private void SetMeasureLineColor(float r, float g, float b)
         {
             CivilEngineerSettings? settings = Mod.Settings;
@@ -191,7 +204,6 @@ namespace CivilEngineer.UI
             if (Mod.Settings == null || !m_RulerOpen) return;
             Mod.Settings.MeasureLineWidth = CivilEngineerSettings.kDefaultMeasureLineWidth * (math.clamp(percent, 10, 300) / 100f);
             MarkMeasureAppearanceDirty();
-            SaveMeasureLineStyle();
         }
 
         private void SetMeasurePointPercent(int percent)
@@ -199,7 +211,6 @@ namespace CivilEngineer.UI
             if (Mod.Settings == null || !m_RulerOpen) return;
             Mod.Settings.MeasurePointPercent = math.clamp(percent, 0, 300);
             MarkMeasureAppearanceDirty();
-            SaveMeasureLineStyle();
         }
 
         private void SetMeasureGeometryScaleWithZoom(bool enabled)
@@ -389,11 +400,17 @@ namespace CivilEngineer.UI
             if (System.Math.Abs(twiceArea) > 0.00000001d)
             {
                 float2 centroid = new((float)(xSum / (3d * twiceArea)), (float)(ySum / (3d * twiceArea)));
-                if (high.x - low.x >= 0.18f && high.y - low.y >= 0.10f
+                // Fit a compact single-line label inside the projected shape.
+                // Small valid polygons should not be pushed outside unnecessarily.
+                if (high.x - low.x >= 0.075f && high.y - low.y >= 0.05f
                     && math.all(math.isfinite(centroid))
-                    && centroid.x >= 0.09f && centroid.x <= 0.91f
-                    && centroid.y >= 0.05f && centroid.y <= 0.95f
-                    && IsInsideProjectedPolygon(polygon, centroid))
+                    && centroid.x >= 0.06f && centroid.x <= 0.94f
+                    && centroid.y >= 0.04f && centroid.y <= 0.96f
+                    && IsInsideProjectedPolygon(polygon, centroid)
+                    && IsInsideProjectedPolygon(polygon, centroid + new float2(0.038f, 0.022f))
+                    && IsInsideProjectedPolygon(polygon, centroid + new float2(-0.038f, 0.022f))
+                    && IsInsideProjectedPolygon(polygon, centroid + new float2(0.038f, -0.022f))
+                    && IsInsideProjectedPolygon(polygon, centroid + new float2(-0.038f, -0.022f)))
                 {
                     screen = centroid;
                     return true;
