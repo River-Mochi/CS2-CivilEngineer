@@ -10,6 +10,9 @@ import { bindValue, useValue } from "cs2/api";
 import { ModuleRegistry } from "cs2/modding";
 import { CHANNEL, roadMeasurementStyleActive$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
 import { engineeringStatus, formatMinimumRadius, slopeStatus } from "../roadEngineer/RoadEngineerFormat";
+import radiusRingNeutral from "../../images/radius-ring-neutral.svg";
+import radiusRingYellow from "../../images/radius-ring-yellow.svg";
+import radiusRingRed from "../../images/radius-ring-red.svg";
 
 const MODULE = "game-ui/common/tooltip/tooltip-renderer/tooltip-renderer.tsx";
 const NUMBER_TYPE = "Game.UI.Tooltip.NumberTooltip";
@@ -137,7 +140,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
         if (slopeIndex >= 0 && lengthIndex >= 0 && children[slopeIndex]?.props) {
           const styledSlope = children[slopeIndex];
           const styledLength = children[lengthIndex];
-          const pair: WidgetData[] = [styledSlope];
+          const pair: WidgetData[] = [styledSlope, styledLength];
           if (Number.isFinite(values[10]) && values[10] > 0) {
             const display = "Rmin " + formatMinimumRadius(values[10], imperial);
             const status = engineeringStatus(engineeringProfile, values[12], radiusAdvice);
@@ -148,13 +151,12 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
               props: {
                 ...slopeProps,
                 __Type: "Game.UI.Tooltip.StringTooltip",
-                icon: "",
+                icon: status === 3 ? radiusRingRed : status === 2 ? radiusRingYellow : radiusRingNeutral,
                 className: [slopeProps.className, status >= 1 && status <= 3 ? "cenRoadRadiusStatus" + status : ""].filter(Boolean).join(" "),
                 value: { __Type: "Game.UI.Localization.LocalizedString", id: null, value: display, args: null },
               },
             });
           }
-          pair.push(styledLength);
           const first = Math.min(slopeIndex, lengthIndex);
           children.splice(Math.max(slopeIndex, lengthIndex), 1);
           children.splice(first, 1, ...pair);
