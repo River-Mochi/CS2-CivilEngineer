@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Ẩn gợi ý chuột khi vẽ bề mặt hoặc khu vực khác. Giữ nhãn lớp.",
   "CivilEngineer.UI.Engineering.USMountainRoad": "Đường miền núi (Mỹ)",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "Xe điện San Francisco",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "Xe điện kéo cáp San Francisco",
   "CivilEngineer.UI.Engineering.SBahnSubway": "Tàu điện ngầm kiểu S-Bahn"
 }

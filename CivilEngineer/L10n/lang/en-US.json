@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Hide game mouse tooltips when drawing surfaces or other areas. Keeps the layer label.",
   "CivilEngineer.UI.Engineering.USMountainRoad": "Mountain roads (USA)",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "San Francisco trams",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "San Francisco cable cars",
   "CivilEngineer.UI.Engineering.SBahnSubway": "S-Bahn-style subways"
 }

@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Maushinweise beim Zeichnen von Flächen ausblenden. Ebenenanzeige bleibt.",
   "CivilEngineer.UI.Engineering.USMountainRoad": "Gebirgsstraßen (USA)",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "Straßenbahnen San Francisco",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "Kabelstraßenbahnen San Francisco",
   "CivilEngineer.UI.Engineering.SBahnSubway": "U-Bahn im S-Bahn-Stil"
 }

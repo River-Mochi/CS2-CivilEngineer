@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Yüzey veya alan çizerken fare ipuçlarını gizler. Katman etiketi kalır.",
   "CivilEngineer.UI.Engineering.USMountainRoad": "Dağ yolları (ABD)",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "San Francisco tramvayları",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "San Francisco kablolu tramvayları",
   "CivilEngineer.UI.Engineering.SBahnSubway": "S-Bahn tarzı metro"
 }

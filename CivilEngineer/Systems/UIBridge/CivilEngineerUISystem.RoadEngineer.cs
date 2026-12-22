@@ -631,6 +631,8 @@ namespace CivilEngineer.UI
             if (profile == 0 || selectedEntity == Entity.Null
                 || !TryGetSelectedNetworkEntity(netTool, out Entity networkEntity)) return string.Empty;
             EngineeringReference reference = default;
+            bool sfTrams = Mod.Settings?.SanFranciscoTrams == true;
+            bool sfCableCars = Mod.Settings?.SanFranciscoCableCars == true;
             if (netTool.GetPrefab() is RoadPrefab && EntityManager.HasComponent<RoadData>(networkEntity))
             {
                 RoadData road = EntityManager.GetComponentData<RoadData>(networkEntity);
@@ -644,18 +646,22 @@ namespace CivilEngineer.UI
                     // CS2 narrow-road proxy (one zoning cell), not a national width standard.
                     narrowAccess = math.isfinite(width) && width > 0f && width <= 8.05f;
                 }
-                ReadRoadComposition(selectedEntity, previewEdges, ref narrowAccess, out bool gravel);
+                ReadRoadComposition(selectedEntity, previewEdges, ref narrowAccess, sfTrams || sfCableCars,
+                    out bool gravel, out bool tram);
                 // No verified gravel-specific reference yet. Keep native guidance.
                 if (gravel) return string.Empty;
                 reference = EngineeringReference.Road(profile, kmh, highway, narrowAccess);
                 if (Mod.Settings?.MountainRoads == true)
                     reference = EngineeringReference.MountainRoad(kmh, highway, reference);
+                // Specific tram references override only the road grade, not its curve radius.
+                if (tram)
+                    reference = EngineeringReference.SanFranciscoTram(reference, sfCableCars);
             }
             else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(networkEntity))
             {
                 TrackData track = EntityManager.GetComponentData<TrackData>(networkEntity);
                 reference = EngineeringReference.Track(profile, track.m_SpeedLimit * kNominalKmhPerSpeedUnit, track.m_TrackType,
-                    Mod.Settings?.SanFranciscoTrams == true, Mod.Settings?.SBahnSubways == true);
+                    sfTrams, sfCableCars, Mod.Settings?.SBahnSubways == true);
             }
             if (string.IsNullOrEmpty(reference.Case)) return string.Empty;
 
@@ -666,13 +672,18 @@ namespace CivilEngineer.UI
                 reference.RadiusStatus(result.MinSampledRadius).ToString(CultureInfo.InvariantCulture));
         }
 
-        // Refine the narrow-access proxy using essential preview edges only.
-        // Missing composition data retains the prefab-width fallback.
-        private void ReadRoadComposition(Entity selectedPrefab, NativeArray<Entity> edges, ref bool narrowAccess, out bool gravel)
+        // Refine the narrow-access proxy and confirm embedded tram lanes on essential preview edges.
+        // Missing composition data retains the prefab-width fallback but cannot confirm tram tracks.
+        private void ReadRoadComposition(Entity selectedPrefab, NativeArray<Entity> edges, ref bool narrowAccess,
+            bool checkTram, out bool gravel, out bool tram)
         {
             gravel = false;
+            tram = false;
             if (!edges.IsCreated || edges.Length == 0) return;
+            bool foundTram = false;
+            bool allTram = true;
             const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate | TempFlags.Optional;
+            const LaneFlags kExcludedLanes = LaneFlags.Master | LaneFlags.Parking | LaneFlags.BicyclesOnly | LaneFlags.Virtual;
             for (int i = 0; i < edges.Length; i++)
             {
                 Entity edge = edges[i];
@@ -680,44 +691,62 @@ namespace CivilEngineer.UI
                 if ((temp.m_Flags & kExcluded) != 0 || (temp.m_Flags & TempFlags.Essential) == 0
                     || EntityManager.GetComponentData<PrefabRef>(edge).m_Prefab != selectedPrefab
                     || (EntityManager.HasComponent<Game.Common.Owner>(edge)
-                        && EntityManager.GetComponentData<Game.Common.Owner>(edge).m_Owner != Entity.Null)
-                    || !EntityManager.HasComponent<Game.Net.Composition>(edge)) continue;
+                        && EntityManager.GetComponentData<Game.Common.Owner>(edge).m_Owner != Entity.Null)) continue;
+                if (!EntityManager.HasComponent<Game.Net.Composition>(edge))
+                {
+                    allTram = false;
+                    continue;
+                }
                 Entity composition = EntityManager.GetComponentData<Game.Net.Composition>(edge).m_Edge;
-                if (!EntityManager.HasComponent<NetCompositionData>(composition)) continue;
+                if (!EntityManager.HasComponent<NetCompositionData>(composition))
+                {
+                    allTram = false;
+                    continue;
+                }
                 NetCompositionData data = EntityManager.GetComponentData<NetCompositionData>(composition);
                 if ((data.m_Flags.m_General & CompositionFlags.General.Gravel) != 0)
                 {
                     gravel = true;
                     return;
                 }
-                if (!narrowAccess) continue;
-                if (!math.isfinite(data.m_Width) || data.m_Width <= 0f || data.m_Width > 8.05f)
-                {
+                if (narrowAccess && (!math.isfinite(data.m_Width) || data.m_Width <= 0f || data.m_Width > 8.05f))
                     narrowAccess = false;
+                bool lookForTram = checkTram && allTram;
+                if (!narrowAccess && !lookForTram) continue;
+                if (!EntityManager.HasBuffer<NetCompositionLane>(composition))
+                {
+                    allTram = false;
                     continue;
                 }
-                if (!EntityManager.HasBuffer<NetCompositionLane>(composition)) continue;
                 DynamicBuffer<NetCompositionLane> lanes = EntityManager.GetBuffer<NetCompositionLane>(composition, true);
                 if (lanes.Length > 128)
                 {
                     narrowAccess = false;
+                    allTram = false;
                     continue;
                 }
                 int vehicleLanes = 0;
-                const LaneFlags kExcludedLanes = LaneFlags.Master | LaneFlags.Parking | LaneFlags.BicyclesOnly | LaneFlags.Virtual;
+                bool edgeTram = false;
                 for (int j = 0; j < lanes.Length; j++)
                 {
                     NetCompositionLane lane = lanes[j];
-                    if ((lane.m_Flags & LaneFlags.Road) == 0 || (lane.m_Flags & kExcludedLanes) != 0
-                        || !EntityManager.HasComponent<CarLaneData>(lane.m_Lane)) continue;
-                    if (++vehicleLanes > 2)
-                    {
+                    if (lookForTram && !edgeTram && (lane.m_Flags & LaneFlags.Track) != 0
+                        && (lane.m_Flags & (LaneFlags.Master | LaneFlags.Virtual)) == 0
+                        && EntityManager.HasComponent<Game.Prefabs.TrackLaneData>(lane.m_Lane)
+                        && EntityManager.GetComponentData<Game.Prefabs.TrackLaneData>(lane.m_Lane).m_TrackTypes == Game.Net.TrackTypes.Tram)
+                        edgeTram = true;
+                    if (narrowAccess && (lane.m_Flags & LaneFlags.Road) != 0
+                        && (lane.m_Flags & kExcludedLanes) == 0
+                        && EntityManager.HasComponent<CarLaneData>(lane.m_Lane) && ++vehicleLanes > 2)
                         narrowAccess = false;
-                        break;
-                    }
+                    if (!narrowAccess && (!lookForTram || edgeTram)) break;
                 }
-                if (vehicleLanes == 0) narrowAccess = false;
+                if (narrowAccess && vehicleLanes == 0) narrowAccess = false;
+                foundTram |= edgeTram;
+                allTram &= edgeTram;
             }
+            // A mixed or incomplete course must not inherit the tram exception.
+            tram = checkTram && foundTram && allTram;
         }
 
         // Match the three slope comparisons in vanilla ValidateEdge for ordinary,

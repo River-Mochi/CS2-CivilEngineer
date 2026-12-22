@@ -112,8 +112,15 @@ namespace CivilEngineer.Systems
             return grade > 0f ? new EngineeringReference("USMountainRoad", grade, reference.Radius) : reference;
         }
 
+        // SFMTA route examples, not universal tram limits. Preserve any existing road radius.
+        // Cable cars use the tram network as a player-selected gameplay proxy.
+        internal static EngineeringReference SanFranciscoTram(EngineeringReference reference, bool cableCars)
+            => cableCars ? new EngineeringReference("SanFranciscoCableCar", 21f, reference.Radius)
+                : new EngineeringReference("SanFranciscoTram", 9f, reference.Radius);
+
         // Exact track types only: mixed networks must not inherit an unrelated reference.
-        internal static EngineeringReference Track(int profile, float kmh, Game.Net.TrackTypes trackType, bool sanFranciscoTrams, bool sBahnSubways)
+        internal static EngineeringReference Track(int profile, float kmh, Game.Net.TrackTypes trackType,
+            bool sanFranciscoTrams, bool sanFranciscoCableCars, bool sBahnSubways)
         {
             if (profile == 0 || !math.isfinite(kmh) || kmh <= 0f) return default;
             switch (trackType)
@@ -121,8 +128,8 @@ namespace CivilEngineer.Systems
                 case Game.Net.TrackTypes.Train:
                     return Train(profile, kmh);
                 case Game.Net.TrackTypes.Tram:
-                    // SFMTA's documented J-Church example: slope only, not a universal tram limit.
-                    return sanFranciscoTrams ? new EngineeringReference("SanFranciscoTram", 9f, 0f) : default;
+                    return sanFranciscoTrams || sanFranciscoCableCars
+                        ? SanFranciscoTram(default, sanFranciscoCableCars) : default;
                 case Game.Net.TrackTypes.Subway:
                     // Passenger-only S-Bahn practice, not a general U-Bahn standard.
                     return sBahnSubways ? new EngineeringReference("SBahnSubway", 4f, 0f) : default;

@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "ซ่อนคำแนะนำเมาส์ขณะวาดพื้นผิวหรือพื้นที่อื่น ๆ โดยยังแสดงเลเยอร์",
   "CivilEngineer.UI.Engineering.USMountainRoad": "ถนนภูเขา (สหรัฐฯ)",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "รถรางซานฟรานซิสโก",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "รถรางลากสายเคเบิลซานฟรานซิสโก",
   "CivilEngineer.UI.Engineering.SBahnSubway": "รถไฟใต้ดินแบบ S-Bahn"
 }

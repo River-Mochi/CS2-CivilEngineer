@@ -155,6 +155,9 @@ namespace CivilEngineer
         public bool SanFranciscoTrams { get; set; }
 
         [SettingsUISection(Actions, kRealistic)]
+        public bool SanFranciscoCableCars { get; set; }
+
+        [SettingsUISection(Actions, kRealistic)]
         public bool SBahnSubways { get; set; }
 
         public DropdownItem<int>[] GetEngineeringProfileItems()
@@ -214,6 +217,7 @@ namespace CivilEngineer
             EngineeringProfile = 0;
             MountainRoads = false;
             SanFranciscoTrams = false;
+            SanFranciscoCableCars = false;
             SBahnSubways = false;
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;

@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Ukrywa wskazówki myszy podczas rysowania powierzchni lub obszarów. Zachowuje etykietę warstwy.",
   "CivilEngineer.UI.Engineering.USMountainRoad": "Drogi górskie (USA)",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "Tramwaje San Francisco",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "Tramwaje linowe w San Francisco",
   "CivilEngineer.UI.Engineering.SBahnSubway": "Metro w stylu S-Bahn"
 }

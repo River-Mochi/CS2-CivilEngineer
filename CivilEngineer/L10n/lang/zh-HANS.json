@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "绘制地表或其他区域时隐藏游戏鼠标提示，保留图层标签。",
   "CivilEngineer.UI.Engineering.USMountainRoad": "山地道路（美国）",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "旧金山有轨电车",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "旧金山缆车",
   "CivilEngineer.UI.Engineering.SBahnSubway": "S-Bahn式地铁"
 }

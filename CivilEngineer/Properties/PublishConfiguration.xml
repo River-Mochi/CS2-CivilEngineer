@@ -16,7 +16,7 @@
 *   **Total Ruler:** measure distances, elevation, slopes and live angles with up to 36 points. Close a loop for area and perimeter.
 *   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
 *   **Area tools:** border lengths, perimeter and area for surfaces, extractors, districts and park districts.
-*   **Realistic Slope + Curves:** five country profiles for roads and conventional rail. Optional mountain-road, San Francisco tram and S-Bahn-style subway slope guidance. Native warnings remain.
+*   **Realistic Slope + Curves:** five country profiles for roads and conventional rail. Optional mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slope guidance. Native warnings remain.
 *   **Vertical Clearance:** estimate the gap between crossing networks.
 *   **Rmin and Speed Limits:** minimum curve radius on drawing labels, plus speed comparisons in Replace mode.
 *   **New CIV and Ruler tabs:** customizable colors, sizes and zoom scaling. Existing settings are preserved.
@@ -99,7 +99,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 *   **多点测量尺：** 最多 36 个点，测量距离、高差、坡度和实时角度。闭合后计算面积和周长。
 *   **自由测量：** 支持地面、桥梁、节点吸附及沿相连道路、轨道和步道的曲线测量。
 *   **区域测量：** 地表、采掘区、行政区和公园区的边长、周长及面积。
-*   **真实坡度与曲线：** 五国道路及普通铁路参考标准，可选山地道路、旧金山电车及 S-Bahn 式地铁坡度提示，保留原版警告。
+*   **真实坡度与曲线：** 五国道路及普通铁路参考标准，可选山地道路、旧金山电车/缆车及 S-Bahn 式地铁坡度提示，保留原版警告。
 *   **垂直净空：** 估算交叉网络之间的净空高度。
 *   **最小曲线半径与限速：** 绘制时显示 Rmin，替换道路时比较限速。
 *   **新版 CIV 与测量尺标签页：** 自定义颜色、大小及缩放效果。原有设置保留。
@@ -173,7 +173,7 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 - Close a loop for area and perimeter. Undo, pause, resume or clear measurements.
 - Measure terrain and bridges, snap to network nodes, and follow road, rail and path curves between nodes.
 - Surface, extractor, district and park district border lengths, perimeter and area.
-- Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance, with optional mountain-road, San Francisco tram and S-Bahn-style subway slopes.
+- Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance, with optional mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slopes.
 - Vertical clearance estimates between crossing networks; minimum curve radius (Rmin) in drawing labels.
 - Speed limits in Stats and current → replacement speed comparisons in Replace mode.
 - Toggle invisible network visibility.

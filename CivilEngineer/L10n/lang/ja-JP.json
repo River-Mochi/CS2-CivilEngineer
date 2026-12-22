@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "地表やその他のエリアを描く際のマウス操作ヒントを隠します。レイヤー表示は残します。",
   "CivilEngineer.UI.Engineering.USMountainRoad": "山岳道路（米国）",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "サンフランシスコの路面電車",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "サンフランシスコのケーブルカー",
   "CivilEngineer.UI.Engineering.SBahnSubway": "Sバーン風地下鉄"
 }

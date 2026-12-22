@@ -210,5 +210,6 @@
   "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Oculta las ayudas del ratón al dibujar superficies u otras áreas. Conserva la capa.",
   "CivilEngineer.UI.Engineering.USMountainRoad": "Carreteras de montaña (EE. UU.)",
   "CivilEngineer.UI.Engineering.SanFranciscoTram": "Tranvías de San Francisco",
+  "CivilEngineer.UI.Engineering.SanFranciscoCableCar": "Tranvías de cable de San Francisco",
   "CivilEngineer.UI.Engineering.SBahnSubway": "Metro tipo S-Bahn"
 }
