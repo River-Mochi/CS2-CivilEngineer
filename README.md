@@ -10,12 +10,16 @@ Better measurements. Fewer overlapping labels. Cleaner road guides.
 
 The new Ruler lets you measure anywhere without building anything.
 
-- **Ruler:** measure horizontal and 3D distances, elevation changes, individual segment slopes, areas and perimeters with up to 36 points.
-- **Realistic Slope + Curves:** optional road and railway guidance inspired by five countries.
-- **Vertical Clearance:** estimate the gap between crossing road or rail networks while drawing.
-- **Network snapping:** measure along connected roads, rails and paths.
-- **Surface measurements:** see border lengths while drawing grass, pavement and other surfaces.
-- Improved panel layout and support for game UI text scaling.
+- **Total Ruler:** up to 36 points for horizontal and 3D distances, elevations, slopes and live angles. Close a loop for area and perimeter; pause, resume, undo or clear.
+- **Network snapping and curve following:** measure terrain, bridges and connected roads, rails and paths, including points between nodes.
+- **Area tools:** measure border lengths, perimeter and area for surfaces, extractors, districts and park districts.
+- **Realistic Slope + Curves:** optional slope and curve-radius guidance for roads and conventional rail, inspired by the USA, Germany, China, Japan and India.
+- **Vertical clearance:** estimate the gap between crossing networks while drawing.
+- **Rmin and speed limits:** minimum curve radius in drawing labels, speed limits in Stats and current → replacement speed comparisons in Replace mode.
+- **Invisible networks:** toggle marker visibility.
+- **New CIV and Ruler tabs:** customizable measurement appearance, zoom scaling, improved layout and game UI text scaling. All 15 languages updated.
+
+The short name is now **CIV**. Existing settings are preserved.
 
 Smart Labels, Smooth Glide and Network Stats remain available. The new guidance is advisory; it does not change vanilla construction restrictions.
 
@@ -55,13 +59,13 @@ Measure anywhere without building anything.
 - **Done** keeps the measurement visible. **Undo** removes the last action. **Clear** starts again.
 - Snap to network nodes, or enable Follow the curve to measure along existing road, path and rail centerlines, including points between nodes. Solid lines show confirmed measurements, dashed lines show straight-distance fallback when a network route cannot be followed, and dotted lines show the live preview. Distance units and precision are shared with the CIV tab.
 - Measure elevated roads and bridges, or the ground beneath them.
-- Show border lengths while drawing vanilla surfaces, plus perimeter and area on completed or hovered boundaries. No measurement fill or stale last-area reading.
+- Show border lengths while drawing or editing surfaces, extractor areas, districts and park districts. Perimeter and area appear on valid completed or hovered boundaries while the corresponding vanilla area tool is active.
 
 Use the Ruler's gear to customize line thickness, line and text colors, text size, background opacity and extra hints. Measurement text grows gently as you zoom out. Ruler appearance is independent of Stats labels.
 
 ## Realistic Slope + Curves (v2.0.0)
 
-Choose **Vanilla** (the original CIV guidance) or one of five countries in Options > Civil Engineer > Realistic Slope + Curves.
+Choose **Vanilla** (game-based guidance) or one of five countries using the CIV tab or Options > Civil Engineer > Realistic Slope + Curves.
 
 CIV automatically selects an approximate road, highway or conventional train reference using the selected prefab and its default nominal speed (matching ASL's normal speed display, not its optional double-speed display). Live lane speed changes are shown separately in Replace mode and do not change the design reference. Select a profile in CIV Stats or Options. Stats and floating labels use its advisory colors; unsupported cases retain game-based guidance. Red native warnings are never overridden. Hover over Stats rows for reference details. This is advisory only: CIV does not change build restrictions, speed limits or the measured geometry.
 
