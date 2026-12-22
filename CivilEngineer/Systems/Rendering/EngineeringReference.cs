@@ -31,6 +31,8 @@ namespace CivilEngineer.Systems
         private static readonly float[] s_UsRoadRadiusFeet = { 50, 110, 200, 335, 510, 535, 715, 930, 1190, 1500 };
         private static readonly float[] s_UsHighwayRadiusFeet = { 40, 85, 145, 235, 340, 485, 645, 835, 1060, 1330, 1660, 2040, 2500 };
         private static readonly float[] s_UsLocalGrades = { 9, 8, 7, 7, 7, 7, 7, 6, 6, 5 };
+        // MassDOT Tables 4-12/4-13, mountainous terrain. No freeway grade above 60 mph.
+        private static readonly float[] s_UsMountainRoadGrades = { 17, 16, 15, 14, 13, 13, 12, 9, 9, 9 };
         private static readonly float[] s_ChinaSpeeds = { 20, 30, 40, 60, 80, 100, 120 };
         private static readonly float[] s_ChinaGrades = { 9, 8, 7, 6, 5, 4, 3 };
         // CJJ 37-2012, Tables 6.2.2 and 6.3.1: normal banked radii and normal grades.
@@ -87,8 +89,9 @@ namespace CivilEngineer.Systems
                     return new EngineeringReference("JapanRoad", japanGrade, s_JapanRadius[japan]);
                 case 5:
                     if (kmh > 120.05f) return default;
-                    // IRC:SP:99-2013 Table 2.9, plain-terrain ruling grade.
-                    if (highway && kmh > 100.05f) return new EngineeringReference("IndiaExpressway", 2.5f, 1000f);
+                    // IRC:73-2023 Tables 3.2, 6.1/6.2 and 7.1/7.2; plain-terrain cases.
+                    if (highway && kmh > 100.05f) return new EngineeringReference("IndiaExpressway", 2f, 1000f);
+                    if (kmh > 100.05f) return default;
                     if (highway || kmh > 80.05f)
                         return new EngineeringReference("IndiaHighway", 2.5f, kmh <= 80.05f ? 250f : 400f);
                     if (kmh > 50.05f)
@@ -98,15 +101,31 @@ namespace CivilEngineer.Systems
             }
         }
 
-        // Exact track types only: mixed networks must not inherit an unrelated reference.
-        internal static EngineeringReference Track(int profile, float kmh, Game.Net.TrackTypes trackType)
+        // Explicit player override of slope only. The chosen country's curve reference remains.
+        internal static EngineeringReference MountainRoad(float kmh, bool highway, EngineeringReference reference)
         {
+            if (!math.isfinite(kmh) || kmh <= 0f) return reference;
+            float mph = kmh / 1.609344f;
+            if (mph > 60.05f) return reference;
+            int i = math.clamp((int)math.ceil((mph - 0.05f) / 5f) - 3, 0, s_UsMountainRoadGrades.Length - 1);
+            float grade = highway ? (i == 7 || i == 8 ? 6f : i == 9 ? 5f : 0f) : s_UsMountainRoadGrades[i];
+            return grade > 0f ? new EngineeringReference("USMountainRoad", grade, reference.Radius) : reference;
+        }
+
+        // Exact track types only: mixed networks must not inherit an unrelated reference.
+        internal static EngineeringReference Track(int profile, float kmh, Game.Net.TrackTypes trackType, bool sanFranciscoTrams, bool sBahnSubways)
+        {
+            if (profile == 0 || !math.isfinite(kmh) || kmh <= 0f) return default;
             switch (trackType)
             {
                 case Game.Net.TrackTypes.Train:
                     return Train(profile, kmh);
                 case Game.Net.TrackTypes.Tram:
+                    // SFMTA's documented J-Church example: slope only, not a universal tram limit.
+                    return sanFranciscoTrams ? new EngineeringReference("SanFranciscoTram", 9f, 0f) : default;
                 case Game.Net.TrackTypes.Subway:
+                    // Passenger-only S-Bahn practice, not a general U-Bahn standard.
+                    return sBahnSubways ? new EngineeringReference("SBahnSubway", 4f, 0f) : default;
                 default:
                     return default;
             }
@@ -129,7 +148,8 @@ namespace CivilEngineer.Systems
                     if (kmh <= 200.05f) return new EngineeringReference("ChinaRail", 0.6f, 3500f);
                     return default;
                 case 4: return new EngineeringReference("JapanRail", 2.5f, 160f);
-                case 5: return kmh <= 160.05f ? new EngineeringReference("IndiaRail", 100f / 150f, 583f) : default;
+                // Indian Railways Construction Manual §201: new lines, 1° curve (about 1750 m).
+                case 5: return kmh <= 160.05f ? new EngineeringReference("IndiaRail", 100f / 150f, 1750f) : default;
                 default: return default;
             }
         }

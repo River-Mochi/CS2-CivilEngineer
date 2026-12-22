@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "Linha",
   "CivilEngineer.UI.Measure.Text": "Texto",
   "CivilEngineer.UI.Measure.ExtraHints": "Dicas da régua",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "Mostra instruções grandes durante a medição.",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "Mostra as dicas da régua no centro do ecrã.",
   "CivilEngineer.UI.Measure.Background": "Fundo",
   "CivilEngineer.UI.Measure.LineColor": "Cor da linha",
   "CivilEngineer.UI.Measure.LineThickness": "Espessura da linha",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "Referências do jogo.",
   "CivilEngineer.UI.Engineering.ProfileHint": "Escolha um país para referências aproximadas de inclinações e curvas. Os avisos do jogo mantêm-se inalterados.",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "Ocultar dicas do rato",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Oculta os controlos do rato da ferramenta de áreas. Mantém a camada e outras informações."
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Oculta dicas do rato ao desenhar superfícies ou outras áreas. Mantém a camada.",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "Estradas de montanha (EUA)",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "Elétricos de São Francisco",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "Metro estilo S-Bahn"
 }

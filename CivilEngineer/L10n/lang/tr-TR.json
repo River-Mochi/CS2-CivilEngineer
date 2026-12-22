@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "Çizgi",
   "CivilEngineer.UI.Measure.Text": "Metin",
   "CivilEngineer.UI.Measure.ExtraHints": "Cetvel ipuçları",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "Ölçüm sırasında büyük talimatları gösterir.",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "Cetvel ipuçlarını ekranın ortasında gösterir.",
   "CivilEngineer.UI.Measure.Background": "Arka plan",
   "CivilEngineer.UI.Measure.LineColor": "Çizgi rengi",
   "CivilEngineer.UI.Measure.LineThickness": "Çizgi kalınlığı",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "Oyunun kendi kılavuz değerleri.",
   "CivilEngineer.UI.Engineering.ProfileHint": "Yaklaşık eğim ve kurp referansları için bir ülke seçin. Oyun uyarıları değişmez.",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "Fare ipuçlarını gizle",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Alan aracının fare kontrollerini gizler. Katman etiketi ve diğer bilgiler görünür kalır."
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Yüzey veya alan çizerken fare ipuçlarını gizler. Katman etiketi kalır.",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "Dağ yolları (ABD)",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "San Francisco tramvayları",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "S-Bahn tarzı metro"
 }

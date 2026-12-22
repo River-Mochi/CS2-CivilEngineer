@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "Đường đo",
   "CivilEngineer.UI.Measure.Text": "Chữ",
   "CivilEngineer.UI.Measure.ExtraHints": "Gợi ý thước đo",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "Hiện hướng dẫn cỡ lớn khi đo.",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "Hiện gợi ý thước đo ở giữa màn hình.",
   "CivilEngineer.UI.Measure.Background": "Nền",
   "CivilEngineer.UI.Measure.LineColor": "Màu đường đo",
   "CivilEngineer.UI.Measure.LineThickness": "Độ dày đường đo",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "Tiêu chuẩn mặc định của trò chơi.",
   "CivilEngineer.UI.Engineering.ProfileHint": "Chọn quốc gia để xem giá trị tham chiếu gần đúng cho độ dốc và đường cong. Cảnh báo của trò chơi không thay đổi.",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "Ẩn gợi ý chuột",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Ẩn hướng dẫn thao tác chuột của công cụ khu vực. Giữ nhãn lớp và thông tin khác."
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Ẩn gợi ý chuột khi vẽ bề mặt hoặc khu vực khác. Giữ nhãn lớp.",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "Đường miền núi (Mỹ)",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "Xe điện San Francisco",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "Tàu điện ngầm kiểu S-Bahn"
 }

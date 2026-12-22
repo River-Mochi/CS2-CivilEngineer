@@ -85,17 +85,20 @@ The profiles were selected to explore different engineering traditions and terra
 
 These are reasons for selecting the countries, not a list of all currently implemented reference cases.
 
-### Special Engineering Cases (planned)
+### Special Engineering Cases
 
 Optional overrides apply only when a country profile is selected. Vanilla disables all realistic guidance, including special cases. Native construction warnings remain independent of the selected guidance.
 
-San Francisco steep tram guidance will apply to standalone tram networks, not individual vehicle models. CS2 does not distinguish historic streetcars and cable cars as separate native track types. Roads with embedded tram tracks retain road guidance, with native track curve warnings when eligible preview lanes are available.
+Three optional settings live in Options > Civil Engineer > Realistic Guidance. All start off:
+- **Mountain roads (USA):** applies MassDOT mountainous local/collector grade examples, and freeway grades where available. The selected country's curve guidance is unchanged; outside the supported speed bands, the original guidance remains.
+- **San Francisco trams:** uses the [SFMTA J-Church 9% grade example](https://archives.sfmta.com/cms/rhome/geninfo.htm) for standalone tram tracks, not cable cars or individual vehicle models.
+- **S-Bahn-style subways:** uses a 4% passenger-only S-Bahn grade example ([rail alignment reference](https://www.trackopedia.com/en/encyclopedia/railway-system/alignment)). CS2 subway track is a player-selected proxy, not a native S-Bahn classification.
 
-### Road examples (provisional)
+The two track overrides affect slopes only; their curve guidance remains native. Roads with embedded tram tracks retain road guidance. None of these switches changes the game's construction rules.
 
-**Development audit status:** All numerical reference tables below are provisional until independently checked against the cited editions and applicable design conditions. Source links identify candidate references; they do not establish that every implemented value has been verified.
+### Road reference examples
 
-These development reference values are provisional. MassDOT Chapter 4 and the MLIT English Road Structure Ordinance are candidate sources; numerical correspondence and gameplay classifications remain under review. A nominal game speed is a proxy for design speed, not proof that a road is safe to travel at that speed. CIV selects the next supported reference band when necessary.
+**Reference audit:** The numerical road values were checked against the cited published tables. The speed-to-class mappings, selection of terrain and banking cases, and applicability to CS2 are gameplay approximations, not independently validated road designs. CIV selects the next supported reference band when necessary.
 
 | Country | Ordinary road at 50 km/h: reference speed | Max. slope | Min. curve radius | Highway at 100 km/h: reference speed | Max. slope | Min. curve radius |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -111,9 +114,9 @@ For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrowe
 
 **FGSV (German Road and Transportation Research Association)**
 
-- [RAA 2008 — Guidelines for the Design of Motorways](https://www.fgsv-verlag.de/pub/media/pdf/202_E_PDF.v.pdf), Tables 12 (curve radii) and 14 (grades); motorway values pending independent confirmation.
-- [RASt 2006 — Guidelines for the Design of Urban Roads](https://www.fgsv-verlag.de/pub/media/pdf/200_E_PDF.v.pdf), Table 20 (main roads without frontage access).
-- [RAL — Guidelines for the Design of Rural Roads](https://www.fgsv-verlag.de/pub/media/pdf/201_E.v.pdf) (rural reference audit pending).
+- [RAA 2008 — Guidelines for the Design of Motorways](https://www.fgsv-verlag.de/pub/media/pdf/202_E_PDF.v.pdf), Tables 12 (curve radii) and 14 (grades).
+- [RASt 2006 — Guidelines for the Design of Urban Roads](https://www.fgsv-verlag.de/pub/media/pdf/200_E_PDF.v.pdf), Tables 19–20 (see also the [2008 corrections](https://fgsv-verlag.de/pub/media/pdf/200.k.pdf#page=15)).
+- [RAL — Guidelines for the Design of Rural Roads](https://www.fgsv-verlag.de/pub/media/pdf/201_E.v.pdf) (2012 edition, 2024 English translation), Tables 12 and 14.
 - [PEGASUS technical report, Table 27](https://edocs.tib.eu/files/e01fb21/1750957779.pdf#page=93), motorway radius calculations based on RAA.
 
 | CIV reference | Speed (km/h) | Max. slope | Min. radius |
@@ -125,7 +128,7 @@ For Japan, non-highway roads up to 40 km/h and approximately 8 m wide or narrowe
 | Motorway | 120 | 4.5% | 720 m |
 | Motorway | 130 | 4% | 900 m |
 
-RAA specifies motorway grades by design class (EKA), not simply speed. CIV approximates these classes using nominal speed. The four motorway grade and radius pairs are intended to represent RAA Tables 14 and 12, with 6% crossfall for radii; confirmation is pending. CIV's speed-to-class mapping is a gameplay approximation. All urban and rural bands remain provisional.
+RAA specifies motorway grades by design class (EKA), not simply speed. CIV approximates these classes using nominal speed. The four motorway pairs match RAA Tables 12 and 14 (6% crossfall for radii). Urban references match RASt Tables 19 and 20; the rural values match the lower recommended radius and maximum grade for RAL EKL 3, 2 and 1. The speed-to-class mapping remains a gameplay approximation; RAL planning speed and RAA design class are not posted speed limits.
 
 ### 🇺🇸 USA — road reference sources
 
@@ -135,7 +138,7 @@ RAA specifies motorway grades by design class (EKA), not simply speed. CIV appro
 - [FHWA Self-Enforcing Roadways, Chapter 3](https://www.fhwa.dot.gov/publications/research/safety/17098/004.cfm), explains the speed, banking and friction relationship.
 - [Massachusetts DOT Project Development and Design Guide, Chapter 4](https://www.mass.gov/info-details/pddg-chapter-4-horizontal-and-vertical-alignment), Tables 4-2 and 4-3, provides publicly accessible AASHTO-derived radius examples.
 
-The CIV values below are intended to reference MassDOT Tables 4-2 and 4-3 (radii) and Tables 4-8, 4-12 and 4-13 (level-terrain grades). The local and collector grade cases represent rural or lower-intensity suburban settings; Table 4-11 provides different urban cases. CIV currently uses speed as a simplified proxy for these classes. Ordinary roads use a normal crown through 35 mph and 4% banking thereafter; highways use 6% banking. These are representative US design cases, not nationwide legal limits.
+The CIV values below match the selected cases in MassDOT Tables 4-2 and 4-3 (radii) and Tables 4-8, 4-12 and 4-13 (level-terrain grades). The local and collector grade cases represent rural or lower-intensity suburban settings; Table 4-11 provides different urban cases. CIV currently uses speed as a simplified proxy for these classes. Ordinary roads use a normal crown through 35 mph and 4% banking thereafter; highways use 6% banking. These are representative US design cases, not nationwide legal limits.
 
 | Speed (mph) | Ordinary grade | Ordinary radius (ft) | Highway grade | Highway radius (ft) |
 | ---: | ---: | ---: | ---: | ---: |
@@ -170,17 +173,15 @@ CIV rounds nominal speed up to the next supported band and converts feet to mete
 | 100 | 3% | — | 460 m |
 | 120 | 2% | — | 710 m |
 
-The CIV radius and standard grade values are intended to reference Articles 15 and 20 of the MLIT English ordinance. The narrow-road values are intended to represent exceptional Type 4 regular motor vehicle road grades at 20, 30 and 40 km/h. CIV uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CIV applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
-
-German urban and rural road values, China and India road values, and railway references other than the German main-line example remain subject to source verification. Japanese, German and USA reference values also require independent confirmation against the cited tables and editions.
+The CIV radius and standard grade values match Articles 15 and 20 of the MLIT English ordinance. The narrow-road values represent exceptional Type 4 regular motor vehicle road grades at 20, 30 and 40 km/h. CIV uses the standard radius values, not the exceptional smaller radii permitted under certain conditions. Article 20 allows exceptional grades up to 3 percentage points above the standard for ordinary Type 1–3 roads, and 2 percentage points for ordinary Type 4 roads, where circumstances justify an exception. CIV applies only the selected low-speed Type 4 values shown above; the ordinance does not define this exception by an 8 m width threshold. See the [original Japanese ordinance](https://laws.e-gov.go.jp/law/345CO0000000320?occasion_date=20241028).
 
 ### 🇨🇳 China — road reference sources
 
-- [Ministry of Transport — JTG D20-2017 highway geometric design, official English edition](https://xxgk.mot.gov.cn/2020/jigou/glj/202107/t20210706_3611279.html). The existing CIV highway grades are intended to reference Table 8.2.1; confirmation is pending.
+- [Ministry of Transport — JTG D20-2017 highway geometric design, official English edition](https://xxgk.mot.gov.cn/2020/jigou/glj/202107/t20210706_3611279.html). CIV highway grades match Table 8.2.1.
 - [CJJ 37-2012 (2016 edition) — urban road horizontal alignment](https://gf.cabr-fire.com/m/article-47192.htm), section 6.2.
 - [CJJ 37-2012 (2016 edition) — urban road vertical alignment](https://gf.cabr-fire.com/m/article-47228.htm), section 6.3.
 
-Urban roads now use separate speed bands, normal maximum grades and normal banked radii from [CJJ 37-2012, Tables 6.2.2 and 6.3.1](https://zc.chd.edu.cn/_mediafile/zhangchi/2015/08/20/2fnx6pkxvp.pdf). This is a gameplay reference, not a check of actual banking. The highway radius array is intended to represent constrained-design values at 8% maximum superelevation in [JTG D20-2017, Table 7.3.2](https://xxgk.mot.gov.cn/jigou/glj/202107/P020210706517905491391.pdf#page=59). Normal highway design radii are larger; CIV does not measure actual banking. Changes to the urban tables in later editions remain under review.
+Urban roads now use separate speed bands, normal maximum grades and normal banked radii from [CJJ 37-2012, Tables 6.2.2 and 6.3.1](https://zc.chd.edu.cn/_mediafile/zhangchi/2015/08/20/2fnx6pkxvp.pdf). This is a gameplay reference, not a check of actual banking. The highway radius array matches constrained-design values at 8% maximum superelevation in [JTG D20-2017, Table 7.3.2](https://xxgk.mot.gov.cn/jigou/glj/202107/P020210706517905491391.pdf#page=59). Normal highway design radii are larger; CIV does not measure actual banking. Urban normal grades match the 2012 Table 6.3.1; see the 2016 edition links above for current context.
 
 | Urban speed (km/h) | Max. slope | Min. banked radius (m) |
 | ---: | ---: | ---: |
@@ -192,23 +193,23 @@ Urban roads now use separate speed bands, normal maximum grades and normal banke
 | 80 | 4% | 400 |
 | 100 | 3% | 650 |
 
-### 🇮🇳 India — road reference sources (provisional)
+### 🇮🇳 India — road reference sources
 
-Candidate references: IRC:73-2023 (non-urban roads), IRC:86 (urban roads), IRC:SP:99-2013 (expressways), and IRC:SP:90-2023. CIV currently uses a plain-terrain expressway reference of 2.5% and 1,000 m for its upper speed band. District-road, highway and expressway classification uses nominal speed and highway flags rather than legal road classes. Exact table values, applicable editions and terrain assumptions require independent confirmation before release.
+[IRC:73-2023 — Geometric Design Standards for Non-Urban Roads](https://law.resource.org/pub/in/bis/irc/irc.gov.in.131.2022.pdf), Tables 3.2, 6.1, 6.2, 7.1 and 7.2. CIV uses plain-terrain district-road and highway examples. Expressways use the newer 2% ruling grade and 1,000 m desirable radius; the older [IRC:SP:99-2013](https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.099.2013.pdf), Tables 2.5 and 2.9, specified 2.5% for plain terrain. CIV uses speed and highway flags rather than legal road classes. These are non-urban references; no separate IRC urban class is inferred.
 
-### Conventional railway examples (partly provisional)
+### Conventional railway reference examples
 
 | Country | Reference speed / applicability | Max. or reference slope | Min. or reference radius |
 | --- | --- | ---: | ---: |
 | 🇺🇸 USA | Historical Northeast Corridor mixed-traffic reference; not speed-specific | 2% | 436 m |
 | 🇩🇪 Germany | New main-line track; EBO §§ 6–7; not speed-specific | 1.25% | 300 m |
-| 🇨🇳 China | Mixed traffic at 80 / 120 / 160 / 200 km/h | 0.6% (flat/rolling terrain) | 600 / 1,200 / 2,000 / 3,500 m |
+| 🇨🇳 China | Mixed traffic at 80 / 120 / 160 / 200 km/h | 0.6% (normal mixed traffic) | 600 / 1,200 / 2,000 / 3,500 m |
 | 🇯🇵 Japan | Ordinary freight-compatible rail; not speed-specific | 2.5% | 160 m |
-| 🇮🇳 India | Broad-gauge project reference at 160 km/h | 0.67% (plains ruling grade) | 583 m (constrained curve) |
+| 🇮🇳 India | Broad-gauge project reference at 160 km/h | 0.67% (plains ruling grade) | 1,750 m (new line example) |
 
-German main-line reference sources: [EBO § 6 (curve radius)](https://www.gesetze-im-internet.de/ebo/__6.html) and [EBO § 7 (gradient)](https://www.gesetze-im-internet.de/ebo/__7.html). Secondary railway references are 180 m and 4%, but are not specifically S-Bahn standards. Urban rapid transit and tram design fall under separate [BOStrab requirements](https://www.gesetze-im-internet.de/strabbo_1987/BJNR026480987.html); CIV does not yet assign numerical references to those networks.
+Rail reference sources: [US FRA historical NEC comparison, Table 2.1](https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/15202/PB92224252.pdf#page=16); [China NRA 2006 mixed-traffic examples, Article 31/Tables 3–4](https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202206/t20220624_327439.shtml); [Japan MLIT ordinary railway model specifications, Articles 14 and 18](https://www.mlit.go.jp/english/2006/h_railway_bureau/Laws_concerning/14.pdf); [Indian Railways Construction Manual §201](https://www.iricen.gov.in/iricen/Works_Manuals/Indian%20Railways%20Construction%20Manual.pdf) and [DPR Annexure VIII](https://rb.indianrailways.gov.in/uploads/directorate/works/pdf/2023/13_12_2023-%20Proforma%20for%20submission%20of%20Detailed%20Project%20Report.pdf). These published examples are not a current speed certification. German main-line reference sources: [EBO § 6 (curve radius)](https://www.gesetze-im-internet.de/ebo/__6.html) and [EBO § 7 (gradient)](https://www.gesetze-im-internet.de/ebo/__7.html). Secondary railway references are 180 m and 4%, but are not specifically S-Bahn standards. Urban rapid transit and tram design fall under separate [BOStrab requirements](https://www.gesetze-im-internet.de/strabbo_1987/BJNR026480987.html); Only the optional slope examples above are assigned to standalone tram and subway networks.
 
-The USA, Germany and Japan railway examples do not establish maximum permitted speeds; speed-dependent rail design also requires cant, service class and other data not determined by CIV. Trams, subways and unsupported networks retain game-based guidance; high-speed passenger-only rail is not a separately modeled class. Train prefabs above 200 km/h nominal speed fall back to native guidance rather than extrapolating the conventional references. CIV compares India's railway grade without curve compensation as an approximation.
+The USA, Germany and Japan railway examples do not establish maximum permitted speeds; speed-dependent rail design also requires cant, service class and other data not determined by CIV. Without the optional slope overrides, trams, subways and unsupported networks retain game-based guidance; high-speed passenger-only rail is not a separately modeled class. Train prefabs above 200 km/h nominal speed fall back to native guidance rather than extrapolating the conventional references. CIV compares India's railway grade without curve compensation as an approximation.
 
 - **Neutral:** within the reference with margin, unless native guidance is stricter.
 - **Yellow:** approaching the reference (CIV caution band), or existing native caution.
@@ -245,4 +246,4 @@ Feedback welcome on [Discord](https://discord.gg/gwXgvtyhjc). Include steps to r
 
 Copyright River-Mochi. GPL-3.0-or-later with the Cities: Skylines II Linking Exception. See [LICENSE](LICENSE) and [LICENSE-EXCEPTION](LICENSE-EXCEPTION).
 
-Compass and protractor icon sources: [SVG Repo](https://www.svgrepo.com/).
+Compass and archived protractor icon sources: [SVG Repo](https://www.svgrepo.com/).

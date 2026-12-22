@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "Linie",
   "CivilEngineer.UI.Measure.Text": "Text",
   "CivilEngineer.UI.Measure.ExtraHints": "Linealhinweise",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "Große Hinweise beim Messen anzeigen.",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "Linealhinweise in der Bildschirmmitte anzeigen.",
   "CivilEngineer.UI.Measure.Background": "Hintergrund",
   "CivilEngineer.UI.Measure.LineColor": "Linienfarbe",
   "CivilEngineer.UI.Measure.LineThickness": "Linienstärke",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "Richtwerte des Spiels.",
   "CivilEngineer.UI.Engineering.ProfileHint": "Wähle ein Land für ungefähre Steigungs- und Kurvenrichtwerte. Spielwarnungen bleiben unverändert.",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "Maushinweise ausblenden",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Blendet Maushinweise des Flächenwerkzeugs aus. Ebenenanzeige und andere Infos bleiben sichtbar."
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Maushinweise beim Zeichnen von Flächen ausblenden. Ebenenanzeige bleibt.",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "Gebirgsstraßen (USA)",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "Straßenbahnen San Francisco",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "U-Bahn im S-Bahn-Stil"
 }

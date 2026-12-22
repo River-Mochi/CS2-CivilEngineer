@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "線",
   "CivilEngineer.UI.Measure.Text": "文字",
   "CivilEngineer.UI.Measure.ExtraHints": "定規のヒント",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "測定中に大きな操作ヒントを表示。",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "画面中央に定規のヒントを表示します。",
   "CivilEngineer.UI.Measure.Background": "背景",
   "CivilEngineer.UI.Measure.LineColor": "線の色",
   "CivilEngineer.UI.Measure.LineThickness": "線の太さ",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "ゲーム標準の目安。",
   "CivilEngineer.UI.Engineering.ProfileHint": "国を選ぶと勾配と曲線の参考値を表示します。ゲームの警告は変わりません。",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "マウスヒントを隠す",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "エリアツールのマウス操作ヒントを隠します。レイヤー表示やその他の情報は残ります。"
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "地表やその他のエリアを描く際のマウス操作ヒントを隠します。レイヤー表示は残します。",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "山岳道路（米国）",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "サンフランシスコの路面電車",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "Sバーン風地下鉄"
 }

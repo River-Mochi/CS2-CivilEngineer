@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "线条",
   "CivilEngineer.UI.Measure.Text": "文字",
   "CivilEngineer.UI.Measure.ExtraHints": "测量提示",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "测量时显示大号操作提示。",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "在屏幕中央显示测量提示。",
   "CivilEngineer.UI.Measure.Background": "背景",
   "CivilEngineer.UI.Measure.LineColor": "线条颜色",
   "CivilEngineer.UI.Measure.LineThickness": "线条粗细",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "使用游戏原版标准。",
   "CivilEngineer.UI.Engineering.ProfileHint": "选择国家可查看坡度和曲线参考值。游戏警告不变。",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "隐藏鼠标提示",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "隐藏区域工具的鼠标操作提示，保留图层及其他信息。"
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "绘制地表或其他区域时隐藏游戏鼠标提示，保留图层标签。",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "山地道路（美国）",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "旧金山有轨电车",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "S-Bahn式地铁"
 }

@@ -10,7 +10,7 @@ import { trigger, useValue } from "cs2/api";
 import { Button, Tooltip } from "cs2/ui";
 import { ModRegistrar } from "cs2/modding";
 import { CHANNEL, launcherLocation$, roadEngineerReady$ } from "./panel/bindings/RoadEngineerBindings";
-import protractorIcon from "../images/protractor.svg";
+import curveIcon from "../images/stats-curve-radius.svg";
 import launcherStyles from "./entry/ModIconButton.module.scss";
 import { VanillaComponentResolver } from "./utils/vanilla/VanillaComponentResolver";
 import { registerRoadMeasurementStyle } from "./entry/RoadMeasurementStyle";
@@ -24,7 +24,7 @@ const Launcher = ({ location }: { location: number }) => {
   if (!ready || (location !== 2 && location !== corner)) return null;
   return <div className={launcherStyles.anchor}>
     <Tooltip tooltip="Civil Engineer">
-      <Button variant="floating" src={protractorIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
+      <Button variant="floating" src={curveIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
     </Tooltip>
   </div>;
 };

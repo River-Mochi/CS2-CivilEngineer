@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "선",
   "CivilEngineer.UI.Measure.Text": "글자",
   "CivilEngineer.UI.Measure.ExtraHints": "자 도구 안내",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "측정 중 큰 안내 문구를 표시합니다.",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "화면 중앙에 자 도구 안내를 표시합니다.",
   "CivilEngineer.UI.Measure.Background": "배경",
   "CivilEngineer.UI.Measure.LineColor": "선 색상",
   "CivilEngineer.UI.Measure.LineThickness": "선 두께",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "게임 기본 기준입니다.",
   "CivilEngineer.UI.Engineering.ProfileHint": "국가를 선택하면 경사와 곡선의 대략적인 참고값을 표시합니다. 게임 경고는 그대로 유지됩니다.",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "마우스 안내 숨기기",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "구역 도구의 마우스 조작 안내를 숨깁니다. 레이어 표시와 다른 정보는 유지합니다."
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "표면이나 구역을 그릴 때 마우스 안내를 숨깁니다. 레이어 표시는 유지합니다.",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "산악 도로 (미국)",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "샌프란시스코 트램",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "S-Bahn 방식 지하철"
 }

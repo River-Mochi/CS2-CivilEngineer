@@ -648,11 +648,14 @@ namespace CivilEngineer.UI
                 // No verified gravel-specific reference yet. Keep native guidance.
                 if (gravel) return string.Empty;
                 reference = EngineeringReference.Road(profile, kmh, highway, narrowAccess);
+                if (Mod.Settings?.MountainRoads == true)
+                    reference = EngineeringReference.MountainRoad(kmh, highway, reference);
             }
             else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(networkEntity))
             {
                 TrackData track = EntityManager.GetComponentData<TrackData>(networkEntity);
-                reference = EngineeringReference.Track(profile, track.m_SpeedLimit * kNominalKmhPerSpeedUnit, track.m_TrackType);
+                reference = EngineeringReference.Track(profile, track.m_SpeedLimit * kNominalKmhPerSpeedUnit, track.m_TrackType,
+                    Mod.Settings?.SanFranciscoTrams == true, Mod.Settings?.SBahnSubways == true);
             }
             if (string.IsNullOrEmpty(reference.Case)) return string.Empty;
 

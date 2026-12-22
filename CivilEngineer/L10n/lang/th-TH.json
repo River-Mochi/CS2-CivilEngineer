@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "เส้น",
   "CivilEngineer.UI.Measure.Text": "ข้อความ",
   "CivilEngineer.UI.Measure.ExtraHints": "คำแนะนำไม้บรรทัด",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "แสดงคำแนะนำขนาดใหญ่ขณะวัด",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "แสดงคำแนะนำไม้บรรทัดกลางหน้าจอ",
   "CivilEngineer.UI.Measure.Background": "พื้นหลัง",
   "CivilEngineer.UI.Measure.LineColor": "สีเส้น",
   "CivilEngineer.UI.Measure.LineThickness": "ความหนาเส้น",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "ใช้เกณฑ์ของเกม",
   "CivilEngineer.UI.Engineering.ProfileHint": "เลือกประเทศเพื่อดูค่าอ้างอิงโดยประมาณของความชันและโค้ง คำเตือนของเกมไม่เปลี่ยนแปลง",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "ซ่อนคำแนะนำเมาส์",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "ซ่อนคำแนะนำการใช้เมาส์ของเครื่องมือพื้นที่ แต่ยังแสดงเลเยอร์และข้อมูลอื่น ๆ"
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "ซ่อนคำแนะนำเมาส์ขณะวาดพื้นผิวหรือพื้นที่อื่น ๆ โดยยังแสดงเลเยอร์",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "ถนนภูเขา (สหรัฐฯ)",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "รถรางซานฟรานซิสโก",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "รถไฟใต้ดินแบบ S-Bahn"
 }

@@ -180,7 +180,7 @@
   "CivilEngineer.UI.Measure.Line": "Ligne",
   "CivilEngineer.UI.Measure.Text": "Texte",
   "CivilEngineer.UI.Measure.ExtraHints": "Aides de la règle",
-  "CivilEngineer.UI.Measure.ExtraHintsHint": "Affiche de grandes instructions pendant la mesure.",
+  "CivilEngineer.UI.Measure.ExtraHintsHint": "Affiche les aides de la règle au centre de l’écran.",
   "CivilEngineer.UI.Measure.Background": "Fond",
   "CivilEngineer.UI.Measure.LineColor": "Couleur de ligne",
   "CivilEngineer.UI.Measure.LineThickness": "Épaisseur de ligne",
@@ -207,5 +207,8 @@
   "CivilEngineer.UI.Engineering.VanillaHint": "Références du jeu.",
   "CivilEngineer.UI.Engineering.ProfileHint": "Choisissez un pays pour les références approximatives de pente et de courbe. Les avertissements du jeu restent inchangés.",
   "CivilEngineer.UI.Measure.HideAreaMouseHints": "Masquer les aides souris",
-  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Masque les commandes souris de l’outil de zone. Conserve la couche et les autres informations."
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Masque les aides souris en dessinant des surfaces ou d’autres zones. Conserve la couche.",
+  "CivilEngineer.UI.Engineering.USMountainRoad": "Routes de montagne (USA)",
+  "CivilEngineer.UI.Engineering.SanFranciscoTram": "Tramways de San Francisco",
+  "CivilEngineer.UI.Engineering.SBahnSubway": "Métro de type S-Bahn"
 }

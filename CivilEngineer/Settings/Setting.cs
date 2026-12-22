@@ -147,6 +147,16 @@ namespace CivilEngineer
             set => m_EngineeringProfile = value >= 1 && value <= 5 ? value : 0;
         }
 
+        // Player-selected special reference cases; Vanilla always ignores them.
+        [SettingsUISection(Actions, kRealistic)]
+        public bool MountainRoads { get; set; }
+
+        [SettingsUISection(Actions, kRealistic)]
+        public bool SanFranciscoTrams { get; set; }
+
+        [SettingsUISection(Actions, kRealistic)]
+        public bool SBahnSubways { get; set; }
+
         public DropdownItem<int>[] GetEngineeringProfileItems()
         {
             return new[]
@@ -202,6 +212,9 @@ namespace CivilEngineer
             AreaEdgeLengths = false;
             AreaTotals = true;
             EngineeringProfile = 0;
+            MountainRoads = false;
+            SanFranciscoTrams = false;
+            SBahnSubways = false;
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
             RoadEngineerFullView = true;
