@@ -10,6 +10,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { bindValue, trigger, useValue } from "cs2/api";
 import { Button, Dropdown, DropdownToggle, DropdownItem, Scrollable } from "cs2/ui";
 import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
+import type { LocElementType } from "cs2/l10n";
 import { Color } from "cs2/bindings";
 import { usePanelDrag } from "../panel/hooks/usePanelDrag";
 import { useRepeatStep } from "../panel/hooks/useRepeatStep";
@@ -1073,7 +1074,12 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
     return <Dropdown alignment="right" theme={theme} content={[0, 1, 3, 2, 5, 4].map(index =>
         <DropdownItem key={codes[index]} value={index} selected={profile === index}
             className={profile === index ? styles.profileItemSelected : ""}
-            tooltip={localize(countryKeys[index]) + " · " + (index === 0 ? localize("CivilEngineer.UI.Engineering.VanillaHint") : tooltip)}
+            tooltip={{
+                __Type: "Game.UI.Localization.LocalizedString" as LocElementType.String,
+                id: null,
+                value: localize(countryKeys[index]) + " · " + (index === 0 ? localize("CivilEngineer.UI.Engineering.VanillaHint") : tooltip),
+                args: null,
+            }}
             onChange={value => trigger(CHANNEL, "SetEngineeringProfile", value)}>
             <span className={styles.profileItemContent}>
                 <img src={icons[index]} className={styles.profileLogo} style={{marginRight: "5rem"}} alt="" />
