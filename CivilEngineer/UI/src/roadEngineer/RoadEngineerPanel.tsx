@@ -410,7 +410,7 @@ const MeasurePanel = () => {
                 {!measureActive && <SideTooltip tooltip={localize(areaKind
                     ? "CivilEngineer.UI.Measure.SwitchToolHint" : "CivilEngineer.UI.Measure.Hint")} side="left">
                     <Button className={`${styles.measureAction} ${styles.measureResumeAction}`} variant="icon" onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
-                        <img className={styles.measureResumeGlow} src={rulerActionGlow} alt="" />
+                        <div className={styles.measureResumeGlow} style={{ backgroundImage: `url(${rulerActionGlow})` }} />
                         <span className={styles.measureResumeText}>{localize(areaKind ? "CivilEngineer.UI.Measure.SwitchTool"
                             : pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}</span>
                     </Button>

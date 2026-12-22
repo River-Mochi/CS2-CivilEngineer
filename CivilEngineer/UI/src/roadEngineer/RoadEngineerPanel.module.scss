@@ -986,12 +986,18 @@
 .measureActionsPaused {
     flex-wrap: wrap;
 }
+.measurePrimaryActions .measureAction {
+    margin-left: 2rem;
+    margin-right: 2rem;
+    box-sizing: border-box;
+}
 // Keep Resume/Switch tool readable instead of squeezing four actions together.
 .measureActionsPaused .measureResumeAction {
-    flex-basis: 100%;
+    flex-basis: calc(100% - 4rem);
     flex-grow: 1;
     min-width: 0;
-    margin-left: 0;
+    margin-left: 2rem;
+    margin-right: 2rem;
     border-top-color: rgba(255,255,255,0.82) !important;
     border-right-color: rgba(255,255,255,0.82) !important;
     border-bottom-color: rgba(255,255,255,0.82) !important;
@@ -1000,10 +1006,12 @@
 }
 .measureResumeGlow {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     pointer-events: none;
     opacity: 1;
 }
@@ -1118,7 +1126,7 @@
 // Separate appearance controls without introducing another dropdown.
 .formatSection {
     margin-top: 6rem;
-    margin-bottom: 6rem;
+    margin-bottom: 3rem;
     padding-top: 5rem;
     padding-bottom: 5rem;
     border-top-width: 1rem;
@@ -1222,7 +1230,7 @@
     margin-right: 0;
 }
 .geometrySection {
-    margin-top: 4rem;
+    margin-top: 0;
 }
 .profileToggle.geometryLauncher {
     margin-left: auto;
