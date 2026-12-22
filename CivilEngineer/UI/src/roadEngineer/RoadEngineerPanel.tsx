@@ -95,7 +95,7 @@ const areaContextKeys: LocaleKey[] = [
     "CivilEngineer.UI.Measure.AreaUnsupported",
 ];
 const measurePointCount$ = bindValue<number>(CHANNEL, "MeasurePointCount", 0);
-const measureMaxPoints$ = bindValue<number>(CHANNEL, "MeasureMaxPoints", 36);
+const measureMaxPoints$ = bindValue<number>(CHANNEL, "MeasureMaxPoints", 128);
 const measureClosed$ = bindValue<boolean>(CHANNEL, "MeasureClosed", false);
 const measureArea$ = bindValue<string>(CHANNEL, "MeasureArea", "");
 const measureSurface$ = bindValue<boolean>(CHANNEL, "MeasureSurface", true);

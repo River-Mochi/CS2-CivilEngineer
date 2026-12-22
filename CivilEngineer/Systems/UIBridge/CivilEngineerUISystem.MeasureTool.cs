@@ -453,7 +453,7 @@ namespace CivilEngineer.UI
 
         private struct FixedLabelPositions
         {
-            private Unity.Collections.FixedList512Bytes<float2> m_Positions;
+            private Unity.Collections.FixedList4096Bytes<float2> m_Positions;
             private bool m_HasArea;
             internal int Count => m_Positions.Length;
             internal void ReserveArea(float2 candidate)

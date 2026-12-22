@@ -25,13 +25,13 @@ namespace CivilEngineer.Systems
     {
         private OverlayRenderSystem m_Overlay = null!;
         private CameraUpdateSystem m_Camera = null!;
-        internal const int MaxPoints = 36;
+        internal const int MaxPoints = 128;
         private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
         private const float kMarkerSize = 0.65f;
-        private FixedList512Bytes<float3> m_Points;
-        private FixedList512Bytes<Entity> m_PointNodes;
-        private FixedList512Bytes<Entity> m_PointEdges;
+        private FixedList4096Bytes<float3> m_Points;
+        private FixedList4096Bytes<Entity> m_PointNodes;
+        private FixedList4096Bytes<Entity> m_PointEdges;
         private NativeList<MeasuredSegment> m_Segments;
         private JobHandle m_SegmentReader;
         private MeasuredSegment m_PreviewSegment;
@@ -433,7 +433,7 @@ namespace CivilEngineer.Systems
         private struct DrawMeasurementJob : IJob
         {
             public OverlayRenderSystem.Buffer Buffer;
-            public FixedList512Bytes<float3> Points;
+            public FixedList4096Bytes<float3> Points;
             [ReadOnly] public NativeArray<MeasuredSegment> Segments;
             public FixedList4096Bytes<float3> NearbyMarkers;
             public MeasuredSegment PreviewSegment;

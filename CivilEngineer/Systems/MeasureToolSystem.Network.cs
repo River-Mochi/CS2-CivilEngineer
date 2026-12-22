@@ -63,7 +63,7 @@ namespace CivilEngineer.Systems
         }
 
         // Immutable geometry selected at click time. Not an ECS component.
-        // Persistent native storage holds at most 36 of these, including closure.
+        // Persistent native storage holds at most 128 of these, including closure.
         internal struct MeasuredSegment
         {
             public Bezier4x3 Curve;
