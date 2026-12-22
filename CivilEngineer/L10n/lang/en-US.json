@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Angle between segments",
   "CivilEngineer.UI.Measure.Line": "Line",
   "CivilEngineer.UI.Measure.Text": "Text",
-  "CivilEngineer.UI.Measure.ExtraHints": "Extra hints",
+  "CivilEngineer.UI.Measure.ExtraHints": "Ruler hints",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "Show large instructions while measuring.",
   "CivilEngineer.UI.Measure.Background": "Background",
   "CivilEngineer.UI.Measure.LineColor": "Line color",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "India",
   "CivilEngineer.UI.Measure.TextSize": "Text size",
   "CivilEngineer.UI.Engineering.VanillaHint": "Game-based guidance.",
-  "CivilEngineer.UI.Engineering.ProfileHint": "Choose a country for approximate slope and curve references. Native warnings remain unchanged."
+  "CivilEngineer.UI.Engineering.ProfileHint": "Choose a country for approximate slope and curve references. Native warnings remain unchanged.",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "Hide mouse hints",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Hide area-tool mouse controls. Keep the layer label and other information."
 }

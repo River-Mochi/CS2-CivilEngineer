@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Angolo tra tratti",
   "CivilEngineer.UI.Measure.Line": "Linea",
   "CivilEngineer.UI.Measure.Text": "Testo",
-  "CivilEngineer.UI.Measure.ExtraHints": "Aiuti extra",
+  "CivilEngineer.UI.Measure.ExtraHints": "Suggerimenti righello",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "Mostra istruzioni grandi durante la misurazione.",
   "CivilEngineer.UI.Measure.Background": "Sfondo",
   "CivilEngineer.UI.Measure.LineColor": "Colore linea",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "India",
   "CivilEngineer.UI.Measure.TextSize": "Dimensione testo",
   "CivilEngineer.UI.Engineering.VanillaHint": "Riferimenti del gioco.",
-  "CivilEngineer.UI.Engineering.ProfileHint": "Scegli un paese per riferimenti approssimativi di pendenze e curve. Gli avvisi del gioco restano invariati."
+  "CivilEngineer.UI.Engineering.ProfileHint": "Scegli un paese per riferimenti approssimativi di pendenze e curve. Gli avvisi del gioco restano invariati.",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "Nascondi aiuti del mouse",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Nasconde i comandi del mouse dello strumento area. Mantiene il livello e le altre informazioni."
 }

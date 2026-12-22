@@ -32,6 +32,7 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_MeasureSnapNodes = null!;
         private ValueBinding<bool> m_MeasureSegmentSlopes = null!;
         private ValueBinding<bool> m_MeasureExtraHints = null!;
+        private ValueBinding<bool> m_HideAreaMouseHints = null!;
         private ValueBinding<bool> m_MeasureLiveAngle = null!;
         private ValueBinding<bool> m_MeasureFollowNetwork = null!;
         private ValueBinding<bool> m_MeasureCurvedBoundary = null!;
@@ -74,6 +75,7 @@ namespace CivilEngineer.UI
             m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? false);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureExtraHints = AddValueBinding("MeasureExtraHints", Mod.Settings?.MeasureExtraHints ?? true);
+            m_HideAreaMouseHints = AddValueBinding("HideAreaMouseHints", Mod.Settings?.HideAreaMouseHints ?? false);
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
             m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? false);
             m_MeasureCurvedBoundary = AddValueBinding("MeasureCurvedBoundary", false);
@@ -82,7 +84,7 @@ namespace CivilEngineer.UI
             m_MeasureLineB = AddValueBinding("MeasureLineB", CivilEngineerSettings.kDefaultMeasureLineB);
             m_MeasureLineWidth = AddValueBinding("MeasureLineWidth", CivilEngineerSettings.kDefaultMeasureLineWidth);
             m_MeasurePointPercent = AddValueBinding("MeasurePointPercent", 100);
-            m_MeasureGeometryScaleWithZoom = AddValueBinding("MeasureGeometryScaleWithZoom", false);
+            m_MeasureGeometryScaleWithZoom = AddValueBinding("MeasureGeometryScaleWithZoom", Mod.Settings?.MeasureGeometryScaleWithZoom ?? true);
             m_MeasureTextR = AddValueBinding("MeasureTextR", Mod.Settings?.MeasureTextR ?? 1f);
             m_MeasureTextG = AddValueBinding("MeasureTextG", Mod.Settings?.MeasureTextG ?? 227f / 255f);
             m_MeasureTextB = AddValueBinding("MeasureTextB", Mod.Settings?.MeasureTextB ?? 74f / 255f);
@@ -128,6 +130,7 @@ namespace CivilEngineer.UI
                 case 7: Mod.Settings.MeasureExtraHints = !Mod.Settings.MeasureExtraHints; break;
                 case 6: Mod.Settings.AreaEdgeLengths = !Mod.Settings.AreaEdgeLengths; break;
                 case 8: Mod.Settings.AreaTotals = !Mod.Settings.AreaTotals; break;
+                case 9: Mod.Settings.HideAreaMouseHints = !Mod.Settings.HideAreaMouseHints; break;
                 default: return;
             }
             Mod.Settings.ApplyAndSave();
@@ -305,6 +308,7 @@ namespace CivilEngineer.UI
             }
             UpdateIfChanged(m_MeasureLabels, active ? ReadMeasureLabels() : string.Empty);
             UpdateIfChanged(m_MeasureExtraHints, Mod.Settings?.MeasureExtraHints ?? true);
+            UpdateIfChanged(m_HideAreaMouseHints, Mod.Settings?.HideAreaMouseHints ?? false);
         }
 
         // Project only the most recent visible segments, with a screen-space

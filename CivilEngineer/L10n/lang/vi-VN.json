@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Góc giữa các đoạn",
   "CivilEngineer.UI.Measure.Line": "Đường đo",
   "CivilEngineer.UI.Measure.Text": "Chữ",
-  "CivilEngineer.UI.Measure.ExtraHints": "Gợi ý bổ sung",
+  "CivilEngineer.UI.Measure.ExtraHints": "Gợi ý thước đo",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "Hiện hướng dẫn cỡ lớn khi đo.",
   "CivilEngineer.UI.Measure.Background": "Nền",
   "CivilEngineer.UI.Measure.LineColor": "Màu đường đo",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "Ấn Độ",
   "CivilEngineer.UI.Measure.TextSize": "Cỡ chữ",
   "CivilEngineer.UI.Engineering.VanillaHint": "Tiêu chuẩn mặc định của trò chơi.",
-  "CivilEngineer.UI.Engineering.ProfileHint": "Chọn quốc gia để xem giá trị tham chiếu gần đúng cho độ dốc và đường cong. Cảnh báo của trò chơi không thay đổi."
+  "CivilEngineer.UI.Engineering.ProfileHint": "Chọn quốc gia để xem giá trị tham chiếu gần đúng cho độ dốc và đường cong. Cảnh báo của trò chơi không thay đổi.",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "Ẩn gợi ý chuột",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Ẩn hướng dẫn thao tác chuột của công cụ khu vực. Giữ nhãn lớp và thông tin khác."
 }

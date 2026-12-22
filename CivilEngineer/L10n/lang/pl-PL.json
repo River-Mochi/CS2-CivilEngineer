@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Kąt między odcinkami",
   "CivilEngineer.UI.Measure.Line": "Linia",
   "CivilEngineer.UI.Measure.Text": "Tekst",
-  "CivilEngineer.UI.Measure.ExtraHints": "Dodatkowe wskazówki",
+  "CivilEngineer.UI.Measure.ExtraHints": "Wskazówki linijki",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "Pokazuje duże instrukcje podczas pomiaru.",
   "CivilEngineer.UI.Measure.Background": "Tło",
   "CivilEngineer.UI.Measure.LineColor": "Kolor linii",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "Indie",
   "CivilEngineer.UI.Measure.TextSize": "Rozmiar tekstu",
   "CivilEngineer.UI.Engineering.VanillaHint": "Wartości odniesienia gry.",
-  "CivilEngineer.UI.Engineering.ProfileHint": "Wybierz kraj, aby uzyskać przybliżone wartości odniesienia dla nachyleń i łuków. Ostrzeżenia gry pozostają bez zmian."
+  "CivilEngineer.UI.Engineering.ProfileHint": "Wybierz kraj, aby uzyskać przybliżone wartości odniesienia dla nachyleń i łuków. Ostrzeżenia gry pozostają bez zmian.",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "Ukryj wskazówki myszy",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Ukrywa wskazówki myszy narzędzia obszaru. Warstwa i inne informacje pozostają widoczne."
 }

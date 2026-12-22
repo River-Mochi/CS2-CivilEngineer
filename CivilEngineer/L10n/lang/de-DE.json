@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Winkel zwischen Abschnitten",
   "CivilEngineer.UI.Measure.Line": "Linie",
   "CivilEngineer.UI.Measure.Text": "Text",
-  "CivilEngineer.UI.Measure.ExtraHints": "Zusatzhinweise",
+  "CivilEngineer.UI.Measure.ExtraHints": "Linealhinweise",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "Große Hinweise beim Messen anzeigen.",
   "CivilEngineer.UI.Measure.Background": "Hintergrund",
   "CivilEngineer.UI.Measure.LineColor": "Linienfarbe",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "Indien",
   "CivilEngineer.UI.Measure.TextSize": "Textgröße",
   "CivilEngineer.UI.Engineering.VanillaHint": "Richtwerte des Spiels.",
-  "CivilEngineer.UI.Engineering.ProfileHint": "Wähle ein Land für ungefähre Steigungs- und Kurvenrichtwerte. Spielwarnungen bleiben unverändert."
+  "CivilEngineer.UI.Engineering.ProfileHint": "Wähle ein Land für ungefähre Steigungs- und Kurvenrichtwerte. Spielwarnungen bleiben unverändert.",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "Maushinweise ausblenden",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Blendet Maushinweise des Flächenwerkzeugs aus. Ebenenanzeige und andere Infos bleiben sichtbar."
 }

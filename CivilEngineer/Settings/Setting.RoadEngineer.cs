@@ -198,6 +198,8 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool MeasureExtraHints { get; set; } = true;
         [SettingsUIHidden]
+        public bool HideAreaMouseHints { get; set; }
+        [SettingsUIHidden]
         public bool MeasureFollowNetwork { get; set; }
         internal const float kDefaultMeasureLineR = 0.18f;
         internal const float kDefaultMeasureLineG = 0.88f;
@@ -216,7 +218,7 @@ namespace CivilEngineer
         public int MeasurePointPercent { get; set; } = 100;
 
         [SettingsUIHidden]
-        public bool MeasureGeometryScaleWithZoom { get; set; }
+        public bool MeasureGeometryScaleWithZoom { get; set; } = true;
 
         // 0 follows MeasurementSystem, 1 uses km/h, and 2 uses mph.
         [SettingsUIHidden]
@@ -315,7 +317,7 @@ namespace CivilEngineer
             MeasureLineB = kDefaultMeasureLineB;
             MeasureLineWidth = kDefaultMeasureLineWidth;
             MeasurePointPercent = 100;
-            MeasureGeometryScaleWithZoom = false;
+            MeasureGeometryScaleWithZoom = true;
         }
 
         internal void ResetRoadEngineerAppearance()
@@ -350,6 +352,7 @@ namespace CivilEngineer
             ResetMeasureBackgroundStyle();
             MeasureLiveAngle = false;
             MeasureExtraHints = true;
+            HideAreaMouseHints = false;
             MeasureFollowNetwork = false;
             ResetMeasureLineStyle();
             RoadEngineerPositionSet = false;

@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Angle entre segments",
   "CivilEngineer.UI.Measure.Line": "Ligne",
   "CivilEngineer.UI.Measure.Text": "Texte",
-  "CivilEngineer.UI.Measure.ExtraHints": "Aides supplémentaires",
+  "CivilEngineer.UI.Measure.ExtraHints": "Aides de la règle",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "Affiche de grandes instructions pendant la mesure.",
   "CivilEngineer.UI.Measure.Background": "Fond",
   "CivilEngineer.UI.Measure.LineColor": "Couleur de ligne",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "Inde",
   "CivilEngineer.UI.Measure.TextSize": "Taille du texte",
   "CivilEngineer.UI.Engineering.VanillaHint": "Références du jeu.",
-  "CivilEngineer.UI.Engineering.ProfileHint": "Choisissez un pays pour les références approximatives de pente et de courbe. Les avertissements du jeu restent inchangés."
+  "CivilEngineer.UI.Engineering.ProfileHint": "Choisissez un pays pour les références approximatives de pente et de courbe. Les avertissements du jeu restent inchangés.",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "Masquer les aides souris",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Masque les commandes souris de l’outil de zone. Conserve la couche et les autres informations."
 }

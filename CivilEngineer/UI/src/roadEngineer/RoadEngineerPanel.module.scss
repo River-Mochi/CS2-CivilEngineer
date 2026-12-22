@@ -996,10 +996,23 @@
     border-right-color: rgba(255,255,255,0.82) !important;
     border-bottom-color: rgba(255,255,255,0.82) !important;
     border-left-color: rgba(255,255,255,0.82) !important;
-    box-shadow: inset 0 0 5rem rgba(255,255,255,0.28) !important;
+    position: relative;
 }
-.measureActionsPaused .measureResumeAction:hover {
-    box-shadow: inset 0 0 5rem rgba(255,255,255,0.46) !important;
+.measureResumeGlow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.85;
+}
+.measureResumeText {
+    position: relative;
+    pointer-events: none;
+}
+.measureActionsPaused .measureResumeAction:hover .measureResumeGlow {
+    opacity: 1;
 }
 .measureAction.controlDisabled:hover {
     color: rgba(255,255,255,0.52) !important;
@@ -1145,8 +1158,12 @@
     flex-shrink: 0;
 }
 .measureLineRow > .label {
+    display: block;
     min-width: 0;
     flex-shrink: 1;
+    margin-right: 4rem;
+    white-space: normal;
+    line-height: calc(12rem + 12rem * var(--fontScaleChange));
 }
 .measureLineControls {
     display: flex;
@@ -1178,14 +1195,25 @@
     flex-shrink: 0;
     margin-left: 0;
 }
-.measureLineValue {
-    width: calc(36rem + 25rem * var(--fontScaleChange));
-    margin-left: 3rem;
-    margin-right: 3rem;
+.measureLineValue, .measureOpacityValue {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: calc(32rem + 32rem * var(--fontScaleChange));
+    min-width: calc(32rem + 32rem * var(--fontScaleChange));
+    max-width: calc(32rem + 32rem * var(--fontScaleChange));
+    flex-basis: calc(32rem + 32rem * var(--fontScaleChange));
+    margin-left: 2rem;
+    margin-right: 2rem;
     flex-shrink: 0;
     text-align: center;
     color: var(--textColorDim);
     white-space: nowrap;
+}
+.measureOpacityValue {
+    justify-content: flex-end;
+    margin-right: 6rem;
 }
 .measureLineReset {
     flex-grow: 0;
@@ -1345,4 +1373,34 @@
     border-bottom-right-radius: 6rem;
     pointer-events: none;
     text-align: center;
+}
+
+// One button per row: the label, icon and visual pill share the same action.
+.clickableSettingRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    box-shadow: none !important;
+}
+.clickableSettingRow:hover .label {
+    color: #ffffff;
+}
+.clickableSettingRow .toggle {
+    pointer-events: none;
+}
+.compassToggleRow {
+    width: auto;
+    flex-shrink: 0;
 }

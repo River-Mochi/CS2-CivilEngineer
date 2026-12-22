@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "測量段之間的夾角",
   "CivilEngineer.UI.Measure.Line": "線條",
   "CivilEngineer.UI.Measure.Text": "文字",
-  "CivilEngineer.UI.Measure.ExtraHints": "額外提示",
+  "CivilEngineer.UI.Measure.ExtraHints": "測量提示",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "測量時顯示大型操作提示。",
   "CivilEngineer.UI.Measure.Background": "背景",
   "CivilEngineer.UI.Measure.LineColor": "線條顏色",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "印度",
   "CivilEngineer.UI.Measure.TextSize": "文字大小",
   "CivilEngineer.UI.Engineering.VanillaHint": "使用遊戲原版標準。",
-  "CivilEngineer.UI.Engineering.ProfileHint": "選擇國家可查看坡度和曲線參考值。遊戲警告不變。"
+  "CivilEngineer.UI.Engineering.ProfileHint": "選擇國家可查看坡度和曲線參考值。遊戲警告不變。",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "隱藏滑鼠提示",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "隱藏區域工具的滑鼠操作提示，保留圖層及其他資訊。"
 }

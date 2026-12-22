@@ -179,7 +179,7 @@
   "CivilEngineer.UI.Measure.LiveAngleHint": "Ângulo entre troços",
   "CivilEngineer.UI.Measure.Line": "Linha",
   "CivilEngineer.UI.Measure.Text": "Texto",
-  "CivilEngineer.UI.Measure.ExtraHints": "Dicas adicionais",
+  "CivilEngineer.UI.Measure.ExtraHints": "Dicas da régua",
   "CivilEngineer.UI.Measure.ExtraHintsHint": "Mostra instruções grandes durante a medição.",
   "CivilEngineer.UI.Measure.Background": "Fundo",
   "CivilEngineer.UI.Measure.LineColor": "Cor da linha",
@@ -205,5 +205,7 @@
   "CivilEngineer.UI.Engineering.CountryIN": "Índia",
   "CivilEngineer.UI.Measure.TextSize": "Tamanho do texto",
   "CivilEngineer.UI.Engineering.VanillaHint": "Referências do jogo.",
-  "CivilEngineer.UI.Engineering.ProfileHint": "Escolha um país para referências aproximadas de inclinações e curvas. Os avisos do jogo mantêm-se inalterados."
+  "CivilEngineer.UI.Engineering.ProfileHint": "Escolha um país para referências aproximadas de inclinações e curvas. Os avisos do jogo mantêm-se inalterados.",
+  "CivilEngineer.UI.Measure.HideAreaMouseHints": "Ocultar dicas do rato",
+  "CivilEngineer.UI.Measure.HideAreaMouseHintsHint": "Oculta os controlos do rato da ferramenta de áreas. Mantém a camada e outras informações."
 }
