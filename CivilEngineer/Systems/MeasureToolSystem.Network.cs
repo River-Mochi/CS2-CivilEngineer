@@ -321,6 +321,21 @@ namespace CivilEngineer.Systems
                 if (!directTarget && flatDistance <= kSnapDistance * kSnapDistance)
                     ConsiderSnap(candidate.Node, point, true, ref node, ref best, ref bestDistance);
             }
+            // A node hit loses the incoming edge. Keep it as a tie-breaker
+            // only while snapping to an endpoint of the last successful preview.
+            if (CanFollow && node != Entity.Null && hitEdge == Entity.Null && m_FollowPreviewValid && m_FollowPreview.Curved
+                && m_Points.Length > 0 && math.all(m_Points[m_Points.Length - 1] == m_FollowPreviewStart)
+                && (m_FollowPreviewTo == node || (m_FollowPreviewTo == Entity.Null
+                    && now - m_FollowPreviewTime <= kRefreshSeconds
+                    && math.distancesq(m_FollowPreviewEnd.xz, best.xz) <= 4f * kSnapDistance * kSnapDistance)))
+            {
+                Entity incoming = m_FollowPreviewPointEdge != Entity.Null ? m_FollowPreviewPointEdge : m_FollowPreviewHit;
+                if (IsEligibleEdge(incoming))
+                {
+                    Game.Net.Edge ends = EntityManager.GetComponentData<Game.Net.Edge>(incoming);
+                    if (ends.m_Start == node || ends.m_End == node) hitEdge = incoming;
+                }
+            }
             m_ActiveSnap = node != Entity.Null ? node : pointEdge;
             m_ActiveSnapPosition = best;
             return best;
@@ -405,6 +420,7 @@ namespace CivilEngineer.Systems
 
         private MeasuredSegment FollowFallback(float3 start, float3 end, int reason, string description)
         {
+            m_LastFollowReason = description;
             uint bit = 1u << reason;
             if ((m_FollowFallbackReported & bit) == 0)
             {
@@ -419,7 +435,7 @@ namespace CivilEngineer.Systems
         // Try both directions from the first node. Never choose a branch at
         // an intermediate junction or guess between two successful routes.
         private bool TryFollowChain(Entity from, Entity target, float3 start, float3 end, out MeasuredSegment segment,
-            Entity excludedA = default, Entity excludedB = default)
+            Entity excludedA = default, Entity excludedB = default, Entity finalEdge = default)
         {
             segment = default;
             DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
@@ -432,7 +448,7 @@ namespace CivilEngineer.Systems
                 if (first == excludedA || first == excludedB || !IsEligibleEdge(first)) continue;
                 if (remainingSteps <= 0) return false;
                 if (!TryWalkChain(from, target, first, start, end, ref remainingSteps,
-                    out FixedList4096Bytes<Bezier4x3> chain, out bool budgetExhausted, excludedA, excludedB))
+                    out FixedList4096Bytes<Bezier4x3> chain, out bool budgetExhausted, excludedA, excludedB, finalEdge))
                 {
                     if (budgetExhausted) return false;
                     continue;
@@ -445,9 +461,30 @@ namespace CivilEngineer.Systems
             return math.isfinite(segment.Horizontal) && math.isfinite(segment.Length) && segment.Length > 0.01f;
         }
 
+        // Only for endpoints already matched by entity. A network curve can
+        // end short of the node centre. Move the adjacent handle with the
+        // endpoint to preserve its tangent. Never modify the ECS component.
+        private static bool AlignEndpoint(ref Bezier4x3 curve, bool atStart, float3 node)
+        {
+            float3 offset = node - (atStart ? curve.a : curve.d);
+            if (!math.all(math.isfinite(offset)) || math.abs(offset.y) > kNearbyHeightTolerance
+                || math.lengthsq(offset.xz) > kSnapDistance * kSnapDistance) return false;
+            if (atStart)
+            {
+                curve.a = node;
+                curve.b += offset;
+            }
+            else
+            {
+                curve.c += offset;
+                curve.d = node;
+            }
+            return true;
+        }
+
         private bool TryWalkChain(Entity from, Entity target, Entity edgeEntity, float3 start, float3 end,
             ref int remainingSteps, out FixedList4096Bytes<Bezier4x3> chain, out bool budgetExhausted,
-            Entity excludedA, Entity excludedB)
+            Entity excludedA, Entity excludedB, Entity finalEdge)
         {
             chain = default;
             budgetExhausted = false;
@@ -475,10 +512,11 @@ namespace CivilEngineer.Systems
                 float toleranceSq = kCurveEndpointTolerance * kCurveEndpointTolerance;
                 if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.b))
                     || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d))
-                    || math.distancesq(curve.a, position) > toleranceSq
-                    || math.distancesq(curve.d, nextPosition) > toleranceSq) return false;
+                    || !AlignEndpoint(ref curve, true, position)
+                    || !AlignEndpoint(ref curve, false, nextPosition)) return false;
                 chain.Add(curve);
-                if (next == target) return math.distancesq(nextPosition, end) <= toleranceSq;
+                if (next == target) return (finalEdge == Entity.Null || finalEdge == edgeEntity)
+                    && math.distancesq(nextPosition, end) <= toleranceSq;
                 visited.Add(next);
                 DynamicBuffer<Game.Net.ConnectedEdge> connected = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(next, true);
                 if (connected.Length > kMaxConnectedEdges) return false;
@@ -527,7 +565,7 @@ namespace CivilEngineer.Systems
             => math.isfinite(segment.Horizontal) && math.isfinite(segment.Length) && segment.Length > 0.01f;
 
         private bool TryFollowPartial(Entity fromNode, Entity fromEdge, float3 start, Entity toNode, Entity toEdge,
-            float3 end, out MeasuredSegment segment)
+            float3 end, out MeasuredSegment segment, Entity finalEdge = default)
         {
             segment = default;
             Bezier4x3 first = default;
@@ -550,9 +588,9 @@ namespace CivilEngineer.Systems
                 if (toNode == edge.m_Start || toNode == edge.m_End)
                 {
                     float t = toNode == edge.m_Start ? 0f : 1f;
-                    if (math.distancesq(MathUtils.Position(first, t), end) > kCurveEndpointTolerance * kCurveEndpointTolerance)
-                        return false;
-                    segment = MeasuredSegment.Network(CutDirected(first, fromT, t));
+                    Bezier4x3 clipped = CutDirected(first, fromT, t);
+                    if (!AlignEndpoint(ref clipped, false, end)) return false;
+                    segment = MeasuredSegment.Network(clipped);
                     return ValidFollowSegment(segment);
                 }
             }
@@ -562,9 +600,9 @@ namespace CivilEngineer.Systems
                 if (fromNode == edge.m_Start || fromNode == edge.m_End)
                 {
                     float t = fromNode == edge.m_Start ? 0f : 1f;
-                    if (math.distancesq(MathUtils.Position(last, t), start) > kCurveEndpointTolerance * kCurveEndpointTolerance)
-                        return false;
-                    segment = MeasuredSegment.Network(CutDirected(last, t, toT));
+                    Bezier4x3 clipped = CutDirected(last, t, toT);
+                    if (!AlignEndpoint(ref clipped, true, start)) return false;
+                    segment = MeasuredSegment.Network(clipped);
                     return ValidFollowSegment(segment);
                 }
             }
@@ -578,27 +616,36 @@ namespace CivilEngineer.Systems
             {
                 Entity from = fromEdge == Entity.Null ? fromNode : a == 0 ? fromEnds.m_Start : fromEnds.m_End;
                 if (!TryReadNode(from, out float3 fromPosition)) continue;
-                if (math.distancesq(fromPosition, fromEdge == Entity.Null ? start : a == 0 ? first.a : first.d)
+                if (fromEdge == Entity.Null && math.distancesq(fromPosition, start)
                     > kCurveEndpointTolerance * kCurveEndpointTolerance) continue;
                 for (int b = 0; b < (toEdge == Entity.Null ? 1 : 2); b++)
                 {
                     Entity to = toEdge == Entity.Null ? toNode : b == 0 ? toEnds.m_Start : toEnds.m_End;
                     if (!TryReadNode(to, out float3 toPosition)) continue;
-                    if (math.distancesq(toPosition, toEdge == Entity.Null ? end : b == 0 ? last.a : last.d)
+                    if (toEdge == Entity.Null && math.distancesq(toPosition, end)
                         > kCurveEndpointTolerance * kCurveEndpointTolerance) continue;
+                    if (from == to && finalEdge != Entity.Null && fromEdge != finalEdge) continue;
                     MeasuredSegment middle = default;
-                    if (from != to && !TryFollowChain(from, to, fromPosition, toPosition, out middle, fromEdge, toEdge))
+                    if (from != to && !TryFollowChain(from, to, fromPosition, toPosition, out middle, fromEdge, toEdge, finalEdge))
                         continue;
                     FixedList4096Bytes<Bezier4x3> chain = default;
                     if (fromEdge != Entity.Null && math.abs(fromT - a) > 0.00001f)
-                        chain.Add(CutDirected(first, fromT, a));
+                    {
+                        Bezier4x3 clipped = CutDirected(first, fromT, a);
+                        if (!AlignEndpoint(ref clipped, false, fromPosition)) continue;
+                        chain.Add(clipped);
+                    }
                     if (from != to)
                     {
                         if (middle.Chain.Length == 0) chain.Add(middle.Curve);
                         else for (int i = 0; i < middle.Chain.Length; i++) chain.Add(middle.Chain[i]);
                     }
                     if (toEdge != Entity.Null && math.abs(toT - b) > 0.00001f)
-                        chain.Add(CutDirected(last, b, toT));
+                    {
+                        Bezier4x3 clipped = CutDirected(last, b, toT);
+                        if (!AlignEndpoint(ref clipped, true, toPosition)) continue;
+                        chain.Add(clipped);
+                    }
                     if (chain.Length == 0) continue;
                     if (found.Length != 0) return false;
                     found = chain;
@@ -629,7 +676,7 @@ namespace CivilEngineer.Systems
                 && math.all(point == m_FollowPreviewEnd) && now - m_FollowPreviewTime < kRefreshSeconds)
                 return m_FollowPreview;
 
-            m_FollowPreview = CreateSegment(point, node, pointEdge, hitEdge);
+            m_FollowPreview = ResolveSegment(point, node, pointEdge, hitEdge);
             m_FollowPreviewPointEdge = pointEdge;
             m_FollowPreviewFrom = from;
             m_FollowPreviewTo = node;
@@ -643,6 +690,19 @@ namespace CivilEngineer.Systems
 
         private MeasuredSegment CreateSegment(float3 point, Entity node, Entity pointEdge, Entity hitEdge)
         {
+            MeasuredSegment result = ResolveSegment(point, node, pointEdge, hitEdge);
+            if (result.IsFallback)
+            {
+                int last = m_Points.Length - 1;
+                CS2Shared.RiverMochi.LogUtils.Info($"[Ruler] Straight fallback on click: node {m_PointNodes[last]} to {node}, edge {m_PointEdges[last]} to {pointEdge}, hit {hitEdge}, reason {m_LastFollowReason}");
+            }
+            return result;
+        }
+
+        private string m_LastFollowReason = string.Empty;
+
+        private MeasuredSegment ResolveSegment(float3 point, Entity node, Entity pointEdge, Entity hitEdge)
+        {
             int index = m_Points.Length - 1;
             float3 start = m_Points[index];
             Entity from = m_PointNodes[index];
@@ -653,6 +713,9 @@ namespace CivilEngineer.Systems
                 if ((from == Entity.Null && fromEdge == Entity.Null) || (node == Entity.Null && pointEdge == Entity.Null))
                     return MeasuredSegment.Straight(start, point);
                 if (TryFollowPartial(from, fromEdge, start, node, pointEdge, point, out MeasuredSegment partial))
+                    return partial;
+                if (node != Entity.Null && hitEdge != Entity.Null && pointEdge == Entity.Null
+                    && TryFollowPartial(from, fromEdge, start, node, pointEdge, point, out partial, hitEdge))
                     return partial;
                 return FollowFallback(start, point, 6, "no unambiguous partial-edge route");
             }
@@ -685,6 +748,8 @@ namespace CivilEngineer.Systems
             {
                 if (TryFollowChain(from, node, start, point, out MeasuredSegment chain))
                     return chain;
+                if (hitEdge != Entity.Null && TryFollowChain(from, node, start, point, out chain, finalEdge: hitEdge))
+                    return chain;
                 return FollowFallback(start, point, 2, "no unambiguous connected chain");
             }
             if (ambiguous) return FollowFallback(start, point, 3, "parallel edges ambiguous");
@@ -694,8 +759,8 @@ namespace CivilEngineer.Systems
             if (ends.m_Start != from) curve = MathUtils.Invert(curve);
             if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.b))
                 || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d))
-                || math.distancesq(curve.a, start) > kCurveEndpointTolerance * kCurveEndpointTolerance
-                || math.distancesq(curve.d, point) > kCurveEndpointTolerance * kCurveEndpointTolerance)
+                || !AlignEndpoint(ref curve, true, start)
+                || !AlignEndpoint(ref curve, false, point))
                 return FollowFallback(start, point, 4, "invalid curve or endpoint mismatch");
 
             MeasuredSegment segment = MeasuredSegment.Network(curve);
