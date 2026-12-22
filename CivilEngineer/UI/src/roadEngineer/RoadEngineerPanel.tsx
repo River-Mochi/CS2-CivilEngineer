@@ -39,6 +39,7 @@ import { engineeringStatus, formatMinimumRadius, quadrantBearing, slopeStatus } 
 import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
+import invisibleIcon from "../../images/invisible-network.svg";
 
 
 const smoothRecovery$ = bindValue<boolean>(CHANNEL, "RoadSmoothRecovery", true);
@@ -82,7 +83,6 @@ const measureState$ = bindValue<number>(CHANNEL, "MeasureState", 0);
 const activeAreaKind$ = bindValue<number>(CHANNEL, "ActiveAreaKind", 0);
 const rulerSettingsOpen$ = bindValue<boolean>(CHANNEL, "RulerSettingsOpen", true);
 const areaSummary$ = bindValue<string>(CHANNEL, "AreaSummary", "");
-const lastAreaSummary$ = bindValue<string>(CHANNEL, "LastAreaSummary", "");
 const areaTotals$ = bindValue<boolean>(CHANNEL, "AreaTotals", true);
 const areaContextKeys: LocaleKey[] = [
     "CivilEngineer.UI.Measure.AreaUnsupported",
@@ -178,7 +178,7 @@ const PanelTabs = ({ ruler, onDrag }: { ruler: boolean; onDrag: PanelDragStart }
             if (!selected) trigger(CHANNEL, isRuler ? "SelectRulerTab" : "SelectStatsTab");
         };
         return <SideTooltip tooltip={title} side="above">
-            <div className={`${styles.panelTab} ${selected ? styles.panelTabSelected : ""}`}
+            <div className={`${styles.panelTab} ${isRuler ? styles.rulerTab : ""} ${selected ? styles.panelTabSelected : ""}`}
                 role="tab" tabIndex={0} aria-selected={selected} aria-label={title}
                 onMouseDown={event => onDrag(event, select)}
                 onKeyDown={event => {
@@ -192,7 +192,7 @@ const PanelTabs = ({ ruler, onDrag }: { ruler: boolean; onDrag: PanelDragStart }
         </SideTooltip>;
     };
     return <div className={styles.panelTabs} role="tablist" aria-label="Civil Engineer">
-        {tab(false, "CEN", localize("CivilEngineer.UI.RoadEngineer.PanelTitle"), statsIcon)}
+        {tab(false, "CIV", localize("CivilEngineer.UI.RoadEngineer.PanelTitle"), statsIcon)}
         {tab(true, localize("CivilEngineer.UI.Measure.TabLabel"), localize("CivilEngineer.UI.Measure.Title"), rulerIcon)}
     </div>;
 };
@@ -248,7 +248,6 @@ const MeasurePanel = () => {
     const showSettings = useValue(rulerSettingsOpen$);
     const measureActive = useValue(measureActive$);
     const areaSummary = useValue(areaSummary$);
-    const lastAreaSummary = useValue(lastAreaSummary$);
     const showAreaTotals = useValue(areaTotals$);
     const [geometryOpen, setGeometryOpen] = useState(false);
     const localize = usePanelLocalization();
@@ -281,6 +280,7 @@ const MeasurePanel = () => {
     const scaleWithZoom = useValue(measureGeometryScaleWithZoom$);
     const [picker, setPicker] = useState<PickerDirection | null>(null);
     const resolver = VanillaComponentResolver.instance;
+    const roundButton = resolver.roundHighlightButtonTheme["button"] ?? "";
     useEffect(() => {
         document.body.classList.toggle("etkCompactPickerOpen", picker !== null);
         return () => document.body.classList.remove("etkCompactPickerOpen");
@@ -347,11 +347,9 @@ const MeasurePanel = () => {
             </div>
         </div>;
     };
-    const [lastKind, ...lastReading] = lastAreaSummary.split("|");
     const liveArea = Boolean(areaSummary);
-    const showNativeReading = showAreaTotals && (liveArea || Boolean(lastAreaSummary));
-    const nativeKind = liveArea ? areaKind : Number(lastKind);
-    const [preview, perimeter, squareMeters, direct, elevation] = liveArea ? areaSummary.split("|") : lastReading;
+    const showNativeReading = showAreaTotals && liveArea;
+    const [preview, perimeter, squareMeters, , elevation] = areaSummary.split("|");
     const nativeMetric = (key: LocaleKey, value: string) =>
         <div className={styles.row}><span className={styles.label}>{localize(key)}</span>
             <span className={styles.value}>{value}</span></div>;
@@ -364,17 +362,18 @@ const MeasurePanel = () => {
         <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
             <PanelTabs ruler onDrag={handlePanelDragStart} />
             <SideTooltip tooltip={localize(showSettings ? "CivilEngineer.UI.RoadEngineer.HideSettings" : "CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
-                <Button className={`${styles.iconButton} ${showSettings ? styles.gearActive : ""}`} variant="icon"
+                <Button className={`${roundButton} ${styles.iconButton} ${showSettings ? styles.gearActive : ""}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
                     aria-label={localize("CivilEngineer.UI.Measure.Settings")} aria-pressed={showSettings}
                     onSelect={() => trigger(CHANNEL, "SetRulerSettingsOpen", !showSettings)}>
                     <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
                 </Button>
             </SideTooltip>
-            <Button className={styles.iconButton} variant="icon"
-                aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}
-                onSelect={() => trigger(CHANNEL, "ClosePanel")}>
-                <img src={closeIconSrc} className={styles.closeIcon} alt="" />
-            </Button>
+            <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above">
+                <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
+                    aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")} onSelect={() => trigger(CHANNEL, "ClosePanel")}>
+                    <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
+                </Button>
+            </SideTooltip>
         </div>
         <div className={styles.summary}>
             <div className={styles.measureStatus}>
@@ -420,14 +419,12 @@ const MeasurePanel = () => {
             </div>
             {(areaKind !== 0 || showNativeReading) && <div className={styles.nativeMeasurement}>
                 <div className={styles.measureInstruction}>
-                    {showNativeReading && !liveArea ? localize("CivilEngineer.UI.Measure.LastArea") + " · " : ""}
-                    {localize(areaContextKeys[showNativeReading ? nativeKind : areaKind] ?? areaContextKeys[0])}
+                    {localize(areaContextKeys[areaKind] ?? areaContextKeys[0])}
                     {liveArea && preview === "1" ? " · " + localize("CivilEngineer.UI.Measure.AreaPreview") : ""}
                 </div>
                 {showNativeReading && <>
                     {nativeMetric("CivilEngineer.UI.Measure.Perimeter", distance(Number(perimeter)))}
-                    {nativeMetric("CivilEngineer.UI.Measure.Area", Number(squareMeters).toFixed(decimals) + " m²")}
-                    {direct && nativeMetric("CivilEngineer.UI.Measure.VertexPerimeter3D", distance(Number(direct)))}
+                    {nativeMetric("CivilEngineer.UI.Measure.Area", areaText(Number(squareMeters)))}
                     {elevation && nativeMetric("CivilEngineer.UI.Measure.ElevationRange", height(Number(elevation)))}
                 </>}
             </div>}
@@ -461,31 +458,31 @@ const MeasurePanel = () => {
                     </div>
                 </div>
                 <div className={styles.measureLineRow}>
-                    <span className={styles.label}>{localize("CivilEngineer.UI.Measure.TextColor")}</span>
+                    <span className={styles.label}>{localize("CivilEngineer.UI.Measure.Text")}</span>
                     <div className={styles.measureLineControls}>
-                        <div className={styles.measureLineSwatch}><RoadColorField value={{r: textR, g: textG, b: textB, a: 1}} alpha={false}
-                            onChange={v => { const color = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureTextColor", color.r, color.g, color.b); }}
-                            onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
-                        <div className={styles.measureLineStepper}>
-                            <RepeatStepButton label={localize("CivilEngineer.UI.Measure.TextColor")} value={textPercent} step={-10} min={70} max={200}
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.TextSize")} side="right"><div className={styles.measureLineStepper}>
+                            <RepeatStepButton label={localize("CivilEngineer.UI.Measure.TextSize")} value={textPercent} step={-10} min={70} max={200}
                                 onChange={next => trigger(CHANNEL, "SetMeasureTextPercent", next)}
                                 className={`${styles.choice} ${styles.fontStep}`} focusKey={resolver.FOCUS_DISABLED} />
                             <span className={styles.measureLineValue}>{textPercent}%</span>
-                            <RepeatStepButton label={localize("CivilEngineer.UI.Measure.TextColor")} value={textPercent} step={10} min={70} max={200}
+                            <RepeatStepButton label={localize("CivilEngineer.UI.Measure.TextSize")} value={textPercent} step={10} min={70} max={200}
                                 onChange={next => trigger(CHANNEL, "SetMeasureTextPercent", next)}
                                 className={`${styles.choice} ${styles.fontStep}`} focusKey={resolver.FOCUS_DISABLED} />
-                        </div>
+                        </div></SideTooltip>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.TextColor")} side="right"><div className={styles.measureLineSwatch}><RoadColorField value={{r: textR, g: textG, b: textB, a: 1}} alpha={false}
+                            onChange={v => { const color = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureTextColor", color.r, color.g, color.b); }}
+                            onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div></SideTooltip>
                         {resetButton(localize("CivilEngineer.UI.Measure.ResetSize") + " " + localize("CivilEngineer.UI.Measure.TextColor"),
                             () => trigger(CHANNEL, "ResetMeasureTextStyle"))}
                     </div>
                 </div>
                 <div className={styles.measureLineRow}>
-                    <span className={styles.label}>{localize("CivilEngineer.UI.Measure.BackgroundColor")}</span>
+                    <span className={styles.label}>{localize("CivilEngineer.UI.Measure.Background")}</span>
                     <div className={styles.measureLineControls}>
-                        <div className={styles.measureLineSwatch}><RoadColorField value={{r: backgroundR, g: backgroundG, b: backgroundB, a: backgroundA}} alpha={true}
-                            onChange={v => { const color = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureBackgroundColor", color.r, color.g, color.b, color.a); }}
-                            onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div>
                         <span className={styles.measureLineValue}>{Math.round(backgroundA * 100)}%</span>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.BackgroundColor")} side="right"><div className={styles.measureLineSwatch}><RoadColorField value={{r: backgroundR, g: backgroundG, b: backgroundB, a: backgroundA}} alpha={true}
+                            onChange={v => { const color = normalizeColorFieldValue(v); trigger(CHANNEL, "SetMeasureBackgroundColor", color.r, color.g, color.b, color.a); }}
+                            onPicker={direction => { setPicker(direction); if (direction === null) saveLine(); }} /></div></SideTooltip>
                         {resetButton(localize("CivilEngineer.UI.Measure.ResetSize") + " " + localize("CivilEngineer.UI.Measure.BackgroundColor"),
                             () => trigger(CHANNEL, "ResetMeasureBackgroundColor"))}
                     </div>
@@ -562,18 +559,25 @@ export const RulerLabels = () => {
     return <div className={styles.rulerLabelOverlay} aria-hidden="true">
         {hint && <div className={styles.rulerExtraHint}>{hint}</div>}
         {snapshot.split(";").filter(Boolean).map(segment => {
-        const [id, x, y, meters, slope] = segment.split("|").map(Number);
+        const [id, x, y, meters, slope, perimeter] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
-        const isArea = id === -1;
+        const isArea = id === -1 || id === -2;
         const fontSize = 13 * fontPercent / 100 * Math.max(1, Math.min(1.4, zoomScale));
         if (isArea) {
             const areaText = (units ? meters / 64 : imperial ? meters / (0.9144 * 0.9144) : meters)
                 .toFixed(precise ? decimals : 1) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
-            const title = localize("CivilEngineer.UI.Measure.Area");
-            const width = Math.ceil((title.length + 1 + areaText.length) * fontSize * 0.78 + 12);
+            const areaLine = localize("CivilEngineer.UI.Measure.Area") + "\u00a0" + areaText;
+            const perimeterLine = id === -2 && Number.isFinite(perimeter)
+                ? localize("CivilEngineer.UI.Measure.Perimeter") + "\u00a0"
+                    + (units ? perimeter / 8 : imperial ? perimeter / 0.9144 : perimeter).toFixed(precise ? decimals : 1)
+                    + (units ? "\u00a0U" : imperial ? "\u00a0yd" : "\u00a0m")
+                : "";
+            // A single text node avoids Cohtml laying out separate text children as rows.
+            const width = Math.ceil(Math.max(areaLine.length, perimeterLine.length) * fontSize * 0.82 + 16);
             return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel}`}
                 style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: textColor, backgroundColor }}>
-                <div className={styles.rulerLabelLine}>{title}{" "}{areaText}</div>
+                <div className={styles.rulerLabelLine}>{areaLine}</div>
+                {perimeterLine && <div className={styles.rulerLabelLine}>{perimeterLine}</div>}
             </div>;
         }
         const value = units ? meters / 8 : imperial ? meters / 0.9144 : meters;
@@ -849,7 +853,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
             <div className={styles.summary}>
                 {rows.map(([id, label, value, hint]) => id === "Engineering profile"
                     ? <div key={id} className={styles.row}>
-                        <span className={styles.label}>{label}</span>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Engineering.ProfileHint")} side="left"><span className={styles.label}>{label}</span></SideTooltip>
                         <EngineeringProfileSelector profile={engineeringProfile} />
                     </div>
                     : <SideTooltip key={id} tooltip={hint} side="left">
@@ -893,7 +897,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     {toggle(localize("CivilEngineer.UI.RoadEngineer.HideRoadLabels"), hidden, () => trigger(CHANNEL, "ToggleRoadLabels"))}
                 </div>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks")}</span>
+                    <div className={styles.settingRow}><span className={styles.label}><img src={invisibleIcon} className={styles.invisibleIcon} alt="" />{localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks")}</span>
                         {toggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks, () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks))}
                     </div>
                 </SideTooltip>
@@ -953,16 +957,16 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
-                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
-                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
-                    </div>
-                </SideTooltip>
                 <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.arcAngleIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
                 </div></div>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ShowDecimalsHint")} side="right">
+                    <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.ShowDecimals")}</span>
+                        {toggle(localize("CivilEngineer.UI.RoadEngineer.ShowDecimals"), filtered && preciseFloating, () => trigger(CHANNEL, "SetRoadPreciseFloatingLabels", !preciseFloating), !filtered)}
+                    </div>
+                </SideTooltip>
                 <div className={styles.settingRow}><span>{localize("CivilEngineer.UI.RoadEngineer.LabelFont")}</span><div className={styles.buttons}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.FontHint")} side="right"><div className={styles.buttons}>
                         <RepeatStepButton label={localize("CivilEngineer.UI.RoadEngineer.LabelFont")} value={labelFontPercent} step={-10} min={100} max={120}
@@ -991,7 +995,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <div className={styles.settingRow}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.DirectionVisibilityHint")} side="right">
                         <div className={styles.settingRow}>
-                            <img src={compassIcon} className={styles.arcAngleIcon} alt="" />
+                            <img src={compassIcon} className={`${styles.arcAngleIcon} ${styles.compassSettingIcon}`} alt="" />
                             {toggle(localize("CivilEngineer.UI.RoadEngineer.Compass"), showRoadDirection, () => trigger(CHANNEL, "SetShowRoadDirection", !showRoadDirection))}
                         </div>
                     </SideTooltip>
@@ -1054,7 +1058,10 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
     const localize = usePanelLocalization();
     const codes = ["Vanilla", "US", "DE", "CN", "JP", "IN"];
     const icons = ["Media/Tutorials/GameLogo.svg", flagUS, flagDE, flagCN, flagJP, flagIN];
-    const tooltip = localize("CivilEngineer.UI.Engineering.Profile");
+    const tooltip = localize("CivilEngineer.UI.Engineering.ProfileHint");
+    const countryKeys = ["CivilEngineer.UI.Engineering.Vanilla", "CivilEngineer.UI.Engineering.CountryUS",
+        "CivilEngineer.UI.Engineering.CountryDE", "CivilEngineer.UI.Engineering.CountryCN",
+        "CivilEngineer.UI.Engineering.CountryJP", "CivilEngineer.UI.Engineering.CountryIN"] as const;
     const theme = {
         ...VanillaComponentResolver.instance.commonDropdownTheme,
         dropdownToggle: styles.profileToggle,
@@ -1066,13 +1073,14 @@ const EngineeringProfileSelector = ({ profile }: { profile: number }) => {
     return <Dropdown alignment="right" theme={theme} content={[0, 1, 3, 2, 5, 4].map(index =>
         <DropdownItem key={codes[index]} value={index} selected={profile === index}
             className={profile === index ? styles.profileItemSelected : ""}
+            tooltip={localize(countryKeys[index]) + " · " + (index === 0 ? localize("CivilEngineer.UI.Engineering.VanillaHint") : tooltip)}
             onChange={value => trigger(CHANNEL, "SetEngineeringProfile", value)}>
-            <span style={{display: "flex", alignItems: "center"}}>
+            <span className={styles.profileItemContent}>
                 <img src={icons[index]} className={styles.profileLogo} style={{marginRight: "5rem"}} alt="" />
                 <span>{index === 0 ? localize("CivilEngineer.UI.Engineering.Vanilla") : codes[index]}</span>
             </span>
         </DropdownItem>)}>
-        <DropdownToggle className={styles.profileToggle} tooltip={tooltip} aria-label={tooltip}>
+        <DropdownToggle className={styles.profileToggle} tooltip={tooltip} showHint={true} aria-label={tooltip}>
             {profile === 0 ? <img src="Media/Tutorials/GameLogo.svg" className={styles.profileLogo} alt={localize("CivilEngineer.UI.Engineering.Vanilla")} />
                 : <span className={styles.profileCode}>{codes[profile]}</span>}
             <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
@@ -1100,7 +1108,7 @@ const RoadColorField = ({ value, alpha, onChange, onPicker }: {
         return next;
     };
     const colorStyle = compactSwatchStyle(value, hovered, true);
-    return <div ref={shell} className={`${swatchStyles.guidelineColorShell} ${styles.swatch} ${hovered ? styles.swatchHovered : ""}`}
+    return <div ref={shell} className={`${swatchStyles.guidelineColorShell} ${styles.swatch} ${hovered ? swatchStyles.guidelineColorShellHovered : ""}`}
         style={{backgroundColor: colorStyle.backgroundColor}} onMouseOver={() => { setHovered(true); updateDirection(); }}
         onMouseLeave={() => setHovered(false)} onMouseDown={updateDirection}>
         <ColorField focusKey={resolver.FOCUS_DISABLED} className={swatchStyles.guidelineColorField}

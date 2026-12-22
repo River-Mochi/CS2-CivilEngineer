@@ -50,6 +50,7 @@
     align-self: stretch;
     flex-grow: 1;
     min-width: 0;
+    margin-right: 4rem;
 }
 .panelTabs .panelTab {
     display: flex;
@@ -69,13 +70,16 @@
     border-bottom-style: solid;
     border-bottom-color: transparent;
 }
+.panelTabs .rulerTab {
+    flex-grow: 0.85;
+}
 .panelTab:hover {
     background-color: rgba(56, 130, 165, 0.16);
 }
 .panelTab img {
-    width: calc(18rem + 4rem * var(--fontScaleChange));
-    height: calc(18rem + 4rem * var(--fontScaleChange));
-    margin-left: 2rem;
+    width: calc(21rem + 5rem * var(--fontScaleChange));
+    height: calc(21rem + 5rem * var(--fontScaleChange));
+    margin-left: 5rem;
     flex-shrink: 0;
 }
 .panelTabs .panelTabSelected {
@@ -120,13 +124,13 @@
     transform: scale(1.12);
 }
 .closeIcon {
-    width: calc(21rem + 10.5rem * var(--fontScaleChange));
-    height: calc(21rem + 10.5rem * var(--fontScaleChange));
+    width: calc(18rem + 9rem * var(--fontScaleChange));
+    height: calc(18rem + 9rem * var(--fontScaleChange));
     opacity: 0.70;
 }
 .iconButton:hover .closeIcon {
     opacity: 1;
-    transform: scale(1.10);
+    transform: none;
 }
 .roadLabelEye {
     width: calc(19rem + 9.5rem * var(--fontScaleChange));
@@ -135,8 +139,8 @@
     flex-shrink: 0;
 }
 .gearIcon {
-    width: calc(21rem + 10.5rem * var(--fontScaleChange));
-    height: calc(21rem + 10.5rem * var(--fontScaleChange));
+    width: calc(18rem + 9rem * var(--fontScaleChange));
+    height: calc(18rem + 9rem * var(--fontScaleChange));
     position: relative;
     top: -0.5rem;
 }
@@ -159,6 +163,13 @@
     border-top-right-radius: 4rem;
     border-bottom-left-radius: 4rem;
     border-bottom-right-radius: 4rem;
+}
+.iconButton.gearActive:hover {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
 }
 .iconButton:hover .gearIcon,
 .gearActive .gearIcon {
@@ -736,6 +747,16 @@
     opacity: 1;
     flex-shrink: 0;
 }
+.compassSettingIcon {
+    margin-right: 7rem;
+}
+.invisibleIcon {
+    width: calc(20rem + 10rem * var(--fontScaleChange));
+    height: calc(20rem + 10rem * var(--fontScaleChange));
+    margin-right: 4rem;
+    flex-shrink: 0;
+    opacity: 0.88;
+}
 .dualColorRow > .buttons:last-child {
     margin-left: auto;
 }
@@ -969,7 +990,16 @@
 .measureActionsPaused .measureResumeAction {
     flex-basis: 100%;
     flex-grow: 1;
-    min-width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    border-top-color: rgba(255,255,255,0.82) !important;
+    border-right-color: rgba(255,255,255,0.82) !important;
+    border-bottom-color: rgba(255,255,255,0.82) !important;
+    border-left-color: rgba(255,255,255,0.82) !important;
+    box-shadow: inset 0 0 5rem rgba(255,255,255,0.28) !important;
+}
+.measureActionsPaused .measureResumeAction:hover {
+    box-shadow: inset 0 0 5rem rgba(255,255,255,0.46) !important;
 }
 .measureAction.controlDisabled:hover {
     color: rgba(255,255,255,0.52) !important;
@@ -1024,8 +1054,10 @@
     color: #75dbe7;
     font-weight: 700;
     transform: translate(-50%, -50%);
+    align-items: center;
+    justify-content: center;
 }
-.rulerSlopeLine {
+.rulerLabelLine.rulerSlopeLine {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -1037,6 +1069,8 @@
 }
 
 .rulerLabelLine {
+    display: block;
+    line-height: 1.15;
     white-space: nowrap;
     text-align: center;
     width: 100%;
@@ -1142,10 +1176,12 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    margin-left: 3rem;
+    margin-left: 0;
 }
 .measureLineValue {
-    width: calc(34rem + 17rem * var(--fontScaleChange));
+    width: calc(36rem + 25rem * var(--fontScaleChange));
+    margin-left: 3rem;
+    margin-right: 3rem;
     flex-shrink: 0;
     text-align: center;
     color: var(--textColorDim);
@@ -1160,15 +1196,19 @@
 .geometrySection {
     margin-top: 4rem;
 }
-.geometryLauncher {
+.profileToggle.geometryLauncher {
     margin-left: auto;
     width: calc(52rem + 26rem * var(--fontScaleChange));
     min-width: calc(52rem + 26rem * var(--fontScaleChange));
     max-width: calc(52rem + 26rem * var(--fontScaleChange));
+    height: calc(32rem + 16rem * var(--fontScaleChange));
+    min-height: calc(32rem + 16rem * var(--fontScaleChange));
+    max-height: calc(32rem + 16rem * var(--fontScaleChange));
 }
 .geometryLauncher .icon {
-    width: calc(22rem + 11rem * var(--fontScaleChange));
-    height: calc(22rem + 11rem * var(--fontScaleChange));
+    width: calc(28rem + 14rem * var(--fontScaleChange));
+    height: calc(28rem + 14rem * var(--fontScaleChange));
+    opacity: 1;
 }
 .geometryPanel {
     margin-top: 2rem;
@@ -1255,6 +1295,12 @@
     color: #e2f2f7;
     text-align: left;
     font-size: calc(16rem + 8rem * var(--fontScaleChange));
+}
+.profileItemContent {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 .profileItem:hover {
     background-color: rgba(92, 158, 174, 0.28);

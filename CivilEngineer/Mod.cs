@@ -27,7 +27,7 @@ namespace CivilEngineer
     {
         public const string ModName = "Civil Engineer";
         public const string ModId = "CivilEngineer";
-        public const string ModTag = "[CEN]";
+        public const string ModTag = "[CIV]";
 
         internal const string kTogglePanelActionName = "TogglePanel";
         internal const string kToggleRoadAngleTooltipsActionName = "ToggleRoadAngleTooltips";

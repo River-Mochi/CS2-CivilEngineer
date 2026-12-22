@@ -30,7 +30,7 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – 토목 측정 도구" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – 토목 측정 도구" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "동작" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "키 설정" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "현실적인 설계 안내" },
@@ -69,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "로그 열기" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log를 엽니다. 없으면 Logs 폴더를 엽니다." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ CEN 측정 정보에 비용 표시" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ CIV 측정 정보에 비용 표시" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "CEN 측정 정보 마지막 줄에 게임의 건설 비용을 표시합니다.\n\n" +
+                    "CIV 측정 정보 마지막 줄에 게임의 건설 비용을 표시합니다.\n\n" +
                     "기본값은 꺼짐. 떠 있는 라벨은 추가되지 않습니다."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 패널 자동 표시" },

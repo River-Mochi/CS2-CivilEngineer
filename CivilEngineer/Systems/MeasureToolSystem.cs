@@ -31,6 +31,7 @@ namespace CivilEngineer.Systems
         private const float kMarkerSize = 0.65f;
         private FixedList512Bytes<float3> m_Points;
         private FixedList512Bytes<Entity> m_PointNodes;
+        private FixedList512Bytes<Entity> m_PointEdges;
         private NativeList<MeasuredSegment> m_Segments;
         private JobHandle m_SegmentReader;
         private MeasuredSegment m_PreviewSegment;
@@ -139,6 +140,7 @@ namespace CivilEngineer.Systems
         {
             m_Points.Clear();
             m_PointNodes.Clear();
+            m_PointEdges.Clear();
             m_SegmentReader.Complete();
             m_Segments.Clear();
             ResetNodeSearch();
@@ -177,6 +179,7 @@ namespace CivilEngineer.Systems
             if (count > 1) RemoveLastSegment();
             m_Points.RemoveAt(count - 1);
             m_PointNodes.RemoveAt(count - 1);
+            m_PointEdges.RemoveAt(count - 1);
             m_Finished = false;
             m_HasPreview = false;
         }
@@ -185,7 +188,7 @@ namespace CivilEngineer.Systems
         {
             if (!CanClose) return;
             // The closing edge is implicit; it does not consume a point slot.
-            AppendSegment(CreateSegment(m_Points[0], m_PointNodes[0], hitEdge));
+            AppendSegment(CreateSegment(m_Points[0], m_PointNodes[0], m_PointEdges[0], hitEdge));
             m_Closed = true;
             m_CurvedBoundary = false;
             for (int i = 0; i < m_Segments.Length; i++)
@@ -278,16 +281,17 @@ namespace CivilEngineer.Systems
             return lastToStartSq > 0.0001f && math.distancesq(point, m_Points[0]) <= closeDistanceSq;
         }
 
-        private void AddPoint(float3 point, Entity node, Entity hitEdge)
+        private void AddPoint(float3 point, Entity node, Entity pointEdge, Entity hitEdge)
         {
             if (m_Points.Length >= MaxPoints) return;
             if (m_Points.Length > 0)
             {
                 if (math.distancesq(point, m_Points[m_Points.Length - 1]) < 0.0001f) return;
-                AppendSegment(CreateSegment(point, node, hitEdge));
+                AppendSegment(CreateSegment(point, node, pointEdge, hitEdge));
             }
             m_Points.Add(point);
             m_PointNodes.Add(node);
+            m_PointEdges.Add(pointEdge);
             if (m_Points.Length >= MaxPoints) Finish();
         }
 
@@ -327,13 +331,14 @@ namespace CivilEngineer.Systems
             bool atLimit = m_Points.Length >= MaxPoints && !m_Closed;
             if (valid && (!m_Finished || atLimit))
             {
-                float3 point = SnapPoint(entity, hit.m_HitPosition, out Entity node, out Entity hitEdge);
+                float3 point = SnapPoint(entity, hit.m_HitPosition, out Entity node, out Entity pointEdge, out Entity hitEdge);
                 bool closing = NearStart(hit.m_HitPosition);
                 // The 8 m network snap radius must not enlarge the 3 m closure target.
                 if (!closing && NearStart(point))
                 {
                     point = hit.m_HitPosition;
                     node = Entity.Null;
+                    pointEdge = Entity.Null;
                     m_ActiveSnap = Entity.Null;
                 }
                 m_ClosingPreview = closing;
@@ -341,12 +346,13 @@ namespace CivilEngineer.Systems
                 {
                     point = m_Points[0];
                     node = m_PointNodes[0];
+                    pointEdge = m_PointEdges[0];
                     m_ActiveSnap = Entity.Null;
                 }
                 if (applyAction.WasPressedThisFrame())
                 {
                     if (closing) CloseArea(hitEdge);
-                    else if (!m_Finished && !atLimit) AddPoint(point, node, hitEdge);
+                    else if (!m_Finished && !atLimit) AddPoint(point, node, pointEdge, hitEdge);
                 }
 
                 if (!m_Closed && m_Points.Length > 0
@@ -354,7 +360,7 @@ namespace CivilEngineer.Systems
                 {
                     m_Preview = point;
                     m_HasPreview = math.distancesq(m_Points[m_Points.Length - 1], point) >= 0.0001f;
-                    if (m_HasPreview) m_PreviewSegment = CreatePreviewSegment(point, node, hitEdge);
+                    if (m_HasPreview) m_PreviewSegment = CreatePreviewSegment(point, node, pointEdge, hitEdge);
                 }
             }
 

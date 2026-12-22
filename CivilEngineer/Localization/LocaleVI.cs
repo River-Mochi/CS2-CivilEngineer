@@ -30,7 +30,7 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – Kỹ thuật xây dựng" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – Kỹ thuật xây dựng" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Thao tác" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Phím tắt" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Hướng dẫn thực tế" },
@@ -69,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Mở log" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Mở CivilEngineer.log hoặc thư mục Logs nếu thiếu tệp." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Hiện chi phí trong CEN Số liệu" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Hiện chi phí trong CIV Số liệu" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Hiện chi phí xây dựng của game ở hàng cuối bảng CEN Số liệu.\n\n" +
+                    "Hiện chi phí xây dựng của game ở hàng cuối bảng CIV Số liệu.\n\n" +
                     "Mặc định tắt. Không thêm nhãn nổi."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Tự hiện bảng" },

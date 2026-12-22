@@ -30,7 +30,7 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – Bauingenieur" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – Bauingenieur" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Aktionen" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Tastenkürzel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistische Planungshilfe" },
@@ -69,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Log öffnen" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Öffnet CivilEngineer.log oder, falls die Datei fehlt, den Logs-Ordner." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Kosten in CEN-Statistik anzeigen" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Kosten in CIV-Statistik anzeigen" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Zeigt die Baukosten des Spiels in der letzten Zeile der CEN-Statistik.\n\n" +
+                    "Zeigt die Baukosten des Spiels in der letzten Zeile der CIV-Statistik.\n\n" +
                     "Standardmäßig aus. Kein zusätzliches schwebendes Label."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Panel automatisch öffnen" },

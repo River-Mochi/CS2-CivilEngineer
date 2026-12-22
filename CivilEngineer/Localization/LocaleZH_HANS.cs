@@ -30,7 +30,7 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – 土木工程工具" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – 土木工程工具" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "操作" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "快捷键" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "现实工程指引" },
@@ -69,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "打开日志" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "打开 CivilEngineer.log；文件不存在时打开 Logs 文件夹。" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 在CEN 数据中显示费用" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ 在CIV 数据中显示费用" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "在CEN 数据面板的最后一行显示游戏计算的建造费用。\n\n" +
+                    "在CIV 数据面板的最后一行显示游戏计算的建造费用。\n\n" +
                     "默认关闭。不增加浮动标签。"
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ 自动显示面板" },

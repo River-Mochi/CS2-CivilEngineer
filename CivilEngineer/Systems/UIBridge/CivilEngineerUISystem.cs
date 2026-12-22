@@ -188,8 +188,6 @@ namespace CivilEngineer.UI
         {
             m_LastSelectedTab = PanelTab.Stats;
             m_RulerOpen = false;
-            ResetPendingArea();
-            m_ConfirmedAreaReading = string.Empty;
             UpdateIfChanged(m_RulerSettingsOpen, true);
             base.OnGamePreload(purpose, mode);
         }

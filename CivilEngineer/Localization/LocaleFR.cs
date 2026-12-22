@@ -30,7 +30,7 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – Génie civil" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – Génie civil" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Actions" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Raccourcis" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Aide à la conception réaliste" },
@@ -69,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Ouvrir le journal" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Ouvre CivilEngineer.log ou le dossier Logs si le fichier manque." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Afficher le coût dans CEN Stats" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Afficher le coût dans CIV Stats" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Affiche le coût de construction du jeu sur la dernière ligne de CEN Stats.\n\n" +
+                    "Affiche le coût de construction du jeu sur la dernière ligne de CIV Stats.\n\n" +
                     "Désactivé par défaut. Pas d’étiquette flottante supplémentaire."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Afficher automatiquement" },

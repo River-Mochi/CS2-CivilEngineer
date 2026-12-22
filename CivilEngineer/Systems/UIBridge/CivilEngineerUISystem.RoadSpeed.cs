@@ -21,7 +21,7 @@ namespace CivilEngineer.UI
     public partial class CivilEngineerUISystem
     {
         // Match ASL's normal display (not its optional double-speed display).
-        // Game simulation units convert at 3.6; CEN intentionally uses half that
+        // Game simulation units convert at 3.6; CIV intentionally uses half that
         // for player-facing nominal speeds and prefab design-speed proxies.
         // Live lane overrides affect the speed display, not the design reference.
         private const float kNominalKmhPerSpeedUnit = 1.8f;

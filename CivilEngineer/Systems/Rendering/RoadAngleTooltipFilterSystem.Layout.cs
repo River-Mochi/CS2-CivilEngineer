@@ -524,7 +524,7 @@ namespace CivilEngineer.Systems
                 {
                     // Use an existing native numeric unit as an explicit marker
                     // for a recovered value, including exact whole numbers.
-                    // The CEN UI formats it as an angle or distance by its icon.
+                    // The CIV UI formats it as an angle or distance by its icon.
                     // Native GuideLineTooltipSystem restores the normal unit and
                     // rounded value each update; no permanent widget changes.
                     tooltip.value = precise;

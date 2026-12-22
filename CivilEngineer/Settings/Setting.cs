@@ -176,7 +176,7 @@ namespace CivilEngineer
         [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kTogglePanelActionName, shift: true)]
         public ProxyBinding TogglePanelBinding { get; set; }
 
-        // CEN is the sole owner of the drawing-label shortcut.
+        // CIV is the sole owner of the drawing-label shortcut.
         [SettingsUISection(KeyBindings, kKeyBindings)]
         [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadAngleTooltipsActionName)]
         public ProxyBinding ToggleRoadAngleTooltipsBinding { get; set; }

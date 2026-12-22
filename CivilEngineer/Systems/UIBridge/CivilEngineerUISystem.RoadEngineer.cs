@@ -160,7 +160,7 @@ namespace CivilEngineer.UI
             settings.RoadSmoothRecovery = enabled;
             settings.ApplyAndSave();
             UpdateIfChanged(m_RoadSmoothRecovery, enabled);
-            CS2Shared.RiverMochi.LogUtils.Info($"[CEN] Smooth recovery: {(enabled ? "ON" : "OFF")}");
+            CS2Shared.RiverMochi.LogUtils.Info($"[CIV] Smooth recovery: {(enabled ? "ON" : "OFF")}");
         }
 
         private void OpenRoadEngineerSettings()
@@ -826,7 +826,7 @@ namespace CivilEngineer.UI
                 }
                 found = true;
                 if (curviness > limit) return 3;
-                // CEN advisory, not a second vanilla limit.
+                // CIV advisory, not a second vanilla limit.
                 if (curviness >= 0.85f * limit) yellow = true;
             }
             return !found || uncertain ? 0 : yellow ? 2 : 1;

@@ -30,7 +30,7 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – เครื่องมือวิศวกรรมโยธา" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – เครื่องมือวิศวกรรมโยธา" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "การทำงาน" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "ปุ่มลัด" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "แนวทางสมจริง" },
@@ -69,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "เปิดล็อก" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "เปิด CivilEngineer.log หรือโฟลเดอร์ Logs หากไม่มีไฟล์" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ แสดงราคาในCEN สถิติ" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ แสดงราคาในCIV สถิติ" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "แสดงราคาก่อสร้างจากเกมในแถวสุดท้ายของCEN สถิติ\n\n" +
+                    "แสดงราคาก่อสร้างจากเกมในแถวสุดท้ายของCIV สถิติ\n\n" +
                     "ค่าเริ่มต้นปิด ไม่เพิ่มป้ายลอย"
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ แสดงแผงอัตโนมัติ" },

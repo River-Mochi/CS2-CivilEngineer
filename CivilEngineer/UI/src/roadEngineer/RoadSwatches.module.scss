@@ -124,19 +124,6 @@
 
 // Visible guideline swatch. Hover stays on shell because extra rings can render as dots in Cohtml.
 .guidelineColorPreview {
-    box-sizing: border-box;
-    border-top-width: 1rem;
-    border-top-style: solid;
-    border-top-color: rgba(205,223,232,0.55);
-    border-right-width: 1rem;
-    border-right-style: solid;
-    border-right-color: rgba(205,223,232,0.55);
-    border-bottom-width: 1rem;
-    border-bottom-style: solid;
-    border-bottom-color: rgba(205,223,232,0.55);
-    border-left-width: 1rem;
-    border-left-style: solid;
-    border-left-color: rgba(205,223,232,0.55);
     position: absolute;
     top: 0;
     right: 0;
@@ -153,4 +140,38 @@
     transition-duration: 120ms;
     transition-timing-function: ease-out;
     transition-delay: 0ms;
+}
+
+
+// Same raised edge as Hover Colors, with the real RGB swatch still visible.
+.guidelineColorShell {
+    box-sizing: border-box;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(255, 255, 255, 0.8);
+    border-left-width: 1rem;
+    border-left-style: solid;
+    border-left-color: rgba(255, 255, 255, 0.62);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(9, 17, 23, 0.95);
+    border-right-width: 1rem;
+    border-right-style: solid;
+    border-right-color: rgba(9, 17, 23, 0.8);
+    box-shadow: 2rem 2rem 2rem rgba(0, 0, 0, 0.55), -1rem -1rem 1rem rgba(255, 255, 255, 0.20) !important;
+}
+.guidelineColorShell:hover,
+.guidelineColorShellHovered {
+    border-top-color: #ffffff;
+    border-left-color: #ffffff;
+    border-bottom-color: #ffffff;
+    border-right-color: #ffffff;
+    box-shadow: 0 0 0 1rem rgba(8, 15, 21, 0.95), 2rem 2rem 2rem rgba(0, 0, 0, 0.55) !important;
+}
+.guidelineColorPreview {
+    box-shadow: inset 1rem 1rem 0 rgba(255, 255, 255, 0.58), inset -1rem -1rem 0 rgba(0, 0, 0, 0.42) !important;
+}
+.guidelineColorShell:hover .guidelineColorPreview,
+.guidelineColorShellHovered .guidelineColorPreview {
+    box-shadow: inset 0 0 0 1rem rgba(255, 255, 255, 0.9), inset -1rem -1rem 0 rgba(0, 0, 0, 0.35) !important;
 }

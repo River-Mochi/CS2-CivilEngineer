@@ -52,7 +52,7 @@ const isMeasurement = (child: WidgetData | null | undefined) => {
 
 // Preserve native group positions and native row renderers. Add appearance
 // classes and use native StringTooltip rows for explicit precision, U lengths,
-// and one CEN Rmin row in the verified course measurement group.
+// and one CIV Rmin row in the verified course measurement group.
 export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
   registry.extend(MODULE, "BoundTooltipGroup", (Original) => {
     const MeasurementGroup = (props: any) => {
@@ -90,7 +90,7 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
           ...child.props,
           className: [className, BADGE_CLASS, bold ? "cenRoadFontBold" : "", nativeBackground ? "" : "cenRoadMeasurementCustomBackground", customText ? "cenRoadMeasurementCustomText" : "", labelFontPercent === 120 ? "cenRoadFont120" : labelFontPercent === 110 ? "cenRoadFont110" : ""].filter(Boolean).join(" "),
         };
-        // The late CEN guide pass marks verified values with a native numeric
+        // The late CIV guide pass marks verified values with a native numeric
         // unit. This distinguishes real whole numbers from rounded game values.
         const value = styled.value;
         if (typeof value === "number" && Number.isFinite(value)) {

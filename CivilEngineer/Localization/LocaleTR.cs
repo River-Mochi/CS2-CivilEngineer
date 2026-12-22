@@ -30,7 +30,7 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CEN) – İnşaat mühendisliği" },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – İnşaat mühendisliği" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Eylemler" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Kısayollar" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Gerçekçi tasarım rehberi" },
@@ -69,9 +69,9 @@ namespace CivilEngineer
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Günlüğü aç" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "CivilEngineer.log dosyasını, yoksa Logs klasörünü açar." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ CEN Verilerinde maliyeti göster" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ CIV Verilerinde maliyeti göster" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Oyunun inşaat maliyetini CEN Verileri panelinin son satırında gösterir.\n\n" +
+                    "Oyunun inşaat maliyetini CIV Verileri panelinin son satırında gösterir.\n\n" +
                     "Varsayılan kapalı. Ek yüzen etiket yok."
                 },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Paneli otomatik göster" },

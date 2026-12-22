@@ -179,10 +179,7 @@ namespace CivilEngineer.UI
         {
             CivilEngineerSettings? settings = Mod.Settings;
             if (settings == null || !m_RulerOpen) return;
-            settings.MeasureBackgroundR = 0.06f;
-            settings.MeasureBackgroundG = 0.08f;
-            settings.MeasureBackgroundB = 0.10f;
-            settings.MeasureBackgroundA = 0f;
+            settings.ResetMeasureBackgroundStyle();
             MarkMeasureAppearanceDirty();
             SaveMeasureLineStyle();
         }
@@ -348,7 +345,9 @@ namespace CivilEngineer.UI
                 UnityEngine.Vector3 point = camera.WorldToViewportPoint((UnityEngine.Vector3)anchor);
                 if (!math.isfinite(point.x) || !math.isfinite(point.y) || !math.isfinite(point.z) || point.z <= 0f || point.x < 0.02f || point.x > 0.98f || point.y < 0.02f || point.y > 0.98f) continue;
                 float2 screen = new(point.x, 1f - point.y);
-                if (!positions.TryAdd(screen)) continue;
+                // Prefer the edge midpoint. If labels collide, nudge the label a
+                // short distance along screen Y before omitting it.
+                if (!positions.TryPlace(ref screen)) continue;
                 AppendMeasureLabel(i, screen, distance, slope);
             }
             return m_MeasureLabelText.ToString();
@@ -369,7 +368,7 @@ namespace CivilEngineer.UI
         private bool TryGetAreaLabelPosition(UnityEngine.Camera camera, out float2 screen)
         {
             screen = default;
-            Unity.Collections.FixedList512Bytes<float2> polygon = default;
+            Unity.Collections.FixedList4096Bytes<float2> polygon = default;
             float2 low = new(float.PositiveInfinity);
             float2 high = new(float.NegativeInfinity);
             for (int i = 0; i < m_MeasureTool.PointCount; i++)
@@ -382,6 +381,13 @@ namespace CivilEngineer.UI
                 low = math.min(low, vertex);
                 high = math.max(high, vertex);
             }
+            return TryGetProjectedAreaLabelPosition(polygon, low, high, out screen);
+        }
+
+        private static bool TryGetProjectedAreaLabelPosition(Unity.Collections.FixedList4096Bytes<float2> polygon,
+            float2 low, float2 high, out float2 screen)
+        {
+            screen = default;
             if (polygon.Length < 3 || high.x < 0f || low.x > 1f || high.y < 0f || low.y > 1f)
                 return false;
 
@@ -427,7 +433,7 @@ namespace CivilEngineer.UI
             return true;
         }
 
-        private static bool IsInsideProjectedPolygon(Unity.Collections.FixedList512Bytes<float2> polygon, float2 point)
+        private static bool IsInsideProjectedPolygon(Unity.Collections.FixedList4096Bytes<float2> polygon, float2 point)
         {
             bool inside = false;
             for (int i = 0; i < polygon.Length; i++)
@@ -451,16 +457,34 @@ namespace CivilEngineer.UI
                 m_HasArea = true;
                 m_Positions.Add(candidate);
             }
-            internal bool TryAdd(float2 candidate)
+            internal bool TryPlace(ref float2 candidate)
+            {
+                if (TryAdd(candidate)) return true;
+                float2 above = candidate - new float2(0f, 0.026f);
+                if (above.y >= 0.02f && TryAdd(above))
+                {
+                    candidate = above;
+                    return true;
+                }
+                float2 below = candidate + new float2(0f, 0.026f);
+                if (below.y <= 0.98f && TryAdd(below))
+                {
+                    candidate = below;
+                    return true;
+                }
+                return false;
+            }
+
+            private bool TryAdd(float2 candidate)
             {
                 for (int i = 0; i < m_Positions.Length; i++)
                 {
                     float2 delta = math.abs(m_Positions[i] - candidate);
                     if (m_HasArea && i == 0)
                     {
-                        if (delta.x < 0.11f && delta.y < 0.055f) return false;
+                        if (delta.x < 0.075f && delta.y < 0.025f) return false;
                     }
-                    else if (delta.x < 0.055f && delta.y < 0.035f) return false;
+                    else if (delta.x < 0.045f && delta.y < 0.024f) return false;
                 }
                 m_Positions.Add(candidate);
                 return true;

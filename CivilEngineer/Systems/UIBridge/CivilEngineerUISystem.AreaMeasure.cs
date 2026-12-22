@@ -8,7 +8,6 @@
 
 namespace CivilEngineer.UI
 {
-    using System.Collections.Generic;
     using System.Globalization;
     using CivilEngineer.Systems;
     using Colossal.UI.Binding;
@@ -29,12 +28,6 @@ namespace CivilEngineer.UI
         private ValueBinding<int> m_ActiveAreaKind = null!;
         private ValueBinding<string> m_AreaEdgeLabel = null!;
         private ValueBinding<string> m_AreaSummary = null!;
-        private ValueBinding<string> m_LastAreaSummary = null!;
-        private string m_ConfirmedAreaReading = string.Empty;
-        private string m_PendingAreaReading = string.Empty;
-        private Entity m_PendingArea;
-        private Entity m_PendingAreaOriginal;
-        private readonly List<float3> m_PendingAreaNodes = new();
         private ValueBinding<bool> m_AreaEdgeLengths = null!;
         private ValueBinding<bool> m_AreaTotals = null!;
 
@@ -49,7 +42,6 @@ namespace CivilEngineer.UI
             m_ActiveAreaKind = AddValueBinding("ActiveAreaKind", 0);
             m_AreaEdgeLabel = AddValueBinding("AreaEdgeLabel", string.Empty);
             m_AreaSummary = AddValueBinding("AreaSummary", string.Empty);
-            m_LastAreaSummary = AddValueBinding("LastAreaSummary", string.Empty);
             m_AreaEdgeLengths = AddValueBinding("AreaEdgeLengths", Mod.Settings?.AreaEdgeLengths == true);
             m_AreaTotals = AddValueBinding("AreaTotals", Mod.Settings?.AreaTotals ?? true);
         }
@@ -78,92 +70,31 @@ namespace CivilEngineer.UI
             AreaToolKind kind = areaTool == null ? AreaToolKind.None : GetAreaToolKind(prefab);
             bool supported = kind != AreaToolKind.None && kind != AreaToolKind.Unsupported;
             bool labels = supported && Mod.Settings?.AreaEdgeLengths == true;
-            bool totals = supported && m_RulerOpen && Mod.Settings?.AreaTotals == true;
+            bool totals = supported && Mod.Settings?.AreaTotals == true;
             string summary = string.Empty;
             string edgeLabels = string.Empty;
-            ConfirmAppliedArea();
             if (areaTool != null && areaTool.actualMode == AreaToolSystem.Mode.Edit && (labels || totals))
             {
-                ReadNativeArea(areaTool, prefab, kind, labels, totals, out edgeLabels, out summary, out Entity measuredArea);
-                if (measuredArea != Entity.Null) RememberAreaReading(measuredArea, kind, summary);
+                ReadNativeArea(areaTool, prefab, kind, labels, totals, out edgeLabels, out summary);
             }
-            UpdateIfChanged(m_LastAreaSummary, m_ConfirmedAreaReading);
 
             UpdateIfChanged(m_ActiveAreaKind, (int)kind);
             UpdateIfChanged(m_AreaEdgeLabel, edgeLabels);
             UpdateIfChanged(m_AreaSummary, summary);
             UpdateIfChanged(m_AreaEdgeLengths, Mod.Settings?.AreaEdgeLengths == true);
             UpdateIfChanged(m_AreaTotals, Mod.Settings?.AreaTotals ?? true);
-            return labels;
-        }
-
-        private void ConfirmAppliedArea()
-        {
-            if (m_PendingArea == Entity.Null) return;
-            bool previewExists = EntityManager.Exists(m_PendingArea)
-                && !EntityManager.HasComponent<Deleted>(m_PendingArea);
-            if (previewExists && EntityManager.HasComponent<Temp>(m_PendingArea)) return;
-
-            // Vanilla promotes a new area in place and copies edited nodes onto the original.
-            Entity committed = m_PendingAreaOriginal == Entity.Null ? m_PendingArea : m_PendingAreaOriginal;
-            if (EntityManager.Exists(committed) && !EntityManager.HasComponent<Deleted>(committed)
-                && !EntityManager.HasComponent<Hidden>(committed) && !EntityManager.HasComponent<Temp>(committed)
-                && MatchesPendingBoundary(committed))
-                m_ConfirmedAreaReading = m_PendingAreaReading;
-            ResetPendingArea();
-        }
-
-        private void ResetPendingArea()
-        {
-            m_PendingArea = Entity.Null;
-            m_PendingAreaOriginal = Entity.Null;
-            m_PendingAreaReading = string.Empty;
-            m_PendingAreaNodes.Clear();
-        }
-
-        private void RememberAreaReading(Entity area, AreaToolKind kind, string summary)
-        {
-            if (!EntityManager.HasComponent<Temp>(area)) return;
-            Temp temp = EntityManager.GetComponentData<Temp>(area);
-            if ((temp.m_Flags & (TempFlags.Create | TempFlags.Modify)) == 0) return;
-
-            m_PendingAreaNodes.Clear();
-            var nodes = EntityManager.GetBuffer<Node>(area, isReadOnly: true);
-            for (int i = 0; i < nodes.Length; i++)
-                m_PendingAreaNodes.Add(nodes[i].m_Position);
-
-            // Cancel and apply are indistinguishable if the proposed edit leaves every vertex unchanged.
-            if (MatchesPendingBoundary(temp.m_Original))
-            {
-                ResetPendingArea();
-                return;
-            }
-
-            m_PendingArea = area;
-            m_PendingAreaOriginal = temp.m_Original;
-            m_PendingAreaReading = ((int)kind).ToString(CultureInfo.InvariantCulture) + "|" + summary;
-        }
-
-        private bool MatchesPendingBoundary(Entity area)
-        {
-            if (area == Entity.Null || !EntityManager.HasBuffer<Node>(area)) return false;
-            var nodes = EntityManager.GetBuffer<Node>(area, isReadOnly: true);
-            if (nodes.Length != m_PendingAreaNodes.Count) return false;
-            for (int i = 0; i < nodes.Length; i++)
-                if (!nodes[i].m_Position.Equals(m_PendingAreaNodes[i])) return false;
-            return true;
+            return labels || totals;
         }
 
         private void ReadNativeArea(AreaToolSystem tool, Entity prefab, AreaToolKind kind, bool labels, bool totals,
-            out string edgeLabels, out string summary, out Entity measuredArea)
+            out string edgeLabels, out string summary)
         {
             edgeLabels = summary = string.Empty;
-            measuredArea = Entity.Null;
             var points = tool.GetControlPoints(out var moveStartPositions, out var dependency);
             dependency.Complete();
             if (!points.IsCreated || points.Length == 0) return;
 
-            Camera? camera = labels ? m_MeasureCamera.activeCamera : null;
+            Camera? camera = (labels || totals) ? m_MeasureCamera.activeCamera ?? Camera.main : null;
             m_MeasureLabelText.Clear();
             AreaToolSystem.State state = tool.state;
             bool creating = state == AreaToolSystem.State.Create;
@@ -191,7 +122,7 @@ namespace CivilEngineer.UI
             bool hasHeights = kind == AreaToolKind.Surface || kind == AreaToolKind.Extractor;
             if (creating && !closing)
             {
-                if (camera == null || points.Length < 2) return;
+                if (!labels || camera == null || points.Length < 2) return;
                 // Generated nodes carry the game's adjusted heights. A stale or omitted
                 // preview endpoint can still have an XZ label from the live control points.
                 Entity generated = hasHeights ? FindNativePreview(kind, prefab, tool.recreate, true) : Entity.Null;
@@ -224,7 +155,6 @@ namespace CivilEngineer.UI
             if (count < 3 || (closing && !MatchesClosingPoints(nodes, count, points))) return;
 
             float horizontal = 0f;
-            float spatial = 0f;
             float low = float.PositiveInfinity;
             float high = float.NegativeInfinity;
             // Native ordinary areas are a single ring of straight edges. Generated slave areas
@@ -240,13 +170,12 @@ namespace CivilEngineer.UI
                     horizontal += math.distance(a.xz, b.xz);
                     if (hasHeights)
                     {
-                        spatial += math.distance(a, b);
                         low = math.min(low, a.y);
                         high = math.max(high, a.y);
                     }
                 }
 
-                if (camera != null && i >= count - MeasureToolSystem.MaxPoints)
+                if (labels && camera != null && i >= count - MeasureToolSystem.MaxPoints)
                     AppendNativeEdge(camera, i, a, b, hasHeights);
             }
             edgeLabels = m_MeasureLabelText.ToString();
@@ -255,9 +184,35 @@ namespace CivilEngineer.UI
                 || EntityManager.GetBuffer<Triangle>(area, isReadOnly: true).Length == 0) return;
             float squareMeters = EntityManager.GetComponentData<Geometry>(area).m_SurfaceArea;
             if (!math.isfinite(squareMeters) || squareMeters <= 0f) return;
-            measuredArea = area;
             summary = string.Concat(hovering ? "0" : "1", "|", Metric(horizontal), "|", Metric(squareMeters),
-                "|", hasHeights ? Metric(spatial) : "", "|", hasHeights ? Metric(high - low) : "");
+                "||", hasHeights ? Metric(high - low) : "");
+            // The ground summary is independent of the panel and border-length switch.
+            if (camera != null && TryGetNativeAreaLabelPosition(camera, nodes, count, out float2 center))
+            {
+                AppendMeasureLabel(-2, center, squareMeters, float.NaN);
+                m_MeasureLabelText.Append('|').Append(Metric(horizontal));
+                edgeLabels = m_MeasureLabelText.ToString();
+            }
+        }
+
+        private static bool TryGetNativeAreaLabelPosition(Camera camera, DynamicBuffer<Node> nodes, int count, out float2 screen)
+        {
+            screen = default;
+            FixedList4096Bytes<float2> polygon = default;
+            float2 low = new(float.PositiveInfinity);
+            float2 high = new(float.NegativeInfinity);
+            // Keep projection work bounded on very detailed area boundaries.
+            int stride = math.max(1, (count + polygon.Capacity - 1) / polygon.Capacity);
+            for (int i = 0; i < count; i += stride)
+            {
+                Vector3 point = camera.WorldToViewportPoint((Vector3)nodes[i].m_Position);
+                if (!math.all(math.isfinite(new float3(point.x, point.y, point.z))) || point.z <= 0f) return false;
+                float2 vertex = new(point.x, 1f - point.y);
+                polygon.Add(vertex);
+                low = math.min(low, vertex);
+                high = math.max(high, vertex);
+            }
+            return TryGetProjectedAreaLabelPosition(polygon, low, high, out screen);
         }
 
         private bool MatchesNativeArea(Entity area, AreaToolKind kind) => area != Entity.Null

@@ -7,7 +7,7 @@
 <ShortDescription Value="Smart Labels, precision measurements, Ruler for distance and area, realistic slope and curve guidance, vertical clearance." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-## Civil Engineer [CEN]
+## Civil Engineer [CIV]
 
 **Build with precision, not overlapping labels.**
 
@@ -51,7 +51,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 
 ### Get Started
 
-*   Click the **Protractor button** (top right) or press **Shift + L** to open CEN Stats.
+*   Click the **Protractor button** (top right) or press **Shift + L** to open CIV Stats.
 *   Smart Labels and Glide can be turned on/off independently.
 *   Choose meters or zoning units, Azimuth or Bearing compass.
 *   Vanilla follows native steep-slope warnings. Realistic profiles add advisory slope and curve guidance without changing construction limits.
