@@ -48,7 +48,20 @@ namespace CivilEngineer
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Metric" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "US Imperial" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Realistic Slope + Curves" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla: game guidance only.\nChina: urban roads, highways; mixed-traffic rail, 0.6%.\nGermany: urban/rural roads, Autobahn; main-line rail, 1.25% and 300 m.\nIndia: district roads, highways, expressways; broad-gauge rail, about 0.67%.\nJapan: narrow urban roads, highways; conventional rail, 2.5%.\nUSA: local/collector roads, freeways; conventional rail, 2%.\nUses default nominal speeds. These are reference examples, not construction limits." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)),
+                    "These advisors change color indicators to yellow or red for\n" +
+                    "- **Slope or curve Rmin.**\n"+
+                    "- Does not change when the game stops prevents building.\n"+
+                    "- Also helps to get an idea of the real limits if Anarchy is on and all vanilla warnings are disabled.\n" +
+                    "**Vanilla:** red color aligns with game triggersthat block excessive slope.\n" +
+                    "**USA:** local/collector roads, freeways; conventional rail, 2%.\n" +
+                    "**China:** urban roads, highways; mixed-traffic rail, 0.6%.\n" +
+                    "**Germany:** urban/rural roads, Autobahn; main-line rail, 1.25% and 300 m.\n" +
+                    "**India:** district roads, highways, expressways; broad-gauge rail, about 0.67%.\n" +
+                    "**Japan:** narrow urban roads, highways; conventional rail, 2.5%.\n" +
+                    "Uses default nominal speeds. All reference examples, not construction limits.\n"+
+                    "Curve Rmin is the minimum radius for a given speed, based on the default nominal speeds."
+                },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Mountain roads (USA)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Mountain grades of 9–17% on local/collector roads (up to 60 mph), 5–6% on freeways (50–60 mph bands). Colors only; game limits stay." },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "San Francisco trams" },
