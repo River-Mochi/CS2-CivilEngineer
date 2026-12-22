@@ -36,75 +36,179 @@ namespace CivilEngineer
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Aide à la conception réaliste" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panneau" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Raccourcis" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Emplacement du bouton du panneau" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.LauncherLocation)),
-                    "Choisissez un coin supérieur + Universal Mod Menu, ou le menu seul.\n\n**Universal Mod Menu** = icône Paradox en bas à droite.\nLe bouton du coin se déplace immédiatement."
+                    "Choisis un coin supérieur + menu universel des mods, ou le menu seul.\n" +
+                    "\n" +
+                    "**Menu universel des mods** = icône Paradox en bas à droite.\n" +
+                    "Le bouton du coin change immédiatement de position."
                 },
                 { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "En haut à gauche + Universal" },
                 { m_Settings.GetLauncherLocationLocaleID("TopRight"), "En haut à droite + Universal (défaut)" },
                 { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Universal Mod Menu seul" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "▪ Format des unités" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "**Comme le jeu (défaut)** = suit le réglage du jeu.\n\n**Métrique** = mètres.\n**Unités US** = yards pour les longueurs et distances ; pieds pour les hauteurs et rayons.\n\nU dans le panneau = 8 m par case de zonage, uniquement pour les longueurs et distances." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)),
+                    "**Comme le jeu (défaut) :** Suit le réglage des unités du jeu.\n" +
+                    "**Métrique :** Mètres.\n" +
+                    "**Unités US :** Yards pour longueur et distance ; pieds pour hauteur et rayon.\n" +
+                    "\n" +
+                    "En ville, <U = 8 m> par case de zonage, uniquement pour longueur et distance."
+                },
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Comme le jeu (défaut)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Métrique" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "Unités US" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Pentes et courbes réalistes" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "Vanilla : références du jeu uniquement.\nChine : voirie urbaine, autoroutes ; rail mixte, 0,6 %.\nAllemagne : routes urbaines/rurales, Autobahn ; rail principal, 1,25 % et 300 m.\nInde : routes de district, grands axes, voies rapides ; voie large, env. 0,67 %.\nJapon : rues étroites, autoroutes ; rail conventionnel, 2,5 %.\nÉtats-Unis : voies locales/collectrices, autoroutes ; rail conventionnel, 2 %.\nUtilise les vitesses nominales par défaut. Exemples, pas limites de construction." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)),
+                    "Les couleurs d'avertissement passent au jaune ou au rouge pour la **pente et le rayon Rmin**.\n" +
+                    "- Ne modifie pas les limites de construction.\n" +
+                    "- Utile avec Anarchy si les avertissements du jeu sont désactivés.\n" +
+                    "\n" +
+                    "**Vanilla :** Le rouge suit l'avertissement de pente excessive du jeu.\n" +
+                    "**États-Unis :** Voies locales/collectrices, autoroutes ; rail conventionnel <2 %>.\n" +
+                    "**Chine :** Voirie urbaine, autoroutes ; rail mixte <0,6 %>.\n" +
+                    "**Allemagne :** Routes urbaines/rurales, Autobahn ; lignes principales <1,25 %, Rmin 300 m>.\n" +
+                    "**Inde :** Routes de district, grands axes, voies rapides ; voie large <env. 0,67 %>.\n" +
+                    "**Japon :** Rues étroites, autoroutes ; rail conventionnel <2,5 %>.\n" +
+                    "\n" +
+                    "**Rayon de courbe Rmin** = rayon minimal pour la vitesse nominale par défaut.\n" +
+                    "Ce sont des références approximatives, pas des limites de construction."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Routes de montagne (États-Unis)" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Pentes de 9–17 % sur les voies locales/collectrices (jusqu’à 60 mph), 5–6 % sur autoroutes (50–60 mph). Couleurs uniquement ; limites du jeu inchangées." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
+                    "**Références des routes de montagne (États-Unis)**\n" +
+                    "- Voies locales/collectrices : <9–17 %> (jusqu'à 60 mph).\n" +
+                    "- Autoroutes : <5–6 %> (plages de 50–60 mph).\n" +
+                    "\n" +
+                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Tramways de San Francisco" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Pente de 9 % de la ligne J-Church pour voies de tram et rues avec tram. Couleurs uniquement ; limites du jeu inchangées." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
+                    "**Exemple de pente J-Church :** <9 %>.\n" +
+                    "S'applique aux voies de tram et aux rues avec tram.\n" +
+                    "\n" +
+                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Tramways à câble de San Francisco" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Pente de 21 % de Powell-Hyde. Utilise les voies de tram et rues avec tram comme substitut ; prioritaire sur l’option 9 %. Couleurs uniquement ; limites du jeu inchangées." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
+                    "**Exemple de pente Powell-Hyde :** <21 %>.\n" +
+                    "Utilise les voies de tram et les rues avec tram pour simuler les tramways à câble.\n" +
+                    "Prioritaire sur l'option tram à 9 %.\n" +
+                    "\n" +
+                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Métro de type S-Bahn" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Exemple de pente à 4 % pour les lignes urbaines voyageurs en forte pente, plutôt que fret ou grandes lignes. Couleurs uniquement ; limites du jeu inchangées." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
+                    "**Lignes urbaines voyageurs en forte pente :** référence de pente de <4 %>.\n" +
+                    "S'applique au métro, pas au fret ni aux grandes lignes.\n" +
+                    "\n" +
+                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "États-Unis" },
                 { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Allemagne" },
                 { m_Settings.GetEngineeringProfileLocaleID("China"), "Chine" },
                 { m_Settings.GetEngineeringProfileLocaleID("Japan"), "Japon" },
                 { m_Settings.GetEngineeringProfileLocaleID("India"), "Inde" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Style du panneau" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "Panneau noir ou bleu-gris comme le jeu. L’opacité ne change que le fond." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)),
+                    "Choisis **Noir minimaliste** ou **Bleu-gris du jeu**.\n" +
+                    "L'opacité ne concerne que le fond."
+                },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Noir minimaliste (défaut)" },
                 { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Bleu-gris du jeu" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacité du panneau" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Seul le fond change ; le texte et les icônes restent opaques." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
+                    "Ajuste uniquement le **fond du panneau**.\n" +
+                    "Le texte et les icônes restent opaques."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Journaliser les limites de pente" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
-                    "Écrit les limites de pente des routes, chemins et voies chargés dans CivilEngineer.log.\n\n" +
-                    "Le rapport explique la limite actuelle du jeu et celle de l’asset chargé."
+                    "Écrit les limites de pente des routes, chemins et voies chargés dans <CivilEngineer.log>.\n" +
+                    "\n" +
+                    "Le rapport explique la limite actuelle du jeu et celle de l'asset chargé."
                 },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Ouvrir le journal" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Ouvre CivilEngineer.log ou le dossier Logs si le fichier manque." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)),
+                    "Ouvre <CivilEngineer.log>, ou le dossier Logs si le fichier manque."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Afficher le coût dans CIV Stats" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Affiche le coût de construction du jeu sur la dernière ligne de CIV Stats.\n\n" +
-                    "Désactivé par défaut. Pas d’étiquette flottante supplémentaire."
+                    "Affiche le coût de construction du jeu sur la dernière ligne des **statistiques CIV**.\n" +
+                    "\n" +
+                    "<Désactivé par défaut>. Pas d'étiquette flottante supplémentaire."
                 },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Afficher automatiquement" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Oui (recommandé)** = Ouvrir au tracé des routes, chemins ou voies ferrées.\n\n**Non** = Ouvrir avec un bouton rapporteur ou le raccourci du panneau.\n\nLes étiquettes intelligentes fonctionnent même panneau fermé.\nDéplacez le panneau en le faisant glisser ; sa position est enregistrée automatiquement.\nX ferme temporairement. Si l’ouverture automatique est active, le panneau revient au prochain tracé." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)),
+                    "**Activé (recommandé) :** Ouvre le panneau lors du tracé de routes, chemins ou voies.\n" +
+                    "**Désactivé :** Ouvre avec le bouton rapporteur ou le raccourci du panneau.\n" +
+                    "\n" +
+                    "- Les étiquettes intelligentes fonctionnent même panneau fermé.\n" +
+                    "- Fais glisser pour déplacer ; la position est enregistrée automatiquement.\n" +
+                    "- X ferme temporairement. Si l'ouverture auto est activée, le panneau revient au prochain outil de tracé."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Étiquettes intelligentes" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Active ou désactive les étiquettes intelligentes lors du tracé de routes, chemins ou voies ferrées.\n\nMeilleur placement, moins de chevauchements. Masque coûts et aides de souris, conserve mesures et avertissements.\n\nPar défaut = L. Effacez le raccourci si inutile." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)),
+                    "Active ou désactive les **Étiquettes intelligentes** lors du tracé de routes, chemins ou voies.\n" +
+                    "- Meilleur placement, moins de chevauchements.\n" +
+                    "- Masque les coûts et aides souris ; conserve mesures et avertissements.\n" +
+                    "\n" +
+                    "Défaut : <L>. Supprime le raccourci si inutile."
+                },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Étiquettes intelligentes" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Œil, afficher/masquer les mesures" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Non attribué par défaut. Choisissez la touche de votre choix.\nAffiche ou masque instantanément les mesures lors du tracé de réseaux (routes, voies ferrées, etc.)." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)),
+                    "Affiche ou masque immédiatement les mesures lors du tracé de réseaux.\n" +
+                    "\n" +
+                    "<Non attribué par défaut>. Choisis ton raccourci."
+                },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Œil, afficher/masquer les mesures" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Retour fluide" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Active ou désactive le retour fluide des étiquettes. Requiert les étiquettes intelligentes.\n\nAucun raccourci par défaut.\nVous pouvez supprimer les raccourcis inutiles." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)),
+                    "Active ou désactive le **Retour fluide** des étiquettes de tracé.\n" +
+                    "Nécessite les étiquettes intelligentes.\n" +
+                    "\n" +
+                    "<Non attribué par défaut>. Supprime les raccourcis inutiles."
+                },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Retour fluide" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Ouvrir/fermer le panneau d’ingénierie" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Ouvrir/fermer le panneau d’ingénierie" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Ouvre ou ferme le panneau d’ingénierie.\n\nPar défaut = Maj + L. Aussi dans l’éditeur. Effaçable si inutile." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)),
+                    "Ouvre ou ferme le panneau d'ingénierie.\n" +
+                    "Utile dans l'éditeur.\n" +
+                    "\n" +
+                    "Défaut : <Maj + L>. Supprime le raccourci si inutile."
+                },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.About), "À propos" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutInfo), string.Empty },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutLinks), string.Empty },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.NameText)), "Mod" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.NameText)), string.Empty },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.VersionText)), "Version" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.VersionText)), string.Empty },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "Mods Paradox de River-Mochi" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "**Ouvrir la page Paradox Mods de l’auteur.**" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenParadox)),
+                    "Ouvre la page **Paradox Mods de River-Mochi**."
+                },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDebug), "Debug" },
             };
         }
