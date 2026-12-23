@@ -93,8 +93,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Mountain roads (USA)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Mountain road references (USA)**\n" +
-                    "- Local/collector roads: <9–17%> (up to 60 mph).\n" +
-                    "- Freeways: <5–6%> (50–60 mph bands).\n" +
+                    "- <Local/collector roads: 9–17%> (up to 60 mph).\n" +
+                    "- <Highways: 5–6%> (50–60 mph bands).\n" +
                     "\n" +
                     "Advisory colors only; game limits stay unchanged."
                 },
@@ -103,6 +103,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**J-Church slope example:** <9%>.\n" +
                     "Applies to tram tracks and roads with tram lanes.\n" +
+                    "Choose only one San Francisco option.\n" +
                     "\n" +
                     "Advisory colors only; game limits stay unchanged."
                 },
@@ -111,7 +112,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Powell-Hyde slope example:** <21%>.\n" +
                     "Uses tram tracks and roads with tram lanes as substitutes for cable cars.\n" +
-                    "Overrides the 9% tram option.\n" +
+                    "Choose only one San Francisco option.\n" +
                     "\n" +
                     "Advisory colors only; game limits stay unchanged."
                 },
