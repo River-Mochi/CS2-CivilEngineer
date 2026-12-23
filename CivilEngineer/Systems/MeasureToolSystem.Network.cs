@@ -63,7 +63,7 @@ namespace CivilEngineer.Systems
         }
 
         // Immutable geometry selected at click time. Not an ECS component.
-        // Persistent native storage holds at most 128 of these, including closure.
+        // Persistent native storage holds at most MaxPoints of these, including closure.
         internal struct MeasuredSegment
         {
             public Bezier4x3 Curve;
@@ -438,6 +438,22 @@ namespace CivilEngineer.Systems
             Entity excludedA = default, Entity excludedB = default, Entity finalEdge = default)
         {
             segment = default;
+            // At a snapped endpoint the incoming road identifies the last edge.
+            // Walk from that edge so unrelated arms cannot exhaust the search budget.
+            if (finalEdge != Entity.Null)
+            {
+                int steps = kMaxFollowEdges;
+                if (finalEdge == excludedA || finalEdge == excludedB
+                    || !TryWalkChain(target, from, finalEdge, end, start, ref steps,
+                        out FixedList4096Bytes<Bezier4x3> backwards, out _, excludedA, excludedB))
+                    return false;
+                FixedList4096Bytes<Bezier4x3> forward = default;
+                for (int i = backwards.Length - 1; i >= 0; i--)
+                    forward.Add(MathUtils.Invert(backwards[i]));
+                segment = MeasuredSegment.NetworkChain(forward);
+                return ValidFollowSegment(segment);
+            }
+
             DynamicBuffer<Game.Net.ConnectedEdge> edges = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(from, true);
             if (edges.Length > kMaxConnectedEdges) return false;
             FixedList4096Bytes<Bezier4x3> found = default;
@@ -448,7 +464,7 @@ namespace CivilEngineer.Systems
                 if (first == excludedA || first == excludedB || !IsEligibleEdge(first)) continue;
                 if (remainingSteps <= 0) return false;
                 if (!TryWalkChain(from, target, first, start, end, ref remainingSteps,
-                    out FixedList4096Bytes<Bezier4x3> chain, out bool budgetExhausted, excludedA, excludedB, finalEdge))
+                    out FixedList4096Bytes<Bezier4x3> chain, out bool budgetExhausted, excludedA, excludedB))
                 {
                     if (budgetExhausted) return false;
                     continue;
@@ -484,7 +500,7 @@ namespace CivilEngineer.Systems
 
         private bool TryWalkChain(Entity from, Entity target, Entity edgeEntity, float3 start, float3 end,
             ref int remainingSteps, out FixedList4096Bytes<Bezier4x3> chain, out bool budgetExhausted,
-            Entity excludedA, Entity excludedB, Entity finalEdge)
+            Entity excludedA, Entity excludedB)
         {
             chain = default;
             budgetExhausted = false;
@@ -515,8 +531,7 @@ namespace CivilEngineer.Systems
                     || !AlignEndpoint(ref curve, true, position)
                     || !AlignEndpoint(ref curve, false, nextPosition)) return false;
                 chain.Add(curve);
-                if (next == target) return (finalEdge == Entity.Null || finalEdge == edgeEntity)
-                    && math.distancesq(nextPosition, end) <= toleranceSq;
+                if (next == target) return math.distancesq(nextPosition, end) <= toleranceSq;
                 visited.Add(next);
                 DynamicBuffer<Game.Net.ConnectedEdge> connected = EntityManager.GetBuffer<Game.Net.ConnectedEdge>(next, true);
                 if (connected.Length > kMaxConnectedEdges) return false;
@@ -746,9 +761,10 @@ namespace CivilEngineer.Systems
             }
             if (selected == Entity.Null)
             {
-                if (TryFollowChain(from, node, start, point, out MeasuredSegment chain))
-                    return chain;
+                MeasuredSegment chain;
                 if (hitEdge != Entity.Null && TryFollowChain(from, node, start, point, out chain, finalEdge: hitEdge))
+                    return chain;
+                if (TryFollowChain(from, node, start, point, out chain))
                     return chain;
                 return FollowFallback(start, point, 2, "no unambiguous connected chain");
             }

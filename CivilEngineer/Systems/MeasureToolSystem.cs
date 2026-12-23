@@ -25,7 +25,7 @@ namespace CivilEngineer.Systems
     {
         private OverlayRenderSystem m_Overlay = null!;
         private CameraUpdateSystem m_Camera = null!;
-        internal const int MaxPoints = 128;
+        internal const int MaxPoints = 64;
         private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
         private const float kMarkerSize = 0.65f;

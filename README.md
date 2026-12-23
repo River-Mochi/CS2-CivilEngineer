@@ -10,7 +10,7 @@ Better measurements. Fewer overlapping labels. Cleaner road guides.
 
 The new Ruler lets you measure anywhere without building anything.
 
-- **Total Ruler:** up to 128 points for horizontal and 3D distances, elevations, slopes and live angles. Close a loop for area and perimeter; pause, resume, undo or clear.
+- **Total Ruler:** up to 64 points for horizontal and 3D distances, elevations, slopes and live angles. Close a loop for area and perimeter; pause, resume, undo or clear.
 - **Network snapping and curve following:** measure terrain, bridges and connected roads, rails and paths, including points between nodes.
 - **Area tools:** measure border lengths, perimeter and area for surfaces, extractors, districts and park districts.
 - **Realistic Slope + Curves:** optional slope and curve-radius guidance for roads and conventional rail, inspired by the USA, Germany, China, Japan and India.
@@ -54,7 +54,7 @@ Settings save automatically. Use Save 1 / Load 1 for a favorite appearance, or U
 Measure anywhere without building anything.
 
 - Select the **Ruler** tab. Select **CIV** to return.
-- Add up to 128 points to measure distances, elevation and slopes.
+- Add up to 64 points to measure distances, elevation and slopes.
 - Click the first point again to close an area and measure its perimeter. Area is available for simple straight-sided loops.
 - **Done** keeps the measurement visible. **Undo** removes the last action. **Clear** starts again.
 - Snap to network nodes, or enable Follow the curve to measure along existing road, path and rail centerlines, including points between nodes. Solid lines show confirmed measurements, dashed lines show straight-distance fallback when a network route cannot be followed, and dotted lines show the live preview. Distance units and precision are shared with the CIV tab.
