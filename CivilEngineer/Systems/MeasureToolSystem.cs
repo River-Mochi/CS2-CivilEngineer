@@ -34,6 +34,11 @@ namespace CivilEngineer.Systems
         private FixedList4096Bytes<Entity> m_PointEdges;
         private NativeList<MeasuredSegment> m_Segments;
         private JobHandle m_SegmentReader;
+        // Keep the scheduled job small: large fixed lists and the curve chain
+        // must not be embedded by value in the job's scheduling arguments.
+        private NativeArray<float3> m_DrawPoints;
+        private NativeArray<float3> m_DrawNearbyMarkers;
+        private NativeArray<MeasuredSegment> m_DrawPreviewSegment;
         private MeasuredSegment m_PreviewSegment;
         private float3 m_Preview;
         private bool m_HasPreview;
@@ -88,6 +93,9 @@ namespace CivilEngineer.Systems
         {
             base.OnCreate();
             m_Segments = new NativeList<MeasuredSegment>(MaxPoints, Allocator.Persistent);
+            m_DrawPoints = new NativeArray<float3>(MaxPoints, Allocator.Persistent);
+            m_DrawNearbyMarkers = new NativeArray<float3>(kMaxMarkers, Allocator.Persistent);
+            m_DrawPreviewSegment = new NativeArray<MeasuredSegment>(1, Allocator.Persistent);
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
             m_Camera = World.GetOrCreateSystemManaged<CameraUpdateSystem>();
             InitializeAngleGuides();
@@ -98,6 +106,9 @@ namespace CivilEngineer.Systems
         {
             m_SegmentReader.Complete();
             if (m_Segments.IsCreated) m_Segments.Dispose();
+            if (m_DrawPoints.IsCreated) m_DrawPoints.Dispose();
+            if (m_DrawNearbyMarkers.IsCreated) m_DrawNearbyMarkers.Dispose();
+            if (m_DrawPreviewSegment.IsCreated) m_DrawPreviewSegment.Dispose();
             DisposeAngleGuides();
             base.OnDestroy();
         }
@@ -372,14 +383,21 @@ namespace CivilEngineer.Systems
                 DrawAngleGuides(buffer);
             }
             float lineWidth = Mod.Settings?.MeasureLineWidth ?? CivilEngineerSettings.kDefaultMeasureLineWidth;
+            // Finish the previous reader before overwriting the reusable snapshots.
+            m_SegmentReader.Complete();
+            for (int i = 0; i < m_Points.Length; i++) m_DrawPoints[i] = m_Points[i];
+            for (int i = 0; i < m_NearbyMarkers.Length; i++) m_DrawNearbyMarkers[i] = m_NearbyMarkers[i];
+            if (m_HasPreview) m_DrawPreviewSegment[0] = m_PreviewSegment;
             DrawMeasurementJob job = new()
             {
                 Buffer = buffer,
-                Points = m_Points,
+                Points = m_DrawPoints,
+                PointCount = m_Points.Length,
                 Segments = m_Segments.AsArray(),
                 Preview = m_Preview,
-                PreviewSegment = m_PreviewSegment,
-                NearbyMarkers = m_NearbyMarkers,
+                PreviewSegment = m_DrawPreviewSegment,
+                NearbyMarkers = m_DrawNearbyMarkers,
+                NearbyMarkerCount = m_NearbyMarkers.Length,
                 HasSnapTarget = m_ActiveSnap != Entity.Null,
                 SnapTarget = m_ActiveSnapPosition,
                 LineColor = new Color(Mod.Settings?.MeasureLineR ?? CivilEngineerSettings.kDefaultMeasureLineR,
@@ -433,10 +451,12 @@ namespace CivilEngineer.Systems
         private struct DrawMeasurementJob : IJob
         {
             public OverlayRenderSystem.Buffer Buffer;
-            public FixedList4096Bytes<float3> Points;
+            [ReadOnly] public NativeArray<float3> Points;
+            public int PointCount;
             [ReadOnly] public NativeArray<MeasuredSegment> Segments;
-            public FixedList4096Bytes<float3> NearbyMarkers;
-            public MeasuredSegment PreviewSegment;
+            [ReadOnly] public NativeArray<float3> NearbyMarkers;
+            public int NearbyMarkerCount;
+            [ReadOnly] public NativeArray<MeasuredSegment> PreviewSegment;
             public float3 Preview;
             public float3 SnapTarget;
             public Color LineColor;
@@ -451,21 +471,21 @@ namespace CivilEngineer.Systems
             {
                 Color gold = new(1f, 0.83f, 0.25f, 1f);
                 float3 lift = new(0f, 0.3f, 0f);
-                for (int i = 0; PointScale > 0f && i < NearbyMarkers.Length; i++)
+                for (int i = 0; PointScale > 0f && i < NearbyMarkerCount; i++)
                 {
                     float3 node = NearbyMarkers[i];
                     if (HasSnapTarget && math.distancesq(node, SnapTarget) < 0.0001f) continue;
-                    if (Points.Length > 0 && ClosingPreview && math.distancesq(node, Points[0]) < 0.0001f) continue;
+                    if (PointCount > 0 && ClosingPreview && math.distancesq(node, Points[0]) < 0.0001f) continue;
                     DrawNodeRing(node + lift, LineColor);
                 }
                 for (int i = 0; i < Segments.Length; i++)
                     DrawSegment(Segments[i], lift, false);
 
-                for (int i = 0; PointScale > 0f && i < Points.Length; i++)
+                for (int i = 0; PointScale > 0f && i < PointCount; i++)
                     DrawPoint(i == 0 && ClosingPreview ? gold : LineColor, Points[i] + lift);
 
                 if (HasPreview)
-                    DrawSegment(PreviewSegment, lift, true);
+                    DrawSegment(PreviewSegment[0], lift, true);
 
                 // A gold ring confirms an actual network snap; a gold dot
                 // is a free point (or the polygon closure target).
