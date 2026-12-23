@@ -32,6 +32,13 @@ namespace CivilEngineer
             {
                 { m_Settings.GetSettingsLocaleID(), Mod.ModName },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Actions" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "Required Mod" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "Hover Colors is not installed. Civil Engineer cannot run." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "Install the required Hover Colors mod and restart the game." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "Incompatible Hover Colors version detected." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "Update Hover Colors and restart to use Civil Engineer." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Get Hover Colors" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Open the required mod on Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Key Bindings" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistic Guidance" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },

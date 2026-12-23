@@ -22,6 +22,29 @@ namespace CivilEngineer
         private static MethodInfo? s_GetArcColor;
         private static MethodInfo? s_SetArcColor;
         private static float s_NextAttempt;
+        private static bool s_WarnedMissing;
+        private static bool s_WarnedIncompatible;
+
+        internal enum DependencyStatus
+        {
+            Missing,
+            Incompatible,
+            Ready,
+        }
+
+        internal static DependencyStatus Status
+        {
+            get
+            {
+                if (Acquired) return DependencyStatus.Ready;
+                foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    if (assembly.GetName().Name == "HoverColors")
+                        return DependencyStatus.Incompatible;
+                }
+                return DependencyStatus.Missing;
+            }
+        }
         public static bool Acquired { get; private set; }
 
         internal static bool TryAcquire(Func<bool> isClutterEnabled, Action toggleClutter, Action openSettings, Func<bool> panelVisible)
@@ -30,11 +53,13 @@ namespace CivilEngineer
             float now = Time.unscaledTime;
             if (now < s_NextAttempt) return false;
             s_NextAttempt = now + 2f;
+            bool foundHC = false;
             try
             {
                 foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
                 {
                     if (assembly.GetName().Name != "HoverColors") continue;
+                    foundHC = true;
                     Type? type = assembly.GetType("HoverColors.RoadEngineerBridge");
                     MethodInfo? claim = type?.GetMethod("TryClaimWithPanelState", BindingFlags.Public | BindingFlags.Static);
                     bool hasPanelState = claim != null;
@@ -57,10 +82,23 @@ namespace CivilEngineer
             }
             catch (Exception ex)
             {
-                LogUtils.WarnOnce("handoff-failed", () => "[CIV] HC handoff unavailable: " + ex.Message, ex);
+                if (!s_WarnedIncompatible)
+                {
+                    s_WarnedIncompatible = true;
+                    LogUtils.Warn("[CIV] Incompatible Hover Colors version detected. Update Hover Colors and restart to use Civil Engineer.", ex);
+                }
                 return false;
             }
-            LogUtils.WarnOnce("handoff-wait", () => "[CIV] Waiting for compatible HC; engineering tooltip changes are disabled.");
+            if (foundHC && !s_WarnedIncompatible)
+            {
+                s_WarnedIncompatible = true;
+                LogUtils.Warn("[CIV] Incompatible Hover Colors version detected. Update Hover Colors and restart to use Civil Engineer.");
+            }
+            else if (!foundHC && !s_WarnedMissing)
+            {
+                s_WarnedMissing = true;
+                LogUtils.Warn("[CIV] Hover Colors is not installed. Civil Engineer cannot run. Install the required Hover Colors mod and restart the game.");
+            }
             return false;
         }
 
@@ -87,6 +125,8 @@ namespace CivilEngineer
                 s_GetArcColor = null;
                 s_SetArcColor = null;
                 s_NextAttempt = 0f;
+                s_WarnedMissing = false;
+                s_WarnedIncompatible = false;
             }
         }
     }

@@ -17,10 +17,41 @@ namespace CivilEngineer
 
     [FileLocation("ModsSettings/CivilEngineer/CivilEngineer")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
-    [SettingsUIGroupOrder(kRealistic, kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
-    [SettingsUIShowGroupName(kRealistic, kPanel, kKeyBindings, kDebug)]
+    [SettingsUIGroupOrder(kDependency, kRealistic, kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
+    [SettingsUIShowGroupName(kDependency, kRealistic, kPanel, kKeyBindings, kDebug)]
     public partial class CivilEngineerSettings : ModSetting
     {
+        internal const string kDependency = "kDependency";
+        internal const string kHoverColorsUrl = "https://mods.paradoxplaza.com/mods/146044/Windows";
+
+        public bool HideMissingHCNotice => Handoff.Status != Handoff.DependencyStatus.Missing;
+        public bool HideIncompatibleHCNotice => Handoff.Status != Handoff.DependencyStatus.Incompatible;
+        public bool HideHCLink => Handoff.Status == Handoff.DependencyStatus.Ready;
+
+        [SettingsUISection(Actions, kDependency)]
+        [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideMissingHCNotice))]
+        public string MissingHCNotice => "Install the required Hover Colors mod and restart the game.";
+
+        [SettingsUISection(Actions, kDependency)]
+        [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideIncompatibleHCNotice))]
+        public string IncompatibleHCNotice => "Update Hover Colors and restart to use Civil Engineer.";
+
+        [SettingsUIButton]
+        [SettingsUISection(Actions, kDependency)]
+        [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideHCLink))]
+        public bool OpenHoverColors
+        {
+            set
+            {
+                if (!value) return;
+                try { UnityEngine.Application.OpenURL(kHoverColorsUrl); }
+                catch (System.Exception ex)
+                {
+                    CS2Shared.RiverMochi.LogUtils.WarnOnce("open-hover-colors", () => "[CIV] Failed to open Hover Colors page: " + ex.Message, ex);
+                }
+            }
+        }
+
         public const string Actions = "Actions";
         public const string KeyBindings = "KeyBindings";
         public const string About = "About";
