@@ -28,13 +28,15 @@ namespace CivilEngineer
         public bool HideIncompatibleHCNotice => Handoff.Status != Handoff.DependencyStatus.Incompatible;
         public bool HideHCLink => Handoff.Status == Handoff.DependencyStatus.Ready;
 
-        [SettingsUISection(Actions, kDependency)]
+        [SettingsUIMultilineText]
         [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideMissingHCNotice))]
-        public string MissingHCNotice => "Install the required Hover Colors mod and restart the game.";
-
         [SettingsUISection(Actions, kDependency)]
+        public string MissingHCNotice => string.Empty;
+
+        [SettingsUIMultilineText]
         [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideIncompatibleHCNotice))]
-        public string IncompatibleHCNotice => "Update Hover Colors and restart to use Civil Engineer.";
+        [SettingsUISection(Actions, kDependency)]
+        public string IncompatibleHCNotice => string.Empty;
 
         [SettingsUIButton]
         [SettingsUISection(Actions, kDependency)]

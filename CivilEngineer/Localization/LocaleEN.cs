@@ -33,10 +33,16 @@ namespace CivilEngineer
                 { m_Settings.GetSettingsLocaleID(), Mod.ModName },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Actions" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "Required Mod" },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "Hover Colors is not installed. Civil Engineer cannot run." },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "Install the required Hover Colors mod and restart the game." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "Incompatible Hover Colors version detected." },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "Update Hover Colors and restart to use Civil Engineer." },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)),
+                    "<Install Hover Colors> mod or this mod will not work.\n" +
+                    "Use the button below to get the needed HC dependency mod, then restart the game."
+                },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)),
+                    "<Update Hover Colors> or this mod will not work.\n" +
+                    "Use the button below to update the HC dependency mod, then restart the game."
+                },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Get Hover Colors" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Open the required mod on Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Key Bindings" },
