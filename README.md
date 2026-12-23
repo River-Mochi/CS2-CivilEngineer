@@ -90,12 +90,12 @@ These are reasons for selecting the countries, not a list of all currently imple
 Optional overrides apply only when a country profile is selected. Vanilla disables all realistic guidance, including special cases. Native construction warnings remain independent of the selected guidance.
 
 Four optional settings live in the Civil Engineer Options menu under Realistic Guidance. All start off:
-- **Mountain roads (USA):** MassDOT mountain-road grades of 9–17% for local/collector roads up to 60 mph (about 97 km/h); 5–6% for freeways in the 50–60 mph bands. Outside supported bands, the original guidance remains.
+- **Mountain roads (USA):** MassDOT mountain-road grades of 9–17% for local/collector roads up to 60 mph (about 97 km/h); 5–6% for highways in the 50–60 mph bands. Outside supported bands, the original guidance remains.
 - **San Francisco trams:** a 9% slope example from the J-Church line, for standalone tram tracks and roads confirmed to carry tram lanes.
 - **San Francisco cable cars:** a 21% slope example from Powell-Hyde. CS2 has no separate cable-car network type; enable this only for intentional cable-car-style builds using tram tracks or roads with tram lanes. Both San Francisco values are observed route examples from the [SFMTA archive](https://archives.sfmta.com/cms/rhome/geninfo.htm), not universal rail design limits.
 - **S-Bahn-style subways:** a 4% passenger-only S-Bahn grade example ([rail alignment reference](https://www.trackopedia.com/en/encyclopedia/railway-system/alignment)), intended for steep urban passenger routes rather than freight/main-line rail. CS2 subway track is a player-selected proxy.
 
-Special cases change advisory slopes only. Roads retain the selected country's curve reference; standalone tram/subway curve guidance remains native. Cable cars take precedence over trams, and both take precedence over mountain roads when tram lanes are confirmed. Incomplete or mixed road previews retain road guidance. None of these switches changes the game's construction rules.
+Special cases change advisory slopes only. Roads retain the selected country's curve reference; standalone tram/subway curve guidance remains native. Choose either San Francisco trams or cable cars, not both. The selected San Francisco option takes precedence over mountain roads when tram lanes are confirmed. Incomplete or mixed road previews retain road guidance. None of these switches changes the game's construction rules.
 
 ### Road reference examples
 
