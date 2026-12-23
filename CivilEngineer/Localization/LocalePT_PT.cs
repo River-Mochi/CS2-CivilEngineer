@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Estradas de montanha (EUA)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Referências de estradas de montanha (EUA)**\n" +
-                    "- Vias locais/distribuidoras: <9–17%> (até 60 mph).\n" +
-                    "- Autoestradas: <5–6%> (intervalos de 50–60 mph).\n" +
+                    "- <Vias locais/distribuidoras: 9–17%> (até 60 mph).\n" +
+                    "- <Autoestradas: 5–6%> (intervalos de 50–60 mph).\n" +
                     "\n" +
                     "Apenas cores de aviso; os limites do jogo não mudam."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**Exemplo de inclinação J-Church:** <9%>.\n" +
                     "Aplica-se a carris de elétrico e ruas com elétrico.\n" +
+                    "Escolhe apenas uma opção de São Francisco.\n" +
                     "\n" +
                     "Apenas cores de aviso; os limites do jogo não mudam."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Exemplo de inclinação Powell-Hyde:** <21%>.\n" +
                     "Usa carris de elétrico e ruas com elétrico para simular elétricos de cabo.\n" +
-                    "Tem prioridade sobre a opção de elétrico de 9%.\n" +
+                    "Escolhe apenas uma opção de São Francisco.\n" +
                     "\n" +
                     "Apenas cores de aviso; os limites do jogo não mudam."
                 },
