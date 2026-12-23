@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Strade di montagna (USA)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Riferimenti per strade di montagna (USA)**\n" +
-                    "- Strade locali/collettrici: <9–17%> (fino a 60 mph).\n" +
-                    "- Autostrade: <5–6%> (fasce 50–60 mph).\n" +
+                    "- <Strade locali/collettrici: 9–17%> (fino a 60 mph).\n" +
+                    "- <Autostrade: 5–6%> (fasce 50–60 mph).\n" +
                     "\n" +
                     "Solo colori di avviso; limiti del gioco invariati."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**Esempio di pendenza J-Church:** <9%>.\n" +
                     "Si applica ai binari tranviari e alle strade con tram.\n" +
+                    "Scegli una sola opzione di San Francisco.\n" +
                     "\n" +
                     "Solo colori di avviso; limiti del gioco invariati."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Esempio di pendenza Powell-Hyde:** <21%>.\n" +
                     "Usa i binari tranviari e le strade con tram per simulare i tram a fune.\n" +
-                    "Prevale sull'opzione tram del 9%.\n" +
+                    "Scegli una sola opzione di San Francisco.\n" +
                     "\n" +
                     "Solo colori di avviso; limiti del gioco invariati."
                 },
