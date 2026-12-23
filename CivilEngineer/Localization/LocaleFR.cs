@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Routes de montagne (États-Unis)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Références des routes de montagne (États-Unis)**\n" +
-                    "- Voies locales/collectrices : <9–17 %> (jusqu'à 60 mph).\n" +
-                    "- Autoroutes : <5–6 %> (plages de 50–60 mph).\n" +
+                    "- <Voies locales/collectrices : 9–17 %> (jusqu'à 60 mph).\n" +
+                    "- <Autoroutes : 5–6 %> (plages de 50–60 mph).\n" +
                     "\n" +
                     "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**Exemple de pente J-Church :** <9 %>.\n" +
                     "S'applique aux voies de tram et aux rues avec tram.\n" +
+                    "Choisissez une seule option de San Francisco.\n" +
                     "\n" +
                     "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Exemple de pente Powell-Hyde :** <21 %>.\n" +
                     "Utilise les voies de tram et les rues avec tram pour simuler les tramways à câble.\n" +
-                    "Prioritaire sur l'option tram à 9 %.\n" +
+                    "Choisissez une seule option de San Francisco.\n" +
                     "\n" +
                     "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
