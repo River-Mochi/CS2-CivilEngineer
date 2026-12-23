@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "산악 도로(미국)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**산악 도로 참고값(미국)**\n" +
-                    "- 국지·집산 도로: <9–17%> (60 mph 이하).\n" +
-                    "- 고속도로: <5–6%> (50–60 mph 구간).\n" +
+                    "- <국지·집산 도로: 9–17%> (60 mph 이하).\n" +
+                    "- <고속도로: 5–6%> (50–60 mph 구간).\n" +
                     "\n" +
                     "안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**J-Church 경사 사례:** <9%>.\n" +
                     "트램 선로와 트램이 있는 도로에 적용됩니다.\n" +
+                    "샌프란시스코 옵션은 하나만 선택하세요.\n" +
                     "\n" +
                     "안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Powell-Hyde 경사 사례:** <21%>.\n" +
                     "트램 선로와 트램이 있는 도로로 케이블카를 표현합니다.\n" +
-                    "트램 9% 옵션보다 우선합니다.\n" +
+                    "샌프란시스코 옵션은 하나만 선택하세요.\n" +
                     "\n" +
                     "안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
