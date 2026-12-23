@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "山岳道路（米国）" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**山岳道路の参考値（米国）**\n" +
-                    "- 生活道路・集散道路: <9–17%>（60 mph以下）。\n" +
-                    "- 高速道路: <5–6%>（50–60 mph帯）。\n" +
+                    "- <生活道路・集散道路: 9–17%>（60 mph以下）。\n" +
+                    "- <高速道路: 5–6%>（50–60 mph帯）。\n" +
                     "\n" +
                     "色の目安のみ。ゲームの建設制限は変わりません。"
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**J-Church線の勾配例:** <9%>。\n" +
                     "路面電車の専用軌道と併用軌道の道路に適用します。\n" +
+                    "サンフランシスコの設定はどちらか一つを選択します。\n" +
                     "\n" +
                     "色の目安のみ。ゲームの建設制限は変わりません。"
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Powell-Hyde線の勾配例:** <21%>。\n" +
                     "路面電車の専用・併用軌道でケーブルカーを再現します。\n" +
-                    "路面電車の9%設定より優先します。\n" +
+                    "サンフランシスコの設定はどちらか一つを選択します。\n" +
                     "\n" +
                     "色の目安のみ。ゲームの建設制限は変わりません。"
                 },
