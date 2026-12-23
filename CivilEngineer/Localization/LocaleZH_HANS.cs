@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "山地道路（美国）" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**山地道路参考（美国）**\n" +
-                    "- 地方/集散道路：<9–17%>（最高 60 mph）。\n" +
-                    "- 高速公路：<5–6%>（50–60 mph 档）。\n" +
+                    "- <地方/集散道路：9–17%>（最高 60 mph）。\n" +
+                    "- <高速公路：5–6%>（50–60 mph 档）。\n" +
                     "\n" +
                     "仅改变提示颜色，不改变游戏限制。"
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**J-Church 线路坡度示例：** <9%>。\n" +
                     "适用于有轨电车专用轨道及含电车轨道的道路。\n" +
+                    "旧金山选项只能启用一个。\n" +
                     "\n" +
                     "仅改变提示颜色，不改变游戏限制。"
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Powell-Hyde 线路坡度示例：** <21%>。\n" +
                     "使用电车轨道及含轨道路模拟地面缆车。\n" +
-                    "优先于 9% 电车选项。\n" +
+                    "旧金山选项只能启用一个。\n" +
                     "\n" +
                     "仅改变提示颜色，不改变游戏限制。"
                 },
