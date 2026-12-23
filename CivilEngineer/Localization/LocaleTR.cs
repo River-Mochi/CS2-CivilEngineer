@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Dağ yolları (ABD)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Dağ yolu referansları (ABD)**\n" +
-                    "- Yerel/toplayıcı yollar: <%9–17> (60 mph'ye kadar).\n" +
-                    "- Otoyollar: <%5–6> (50–60 mph aralığı).\n" +
+                    "- <Yerel/toplayıcı yollar: %9–17> (60 mph'ye kadar).\n" +
+                    "- <Otoyollar: %5–6> (50–60 mph aralığı).\n" +
                     "\n" +
                     "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**J-Church eğim örneği:** <%9>.\n" +
                     "Tramvay rayları ve tramvaylı yollar için geçerlidir.\n" +
+                    "Yalnızca bir San Francisco seçeneği seçin.\n" +
                     "\n" +
                     "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Powell-Hyde eğim örneği:** <%21>.\n" +
                     "Kablolu tramvayları temsil etmek için tramvay raylarını ve tramvaylı yolları kullanır.\n" +
-                    "%9 tramvay seçeneğine önceliklidir.\n" +
+                    "Yalnızca bir San Francisco seçeneği seçin.\n" +
                     "\n" +
                     "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
