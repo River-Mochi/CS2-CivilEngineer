@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Đường miền núi (Mỹ)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Tham chiếu đường miền núi (Mỹ)**\n" +
-                    "- Đường địa phương/gom: <9–17%> (đến 60 mph).\n" +
-                    "- Cao tốc: <5–6%> (dải 50–60 mph).\n" +
+                    "- <Đường địa phương/gom: 9–17%> (đến 60 mph).\n" +
+                    "- <Cao tốc: 5–6%> (dải 50–60 mph).\n" +
                     "\n" +
                     "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**Ví dụ độ dốc tuyến J-Church:** <9%>.\n" +
                     "Áp dụng cho ray xe điện và đường có ray xe điện.\n" +
+                    "Chỉ chọn một tùy chọn San Francisco.\n" +
                     "\n" +
                     "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Ví dụ độ dốc tuyến Powell-Hyde:** <21%>.\n" +
                     "Dùng ray xe điện và đường có ray để mô phỏng xe điện kéo cáp.\n" +
-                    "Ưu tiên hơn tùy chọn xe điện 9%.\n" +
+                    "Chỉ chọn một tùy chọn San Francisco.\n" +
                     "\n" +
                     "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
