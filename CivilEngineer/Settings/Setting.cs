@@ -184,11 +184,35 @@ namespace CivilEngineer
         [SettingsUISection(Actions, kRealistic)]
         public bool MountainRoads { get; set; }
 
-        [SettingsUISection(Actions, kRealistic)]
-        public bool SanFranciscoTrams { get; set; }
+        private bool m_SanFranciscoTrams;
+        private bool m_SanFranciscoCableCars;
+
+        public bool DisableSanFranciscoTrams => SanFranciscoCableCars;
+        public bool DisableSanFranciscoCableCars => SanFranciscoTrams;
 
         [SettingsUISection(Actions, kRealistic)]
-        public bool SanFranciscoCableCars { get; set; }
+        [SettingsUIDisableByCondition(typeof(CivilEngineerSettings), nameof(DisableSanFranciscoTrams))]
+        public bool SanFranciscoTrams
+        {
+            get => m_SanFranciscoTrams;
+            set
+            {
+                m_SanFranciscoTrams = value;
+                if (value) m_SanFranciscoCableCars = false;
+            }
+        }
+
+        [SettingsUISection(Actions, kRealistic)]
+        [SettingsUIDisableByCondition(typeof(CivilEngineerSettings), nameof(DisableSanFranciscoCableCars))]
+        public bool SanFranciscoCableCars
+        {
+            get => m_SanFranciscoCableCars;
+            set
+            {
+                m_SanFranciscoCableCars = value;
+                if (value) m_SanFranciscoTrams = false;
+            }
+        }
 
         [SettingsUISection(Actions, kRealistic)]
         public bool SBahnSubways { get; set; }
