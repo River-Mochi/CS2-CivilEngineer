@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Gebirgsstraßen (USA)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Richtwerte für Gebirgsstraßen (USA)**\n" +
-                    "- Anlieger-/Sammelstraßen: <9–17 %> (bis 60 mph).\n" +
-                    "- Freeways: <5–6 %> (Bereich 50–60 mph).\n" +
+                    "- <Anlieger-/Sammelstraßen: 9–17 %> (bis 60 mph).\n" +
+                    "- <Autobahnen: 5–6 %> (Bereich 50–60 mph).\n" +
                     "\n" +
                     "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**Steigungsbeispiel J-Church:** <9 %>.\n" +
                     "Gilt für Straßenbahngleise und Straßen mit Straßenbahn.\n" +
+                    "Nur eine San-Francisco-Option auswählen.\n" +
                     "\n" +
                     "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Steigungsbeispiel Powell-Hyde:** <21 %>.\n" +
                     "Nutzt Straßenbahngleise und Straßen mit Straßenbahn als Ersatz für Kabelstraßenbahnen.\n" +
-                    "Hat Vorrang vor der Straßenbahnoption mit 9 %.\n" +
+                    "Nur eine San-Francisco-Option auswählen.\n" +
                     "\n" +
                     "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
