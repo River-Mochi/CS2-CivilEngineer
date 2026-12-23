@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "ถนนภูเขา (สหรัฐฯ)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**ค่าอ้างอิงถนนภูเขา (สหรัฐฯ)**\n" +
-                    "- ถนนท้องถิ่น/ถนนรวมการจราจร: <9–17%> (ไม่เกิน 60 mph)\n" +
-                    "- ทางด่วน: <5–6%> (ช่วง 50–60 mph)\n" +
+                    "- <ถนนท้องถิ่น/ถนนรวมการจราจร: 9–17%> (ไม่เกิน 60 mph)\n" +
+                    "- <ทางหลวง: 5–6%> (ช่วง 50–60 mph)\n" +
                     "\n" +
                     "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**ตัวอย่างความชันสาย J-Church:** <9%>\n" +
                     "ใช้กับรางรถรางและถนนที่มีรางรถราง\n" +
+                    "เลือกตัวเลือกซานฟรานซิสโกได้เพียงหนึ่งแบบ\n" +
                     "\n" +
                     "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**ตัวอย่างความชันสาย Powell-Hyde:** <21%>\n" +
                     "ใช้รางรถรางและถนนที่มีรางเพื่อจำลองรถรางลากสายเคเบิล\n" +
-                    "มีผลเหนือทางเลือกความชันรถราง 9%\n" +
+                    "เลือกตัวเลือกซานฟรานซิสโกได้เพียงหนึ่งแบบ\n" +
                     "\n" +
                     "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
