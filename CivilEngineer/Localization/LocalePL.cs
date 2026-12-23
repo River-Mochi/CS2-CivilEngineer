@@ -80,8 +80,8 @@ namespace CivilEngineer
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Drogi górskie (USA)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Wartości dla dróg górskich (USA)**\n" +
-                    "- Drogi lokalne/zbiorcze: <9–17%> (do 60 mph).\n" +
-                    "- Autostrady: <5–6%> (zakres 50–60 mph).\n" +
+                    "- <Drogi lokalne/zbiorcze: 9–17%> (do 60 mph).\n" +
+                    "- <Autostrady: 5–6%> (zakres 50–60 mph).\n" +
                     "\n" +
                     "Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
@@ -90,6 +90,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
                     "**Przykład nachylenia J-Church:** <9%>.\n" +
                     "Dotyczy torów tramwajowych i ulic z tramwajami.\n" +
+                    "Wybierz tylko jedną opcję San Francisco.\n" +
                     "\n" +
                     "Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
@@ -98,7 +99,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
                     "**Przykład nachylenia Powell-Hyde:** <21%>.\n" +
                     "Tory i ulice tramwajowe służą do odwzorowania tramwajów linowych.\n" +
-                    "Ma pierwszeństwo przed opcją tramwaju 9%.\n" +
+                    "Wybierz tylko jedną opcję San Francisco.\n" +
                     "\n" +
                     "Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
