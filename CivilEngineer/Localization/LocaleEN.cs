@@ -34,13 +34,13 @@ namespace CivilEngineer
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Actions" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "Required Mod" },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)),
-                    "<Install Hover Colors> mod or this mod will not work.\n" +
-                    "Use the button below to get the needed HC dependency mod, then restart the game."
+                    "<Install Hover Colors> to use CIV.\n" +
+                    "Use the button below, then restart the game."
                 },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)),
-                    "<Update Hover Colors> or this mod will not work.\n" +
-                    "Use the button below to update the HC dependency mod, then restart the game."
+                    "<Update Hover Colors> to use CIV.\n" +
+                    "Use the button below, then restart the game."
                 },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Get Hover Colors" },
@@ -80,7 +80,7 @@ namespace CivilEngineer
                     "- Useful with Anarchy when vanilla warnings are disabled.\n" +
                     "\n" +
                     "**Vanilla:** Red follows the game's excessive-slope warning.\n" +
-                    "**USA:** Local/collector roads, freeways; conventional rail <2%>.\n" +
+                    "**USA:** Local/collector roads, highways; conventional rail <2%>.\n" +
                     "**China:** Urban roads, highways; mixed-traffic rail <0.6%>.\n" +
                     "**Germany:** Urban/rural roads, Autobahn; main-line rail <1.25%, Rmin 300 m>.\n" +
                     "**India:** District roads, highways, expressways; broad-gauge rail <about 0.67%>.\n" +
