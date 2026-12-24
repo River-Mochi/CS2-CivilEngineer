@@ -574,18 +574,22 @@ export const RulerLabels = () => {
         if (isArea) {
             const areaText = (units ? meters / 64 : imperial ? meters / (0.9144 * 0.9144) : meters)
                 .toFixed(precise ? decimals : 1) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
-            const areaLine = localize("CivilEngineer.UI.Measure.Area") + "\u00a0" + areaText;
-            const perimeterLine = id === -2 && Number.isFinite(perimeter)
-                ? localize("CivilEngineer.UI.Measure.Perimeter") + "\u00a0"
-                    + (units ? perimeter / 8 : imperial ? perimeter / 0.9144 : perimeter).toFixed(precise ? decimals : 1)
+            const areaTitle = localize("CivilEngineer.UI.Measure.Area");
+            const perimeterTitle = localize("CivilEngineer.UI.Measure.Perimeter");
+            const perimeterText = id === -2 && Number.isFinite(perimeter)
+                ? (units ? perimeter / 8 : imperial ? perimeter / 0.9144 : perimeter).toFixed(precise ? decimals : 1)
                     + (units ? "\u00a0U" : imperial ? "\u00a0yd" : "\u00a0m")
                 : "";
-            // A single text node avoids Cohtml laying out separate text children as rows.
-            const width = Math.ceil(Math.max(areaLine.length, perimeterLine.length) * fontSize * 0.82 + 16);
+            const width = Math.ceil(Math.max(areaTitle.length + areaText.length,
+                perimeterText ? perimeterTitle.length + perimeterText.length : 0) * fontSize * 0.82 + 16);
             return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel}`}
-                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: textColor, backgroundColor }}>
-                <div className={styles.rulerLabelLine}>{areaLine}</div>
-                {perimeterLine && <div className={styles.rulerLabelLine}>{perimeterLine}</div>}
+                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: "#f5f5f5", backgroundColor }}>
+                <div className={styles.rulerLabelLine} style={{ color: "#75dbe7" }}>{areaTitle}</div>
+                <div className={styles.rulerLabelLine}>{areaText}</div>
+                {perimeterText && <>
+                    <div className={styles.rulerLabelLine} style={{ color: "#75dbe7" }}>{perimeterTitle}</div>
+                    <div className={styles.rulerLabelLine}>{perimeterText}</div>
+                </>}
             </div>;
         }
         const value = units ? meters / 8 : imperial ? meters / 0.9144 : meters;
