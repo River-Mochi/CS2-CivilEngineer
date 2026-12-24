@@ -32,6 +32,13 @@ namespace CivilEngineer
             {
                 { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – เครื่องมือวิศวกรรมโยธา" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "การทำงาน" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "ม็อดที่จำเป็น" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "<ติดตั้ง Hover Colors> เพื่อใช้ CIV\nใช้ปุ่มด้านล่างแล้วเริ่มเกมใหม่" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "<อัปเดต Hover Colors> เพื่อใช้ CIV\nใช้ปุ่มด้านล่างแล้วเริ่มเกมใหม่" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "รับ Hover Colors" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "เปิดม็อดที่จำเป็นใน Paradox Mods" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "ปุ่มลัด" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "แนวทางสมจริง" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "แผง" },
