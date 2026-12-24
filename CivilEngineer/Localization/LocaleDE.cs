@@ -32,6 +32,13 @@ namespace CivilEngineer
             {
                 { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – Bauingenieur" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Aktionen" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "Erforderlicher Mod" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "<Installiere Hover Colors>, um CIV zu nutzen.\nNutze die Schaltfläche unten und starte das Spiel neu." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "<Aktualisiere Hover Colors>, um CIV zu nutzen.\nNutze die Schaltfläche unten und starte das Spiel neu." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Hover Colors holen" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Öffne den erforderlichen Mod auf Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Tastenkürzel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistische Planungshilfe" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
