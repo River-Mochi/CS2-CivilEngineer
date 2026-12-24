@@ -32,6 +32,13 @@ namespace CivilEngineer
             {
                 { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – 토목 측정 도구" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "동작" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "필수 모드" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "CIV를 사용하려면 <Hover Colors 설치>가 필요합니다.\n아래 버튼을 사용한 후 게임을 재시작하세요." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "CIV를 사용하려면 <Hover Colors 업데이트>가 필요합니다.\n아래 버튼을 사용한 후 게임을 재시작하세요." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Hover Colors 받기" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Paradox Mods에서 필수 모드를 엽니다." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "키 설정" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "현실적인 설계 안내" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "패널" },
