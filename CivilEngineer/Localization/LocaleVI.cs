@@ -32,6 +32,13 @@ namespace CivilEngineer
             {
                 { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – Kỹ thuật xây dựng" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Thao tác" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "Mod bắt buộc" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "<Cài đặt Hover Colors> để dùng CIV.\nDùng nút bên dưới rồi khởi động lại trò chơi." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "<Cập nhật Hover Colors> để dùng CIV.\nDùng nút bên dưới rồi khởi động lại trò chơi." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Tải Hover Colors" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Mở mod bắt buộc trên Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Phím tắt" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Hướng dẫn thực tế" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Bảng" },
