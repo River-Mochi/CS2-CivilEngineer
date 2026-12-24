@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "撤销",
   "CivilEngineer.UI.Measure.Done": "完成",
   "CivilEngineer.UI.Measure.AreaClosed": "区域已闭合。",
+  "CivilEngineer.UI.Measure.ClearToStart": "清除后重新测量",
   "CivilEngineer.UI.Measure.Area": "面积",
   "CivilEngineer.UI.Measure.Perimeter": "周长",
   "CivilEngineer.UI.Measure.Perimeter3D": "三维周长",
