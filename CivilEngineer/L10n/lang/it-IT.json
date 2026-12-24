@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "Annulla",
   "CivilEngineer.UI.Measure.Done": "Fine",
   "CivilEngineer.UI.Measure.AreaClosed": "Area chiusa.",
+  "CivilEngineer.UI.Measure.ClearToStart": "Cancella per ricominciare",
   "CivilEngineer.UI.Measure.Area": "Area",
   "CivilEngineer.UI.Measure.Perimeter": "Perimetro",
   "CivilEngineer.UI.Measure.Perimeter3D": "Perimetro 3D",
