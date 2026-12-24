@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "ย้อนกลับ",
   "CivilEngineer.UI.Measure.Done": "เสร็จสิ้น",
   "CivilEngineer.UI.Measure.AreaClosed": "ปิดพื้นที่แล้ว",
+  "CivilEngineer.UI.Measure.ClearToStart": "ล้างเพื่อเริ่มวัดใหม่",
   "CivilEngineer.UI.Measure.Area": "พื้นที่",
   "CivilEngineer.UI.Measure.Perimeter": "เส้นรอบรูป",
   "CivilEngineer.UI.Measure.Perimeter3D": "เส้นรอบรูป 3D",
