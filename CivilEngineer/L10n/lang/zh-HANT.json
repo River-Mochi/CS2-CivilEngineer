@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "淨空",
   "CivilEngineer.UI.Engineering.ClearanceHint": "交叉路網之間的間距 · 紅色：低於遊戲淨空要求",
   "CivilEngineer.UI.Measure.FollowNetwork": "沿曲線測量",
-  "CivilEngineer.UI.Measure.FollowHint": "點擊相連的道路、小徑或軌道上的任意位置，沿曲線測量。路線不明確時改為直線。",
+  "CivilEngineer.UI.Measure.FollowHint": "沿道路、小徑或軌道中心線估算距離。在岔路或出口處沿所需路線加點。路線不明確時按直線測量。",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "區域邊長",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "繪製地表時顯示各邊長度。",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "暫不支援曲線邊界面積。",

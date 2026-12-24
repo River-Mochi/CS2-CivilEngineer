@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Hauteur libre",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Écart entre réseaux qui se croisent · Rouge : inférieur au minimum du jeu",
   "CivilEngineer.UI.Measure.FollowNetwork": "Suivre la courbe",
-  "CivilEngineer.UI.Measure.FollowHint": "Cliquez le long d’une route, d’un chemin ou d’une voie reliés pour suivre leur courbe. En cas d’itinéraire ambigu, la mesure est droite.",
+  "CivilEngineer.UI.Measure.FollowHint": "Distance approximative le long de l’axe des routes, chemins ou voies ferrées. Aux bifurcations ou sorties, ajoutez des points sur le trajet voulu. En cas de doute, la mesure est droite.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Longueur des bords",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Affiche la longueur des bords lors du tracé de surfaces.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Surface non calculable pour les contours courbes.",

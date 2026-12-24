@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "净空",
   "CivilEngineer.UI.Engineering.ClearanceHint": "交叉路网之间的间距 · 红色：低于游戏净空要求",
   "CivilEngineer.UI.Measure.FollowNetwork": "沿曲线测量",
-  "CivilEngineer.UI.Measure.FollowHint": "点击相连的道路、小径或轨道上的任意位置，沿曲线测量。路线不明确时改为直线。",
+  "CivilEngineer.UI.Measure.FollowHint": "沿道路、小径或轨道中心线估算距离。在岔路或出口处沿所需路线加点。路线不明确时按直线测量。",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "区域边长",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "绘制地表时显示各边长度。",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "暂不支持曲线边界面积。",

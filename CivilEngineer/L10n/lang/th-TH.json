@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "ระยะช่องว่าง",
   "CivilEngineer.UI.Engineering.ClearanceHint": "ช่องว่างระหว่างเครือข่ายที่ตัดกัน · สีแดง: ต่ำกว่าระยะขั้นต่ำของเกม",
   "CivilEngineer.UI.Measure.FollowNetwork": "ตามแนวโค้ง",
-  "CivilEngineer.UI.Measure.FollowHint": "คลิกที่จุดใดก็ได้บนถนน ทางเดิน หรือรางที่เชื่อมต่อกันเพื่อวัดตามโค้ง หากเส้นทางไม่ชัดเจนจะวัดเป็นเส้นตรง",
+  "CivilEngineer.UI.Measure.FollowHint": "ระยะโดยประมาณตามแนวกึ่งกลางถนน ทางเดิน หรือราง เพิ่มจุดบนเส้นทางที่ต้องการเมื่อถึงทางแยกหรือทางออก หากเส้นทางไม่ชัดเจนจะวัดเป็นเส้นตรง",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "ความยาวขอบพื้นที่",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "แสดงความยาวขอบขณะวาดพื้นผิว",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "ไม่สามารถวัดพื้นที่ของขอบโค้งได้",

@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Geçiş açıklığı",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Kesişen ağlar arasındaki açıklık · Kırmızı: oyun sınırının altında",
   "CivilEngineer.UI.Measure.FollowNetwork": "Kurbu takip et",
-  "CivilEngineer.UI.Measure.FollowHint": "Bağlı yol, patika veya ray üzerindeki herhangi bir noktaya tıklayarak kurbu izleyin. Rota belirsizse düz çizgiyle ölçülür.",
+  "CivilEngineer.UI.Measure.FollowHint": "Yol, patika veya ray merkez çizgisi boyunca yaklaşık mesafe. Kavşak ve çıkışlarda istediğiniz rotaya noktalar ekleyin. Rota belirsizse düz çizgiyle ölçülür.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Alan kenar uzunlukları",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Yüzey çizerken kenar uzunluklarını gösterir.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Eğri sınırlar için alan hesaplanamaz.",

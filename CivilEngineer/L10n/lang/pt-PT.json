@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Altura livre",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Espaço entre redes que se cruzam · Vermelho: abaixo do mínimo do jogo",
   "CivilEngineer.UI.Measure.FollowNetwork": "Seguir a curva",
-  "CivilEngineer.UI.Measure.FollowHint": "Clique em qualquer ponto de uma estrada, caminho ou carril ligado para seguir a curva. Se o percurso for ambíguo, a medição é em linha reta.",
+  "CivilEngineer.UI.Measure.FollowHint": "Distância aproximada pelo eixo de estradas, caminhos ou carris. Em bifurcações ou saídas, adicione pontos no percurso pretendido. Se o percurso for incerto, a medição é em linha reta.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Comprimento dos bordos",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Mostra o comprimento dos bordos ao desenhar superfícies.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Área indisponível para contornos curvos.",

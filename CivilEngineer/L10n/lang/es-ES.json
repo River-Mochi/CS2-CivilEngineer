@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Gálibo",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Separación entre redes que se cruzan · Rojo: inferior al mínimo del juego",
   "CivilEngineer.UI.Measure.FollowNetwork": "Seguir la curva",
-  "CivilEngineer.UI.Measure.FollowHint": "Haz clic en cualquier punto de una carretera, camino o vía conectada para seguir su curva. Si la ruta es ambigua, se mide en línea recta.",
+  "CivilEngineer.UI.Measure.FollowHint": "Distancia aproximada por el eje de carreteras, caminos o vías. Añade puntos en la ruta deseada al llegar a bifurcaciones o salidas. Si la ruta no está clara, se mide en línea recta.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Longitud de bordes",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Muestra la longitud de los bordes al dibujar superficies.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Área no disponible en contornos curvos.",

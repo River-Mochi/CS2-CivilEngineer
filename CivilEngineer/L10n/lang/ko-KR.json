@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "통과 여유 높이",
   "CivilEngineer.UI.Engineering.ClearanceHint": "교차하는 네트워크 사이 간격 · 빨강: 게임의 최소 간격 미만",
   "CivilEngineer.UI.Measure.FollowNetwork": "곡선 따라가기",
-  "CivilEngineer.UI.Measure.FollowHint": "연결된 도로, 길, 선로의 아무 지점이나 클릭해 곡선을 따라 측정합니다. 경로가 모호하면 직선으로 측정합니다.",
+  "CivilEngineer.UI.Measure.FollowHint": "도로, 길, 선로 중심선을 따른 대략적인 거리입니다. 분기점이나 출구에서는 원하는 경로에 점을 추가하세요. 경로가 불명확하면 직선으로 측정합니다.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "영역 경계 길이",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "표면을 그릴 때 경계 길이를 표시합니다.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "곡선 경계의 면적은 측정할 수 없습니다.",

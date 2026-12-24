@@ -462,6 +462,16 @@ namespace CivilEngineer.Systems
                 float factor = referencePixels * WorldPerPixelAtUnitDepth * depth / baseline;
                 return math.lerp(1f, math.clamp(factor, 1f, 12f), blend);
             }
+
+            public float RingScale(float3 anchor, float diameter)
+            {
+                if (WorldPerPixelAtUnitDepth <= 0f) return 1f;
+                float depth = math.dot(Forward, anchor - Position);
+                if (!math.isfinite(depth) || depth <= 0f) return 1f;
+                // Target a readable 18 px diameter at reference resolution.
+                // Cap growth so rings do not cover large areas at far zoom.
+                return math.clamp(18f * WorldPerPixelAtUnitDepth * depth / diameter, 1f, 8f);
+            }
         }
 
         private struct DrawMeasurementJob : IJob
@@ -524,11 +534,12 @@ namespace CivilEngineer.Systems
             {
                 // A dark rim gives the ring contrast without covering the point.
                 Color clear = new(0f, 0f, 0f, 0f);
-                float scale = PointScale * Zoom.Scale(position, 1.35f, 7f);
-                Buffer.DrawCircle(new Color(0.02f, 0.12f, 0.16f, 0.85f), clear, 0.24f * scale,
-                    (OverlayRenderSystem.StyleFlags)0, default, position, 1.35f * scale);
-                Buffer.DrawCircle(color, clear, 0.19f * scale,
-                    (OverlayRenderSystem.StyleFlags)0, default, position + new float3(0f, 0.03f, 0f), 1.15f * scale);
+                const float diameter = 1.6f;
+                float scale = PointScale * Zoom.RingScale(position, diameter);
+                Buffer.DrawCircle(new Color(0.02f, 0.12f, 0.16f, 0.85f), clear, 0.32f * scale,
+                    (OverlayRenderSystem.StyleFlags)0, default, position, diameter * scale);
+                Buffer.DrawCircle(color, clear, 0.25f * scale,
+                    (OverlayRenderSystem.StyleFlags)0, default, position + new float3(0f, 0.03f, 0f), 1.4f * scale);
             }
 
             // Bound overlay primitives even for very long measurements.

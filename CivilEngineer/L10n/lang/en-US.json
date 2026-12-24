@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Clearance",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Gap between crossing networks · Red: below game clearance",
   "CivilEngineer.UI.Measure.FollowNetwork": "Follow the curve",
-  "CivilEngineer.UI.Measure.FollowHint": "Click anywhere along a connected road, path or rail to follow its curve. Ambiguous routes fall back to a straight line.",
+  "CivilEngineer.UI.Measure.FollowHint": "Approximate distance along road, path or rail centerlines. Add points on the intended route at forks or exits. Unclear routes use straight lines.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Area border lengths",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Show segment lengths while drawing or editing area borders.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Area unavailable for curved loops.",

@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Lichter Abstand",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Abstand zwischen kreuzenden Netzen · Rot: unter dem Spiellimit",
   "CivilEngineer.UI.Measure.FollowNetwork": "Kurven folgen",
-  "CivilEngineer.UI.Measure.FollowHint": "Klicke entlang einer verbundenen Straße, eines Wegs oder Gleises, um der Kurve zu folgen. Bei mehrdeutiger Route wird gerade gemessen.",
+  "CivilEngineer.UI.Measure.FollowHint": "Ungefähre Länge entlang der Mittellinie von Straßen, Wegen oder Gleisen. An Abzweigungen oder Ausfahrten Punkte auf der gewünschten Route setzen. Bei unklarer Route wird gerade gemessen.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Flächenkantenlängen",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Kantenlängen beim Zeichnen von Oberflächen anzeigen.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Keine Flächenberechnung bei gekrümmten Umrissen.",

@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Skrajnia",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Odstęp między krzyżującymi się sieciami · Czerwony: poniżej minimum gry",
   "CivilEngineer.UI.Measure.FollowNetwork": "Podążaj za łukiem",
-  "CivilEngineer.UI.Measure.FollowHint": "Kliknij w dowolnym miejscu połączonej drogi, ścieżki lub toru, aby śledzić łuk. Przy niejednoznacznej trasie pomiar jest prostoliniowy.",
+  "CivilEngineer.UI.Measure.FollowHint": "Przybliżona odległość wzdłuż osi dróg, ścieżek lub torów. Przy rozwidleniach i zjazdach dodaj punkty na wybranej trasie. Gdy trasa jest niejasna, pomiar przebiega po linii prostej.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Długości krawędzi",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Pokazuje długości krawędzi podczas rysowania powierzchni.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Pole niedostępne dla zakrzywionych obrysów.",

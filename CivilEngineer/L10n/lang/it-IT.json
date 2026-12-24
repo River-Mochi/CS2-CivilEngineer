@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "Altezza libera",
   "CivilEngineer.UI.Engineering.ClearanceHint": "Distanza tra reti che si incrociano · Rosso: sotto il minimo del gioco",
   "CivilEngineer.UI.Measure.FollowNetwork": "Segui la curva",
-  "CivilEngineer.UI.Measure.FollowHint": "Clicca lungo una strada, un percorso o un binario collegato per seguirne la curva. Se il percorso è ambiguo, la misura è in linea retta.",
+  "CivilEngineer.UI.Measure.FollowHint": "Distanza approssimativa lungo l’asse di strade, percorsi o binari. A biforcazioni e uscite, aggiungi punti sul percorso desiderato. Se il percorso non è chiaro, la misura è in linea retta.",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "Lunghezza bordi",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "Mostra la lunghezza dei bordi mentre disegni superfici.",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "Area non disponibile per contorni curvi.",

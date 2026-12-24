@@ -172,7 +172,7 @@
   "CivilEngineer.UI.Engineering.Clearance": "桁下空間",
   "CivilEngineer.UI.Engineering.ClearanceHint": "交差するネットワーク間の空間 · 赤：ゲームの必要間隔未満",
   "CivilEngineer.UI.Measure.FollowNetwork": "曲線に沿う",
-  "CivilEngineer.UI.Measure.FollowHint": "接続された道路・歩道・線路上の任意の位置をクリックして曲線に沿って測定。経路が不明確な場合は直線になります。",
+  "CivilEngineer.UI.Measure.FollowHint": "道路・歩道・線路の中心線に沿った概算距離。分岐や出口では通りたい経路上に点を追加してください。経路が不明な場合は直線で測定します。",
   "CivilEngineer.UI.Measure.AreaEdgeLengths": "面の辺の長さ",
   "CivilEngineer.UI.Measure.AreaEdgeLengthsHint": "地表面の作図中に各辺の長さを表示。",
   "CivilEngineer.UI.Measure.CurvedAreaUnavailable": "曲線を含む輪郭の面積は測定できません。",
