@@ -32,6 +32,13 @@ namespace CivilEngineer
             {
                 { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – İnşaat mühendisliği" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Eylemler" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "Gerekli mod" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "CIV kullanmak için <Hover Colors yükle>.\nAşağıdaki düğmeyi kullan, ardından oyunu yeniden başlat." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "CIV kullanmak için <Hover Colors güncelle>.\nAşağıdaki düğmeyi kullan, ardından oyunu yeniden başlat." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Hover Colors edin" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Gerekli modu Paradox Mods üzerinde aç." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Kısayollar" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Gerçekçi tasarım rehberi" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
