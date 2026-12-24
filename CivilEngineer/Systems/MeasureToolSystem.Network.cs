@@ -437,7 +437,7 @@ namespace CivilEngineer.Systems
             if ((m_FollowFallbackReported & bit) == 0)
             {
                 m_FollowFallbackReported |= bit;
-                CS2Shared.RiverMochi.LogUtils.Info("[Ruler] Follow network fallback: " + description);
+                CS2Shared.RiverMochi.LogUtils.Info("[Ruler] Follow curve: used straight-line fallback: " + description);
             }
             MeasuredSegment segment = MeasuredSegment.Straight(start, end);
             segment.IsFallback = true;
@@ -721,7 +721,7 @@ namespace CivilEngineer.Systems
             if (result.IsFallback)
             {
                 int last = m_Points.Length - 1;
-                CS2Shared.RiverMochi.LogUtils.Info($"[Ruler] Straight fallback on click: node {m_PointNodes[last]} to {node}, edge {m_PointEdges[last]} to {pointEdge}, hit {hitEdge}, reason {m_LastFollowReason}");
+                CS2Shared.RiverMochi.LogUtils.Info($"[Ruler] Follow curve: committed straight-line fallback: node {m_PointNodes[last]} to {node}, edge {m_PointEdges[last]} to {pointEdge}, hit {hitEdge}, reason {m_LastFollowReason}");
             }
             return result;
         }
