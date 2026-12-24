@@ -58,8 +58,12 @@ namespace CivilEngineer.Systems
             float font = GetRoadLabelFontScale();
             // Course lengths and slopes need no more width than a precise
             // length badge, with a little spare room for the sign and unit.
-            float width = 116f * scale * font * (Mod.Settings?.RoadLabelBold == true ? 1.12f : 1f);
-            float height = (64f * font + 12f) * scale;
+            // The UI adds Rmin on curved courses. Reserve one additional row
+            // in the curve modes without running another geometry query here.
+            bool mayHaveRadius = m_ToolSystem?.activeTool is Game.Tools.NetToolSystem netTool
+                && netTool.actualMode != Game.Tools.NetToolSystem.Mode.Straight;
+            float width = (mayHaveRadius ? 142f : 116f) * scale * font * (Mod.Settings?.RoadLabelBold == true ? 1.12f : 1f);
+            float height = ((mayHaveRadius ? 96f : 64f) * font + 12f) * scale;
             float2 anchor = new(mouse.x, Screen.height - mouse.y + 16f);
             // Leave a small separation from native warning rows.
             if (children.Count > 0) anchor.y += (children.Count * 32f * font + 12f) * scale;

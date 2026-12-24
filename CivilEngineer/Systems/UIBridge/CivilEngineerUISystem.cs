@@ -21,6 +21,10 @@ namespace CivilEngineer.UI
 
     public partial class CivilEngineerUISystem : UISystemBase
     {
+        private enum PanelTab { Stats, Ruler }
+
+        private PanelTab m_LastSelectedTab;
+        private bool m_RulerOpen;
         private ToolSystem? m_RoadMeasurementToolSystem;
         private ValueBinding<bool> m_FilterBinding = null!;
         private ValueBinding<bool> m_StyleBinding = null!;
@@ -44,6 +48,7 @@ namespace CivilEngineer.UI
             m_RoadMeasurementToolSystem = World.GetOrCreateSystemManaged<ToolSystem>();
             RegisterRoadEngineerBindings();
             RegisterRoadSpeedBindings();
+            RegisterMeasureBindings();
             m_FilterBinding = AddValueBinding("RoadAngleTooltipsHidden", false);
             m_StyleBinding = AddValueBinding("RoadMeasurementStyleActive", false);
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
@@ -57,6 +62,9 @@ namespace CivilEngineer.UI
             m_InvisibleNetworksBinding = AddValueBinding("InvisibleNetworksVisible", m_MarkerRenderingSystem.markersVisible);
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetInvisibleNetworksVisible", SetInvisibleNetworksVisible));
             AddBinding(new TriggerBinding(Mod.ModId, "TogglePanel", TogglePanel));
+            AddBinding(new TriggerBinding(Mod.ModId, "ClosePanel", ClosePanel));
+            AddBinding(new TriggerBinding(Mod.ModId, "SelectStatsTab", SelectStatsTab));
+            AddBinding(new TriggerBinding(Mod.ModId, "SelectRulerTab", SelectRulerTab));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadAngleTooltips", ToggleRoadAngleTooltips));
             AddBinding(new TriggerBinding<string>(Mod.ModId, "ReportUIStatus",
                 status => LogUtils.Info(() => $"{Mod.ModTag} UI: {status}")));
@@ -78,6 +86,7 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_InvisibleNetworksBinding, m_MarkerRenderingSystem?.markersVisible == true);
             UpdateRoadEngineer();
             UpdateRoadSpeed();
+            UpdateMeasureBindings();
             bool showCost = Mod.Settings.ShowNetworkCost;
             bool costActive = showCost && RoadAngleTooltipFilterSystem.IsEligibleTool(m_RoadMeasurementToolSystem);
             UpdateIfChanged(m_ShowNetworkCostBinding, showCost);
@@ -109,26 +118,78 @@ namespace CivilEngineer.UI
             SetRoadSmoothRecovery(!settings.RoadSmoothRecovery);
         }
 
-        private bool IsPanelVisible() => m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;
+        private bool IsPanelVisible() => m_RulerOpen || m_RoadEngineerActive.value || m_RoadEngineerSettingsPinned;
 
         private void ToggleEngineeringSettings()
         {
             if (!Handoff.Acquired || Mod.Settings == null) return;
-            if (IsPanelVisible() && m_RoadEngineerSettingsOpen) CloseRoadEngineer();
-            else OpenRoadEngineerSettings();
+            if (m_RulerOpen)
+                UpdateIfChanged(m_RulerSettingsOpen, !m_RulerSettingsOpen.value);
+            else if (IsPanelVisible() && m_RoadEngineerSettingsOpen)
+                ClosePanel();
+            else if (!IsPanelVisible() && (m_LastSelectedTab == PanelTab.Ruler || m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem))
+                ShowRuler();
+            else
+                OpenRoadEngineerSettings();
         }
 
         private void TogglePanel()
         {
             if (!Handoff.Acquired || Mod.Settings == null) return;
-            if (m_RoadEngineerSettingsPinned || m_RoadEngineerActive.value)
-            {
-                CloseRoadEngineer();
-                return;
-            }
+            if (IsPanelVisible())
+                ClosePanel();
+            else if (m_LastSelectedTab == PanelTab.Ruler || m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem)
+                ShowRuler();
+            else
+                SelectStatsTab();
+        }
+
+        private void SelectStatsTab()
+        {
+            if (!Handoff.Acquired || Mod.Settings == null || (!m_RulerOpen && IsPanelVisible())) return;
+            m_LastSelectedTab = PanelTab.Stats;
+            m_RulerOpen = false;
+            ReleaseRuler();
+            m_RoadEngineerWasInRoadTool = false;
             m_RoadEngineerDismissed = false;
             m_RoadEngineerSettingsPinned = true;
             SetRoadEngineerSettingsOpen(Mod.Settings.RoadEngineerExpandSettings);
+        }
+
+        private void SelectRulerTab()
+        {
+            if (!Handoff.Acquired || Mod.Settings == null || m_RulerOpen || m_RoadMeasurementToolSystem == null
+                || (m_RoadMeasurementToolSystem.actionMode & Game.GameMode.GameOrEditor) == 0) return;
+            ShowRuler();
+            if (m_RoadMeasurementToolSystem.activeTool is DefaultToolSystem) ResumeMeasure();
+        }
+
+        private void ShowRuler()
+        {
+            m_LastSelectedTab = PanelTab.Ruler;
+            m_RulerOpen = true;
+            m_RoadEngineerSettingsPinned = false;
+            UpdateIfChanged(m_RoadEngineerSettingsPinnedBinding, false);
+        }
+
+        private void ReleaseRuler()
+        {
+            if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Exit();
+        }
+
+        private void ClosePanel()
+        {
+            m_RulerOpen = false;
+            ReleaseRuler();
+            CloseRoadEngineer();
+        }
+
+        protected override void OnGamePreload(Colossal.Serialization.Entities.Purpose purpose, Game.GameMode mode)
+        {
+            m_LastSelectedTab = PanelTab.Stats;
+            m_RulerOpen = false;
+            UpdateIfChanged(m_RulerSettingsOpen, true);
+            base.OnGamePreload(purpose, mode);
         }
 
         protected override void OnDestroy()

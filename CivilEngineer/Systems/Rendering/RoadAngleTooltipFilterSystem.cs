@@ -48,6 +48,11 @@ namespace CivilEngineer.Systems
                 return;
             }
 
+            if (Mod.Settings.HideAreaMouseHints && m_TooltipUISystem != null && m_ToolSystem?.activeTool is AreaToolSystem)
+            {
+                HideAreaMouseHints(m_TooltipUISystem);
+            }
+
             // Read vanilla's already-computed cost before either visibility filter removes it.
             // Absence means unavailable (vanilla emits no cost for zero or refunds).
             if (Mod.Settings.ShowNetworkCost && m_TooltipUISystem != null && IsEligibleTool(m_ToolSystem))
@@ -235,6 +240,25 @@ namespace CivilEngineer.Systems
             return value.icon == "Media/Glyphs/Length.svg"
                 || value.icon == "Media/Glyphs/Angle.svg"
                 || value.icon == "Media/Glyphs/Slope.svg";
+        }
+
+        // Native SurfaceLayerTooltipSystem uses a StringTooltip (areaToolSurfaceLayer).
+        // Only remove input actions belonging to the native area tool, not layer or warning widgets.
+        private static void HideAreaMouseHints(TooltipUISystem tooltipUI)
+        {
+            IList<IWidget> children = tooltipUI.mouseGroup.children;
+            for (int i = children.Count - 1; i >= 0; i--)
+            {
+                if (children[i] is not InputHintTooltip hint) continue;
+                string? source = hint.m_Action.displayOverride?.source;
+                if (source?.EndsWith(" (AreaToolSystem)", StringComparison.Ordinal) == true
+                    || hint.m_Action.name is "Add Area Node" or "Insert Area Node" or "Merge Area Node"
+                        or "Move Area Node" or "Delete Area Node" or "Undo Area Node" or "Complete Area"
+                        or "Create Area" or "Delete Area" or "Discard Insert Area Node"
+                        or "Discard Move Area Node" or "Discard Merge Area Node"
+                        or "Create Area Or Move Area Node" or "Create Area Or Insert Area Node" or "Replace Area")
+                    children.RemoveAt(i);
+            }
         }
 
         private static bool IsNetPlaceOrUndoHint(InputHintTooltip hint)

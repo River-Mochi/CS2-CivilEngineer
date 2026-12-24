@@ -33,6 +33,8 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_RoadEngineerActive = null!;
         private ValueBinding<float> m_RoadSelectedSlopeLimit = null!;
         private ValueBinding<string> m_RoadEngineerCourse = null!;
+        private ValueBinding<string> m_RoadEngineeringAdvice = null!;
+        private ValueBinding<int> m_EngineeringProfile = null!;
         private ValueBinding<float> m_RoadBadgeR = null!;
         private ValueBinding<float> m_RoadBadgeG = null!;
         private ValueBinding<float> m_RoadBadgeB = null!;
@@ -70,6 +72,7 @@ namespace CivilEngineer.UI
         private void RegisterRoadEngineerBindings()
         {
             m_RoadEngineerTerrain = World.GetOrCreateSystemManaged<TerrainSystem>();
+            RegisterClearanceBinding();
             m_RoadEngineerPrefabs = World.GetOrCreateSystemManaged<PrefabSystem>();
             m_RoadEngineerMatchHC = AddValueBinding("RoadEngineerMatchHC", false);
             m_RoadEngineerPanelOpacity = AddValueBinding("RoadEngineerPanelOpacity", 80);
@@ -86,6 +89,9 @@ namespace CivilEngineer.UI
             m_RoadEngineerActive = AddValueBinding("RoadEngineerActive", false);
             m_RoadSelectedSlopeLimit = AddValueBinding("RoadSelectedSlopeLimit", -1f);
             m_RoadEngineerCourse = AddValueBinding("RoadEngineerCourse", string.Empty);
+            m_RoadEngineeringAdvice = AddValueBinding("RoadEngineeringAdvice", string.Empty);
+            m_EngineeringProfile = AddValueBinding("EngineeringProfile", Mod.Settings?.EngineeringProfile ?? 0);
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "SetEngineeringProfile", SetEngineeringProfile));
             m_RoadBadgeR = AddValueBinding("RoadBadgeR", CivilEngineerSettings.kDefaultRoadBadgeR);
             m_RoadBadgeG = AddValueBinding("RoadBadgeG", CivilEngineerSettings.kDefaultRoadBadgeG);
             m_RoadBadgeB = AddValueBinding("RoadBadgeB", CivilEngineerSettings.kDefaultRoadBadgeB);
@@ -122,12 +128,10 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "SaveRoadCustomPreset", SaveRoadCustomPreset));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadStyleColorEditing", SetRoadStyleColorEditing));
             AddBinding(new TriggerBinding(Mod.ModId, "RestoreRoadAutomaticPresetBackup", RestoreRoadAutomaticPresetBackup));
-            AddBinding(new TriggerBinding(Mod.ModId, "CloseRoadEngineer", CloseRoadEngineer));
             AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetRoadBadgeTextColor", SetRoadBadgeTextColor));
             AddBinding(new TriggerBinding(Mod.ModId, "ResetRoadBadgeTextColor", ResetRoadBadgeTextColor));
             AddBinding(new TriggerBinding(Mod.ModId, "ResetRoadBadgeBackground", ResetRoadBadgeBackground));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "ResetRoadAppearance", ResetRoadAppearance));
-            AddBinding(new TriggerBinding(Mod.ModId, "OpenRoadEngineerSettings", OpenRoadEngineerSettings));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerSettingsOpen", SetRoadEngineerSettingsPreference));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerFullView", SetRoadEngineerFullView));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadEngineerEnabled", SetRoadEngineerEnabled));
@@ -139,6 +143,16 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding<int>(Mod.ModId, "SetRoadLabelFontPercent", SetRoadLabelFontPercent));
         }
 
+        private void SetEngineeringProfile(int profile)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || profile < 0 || profile > 5 || settings.EngineeringProfile == profile) return;
+            settings.EngineeringProfile = profile;
+            settings.ApplyAndSave();
+            UpdateIfChanged(m_EngineeringProfile, settings.EngineeringProfile);
+            UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
+        }
+
         private void SetRoadSmoothRecovery(bool enabled)
         {
             CivilEngineerSettings? settings = Mod.Settings;
@@ -146,7 +160,7 @@ namespace CivilEngineer.UI
             settings.RoadSmoothRecovery = enabled;
             settings.ApplyAndSave();
             UpdateIfChanged(m_RoadSmoothRecovery, enabled);
-            CS2Shared.RiverMochi.LogUtils.Info($"[CEN] Smooth recovery: {(enabled ? "ON" : "OFF")}");
+            CS2Shared.RiverMochi.LogUtils.Info($"[CIV] Smooth recovery: {(enabled ? "ON" : "OFF")}");
         }
 
         private void OpenRoadEngineerSettings()
@@ -207,7 +221,9 @@ namespace CivilEngineer.UI
             m_RoadEngineerSettingsPinned = false;
             SetRoadEngineerSettingsOpen(false);
             UpdateIfChanged(m_RoadEngineerActive, false);
+            UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
             UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+            UpdateIfChanged(m_RoadClearance, string.Empty);
             m_RoadEngineerNextRead = 0f;
         }
 
@@ -449,6 +465,7 @@ namespace CivilEngineer.UI
         private void SyncRoadEngineerSettings()
         {
             CivilEngineerSettings? settings = Mod.Settings;
+            UpdateIfChanged(m_EngineeringProfile, settings?.EngineeringProfile ?? 0);
             UpdateIfChanged(m_RoadSmoothRecovery, settings?.RoadSmoothRecovery ?? true);
             UpdateIfChanged(m_RoadLabelBold, settings?.RoadLabelBold ?? false);
             UpdateIfChanged(m_RoadQuadrantBearing, settings?.RoadQuadrantBearing ?? false);
@@ -493,7 +510,9 @@ namespace CivilEngineer.UI
                 m_RoadEngineerDismissed = false;
                 UpdateIfChanged(m_RoadEngineerActive, false);
                 UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
             }
@@ -511,7 +530,9 @@ namespace CivilEngineer.UI
             if (netTool.actualMode == NetToolSystem.Mode.Replace)
             {
                 UpdateIfChanged(m_RoadSelectedSlopeLimit, -1f);
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
             }
@@ -519,7 +540,9 @@ namespace CivilEngineer.UI
             // The floating slope icon still needs verified course data when the summary is closed.
             if (!visible && Mod.Settings?.RoadLabelsHidden == true)
             {
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 m_RoadEngineerNextRead = 0f;
                 return;
             }
@@ -543,7 +566,9 @@ namespace CivilEngineer.UI
             int count = m_RoadEngineerQuery.CalculateEntityCount();
             if (count <= 0 || count > 256)
             {
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 return;
             }
 
@@ -565,11 +590,17 @@ namespace CivilEngineer.UI
 
             if (!RoadEngineerCourseMeasurements.TryRead(eligible.AsArray(), out RoadEngineerCourseMeasurements result))
             {
+                UpdateIfChanged(m_RoadEngineeringAdvice, string.Empty);
                 UpdateIfChanged(m_RoadEngineerCourse, string.Empty);
+                UpdateIfChanged(m_RoadClearance, string.Empty);
                 return;
             }
 
             // Transmit raw values, not formatted or already-rounded tooltips.
+            int edgeCount = selectedEntity != Entity.Null && (visible || math.isfinite(slopeLimit))
+                ? m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount() : 0;
+            using NativeArray<Entity> previewEdges = edgeCount > 0 && edgeCount <= 256
+                ? m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp) : default;
             string snapshot = string.Join("|",
                 result.TotalLength.ToString("R", CultureInfo.InvariantCulture),
                 result.Distance.ToString("R", CultureInfo.InvariantCulture),
@@ -582,29 +613,157 @@ namespace CivilEngineer.UI
                 slopeLimit.ToString("R", CultureInfo.InvariantCulture),
                 result.TurnAngle.ToString("R", CultureInfo.InvariantCulture),
                 result.MinSampledRadius.ToString("R", CultureInfo.InvariantCulture),
-                ReadNativeSlopeStatus(selectedEntity, slopeLimit).ToString(CultureInfo.InvariantCulture),
-                (visible && netTool.GetPrefab() is TrackPrefab
+                ReadNativeSlopeStatus(selectedEntity, slopeLimit, previewEdges).ToString(CultureInfo.InvariantCulture),
+                ((visible || math.isfinite(result.MinSampledRadius))
+                    && (netTool.GetPrefab() is TrackPrefab || netTool.GetPrefab() is RoadPrefab)
                     ? ReadNativeTrackCurveStatus(selectedEntity) : 0).ToString(CultureInfo.InvariantCulture));
             UpdateIfChanged(m_RoadEngineerCourse, snapshot);
+            UpdateIfChanged(m_RoadClearance, visible ? ReadRoadClearance(selectedEntity, previewEdges) : string.Empty);
+            // The floating slope/Rmin rows use the same advisory values as Stats,
+            // including when Stats is dismissed but native labels are visible.
+            UpdateIfChanged(m_RoadEngineeringAdvice, math.isfinite(slopeLimit)
+                ? ReadEngineeringAdvice(netTool, selectedEntity, result, previewEdges) : string.Empty);
+        }
+
+        private string ReadEngineeringAdvice(NetToolSystem netTool, Entity selectedEntity, RoadEngineerCourseMeasurements result, NativeArray<Entity> previewEdges)
+        {
+            int profile = Mod.Settings?.EngineeringProfile ?? 0;
+            if (profile == 0 || selectedEntity == Entity.Null
+                || !TryGetSelectedNetworkEntity(netTool, out Entity networkEntity)) return string.Empty;
+            EngineeringReference reference = default;
+            bool sfTrams = Mod.Settings?.SanFranciscoTrams == true;
+            bool sfCableCars = Mod.Settings?.SanFranciscoCableCars == true;
+            if (netTool.GetPrefab() is RoadPrefab && EntityManager.HasComponent<RoadData>(networkEntity))
+            {
+                RoadData road = EntityManager.GetComponentData<RoadData>(networkEntity);
+                float kmh = road.m_SpeedLimit * kNominalKmhPerSpeedUnit;
+                bool highway = (road.m_Flags & RoadFlags.UseHighwayRules) != 0;
+                bool narrowAccess = false;
+                if (profile == 4 && !highway && kmh <= 40.05f
+                    && EntityManager.HasComponent<NetGeometryData>(networkEntity))
+                {
+                    float width = EntityManager.GetComponentData<NetGeometryData>(networkEntity).m_DefaultWidth;
+                    // CS2 narrow-road proxy (one zoning cell), not a national width standard.
+                    narrowAccess = math.isfinite(width) && width > 0f && width <= 8.05f;
+                }
+                ReadRoadComposition(selectedEntity, previewEdges, ref narrowAccess, sfTrams || sfCableCars,
+                    out bool gravel, out bool tram);
+                // No verified gravel-specific reference yet. Keep native guidance.
+                if (gravel) return string.Empty;
+                reference = EngineeringReference.Road(profile, kmh, highway, narrowAccess);
+                if (Mod.Settings?.MountainRoads == true)
+                    reference = EngineeringReference.MountainRoad(kmh, highway, reference);
+                // Specific tram references override only the road grade, not its curve radius.
+                if (tram)
+                    reference = EngineeringReference.SanFranciscoTram(reference, sfCableCars);
+            }
+            else if (netTool.GetPrefab() is TrackPrefab && EntityManager.HasComponent<TrackData>(networkEntity))
+            {
+                TrackData track = EntityManager.GetComponentData<TrackData>(networkEntity);
+                reference = EngineeringReference.Track(profile, track.m_SpeedLimit * kNominalKmhPerSpeedUnit, track.m_TrackType,
+                    sfTrams, sfCableCars, Mod.Settings?.SBahnSubways == true);
+            }
+            if (string.IsNullOrEmpty(reference.Case)) return string.Empty;
+
+            return string.Join("|", reference.Case,
+                reference.Grade.ToString("R", CultureInfo.InvariantCulture),
+                reference.Radius.ToString("R", CultureInfo.InvariantCulture),
+                reference.GradeStatus(result.MaxCourseGrade).ToString(CultureInfo.InvariantCulture),
+                reference.RadiusStatus(result.MinSampledRadius).ToString(CultureInfo.InvariantCulture));
+        }
+
+        // Refine the narrow-access proxy and confirm embedded tram lanes on essential preview edges.
+        // Missing composition data retains the prefab-width fallback but cannot confirm tram tracks.
+        private void ReadRoadComposition(Entity selectedPrefab, NativeArray<Entity> edges, ref bool narrowAccess,
+            bool checkTram, out bool gravel, out bool tram)
+        {
+            gravel = false;
+            tram = false;
+            if (!edges.IsCreated || edges.Length == 0) return;
+            bool foundTram = false;
+            bool allTram = true;
+            const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate | TempFlags.Optional;
+            const LaneFlags kExcludedLanes = LaneFlags.Master | LaneFlags.Parking | LaneFlags.BicyclesOnly | LaneFlags.Virtual;
+            for (int i = 0; i < edges.Length; i++)
+            {
+                Entity edge = edges[i];
+                Temp temp = EntityManager.GetComponentData<Temp>(edge);
+                if ((temp.m_Flags & kExcluded) != 0 || (temp.m_Flags & TempFlags.Essential) == 0
+                    || EntityManager.GetComponentData<PrefabRef>(edge).m_Prefab != selectedPrefab
+                    || (EntityManager.HasComponent<Game.Common.Owner>(edge)
+                        && EntityManager.GetComponentData<Game.Common.Owner>(edge).m_Owner != Entity.Null)) continue;
+                if (!EntityManager.HasComponent<Game.Net.Composition>(edge))
+                {
+                    allTram = false;
+                    continue;
+                }
+                Entity composition = EntityManager.GetComponentData<Game.Net.Composition>(edge).m_Edge;
+                if (!EntityManager.HasComponent<NetCompositionData>(composition))
+                {
+                    allTram = false;
+                    continue;
+                }
+                NetCompositionData data = EntityManager.GetComponentData<NetCompositionData>(composition);
+                if ((data.m_Flags.m_General & CompositionFlags.General.Gravel) != 0)
+                {
+                    gravel = true;
+                    return;
+                }
+                if (narrowAccess && (!math.isfinite(data.m_Width) || data.m_Width <= 0f || data.m_Width > 8.05f))
+                    narrowAccess = false;
+                bool lookForTram = checkTram && allTram;
+                if (!narrowAccess && !lookForTram) continue;
+                if (!EntityManager.HasBuffer<NetCompositionLane>(composition))
+                {
+                    allTram = false;
+                    continue;
+                }
+                DynamicBuffer<NetCompositionLane> lanes = EntityManager.GetBuffer<NetCompositionLane>(composition, true);
+                if (lanes.Length > 128)
+                {
+                    narrowAccess = false;
+                    allTram = false;
+                    continue;
+                }
+                int vehicleLanes = 0;
+                bool edgeTram = false;
+                for (int j = 0; j < lanes.Length; j++)
+                {
+                    NetCompositionLane lane = lanes[j];
+                    if (lookForTram && !edgeTram && (lane.m_Flags & LaneFlags.Track) != 0
+                        && (lane.m_Flags & (LaneFlags.Master | LaneFlags.Virtual)) == 0
+                        && EntityManager.HasComponent<Game.Prefabs.TrackLaneData>(lane.m_Lane)
+                        && EntityManager.GetComponentData<Game.Prefabs.TrackLaneData>(lane.m_Lane).m_TrackTypes == Game.Net.TrackTypes.Tram)
+                        edgeTram = true;
+                    if (narrowAccess && (lane.m_Flags & LaneFlags.Road) != 0
+                        && (lane.m_Flags & kExcludedLanes) == 0
+                        && EntityManager.HasComponent<CarLaneData>(lane.m_Lane) && ++vehicleLanes > 2)
+                        narrowAccess = false;
+                    if (!narrowAccess && (!lookForTram || edgeTram)) break;
+                }
+                if (narrowAccess && vehicleLanes == 0) narrowAccess = false;
+                foundTram |= edgeTram;
+                allTram &= edgeTram;
+            }
+            // A mixed or incomplete course must not inherit the tram exception.
+            tram = checkTram && foundTram && allTram;
         }
 
         // Match the three slope comparisons in vanilla ValidateEdge for ordinary,
         // essential, unowned temporary edges of the selected network prefab.
         // Read only; do not use or change the game's error suppression flags.
         // 0 unknown, 1 green, 2 yellow, 3 red.
-        private int ReadNativeSlopeStatus(Entity selectedPrefab, float slopeLimitPercent)
+        private int ReadNativeSlopeStatus(Entity selectedPrefab, float slopeLimitPercent, NativeArray<Entity> edges)
         {
             if (selectedPrefab == Entity.Null || !math.isfinite(slopeLimitPercent)
                 || slopeLimitPercent <= 0f) return 0;
 
-            int count = m_RoadEngineerSlopeEdgeQuery.CalculateEntityCount();
-            if (count <= 0 || count > 256) return 0;
+            if (!edges.IsCreated || edges.Length == 0) return 0;
 
             if (!EntityManager.HasComponent<NetGeometryData>(selectedPrefab)) return 0;
             float limit = EntityManager.GetComponentData<NetGeometryData>(selectedPrefab).m_MaxSlopeSteepness;
             if (!math.isfinite(limit) || limit <= 0f) return 0;
 
-            using NativeArray<Entity> edges = m_RoadEngineerSlopeEdgeQuery.ToEntityArray(Allocator.Temp);
             bool found = false;
             bool uncertain = false;
             bool yellow = false;
@@ -656,6 +815,8 @@ namespace CivilEngineer.UI
         // Match the blocking edge-lane TightCurve comparison in vanilla ValidateLane.
         // Node connection warnings are a separate native test and are not inferred here.
         // 0 unavailable, 1 below advisory threshold, 2 approaching limit, 3 exceeds limit.
+        // Actual preview track lanes also cover roads with embedded tram tracks.
+        // Do not depend on a TramTrack marker on the owning road edge.
         private int ReadNativeTrackCurveStatus(Entity selectedPrefab)
         {
             if (selectedPrefab == Entity.Null) return 0;
@@ -663,7 +824,7 @@ namespace CivilEngineer.UI
             if (count <= 0 || count > 512) return 0;
 
             using NativeArray<Entity> lanes = m_RoadEngineerTrackLaneQuery.ToEntityArray(Allocator.Temp);
-            const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate;
+            const TempFlags kExcluded = TempFlags.Delete | TempFlags.Select | TempFlags.Duplicate | TempFlags.Optional;
             bool found = false;
             bool uncertain = false;
             bool yellow = false;
@@ -678,7 +839,9 @@ namespace CivilEngineer.UI
                     || EntityManager.HasComponent<Game.Common.Deleted>(owner)) continue;
                 Temp temp = EntityManager.GetComponentData<Temp>(owner);
                 if ((temp.m_Flags & TempFlags.Essential) == 0 || (temp.m_Flags & kExcluded) != 0
-                    || EntityManager.GetComponentData<PrefabRef>(owner).m_Prefab != selectedPrefab) continue;
+                    || EntityManager.GetComponentData<PrefabRef>(owner).m_Prefab != selectedPrefab
+                    || (EntityManager.HasComponent<Game.Common.Owner>(owner)
+                        && EntityManager.GetComponentData<Game.Common.Owner>(owner).m_Owner != Entity.Null)) continue;
 
                 Entity prefab = EntityManager.GetComponentData<PrefabRef>(entity).m_Prefab;
                 if (!EntityManager.HasComponent<TrackLaneData>(prefab))
@@ -695,7 +858,7 @@ namespace CivilEngineer.UI
                 }
                 found = true;
                 if (curviness > limit) return 3;
-                // CEN advisory, not a second vanilla limit.
+                // CIV advisory, not a second vanilla limit.
                 if (curviness >= 0.85f * limit) yellow = true;
             }
             return !found || uncertain ? 0 : yellow ? 2 : 1;

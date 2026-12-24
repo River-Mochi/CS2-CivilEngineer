@@ -27,7 +27,7 @@ namespace CivilEngineer
     {
         public const string ModName = "Civil Engineer";
         public const string ModId = "CivilEngineer";
-        public const string ModTag = "[CEN]";
+        public const string ModTag = "[CIV]";
 
         internal const string kTogglePanelActionName = "TogglePanel";
         internal const string kToggleRoadAngleTooltipsActionName = "ToggleRoadAngleTooltips";
@@ -109,6 +109,9 @@ namespace CivilEngineer
             // Keep the system scheduled even when the button starts OFF. The system's
             // own first conditional handles the setting without toggling ECS Enabled.
             world.GetOrCreateSystemManaged<RoadAngleTooltipFilterSystem>().Enabled = true;
+
+            updateSystem.UpdateAt<MeasureToolSystem>(SystemUpdatePhase.ToolUpdate);
+            updateSystem.UpdateAt<MeasureAngleTooltipSystem>(SystemUpdatePhase.UITooltip);
 
             world.GetOrCreateSystemManaged<CivilEngineerUISystem>();
             updateSystem.UpdateAt<CivilEngineerUISystem>(

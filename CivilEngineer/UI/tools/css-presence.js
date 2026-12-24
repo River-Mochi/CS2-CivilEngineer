@@ -17,7 +17,7 @@ exports.CSSPresencePlugin = class CSSPresencePlugin {
           for (const file of cssFiles) {
             const css = String(compilation.getAsset(file).source.source())
               .replace(/\/\*[\s\S]*?\*\//g, "");
-            const unsupported = css.match(/:not\s*\(/);
+            const unsupported = css.match(/:not\s*\(|:disabled\b|(?:^|[;{])\s*max-width\s*:\s*none\b/);
             const shorthand = css.match(/(?:^|[;{])\s*(?:border(?:-(?:top|right|bottom|left|color|width|style|radius))?|margin|padding|background|flex|transition|overflow|gap|font|animation|inset|outline)\s*:/);
             if (unsupported || shorthand) {
               compilation.errors.push(new Error(

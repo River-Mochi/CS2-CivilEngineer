@@ -10,11 +10,11 @@ import { trigger, useValue } from "cs2/api";
 import { Button, Tooltip } from "cs2/ui";
 import { ModRegistrar } from "cs2/modding";
 import { CHANNEL, launcherLocation$, roadEngineerReady$ } from "./panel/bindings/RoadEngineerBindings";
-import protractorIcon from "../images/protractor.svg";
+import curveIcon from "../images/stats-curve-radius.svg";
 import launcherStyles from "./entry/ModIconButton.module.scss";
 import { VanillaComponentResolver } from "./utils/vanilla/VanillaComponentResolver";
 import { registerRoadMeasurementStyle } from "./entry/RoadMeasurementStyle";
-import { ReplaceSpeedMarker, RoadEngineerEntry } from "./roadEngineer/RoadEngineerPanel";
+import { ReplaceSpeedMarker, RoadEngineerEntry, RulerLabels } from "./roadEngineer/RoadEngineerPanel";
 import "./roadEngineer/RoadMeasurementStyle.global.scss";
 
 const Launcher = ({ location }: { location: number }) => {
@@ -24,14 +24,23 @@ const Launcher = ({ location }: { location: number }) => {
   if (!ready || (location !== 2 && location !== corner)) return null;
   return <div className={launcherStyles.anchor}>
     <Tooltip tooltip="Civil Engineer">
-      <Button variant="floating" src={protractorIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
+      <Button variant="floating" src={curveIcon} onSelect={() => trigger(CHANNEL, "TogglePanel")} />
     </Tooltip>
   </div>;
 };
 const TopLeftLauncher = () => <Launcher location={0} />;
 const TopRightLauncher = () => <Launcher location={1} />;
 const UniversalLauncher = () => <Launcher location={2} />;
-const CityRoadEngineerEntry = () => <RoadEngineerEntry cityPanel />;
+// Mount ruler readouts on both game and editor roots, independent of the draggable panel.
+const CityRoadEngineerEntry = () => <>
+    <RulerLabels />
+    <RoadEngineerEntry cityPanel />
+</>;
+
+const EditorRoadEngineerEntry = () => <>
+    <RulerLabels />
+    <RoadEngineerEntry />
+</>;
 
 const register: ModRegistrar = registry => {
   const status = (text: string) => {
@@ -46,7 +55,7 @@ const register: ModRegistrar = registry => {
   catch (error) { status("game-error: " + String(error)); }
   try { registry.append("Game", ReplaceSpeedMarker); status("registered:ReplaceSpeedMarker"); }
   catch (error) { status("speed-marker-error: " + String(error)); }
-  try { registry.append("Editor", RoadEngineerEntry); status("registered:Editor"); }
+  try { registry.append("Editor", EditorRoadEngineerEntry); status("registered:Editor"); }
   catch (error) { status("editor-error: " + String(error)); }
   try { registry.append("GameTopLeft", TopLeftLauncher); } catch (error) { status("GTL-error: " + String(error)); }
   try { registry.append("GameTopRight", TopRightLauncher); } catch (error) { status("GTR-error: " + String(error)); }

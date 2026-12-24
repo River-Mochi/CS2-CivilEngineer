@@ -34,13 +34,13 @@ namespace CivilEngineer
                 World? world = World.DefaultGameObjectInjectionWorld;
                 if (world == null || !world.IsCreated)
                 {
-                    LogUtils.Info("[CEN] Slope limits: game world unavailable.");
+                    LogUtils.Info("[CIV] Slope limits: game world unavailable.");
                     return;
                 }
                 PrefabSystem? prefabs = world.GetExistingSystemManaged<PrefabSystem>();
                 if (prefabs == null)
                 {
-                    LogUtils.Info("[CEN] Slope limits: prefab system unavailable.");
+                    LogUtils.Info("[CIV] Slope limits: prefab system unavailable.");
                     return;
                 }
                 EntityManager manager = world.EntityManager;
@@ -70,7 +70,7 @@ namespace CivilEngineer
                 });
 
                 StringBuilder report = new();
-                report.AppendLine("[CEN] Network slope limits — " + rows.Count + " loaded prefabs");
+                report.AppendLine("[CIV] Network slope limits — " + rows.Count + " loaded prefabs");
                 report.AppendLine("Active = current game geometry limit (may be modified by another mod).");
                 report.AppendLine("Asset = limit on the loaded prefab asset; not necessarily the original vanilla value.");
                 report.AppendLine("Limits are percentages: 20% = 20 m rise per 100 m horizontal distance.");
@@ -153,6 +153,72 @@ namespace CivilEngineer
         public bool ShowRoadDirection { get; set; } = true;
         [SettingsUIHidden]
         public bool ShowReplaceSpeed { get; set; } = true;
+
+        // Ruler preferences are independent of Smart Labels and engineering profiles.
+        [SettingsUIHidden]
+        public bool MeasureSurface { get; set; } = true;
+        [SettingsUIHidden]
+        public bool MeasureSnapNodes { get; set; }
+        [SettingsUIHidden]
+        public bool MeasureSegmentSlopes { get; set; }
+        [SettingsUIHidden]
+        public float MeasureTextR { get; set; } = 1f;
+        [SettingsUIHidden]
+        public float MeasureTextG { get; set; } = 227f / 255f;
+        [SettingsUIHidden]
+        public float MeasureTextB { get; set; } = 74f / 255f;
+        [SettingsUIHidden]
+        public int MeasureTextPercent { get; set; } = 120;
+        [SettingsUIHidden]
+        public float MeasureBackgroundR { get; set; } = 0.06f;
+        [SettingsUIHidden]
+        public float MeasureBackgroundG { get; set; } = 0.08f;
+        [SettingsUIHidden]
+        public float MeasureBackgroundB { get; set; } = 0.10f;
+        [SettingsUIHidden]
+        public float MeasureBackgroundA { get; set; } = 0f;
+
+        internal void ResetMeasureTextStyle()
+        {
+            MeasureTextR = 1f;
+            MeasureTextG = 227f / 255f;
+            MeasureTextB = 74f / 255f;
+            MeasureTextPercent = 120;
+        }
+
+        internal void ResetMeasureBackgroundStyle()
+        {
+            MeasureBackgroundR = 0.06f;
+            MeasureBackgroundG = 0.08f;
+            MeasureBackgroundB = 0.10f;
+            MeasureBackgroundA = 0f;
+        }
+        [SettingsUIHidden]
+        public bool MeasureLiveAngle { get; set; }
+        [SettingsUIHidden]
+        public bool MeasureExtraHints { get; set; } = true;
+        [SettingsUIHidden]
+        public bool HideAreaMouseHints { get; set; }
+        [SettingsUIHidden]
+        public bool MeasureFollowNetwork { get; set; }
+        internal const float kDefaultMeasureLineR = 0.18f;
+        internal const float kDefaultMeasureLineG = 0.88f;
+        internal const float kDefaultMeasureLineB = 1f;
+        internal const float kDefaultMeasureLineWidth = 0.22f;
+        [SettingsUIHidden]
+        public float MeasureLineR { get; set; } = kDefaultMeasureLineR;
+        [SettingsUIHidden]
+        public float MeasureLineG { get; set; } = kDefaultMeasureLineG;
+        [SettingsUIHidden]
+        public float MeasureLineB { get; set; } = kDefaultMeasureLineB;
+        [SettingsUIHidden]
+        public float MeasureLineWidth { get; set; } = kDefaultMeasureLineWidth;
+
+        [SettingsUIHidden]
+        public int MeasurePointPercent { get; set; } = 100;
+
+        [SettingsUIHidden]
+        public bool MeasureGeometryScaleWithZoom { get; set; } = true;
 
         // 0 follows MeasurementSystem, 1 uses km/h, and 2 uses mph.
         [SettingsUIHidden]
@@ -244,6 +310,16 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public int RoadEngineerOffsetY { get; set; }
 
+        internal void ResetMeasureLineStyle()
+        {
+            MeasureLineR = kDefaultMeasureLineR;
+            MeasureLineG = kDefaultMeasureLineG;
+            MeasureLineB = kDefaultMeasureLineB;
+            MeasureLineWidth = kDefaultMeasureLineWidth;
+            MeasurePointPercent = 100;
+            MeasureGeometryScaleWithZoom = true;
+        }
+
         internal void ResetRoadEngineerAppearance()
         {
             RoadBadgeR = kDefaultRoadBadgeR;
@@ -269,6 +345,16 @@ namespace CivilEngineer
             RoadEngineerEnabled = true;
             RoadEngineerMatchHC = false;
             RoadEngineerPanelOpacity = 80;
+            MeasureSurface = true;
+            MeasureSnapNodes = false;
+            MeasureSegmentSlopes = false;
+            ResetMeasureTextStyle();
+            ResetMeasureBackgroundStyle();
+            MeasureLiveAngle = false;
+            MeasureExtraHints = true;
+            HideAreaMouseHints = false;
+            MeasureFollowNetwork = false;
+            ResetMeasureLineStyle();
             RoadEngineerPositionSet = false;
             RoadEngineerOffsetX = 0;
             RoadEngineerOffsetY = 0;

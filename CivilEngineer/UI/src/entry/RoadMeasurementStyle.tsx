@@ -9,13 +9,18 @@
 import { bindValue, useValue } from "cs2/api";
 import { ModuleRegistry } from "cs2/modding";
 import { CHANNEL, roadMeasurementStyleActive$, roadAngleTooltipsHidden$, measurementSystem$, useGameImperialUnits } from "../panel/bindings/RoadEngineerBindings";
-import { slopeStatus } from "../roadEngineer/RoadEngineerFormat";
+import { engineeringStatus, formatMinimumRadius, slopeStatus } from "../roadEngineer/RoadEngineerFormat";
+import radiusRingNeutral from "../../images/radius-ring-neutral.svg";
+import radiusRingYellow from "../../images/radius-ring-yellow.svg";
+import radiusRingRed from "../../images/radius-ring-red.svg";
 
 const MODULE = "game-ui/common/tooltip/tooltip-renderer/tooltip-renderer.tsx";
 const NUMBER_TYPE = "Game.UI.Tooltip.NumberTooltip";
 const BADGE_CLASS = "cenRoadMeasurementBadge";
 const bold$ = bindValue<boolean>(CHANNEL, "RoadLabelBold", false);
 const course$ = bindValue<string>(CHANNEL, "RoadEngineerCourse", "");
+const engineeringAdvice$ = bindValue<string>(CHANNEL, "RoadEngineeringAdvice", "");
+const engineeringProfile$ = bindValue<number>(CHANNEL, "EngineeringProfile", 0);
 const units$ = bindValue<boolean>(CHANNEL, "RoadEngineerUseUnits", false);
 const distanceDecimals$ = bindValue<number>(CHANNEL, "RoadDistanceDecimals", 2);
 const angleDecimals$ = bindValue<number>(CHANNEL, "RoadAngleDecimals", 2);
@@ -46,8 +51,8 @@ const isMeasurement = (child: WidgetData | null | undefined) => {
 };
 
 // Preserve native group positions and native row renderers. Add appearance
-// classes and use native StringTooltip rows for explicit precision and U lengths.
-// No DOM walks, custom tooltip keys, or position/animation calculations.
+// classes and use native StringTooltip rows for explicit precision, U lengths,
+// and one CIV Rmin row in the verified course measurement group.
 export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
   registry.extend(MODULE, "BoundTooltipGroup", (Original) => {
     const MeasurementGroup = (props: any) => {
@@ -55,6 +60,8 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
       const filtered = useValue(roadAngleTooltipsHidden$);
       const bold = useValue(bold$);
       const course = useValue(course$);
+      const engineeringAdvice = useValue(engineeringAdvice$);
+      const engineeringProfile = useValue(engineeringProfile$);
       const units = useValue(units$);
       const preciseFloating = useValue(preciseFloating$) && filtered;
       const labelFontPercent = useValue(labelFontPercent$);
@@ -69,14 +76,21 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
       const nativeBackground = useValue(nativeBackground$);
       if (!active) return <Original {...props} />;
 
-      const children = (props.children as WidgetData[]).map((child) => {
+      const rawChildren = props.children as WidgetData[];
+      const values = course ? course.split("|").map(Number) : [];
+      const validCourse = values.length === 13 && values.slice(0, 5).every(Number.isFinite);
+      const advice = engineeringAdvice.split("|");
+      const gradeAdvice = advice.length === 5 ? Number(advice[3]) : 0;
+      const radiusAdvice = advice.length === 5 ? Number(advice[4]) : 0;
+      const isCourseGroup = props.path === "tempNetEdgeStart" || props.path === "mouse" || props.path === "mochiRoadCursorMeasurements";
+      const children = rawChildren.map((child) => {
         if (!isMeasurement(child) || !child.props) return child;
         const className = child.props.className;
         const styled: NonNullable<WidgetData["props"]> = {
           ...child.props,
           className: [className, BADGE_CLASS, bold ? "cenRoadFontBold" : "", nativeBackground ? "" : "cenRoadMeasurementCustomBackground", customText ? "cenRoadMeasurementCustomText" : "", labelFontPercent === 120 ? "cenRoadFont120" : labelFontPercent === 110 ? "cenRoadFont110" : ""].filter(Boolean).join(" "),
         };
-        // The late CEN guide pass marks verified values with a native numeric
+        // The late CIV guide pass marks verified values with a native numeric
         // unit. This distinguishes real whole numbers from rounded game values.
         const value = styled.value;
         if (typeof value === "number" && Number.isFinite(value)) {
@@ -110,11 +124,44 @@ export const registerRoadMeasurementStyle = (registry: ModuleRegistry) => {
             } };
           }
         }
-        if (styled.icon === "Media/Glyphs/Slope.svg" && (props.path === "mouse" || props.path === "tempNetEdgeStart" || props.path === "mochiRoadCursorMeasurements") && course.length > 0) {
-          styled.icon = slopeStatus(course.split("|").map(Number), typeof styled.value === "number" ? styled.value : undefined);
+        if (styled.icon === "Media/Glyphs/Slope.svg" && isCourseGroup && validCourse) {
+          const gradeValues = values.slice();
+          gradeValues[11] = engineeringStatus(engineeringProfile, values[11], gradeAdvice);
+          styled.icon = slopeStatus(gradeValues, typeof styled.value === "number" ? styled.value : undefined);
         }
         return { ...child, props: styled };
       });
+
+      // Put the verified course pair in a consistent order. Preserve other
+      // native children and the original tooltip-group anchor.
+      if (validCourse && isCourseGroup) {
+        const slopeIndex = rawChildren.findIndex(child => isMeasurement(child) && child.props?.icon === "Media/Glyphs/Slope.svg");
+        const lengthIndex = rawChildren.findIndex(child => isMeasurement(child) && child.props?.icon === "Media/Glyphs/Length.svg");
+        if (slopeIndex >= 0 && lengthIndex >= 0 && children[slopeIndex]?.props) {
+          const styledSlope = children[slopeIndex];
+          const styledLength = children[lengthIndex];
+          const pair: WidgetData[] = [styledSlope, styledLength];
+          if (Number.isFinite(values[10]) && values[10] > 0) {
+            const display = "Rmin " + formatMinimumRadius(values[10], imperial);
+            const status = engineeringStatus(engineeringProfile, values[12], radiusAdvice);
+            const slopeProps = styledSlope.props!;
+            pair.push({
+              ...styledSlope,
+              path: "cenCourseRmin",
+              props: {
+                ...slopeProps,
+                __Type: "Game.UI.Tooltip.StringTooltip",
+                icon: status === 3 ? radiusRingRed : status === 2 ? radiusRingYellow : radiusRingNeutral,
+                className: [slopeProps.className, status >= 1 && status <= 3 ? "cenRoadRadiusStatus" + status : ""].filter(Boolean).join(" "),
+                value: { __Type: "Game.UI.Localization.LocalizedString", id: null, value: display, args: null },
+              },
+            });
+          }
+          const first = Math.min(slopeIndex, lengthIndex);
+          children.splice(Math.max(slopeIndex, lengthIndex), 1);
+          children.splice(first, 1, ...pair);
+        }
+      }
 
       return <Original {...props} children={children} />;
     };

@@ -26,8 +26,8 @@
 }
 
 .row-item_oHU.cenRoadMeasurementBadge .value_uLz {
-    margin-left: 3rem;
-    margin-right: 3rem;
+    margin-left: 1rem;
+    margin-right: 2rem;
 }
 
 .row-item_oHU.cenRoadMeasurementCustomText .value_uLz {
@@ -48,7 +48,15 @@
     font-weight: 700;
 }
 
-// The native picker lives outside the panel DOM. Scope this to CEN's picker.
+// Match the Stats colors without changing other native tooltip rows.
+.row-item_oHU.cenRoadMeasurementBadge.cenRoadRadiusStatus2 .value_uLz {
+    color: #f4dc45;
+}
+.row-item_oHU.cenRoadMeasurementBadge.cenRoadRadiusStatus3 .value_uLz {
+    color: #ff7777;
+}
+
+// The native picker lives outside the panel DOM. Scope this to CIV's picker.
 body.etkCompactPickerOpen .color-picker-container_Sj5 .hex_c98 {
     margin-top: 8rem !important;
 }

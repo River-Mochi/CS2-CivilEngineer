@@ -8,7 +8,7 @@
 
 import { bindValue, useValue } from "cs2/api";
 export const CHANNEL = "CivilEngineer";
-// HC owns the world guide/arc palette. CEN owns measurement appearance.
+// HC owns the world guide/arc palette. CIV owns measurement appearance.
 export const angleArcR$ = bindValue<number>("HoverColors", "AngleArcR", 89 / 255);
 export const angleArcG$ = bindValue<number>("HoverColors", "AngleArcG", 1);
 export const angleArcB$ = bindValue<number>("HoverColors", "AngleArcB", 115 / 255);

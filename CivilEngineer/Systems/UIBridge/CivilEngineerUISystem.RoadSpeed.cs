@@ -20,7 +20,10 @@ namespace CivilEngineer.UI
 
     public partial class CivilEngineerUISystem
     {
-        // Match ASL's nominal km/h for both prefab and live lane speeds.
+        // Match ASL's normal display (not its optional double-speed display).
+        // Game simulation units convert at 3.6; CIV intentionally uses half that
+        // for player-facing nominal speeds and prefab design-speed proxies.
+        // Live lane overrides affect the speed display, not the design reference.
         private const float kNominalKmhPerSpeedUnit = 1.8f;
         private const int kMaxSpeedLanes = 128;
 
@@ -154,19 +157,24 @@ namespace CivilEngineer.UI
                 range.y.ToString("R", CultureInfo.InvariantCulture));
         }
 
-        private float ReadSelectedRoadSpeed(NetToolSystem netTool)
+        private bool TryGetSelectedNetworkEntity(NetToolSystem netTool, out Entity entity)
         {
+            entity = Entity.Null;
             if (m_RoadEngineerPrefabs == null || netTool.GetPrefab() is not NetGeometryPrefab prefab
-                || !m_RoadEngineerPrefabs.TryGetEntity(prefab, out Entity entity))
-            {
-                return 0f;
-            }
+                || !m_RoadEngineerPrefabs.TryGetEntity(prefab, out entity))
+                return false;
 
             if (netTool.elevation < 0f && EntityManager.HasComponent<PlaceableNetData>(entity))
             {
                 Entity underground = EntityManager.GetComponentData<PlaceableNetData>(entity).m_UndergroundPrefab;
                 if (underground != Entity.Null) entity = underground;
             }
+            return entity != Entity.Null && EntityManager.Exists(entity);
+        }
+
+        private float ReadSelectedRoadSpeed(NetToolSystem netTool)
+        {
+            if (!TryGetSelectedNetworkEntity(netTool, out Entity entity)) return 0f;
 
             if (EntityManager.HasComponent<RoadData>(entity))
                 return EntityManager.GetComponentData<RoadData>(entity).m_SpeedLimit;

@@ -30,64 +30,193 @@ namespace CivilEngineer
         {
             return new Dictionary<string, string>
             {
-                { m_Settings.GetSettingsLocaleID(), Mod.ModName },
+                { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – Engenharia civil" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "Ações" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "Mod necessário" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "<Instale Hover Colors> para usar CIV.\nUse o botão abaixo e reinicie o jogo." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "<Atualize Hover Colors> para usar CIV.\nUse o botão abaixo e reinicie o jogo." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Obter Hover Colors" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Abra o mod necessário no Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Atalhos" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Orientação realista" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Painel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Atalhos" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Local do botão do painel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.LauncherLocation)),
-                    "Escolha um canto superior + Universal Mod Menu, ou apenas o menu.\n\n**Universal Mod Menu** = ícone Paradox no canto inferior direito.\nO botão do canto muda de posição imediatamente."
+                    "Escolha um canto superior + menu universal de mods ou somente o menu.\n" +
+                    "\n" +
+                    "**Menu universal de mods** = ícone da Paradox no canto inferior direito.\n" +
+                    "O botão do canto muda de posição imediatamente."
                 },
                 { m_Settings.GetLauncherLocationLocaleID("TopLeft"), "Superior esquerdo + Universal" },
                 { m_Settings.GetLauncherLocationLocaleID("TopRight"), "Superior direito + Universal (padrão)" },
                 { m_Settings.GetLauncherLocationLocaleID("UniversalMenu"), "Apenas Universal Mod Menu" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "▪ Formato das unidades" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)), "**Igual ao jogo (padrão)** = segue o jogo.\n\n**Métrico** = metros.\n**Unidades dos EUA** = jardas para comprimentos e distâncias; pés para alturas e raios.\n\nU no painel = 8 m por célula de zoneamento, só para comprimentos e distâncias." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MeasurementSystem)),
+                    "**Igual ao jogo (padrão):** Segue a configuração de unidades do jogo.\n" +
+                    "**Métrico:** Metros.\n" +
+                    "**Unidades dos EUA:** Jardas para comprimento e distância; pés para altura e raio.\n" +
+                    "\n" +
+                    "No painel da cidade, <U = 8 m> por célula de zoneamento, apenas para comprimento e distância."
+                },
                 { m_Settings.GetMeasurementSystemLocaleID("Game"), "Igual ao jogo (padrão)" },
                 { m_Settings.GetMeasurementSystemLocaleID("Metric"), "Métrico" },
                 { m_Settings.GetMeasurementSystemLocaleID("Imperial"), "Unidades dos EUA" },
+
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)), "▪ Inclinações e curvas realistas" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.EngineeringProfile)),
+                    "As cores de aviso passam a amarelo ou vermelho para **inclinação e raio mínimo Rmin**.\n" +
+                    "- Não altera os limites de construção.\n" +
+                    "- Útil com Anarchy quando os avisos do jogo estão desativados.\n" +
+                    "\n" +
+                    "**Vanilla:** O vermelho segue o aviso de inclinação excessiva do jogo.\n" +
+                    "**EUA:** Vias locais/coletoras, rodovias expressas; ferrovia convencional <2%>.\n" +
+                    "**China:** Vias urbanas, rodovias; ferrovia mista <0,6%>.\n" +
+                    "**Alemanha:** Vias urbanas/rurais, Autobahn; ferrovia principal <1,25%, Rmin 300 m>.\n" +
+                    "**Índia:** Vias distritais, rodovias e vias expressas; bitola larga <cerca de 0,67%>.\n" +
+                    "**Japão:** Vias urbanas estreitas, rodovias; ferrovia convencional <2,5%>.\n" +
+                    "\n" +
+                    "**Raio de curva Rmin** = raio mínimo para a velocidade nominal padrão.\n" +
+                    "São referências aproximadas, não limites de construção."
+                },
+
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MountainRoads)), "Estradas de montanha (EUA)" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
+                    "**Referências de estradas de montanha (EUA)**\n" +
+                    "- <Vias locais/coletoras: 9–17%> (até 60 mph).\n" +
+                    "- <Rodovias: 5–6%> (faixas de 50–60 mph).\n" +
+                    "\n" +
+                    "Apenas cores de aviso; os limites do jogo não mudam."
+                },
+
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Bondes de São Francisco" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)),
+                    "**Exemplo de inclinação J-Church:** <9%>.\n" +
+                    "Aplica-se a trilhos de bonde e ruas com bonde.\n" +
+                    "Escolha apenas uma opção de São Francisco.\n" +
+                    "\n" +
+                    "Apenas cores de aviso; os limites do jogo não mudam."
+                },
+
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Bondes a cabo de São Francisco" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)),
+                    "**Exemplo de inclinação Powell-Hyde:** <21%>.\n" +
+                    "Usa trilhos de bonde e ruas com bonde para simular bondes a cabo.\n" +
+                    "Escolha apenas uma opção de São Francisco.\n" +
+                    "\n" +
+                    "Apenas cores de aviso; os limites do jogo não mudam."
+                },
+
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Metrô estilo S-Bahn" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
+                    "**Linhas urbanas íngremes de passageiros:** referência de inclinação de <4%>.\n" +
+                    "Aplica-se ao metrô, não a linhas de carga ou principais.\n" +
+                    "\n" +
+                    "Apenas cores de aviso; os limites do jogo não mudam."
+                },
+                { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
+                { m_Settings.GetEngineeringProfileLocaleID("USA"), "EUA" },
+                { m_Settings.GetEngineeringProfileLocaleID("Germany"), "Alemanha" },
+                { m_Settings.GetEngineeringProfileLocaleID("China"), "China" },
+                { m_Settings.GetEngineeringProfileLocaleID("Japan"), "Japão" },
+                { m_Settings.GetEngineeringProfileLocaleID("India"), "Índia" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Estilo do painel" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "Painel preto ou azul-acinzentado como no jogo. A opacidade afeta só o fundo." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)),
+                    "Escolha **Preto minimalista** ou **Azul-acinzentado do jogo**.\n" +
+                    "A opacidade altera apenas o fundo."
+                },
                 { m_Settings.GetPanelStyleLocaleID("Black"), "Preto minimalista (padrão)" },
                 { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Azul-acinzentado do jogo" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacidade do painel" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "Altera só o fundo; texto e ícones continuam opacos." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
+                    "Ajusta somente o **fundo do painel**.\n" +
+                    "Texto e ícones continuam opacos."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Registrar limites de inclinação" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
-                    "Grava os limites de inclinação de estradas, caminhos e trilhos carregados em CivilEngineer.log.\n\n" +
-                    "O relatório explica o limite atual do jogo e o do asset carregado."
+                    "Registra os limites de inclinação de vias, caminhos e trilhos carregados em <CivilEngineer.log>.\n" +
+                    "\n" +
+                    "O relatório explica o limite atual do jogo e o do ativo carregado."
                 },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abrir log" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)), "Abre CivilEngineer.log ou a pasta Logs se o arquivo não existir." },
-                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Mostrar custo em Dados da rede" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
-                    "Mostra o custo de construção do jogo na última linha de Dados da rede.\n\n" +
-                    "Desligado por padrão. Sem rótulo flutuante extra."
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenLog)),
+                    "Abre <CivilEngineer.log> ou a pasta Logs se o arquivo não existir."
                 },
+
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)), "▪ Mostrar custo em CIV Dados" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ShowNetworkCost)),
+                    "Mostra o custo de construção do jogo na última linha das **estatísticas CIV**.\n" +
+                    "\n" +
+                    "<Desativado por padrão>. Sem rótulo flutuante adicional."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "▪ Mostrar painel automaticamente" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)), "**Ligado (recomendado)** = Abrir ao traçar estradas, caminhos ou trilhos.\n\n**Desligado** = Abrir com um botão transferidor ou o atalho do painel.\n\nRótulos inteligentes funcionam com o painel fechado.\nArraste o painel; sua posição é salva automaticamente.\nX fecha temporariamente. Com a abertura automática ligada, reabre no próximo uso da ferramenta." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerEnabled)),
+                    "**Ativado (recomendado):** Abre ao traçar vias, caminhos ou trilhos.\n" +
+                    "**Desativado:** Abre com o botão do transferidor ou o atalho do painel.\n" +
+                    "\n" +
+                    "- Os rótulos inteligentes funcionam mesmo com o painel fechado.\n" +
+                    "- Arraste para mover; a posição é salva automaticamente.\n" +
+                    "- X fecha temporariamente. Com a abertura automática ativa, o painel volta na próxima ferramenta de traçado."
+                },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Rótulos inteligentes" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)), "Ativa ou desativa rótulos inteligentes ao traçar estradas, caminhos ou trilhos.\n\nMelhor posição, menos sobreposição. Oculta custos e dicas do mouse, mantém medidas e alertas.\n\nPadrão = L. Remova o atalho se não precisar." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadAngleTooltipsBinding)),
+                    "Alterna **Rótulos inteligentes** ao traçar vias, caminhos ou trilhos.\n" +
+                    "- Melhor posicionamento, menos sobreposição.\n" +
+                    "- Oculta custos e dicas do mouse; mantém medidas e avisos.\n" +
+                    "\n" +
+                    "Padrão: <L>. Remova o atalho se não precisar."
+                },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Rótulos inteligentes" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Olho, mostrar/ocultar rótulos" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Sem atalho padrão. Escolha a tecla que preferir.\nMostra ou oculta instantaneamente os rótulos de medidas ao traçar redes (ex.: estradas e trilhos)." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)),
+                    "Mostra ou oculta imediatamente os rótulos de medição ao traçar redes.\n" +
+                    "\n" +
+                    "<Sem atalho por padrão>. Escolha seu próprio atalho."
+                },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadLabelsActionName), "Olho, mostrar/ocultar rótulos" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Retorno suave" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Ativa ou desativa o retorno suave dos rótulos. Requer rótulos inteligentes.\n\nSem atalho padrão." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)),
+                    "Alterna o **Retorno suave** dos rótulos de traçado.\n" +
+                    "Requer rótulos inteligentes.\n" +
+                    "\n" +
+                    "<Sem atalho por padrão>. Remova os atalhos desnecessários."
+                },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleSmoothGlideActionName), "Retorno suave" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Abrir/fechar painel de engenharia" },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kTogglePanelActionName), "Abrir/fechar painel de engenharia" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)), "Abre ou fecha o painel de engenharia.\n\nPadrão = Shift + L. Também no editor. Remova o atalho se não precisar." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.TogglePanelBinding)),
+                    "Abre ou fecha o painel de engenharia.\n" +
+                    "Útil no editor.\n" +
+                    "\n" +
+                    "Padrão: <Shift + L>. Remova o atalho se não precisar."
+                },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.About), "Sobre" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutInfo), string.Empty },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kAboutLinks), string.Empty },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.NameText)), "Mod" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.NameText)), string.Empty },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.VersionText)), "Versão" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.VersionText)), string.Empty },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "Mods Paradox de River-Mochi" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenParadox)), "**Abrir a página do autor no Paradox Mods.**" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenParadox)),
+                    "Abre a página **Paradox Mods de River-Mochi**."
+                },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDebug), "Debug" },
             };
         }

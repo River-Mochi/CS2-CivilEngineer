@@ -17,10 +17,43 @@ namespace CivilEngineer
 
     [FileLocation("ModsSettings/CivilEngineer/CivilEngineer")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
-    [SettingsUIGroupOrder(kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
-    [SettingsUIShowGroupName(kPanel, kKeyBindings, kDebug)]
+    [SettingsUIGroupOrder(kDependency, kRealistic, kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
+    [SettingsUIShowGroupName(kDependency, kRealistic, kPanel, kKeyBindings, kDebug)]
     public partial class CivilEngineerSettings : ModSetting
     {
+        internal const string kDependency = "kDependency";
+        internal const string kHoverColorsUrl = "https://mods.paradoxplaza.com/mods/146044/Windows";
+
+        public bool HideMissingHCNotice => Handoff.Status != Handoff.DependencyStatus.Missing;
+        public bool HideIncompatibleHCNotice => Handoff.Status != Handoff.DependencyStatus.Incompatible;
+        public bool HideHCLink => Handoff.Status == Handoff.DependencyStatus.Ready;
+
+        [SettingsUIMultilineText]
+        [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideMissingHCNotice))]
+        [SettingsUISection(Actions, kDependency)]
+        public string MissingHCNotice => string.Empty;
+
+        [SettingsUIMultilineText]
+        [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideIncompatibleHCNotice))]
+        [SettingsUISection(Actions, kDependency)]
+        public string IncompatibleHCNotice => string.Empty;
+
+        [SettingsUIButton]
+        [SettingsUISection(Actions, kDependency)]
+        [SettingsUIHideByCondition(typeof(CivilEngineerSettings), nameof(HideHCLink))]
+        public bool OpenHoverColors
+        {
+            set
+            {
+                if (!value) return;
+                try { UnityEngine.Application.OpenURL(kHoverColorsUrl); }
+                catch (System.Exception ex)
+                {
+                    CS2Shared.RiverMochi.LogUtils.WarnOnce("open-hover-colors", () => "[CIV] Failed to open Hover Colors page: " + ex.Message, ex);
+                }
+            }
+        }
+
         public const string Actions = "Actions";
         public const string KeyBindings = "KeyBindings";
         public const string About = "About";
@@ -51,6 +84,7 @@ namespace CivilEngineer
                 }
             }
         }
+        internal const string kRealistic = "kRealistic";
         internal const string kPanel = "kPanel";
         internal const string kKeyBindings = "kKeyBindings";
 
@@ -108,6 +142,12 @@ namespace CivilEngineer
             return "Options[" + id + ".LauncherLocation." + valueName + "]";
         }
 
+        [SettingsUIHidden]
+        public bool AreaEdgeLengths { get; set; }
+
+        [SettingsUIHidden]
+        public bool AreaTotals { get; set; } = true;
+
         private int m_MeasurementSystem;
         // 0 = game preference, 1 = metric, 2 = US customary.
         [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetMeasurementSystemItems))]
@@ -131,6 +171,68 @@ namespace CivilEngineer
         public string GetMeasurementSystemLocaleID(string valueName)
             => "Options[" + id + ".MeasurementSystem." + valueName + "]";
 
+        private int m_EngineeringProfile;
+        [SettingsUIDropdown(typeof(CivilEngineerSettings), nameof(GetEngineeringProfileItems))]
+        [SettingsUISection(Actions, kRealistic)]
+        public int EngineeringProfile
+        {
+            get => m_EngineeringProfile;
+            set => m_EngineeringProfile = value >= 1 && value <= 5 ? value : 0;
+        }
+
+        // Player-selected special reference cases; Vanilla always ignores them.
+        [SettingsUISection(Actions, kRealistic)]
+        public bool MountainRoads { get; set; }
+
+        private bool m_SanFranciscoTrams;
+        private bool m_SanFranciscoCableCars;
+
+        public bool DisableSanFranciscoTrams => SanFranciscoCableCars;
+        public bool DisableSanFranciscoCableCars => SanFranciscoTrams;
+
+        [SettingsUISection(Actions, kRealistic)]
+        [SettingsUIDisableByCondition(typeof(CivilEngineerSettings), nameof(DisableSanFranciscoTrams))]
+        public bool SanFranciscoTrams
+        {
+            get => m_SanFranciscoTrams;
+            set
+            {
+                m_SanFranciscoTrams = value;
+                if (value) m_SanFranciscoCableCars = false;
+            }
+        }
+
+        [SettingsUISection(Actions, kRealistic)]
+        [SettingsUIDisableByCondition(typeof(CivilEngineerSettings), nameof(DisableSanFranciscoCableCars))]
+        public bool SanFranciscoCableCars
+        {
+            get => m_SanFranciscoCableCars;
+            set
+            {
+                m_SanFranciscoCableCars = value;
+                if (value) m_SanFranciscoTrams = false;
+            }
+        }
+
+        [SettingsUISection(Actions, kRealistic)]
+        public bool SBahnSubways { get; set; }
+
+        public DropdownItem<int>[] GetEngineeringProfileItems()
+        {
+            return new[]
+            {
+                new DropdownItem<int> { value = 0, displayName = GetEngineeringProfileLocaleID("Adaptive") },
+                new DropdownItem<int> { value = 3, displayName = GetEngineeringProfileLocaleID("China") },
+                new DropdownItem<int> { value = 2, displayName = GetEngineeringProfileLocaleID("Germany") },
+                new DropdownItem<int> { value = 5, displayName = GetEngineeringProfileLocaleID("India") },
+                new DropdownItem<int> { value = 4, displayName = GetEngineeringProfileLocaleID("Japan") },
+                new DropdownItem<int> { value = 1, displayName = GetEngineeringProfileLocaleID("USA") },
+            };
+        }
+
+        public string GetEngineeringProfileLocaleID(string valueName)
+            => "Options[" + id + ".EngineeringProfile." + valueName + "]";
+
         [SettingsUISection(Actions, kPanel)]
         public bool ShowNetworkCost { get; set; }
 
@@ -144,7 +246,7 @@ namespace CivilEngineer
         [SettingsUIKeyboardBinding(BindingKeyboard.L, Mod.kTogglePanelActionName, shift: true)]
         public ProxyBinding TogglePanelBinding { get; set; }
 
-        // CEN is the sole owner of the drawing-label shortcut.
+        // CIV is the sole owner of the drawing-label shortcut.
         [SettingsUISection(KeyBindings, kKeyBindings)]
         [SettingsUIKeyboardBinding(BindingKeyboard.None, Mod.kToggleRoadAngleTooltipsActionName)]
         public ProxyBinding ToggleRoadAngleTooltipsBinding { get; set; }
@@ -167,6 +269,13 @@ namespace CivilEngineer
             RoadAngleTooltipsHidden = true;
             LauncherLocation = kLauncherTopRight;
             MeasurementSystem = 0;
+            AreaEdgeLengths = false;
+            AreaTotals = true;
+            EngineeringProfile = 0;
+            MountainRoads = false;
+            SanFranciscoTrams = false;
+            SanFranciscoCableCars = false;
+            SBahnSubways = false;
             ShowNetworkCost = false;
             RoadEngineerExpandSettings = true;
             RoadEngineerFullView = true;

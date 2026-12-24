@@ -10,9 +10,9 @@
     position: fixed;
     top: 72rem;
     right: 18rem;
-    width: calc(190rem + 300rem * var(--fontScaleChange));
-    min-width: calc(190rem + 300rem * var(--fontScaleChange));
-    max-width: calc(190rem + 300rem * var(--fontScaleChange));
+    width: calc(200rem + 300rem * var(--fontScaleChange));
+    min-width: calc(200rem + 300rem * var(--fontScaleChange));
+    max-width: calc(200rem + 300rem * var(--fontScaleChange));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -27,37 +27,77 @@
     overflow-x: visible;
     overflow-y: visible;
 }
+// Match the vanilla text-scale factor already used by Stats; keep icons growing at half that rate.
 .header {
     display: flex;
     flex-direction: row;
     align-items: center;
-    height: 30rem;
+    height: calc(35rem + 17.5rem * var(--fontScaleChange));
     border-bottom-width: 1rem;
     border-bottom-style: solid;
     border-bottom-color: rgba(205,223,232,0.15);
-    padding-left: 5rem;
-    padding-right: 2rem;
+    padding-left: 2rem;
+    padding-right: 1rem;
+    cursor: grab;
+    user-select: none;
     background-color: #141b22;
     border-top-left-radius: 6rem;
     border-top-right-radius: 6rem;
 }
-.dragTitle {
+.panelTabs {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
     flex-grow: 1;
     min-width: 0;
-    font-size: 12rem;
-    font-weight: 600;
+    margin-right: 4rem;
+}
+.panelTabs .panelTab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-basis: auto;
+    flex-grow: 1;
+    cursor: inherit;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
     color: #d7e5ed;
+    font-size: calc(11rem * var(--fontScale) + 12.65rem * var(--fontScaleChange));
     white-space: nowrap;
-    overflow-x: hidden;
-    overflow-y: hidden;
-    text-overflow: ellipsis;
-    cursor: grab;
-    user-select: none;
+    border-bottom-width: 2rem;
+    border-bottom-style: solid;
+    border-bottom-color: transparent;
+}
+.panelTabs .rulerTab {
+    flex-grow: 0.85;
+}
+.panelTab:hover {
+    background-color: rgba(56, 130, 165, 0.16);
+}
+.panelTab img {
+    width: calc(21rem + 5rem * var(--fontScaleChange));
+    height: calc(21rem + 5rem * var(--fontScaleChange));
+    margin-left: 5rem;
+    flex-shrink: 0;
+}
+.panelTabs .panelTabSelected {
+    color: #ffffff;
+    background-color: rgba(56, 130, 165, 0.28);
+    border-bottom-color: #8ddde9;
+}
+.nativeMeasurement {
+    margin-top: 6rem;
+    padding-top: 4rem;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(205, 223, 232, 0.2);
 }
 .iconButton {
-    width: 22rem;
-    min-width: 22rem;
-    height: 22rem;
+    width: calc(26rem + 13rem * var(--fontScaleChange));
+    min-width: calc(26rem + 13rem * var(--fontScaleChange));
+    height: calc(26rem + 13rem * var(--fontScaleChange));
     flex-shrink: 0;
     margin-left: 2rem;
     padding-top: 0;
@@ -65,9 +105,12 @@
     padding-bottom: 0;
     padding-left: 0;
 }
+.header .iconButton {
+    margin-left: 1rem;
+}
 .icon {
-    width: 15rem;
-    height: 15rem;
+    width: calc(18rem + 9rem * var(--fontScaleChange));
+    height: calc(18rem + 9rem * var(--fontScaleChange));
     opacity: 0.75;
     pointer-events: none;
     transition-property: opacity, transform;
@@ -76,37 +119,30 @@
 .whiteIcon {
     filter: brightness(0) invert(1);
 }
-.iconButton:hover .icon,
-.iconActive .icon {
+.iconButton:hover .icon {
     opacity: 1;
     transform: scale(1.12);
 }
 .closeIcon {
-    width: 15rem;
-    height: 15rem;
+    width: calc(18rem + 9rem * var(--fontScaleChange));
+    height: calc(18rem + 9rem * var(--fontScaleChange));
     opacity: 0.70;
 }
 .iconButton:hover .closeIcon {
     opacity: 1;
-    transform: scale(1.10);
+    transform: none;
 }
-.eyeIcon {
-    width: 18rem;
-    height: 18rem;
+.roadLabelEye {
+    width: calc(19rem + 9.5rem * var(--fontScaleChange));
+    height: calc(19rem + 9.5rem * var(--fontScaleChange));
+    margin-right: 4rem;
+    flex-shrink: 0;
 }
 .gearIcon {
-    width: 18rem;
-    height: 18rem;
+    width: calc(18rem + 9rem * var(--fontScaleChange));
+    height: calc(18rem + 9rem * var(--fontScaleChange));
     position: relative;
     top: -0.5rem;
-}
-.iconButton.iconActive {
-    background-color: rgba(56, 130, 165, 0.45) !important;
-    background-image: none !important;
-    border-top-left-radius: 4rem;
-    border-top-right-radius: 4rem;
-    border-bottom-left-radius: 4rem;
-    border-bottom-right-radius: 4rem;
 }
 .iconButton.gearActive {
     background-color: rgba(42,92,110,0.80) !important;
@@ -127,6 +163,13 @@
     border-top-right-radius: 4rem;
     border-bottom-left-radius: 4rem;
     border-bottom-right-radius: 4rem;
+}
+.iconButton.gearActive:hover {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
 }
 .iconButton:hover .gearIcon,
 .gearActive .gearIcon {
@@ -171,8 +214,8 @@
     border-top-color: rgba(255, 255, 255, 0.19);
 }
 .settingRow {
-    height: 26rem;
-    font-size: 12rem;
+    height: calc(26rem + 26rem * var(--fontScaleChange));
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
     color: rgba(230,240,247,0.9);
 }
 .buttons, .resetRow {
@@ -189,13 +232,13 @@
     flex-shrink: 0;
     white-space: nowrap;
 }
-.choice, .toggle, .resetButton, .speedUnitButton {
+.choice, .toggle, .resetButton, .speedUnitButton, .measureAction {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    height: 21rem;
-    min-width: 26rem;
+    height: calc(21rem + 21rem * var(--fontScaleChange));
+    min-width: calc(26rem + 26rem * var(--fontScaleChange));
     margin-left: 3rem;
     padding-left: 5rem;
     padding-right: 5rem;
@@ -219,44 +262,39 @@
     border-top-right-radius: 4rem;
     border-bottom-left-radius: 4rem;
     border-bottom-right-radius: 4rem;
-    font-size: 12rem;
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
     white-space: nowrap;
     cursor: pointer;
 }
 .choice {
-    width: 22rem;
-    min-width: 22rem;
-    max-width: 22rem;
+    width: calc(22rem + 22rem * var(--fontScaleChange));
+    min-width: calc(22rem + 22rem * var(--fontScaleChange));
+    max-width: calc(22rem + 22rem * var(--fontScaleChange));
     box-sizing: border-box;
     flex-shrink: 0;
     padding-left: 0;
     padding-right: 0;
 }
 .fontStep {
-    width: 18rem;
-    min-width: 18rem;
-    max-width: 18rem;
-    height: 24rem;
-    min-height: 24rem;
-    max-height: 24rem;
+    width: calc(18rem + 18rem * var(--fontScaleChange));
+    min-width: calc(18rem + 18rem * var(--fontScaleChange));
+    max-width: calc(18rem + 18rem * var(--fontScaleChange));
+    height: calc(24rem + 24rem * var(--fontScaleChange));
+    min-height: calc(24rem + 24rem * var(--fontScaleChange));
+    max-height: calc(24rem + 24rem * var(--fontScaleChange));
     margin-left: 0;
 }
-.iconChoice {
-    width: 24rem;
-    min-width: 24rem;
-    max-width: 24rem;
-}
 .squareControl {
-    width: 24rem;
-    min-width: 24rem;
-    max-width: 24rem;
-    height: 24rem;
-    min-height: 24rem;
-    max-height: 24rem;
+    width: calc(24rem + 24rem * var(--fontScaleChange));
+    min-width: calc(24rem + 24rem * var(--fontScaleChange));
+    max-width: calc(24rem + 24rem * var(--fontScaleChange));
+    height: calc(24rem + 24rem * var(--fontScaleChange));
+    min-height: calc(24rem + 24rem * var(--fontScaleChange));
+    max-height: calc(24rem + 24rem * var(--fontScaleChange));
 }
 .settingIcon {
-    width: 16rem;
-    height: 16rem;
+    width: calc(16rem + 8rem * var(--fontScaleChange));
+    height: calc(16rem + 8rem * var(--fontScaleChange));
     opacity: 0.72;
     pointer-events: none;
 }
@@ -267,7 +305,7 @@
     opacity: 0.55;
 }
 .boldChoice {
-    font-size: 15rem;
+    font-size: calc(15rem + 15rem * var(--fontScaleChange));
     font-weight: 800;
     color: rgba(255,255,255,0.66) !important;
 }
@@ -276,19 +314,19 @@
     color: #ffffff !important;
 }
 .wideChoice {
-    width: 50rem;
-    min-width: 50rem;
-    max-width: 50rem;
+    width: calc(50rem + 50rem * var(--fontScaleChange));
+    min-width: calc(50rem + 50rem * var(--fontScaleChange));
+    max-width: calc(50rem + 50rem * var(--fontScaleChange));
 }
 .sizeValue {
-    width: 36rem;
-    min-width: 36rem;
-    max-width: 36rem;
+    width: calc(36rem + 36rem * var(--fontScaleChange));
+    min-width: calc(36rem + 36rem * var(--fontScaleChange));
+    max-width: calc(36rem + 36rem * var(--fontScaleChange));
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13rem;
+    font-size: calc(13rem + 13rem * var(--fontScaleChange));
     text-align: center;
     white-space: nowrap;
     margin-left: 4rem;
@@ -302,7 +340,7 @@
     border-bottom-color: rgba(117,219,231,0.65) !important;
     border-left-color: rgba(117,219,231,0.65) !important;
 }
-.choice:hover, .toggle:hover, .resetButton:hover {
+.choice:hover, .toggle:hover, .resetButton:hover, .measureAction:hover {
     color: white !important;
     background-color: rgba(65,104,123,0.85) !important;
     border-top-color: rgba(205,239,255,0.85) !important;
@@ -311,12 +349,12 @@
     border-left-color: rgba(205,239,255,0.85) !important;
 }
 .toggle {
-    width: 30rem;
-    min-width: 30rem;
-    max-width: 30rem;
-    height: 17rem;
-    min-height: 17rem;
-    max-height: 17rem;
+    width: calc(30rem + 15rem * var(--fontScaleChange));
+    min-width: calc(30rem + 15rem * var(--fontScaleChange));
+    max-width: calc(30rem + 15rem * var(--fontScaleChange));
+    height: calc(17rem + 8.5rem * var(--fontScaleChange));
+    min-height: calc(17rem + 8.5rem * var(--fontScaleChange));
+    max-height: calc(17rem + 8.5rem * var(--fontScaleChange));
     box-sizing: border-box;
     flex-shrink: 0;
     padding-top: 0;
@@ -331,8 +369,8 @@
 }
 .toggle.toggleOn { justify-content: flex-end; }
 .toggleDot {
-    width: 10rem;
-    height: 10rem;
+    width: calc(10rem + 5rem * var(--fontScaleChange));
+    height: calc(10rem + 5rem * var(--fontScaleChange));
     margin-right: 0;
     background-color: rgba(255,255,255,0.65);
     border-top-left-radius: 50%;
@@ -389,12 +427,12 @@
 }
 .resetRow {
     justify-content: flex-end;
-    height: 27rem;
+    height: calc(27rem + 27rem * var(--fontScaleChange));
 }
 .resetButton {
-    width: 75rem;
-    min-width: 75rem;
-    max-width: 75rem;
+    width: calc(75rem + 75rem * var(--fontScaleChange));
+    min-width: calc(75rem + 75rem * var(--fontScaleChange));
+    max-width: calc(75rem + 75rem * var(--fontScaleChange));
     box-sizing: border-box;
     flex-shrink: 0;
     margin-left: 0;
@@ -409,28 +447,26 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    height: 27rem;
-    font-size: 11rem;
+    height: calc(27rem + 27rem * var(--fontScaleChange));
+    font-size: calc(11rem + 11rem * var(--fontScaleChange));
     white-space: nowrap;
 }
 .presetSlot, .presetSave {
-    width: 46rem;
+    width: calc(46rem + 46rem * var(--fontScaleChange));
     min-width: 0;
-    max-width: none;
     flex-grow: 1;
     flex-shrink: 1;
-    font-size: 11rem;
+    font-size: calc(11rem + 11rem * var(--fontScaleChange));
 }
 .presetSave, .backupButton {
     margin-left: 4rem;
 }
 .backupButton {
-    width: 65rem;
+    width: calc(65rem + 65rem * var(--fontScaleChange));
     min-width: 0;
-    max-width: none;
     flex-grow: 1;
     flex-shrink: 1;
-    font-size: 11rem;
+    font-size: calc(11rem + 11rem * var(--fontScaleChange));
 }
 .footer {
     position: relative;
@@ -438,17 +474,17 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    height: 24rem;
+    height: calc(24rem + 12rem * var(--fontScaleChange));
     padding-right: 7rem;
     padding-left: 7rem;
 }
 .hideSettingsButton {
     margin-left: 0;
-    height: 19rem;
-    width: 84rem;
-    min-width: 84rem;
-    max-width: 84rem;
-    font-size: 11rem;
+    height: calc(19rem + 19rem * var(--fontScaleChange));
+    width: calc(84rem + 84rem * var(--fontScaleChange));
+    min-width: calc(84rem + 84rem * var(--fontScaleChange));
+    max-width: calc(84rem + 84rem * var(--fontScaleChange));
+    font-size: calc(11rem + 11rem * var(--fontScaleChange));
     background-color: rgba(42,92,110,0.24) !important;
     border-top-color: rgba(117,219,231,0.42) !important;
     border-right-color: rgba(117,219,231,0.42) !important;
@@ -456,7 +492,7 @@
     border-left-color: rgba(117,219,231,0.42) !important;
 }
 .choice.viewButton {
-    height: 19rem;
+    height: calc(19rem + 19rem * var(--fontScaleChange));
 }
 .hideSettingsButton:hover {
     background-color: rgba(42,92,110,0.80) !important;
@@ -469,19 +505,19 @@
     position: absolute;
     right: 7rem;
     top: 1rem;
-    width: 30rem;
+    width: calc(30rem + 15rem * var(--fontScaleChange));
     flex-grow: 0;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    height: 22rem;
+    height: calc(22rem + 11rem * var(--fontScaleChange));
     cursor: grab;
     user-select: none;
 }
 .dragGrip img {
-    width: 24rem;
-    height: 10rem;
+    width: calc(24rem + 12rem * var(--fontScaleChange));
+    height: calc(10rem + 5rem * var(--fontScaleChange));
     opacity: 0.65;
     pointer-events: none;
 }
@@ -539,7 +575,7 @@
     background-color: rgba(205,223,232,0.22);
 }
 .presetHeading {
-    font-size: 10rem;
+    font-size: calc(10rem + 10rem * var(--fontScaleChange));
     color: rgba(205,223,232,0.85);
     margin-top: 4rem;
     padding-top: 4rem;
@@ -548,15 +584,25 @@
     border-top-color: rgba(205,223,232,0.22);
 }
 .previewRow {
-    font-size: 14rem;
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
     min-height: calc(30rem + 30rem * var(--fontScaleChange));
     height: auto;
     padding-top: 3rem;
     padding-bottom: 3rem;
 }
+.previewRow > span:first-child {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+}
+.previewRow .preview {
+    flex-shrink: 0;
+}
 .confirmBox {
     position: absolute;
-    top: 30rem;
+    top: calc(30rem + 15rem * var(--fontScaleChange));
     left: 0;
     right: 0;
     z-index: 100;
@@ -586,11 +632,11 @@
     border-top-right-radius: 5rem;
     border-bottom-left-radius: 5rem;
     border-bottom-right-radius: 5rem;
-    font-size: 12rem;
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
     color: #ffe6a8;
 }
 .confirmTitle {
-    font-size: 14rem;
+    font-size: calc(14rem + 14rem * var(--fontScaleChange));
     font-weight: 600;
 }
 .confirmHint {
@@ -604,8 +650,8 @@
     margin-top: 6rem;
 }
 .confirmButton {
-    width: 66rem;
-    height: 24rem;
+    width: calc(66rem + 66rem * var(--fontScaleChange));
+    height: calc(24rem + 24rem * var(--fontScaleChange));
     color: white !important;
     background-color: #41474b !important;
     background-image: none !important;
@@ -613,7 +659,7 @@
     border-top-right-radius: 4rem;
     border-bottom-left-radius: 4rem;
     border-bottom-right-radius: 4rem;
-    font-size: 12rem;
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
 }
 .confirmYes {
     background-color: #9b6d26 !important;
@@ -670,11 +716,11 @@
     align-items: center;
 }
 .smartRow .settingRow {
-    font-size: 12rem;
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
     font-weight: 600;
 }
 .dualColorRow {
-    font-size: 10rem;
+    font-size: calc(10rem + 10rem * var(--fontScaleChange));
 }
 .dualColorRow .buttons {
     margin-left: 0;
@@ -684,7 +730,6 @@
     white-space: nowrap;
 }
 
-.smartRow .iconChoice { margin-left: 0; margin-right: 3rem; }
 
 
 .choice:hover .settingIcon {
@@ -697,10 +742,20 @@
 }
 
 .arcAngleIcon {
-    width: 19rem;
-    height: 19rem;
+    width: calc(19rem + 9.5rem * var(--fontScaleChange));
+    height: calc(19rem + 9.5rem * var(--fontScaleChange));
     opacity: 1;
     flex-shrink: 0;
+}
+.compassSettingIcon {
+    margin-right: 7rem;
+}
+.invisibleIcon {
+    width: calc(20rem + 10rem * var(--fontScaleChange));
+    height: calc(20rem + 10rem * var(--fontScaleChange));
+    margin-right: 4rem;
+    flex-shrink: 0;
+    opacity: 0.88;
 }
 .dualColorRow > .buttons:last-child {
     margin-left: auto;
@@ -716,8 +771,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 21rem;
-    height: 21rem;
+    width: calc(21rem + 21rem * var(--fontScaleChange));
+    height: calc(21rem + 21rem * var(--fontScaleChange));
     border-top-width: 1.5rem;
     border-top-style: solid;
     border-top-color: #a85c59;
@@ -736,37 +791,39 @@
     border-bottom-right-radius: 50%;
     background-color: #c6cccf;
     color: #101418;
-    font-size: 12rem;
+    font-size: calc(12rem + 12rem * var(--fontScaleChange));
     font-weight: 800;
     pointer-events: none;
 }
 
 .speedUnitButton {
     box-sizing: border-box;
-    width: 38rem;
-    min-width: 38rem;
-    max-width: 38rem;
-    height: 18rem;
-    min-height: 18rem;
-    max-height: 18rem;
+    font-size: calc(14rem + 7rem * var(--fontScaleChange));
+    width: calc(44rem + 22rem * var(--fontScaleChange));
+    min-width: calc(44rem + 22rem * var(--fontScaleChange));
+    max-width: calc(44rem + 22rem * var(--fontScaleChange));
+    height: calc(22rem + 11rem * var(--fontScaleChange));
+    min-height: calc(22rem + 11rem * var(--fontScaleChange));
+    max-height: calc(22rem + 11rem * var(--fontScaleChange));
     flex-shrink: 0;
     margin-left: 6rem;
     padding-top: 0;
     padding-right: 3rem;
     padding-bottom: 0;
     padding-left: 3rem;
-    border-top-color: rgba(117, 219, 231, 0.55) !important;
-    border-right-color: rgba(117, 219, 231, 0.55) !important;
-    border-bottom-color: rgba(117, 219, 231, 0.55) !important;
-    border-left-color: rgba(117, 219, 231, 0.55) !important;
+    border-top-color: rgba(164, 215, 228, 0.85) !important;
+    border-right-color: rgba(164, 215, 228, 0.85) !important;
+    border-bottom-color: rgba(164, 215, 228, 0.85) !important;
+    border-left-color: rgba(164, 215, 228, 0.85) !important;
     color: #ffffff !important;
-    background-color: #285466 !important;
+    background-color: transparent !important;
+    box-shadow: inset 0 0 5rem rgba(128, 200, 222, 0.45) !important;
     font-weight: 600;
     transform-origin: right center;
 }
 
 .speedUnitButton:hover {
-    background-color: #365f70 !important;
+    background-color: rgba(128, 200, 222, 0.10) !important;
     border-top-color: #a9eaf5 !important;
     border-right-color: #a9eaf5 !important;
     border-bottom-color: #a9eaf5 !important;
@@ -863,3 +920,492 @@
 .replaceSpeedCurrent { color: #e1e7eb; font-weight: 600; }
 .replaceSpeedArrow { color: #e1e7eb; margin-left: 3rem; margin-right: 3rem; }
 .replaceSpeedNext { color: #ffffff; font-size: 115%; font-weight: 700; }
+
+// Standalone ruler uses the same vanilla-scaled summary typography.
+.measureStatus {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 4rem;
+}
+.measureInstruction {
+    color: #75dbe7;
+    white-space: normal;
+    font-size: var(--fontSizeS);
+    font-weight: 600;
+    flex-shrink: 1;
+    min-width: 0;
+}
+.measureCount {
+    color: #75dbe7;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 5rem;
+    font-size: var(--fontSizeXS);
+}
+.measureAreaLabel {
+    color: #75dbe7;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.measureAreaValue {
+    color: #75dbe7;
+    font-weight: 700;
+}
+
+.measureActions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+}
+.measureAction {
+    min-width: calc(45rem + 45rem * var(--fontScaleChange));
+    height: auto;
+    min-height: calc(24rem + 24rem * var(--fontScaleChange));
+    margin-top: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.measurePrimaryActions {
+    flex-wrap: nowrap;
+}
+.measurePrimaryActions .measureAction {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    box-sizing: border-box;
+}
+// A separate row avoids Cohtml's unsupported mixed-unit calc().
+.measureResumeRow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.measureResumeRow .measureResumeAction {
+    align-self: stretch;
+    flex-shrink: 0;
+    min-width: 0;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    border-top-color: rgba(255,255,255,0.82) !important;
+    border-right-color: rgba(255,255,255,0.82) !important;
+    border-bottom-color: rgba(255,255,255,0.82) !important;
+    border-left-color: rgba(255,255,255,0.82) !important;
+    position: relative;
+}
+.measureResumeGlow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 1;
+}
+.measureResumeText {
+    position: relative;
+    pointer-events: none;
+}
+.measureAction.controlDisabled:hover {
+    color: rgba(255,255,255,0.52) !important;
+}
+.adviceDot {
+    width: 8rem;
+    height: 8rem;
+    margin-left: 4rem;
+    margin-right: 9rem;
+    flex-shrink: 0;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+}
+.rulerLabelOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.rulerLabel {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    white-space: nowrap;
+    color: #fff2ad;
+    background-color: transparent;
+    font-weight: 700;
+    text-shadow: -0.75rem 0 0 rgba(12, 18, 22, 0.85),
+        0.75rem 0 0 rgba(12, 18, 22, 0.85),
+        0 -0.75rem 0 rgba(12, 18, 22, 0.85),
+        0 0.75rem 0 rgba(12, 18, 22, 0.85);
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-top-left-radius: 6rem;
+    border-top-right-radius: 6rem;
+    border-bottom-left-radius: 6rem;
+    border-bottom-right-radius: 6rem;
+}
+
+.rulerAreaLabel {
+    color: #75dbe7;
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    justify-content: center;
+}
+.rulerLabelLine.rulerSlopeLine {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.rulerSlopeIcon {
+    margin-right: 3rem;
+    flex-shrink: 0;
+}
+
+.rulerLabelLine {
+    display: block;
+    line-height: 1.15;
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+    flex-shrink: 0;
+}
+.measureSettings {
+    margin-top: 7rem;
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(230, 235, 240, 0.22);
+    border-right-width: 1rem;
+    border-right-style: solid;
+    border-right-color: rgba(230, 235, 240, 0.22);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(230, 235, 240, 0.22);
+    border-left-width: 1rem;
+    border-left-style: solid;
+    border-left-color: rgba(230, 235, 240, 0.22);
+    border-top-left-radius: 6rem;
+    border-top-right-radius: 6rem;
+    border-bottom-left-radius: 6rem;
+    border-bottom-right-radius: 6rem;
+}
+
+// Separate appearance controls without introducing another dropdown.
+.formatSection {
+    margin-top: 6rem;
+    margin-bottom: 3rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    border-top-width: 1rem;
+    border-top-style: solid;
+    border-top-color: rgba(205, 223, 232, 0.22);
+    border-bottom-width: 1rem;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(205, 223, 232, 0.22);
+}
+// Keep every settings switch the same size, including disabled options.
+.measureOptionRow {
+    align-self: stretch;
+}
+.toggle.compactToggle {
+    width: calc(30rem + 15rem * var(--fontScaleChange)) !important;
+    min-width: calc(30rem + 15rem * var(--fontScaleChange)) !important;
+    max-width: calc(30rem + 15rem * var(--fontScaleChange)) !important;
+    height: calc(17rem + 8.5rem * var(--fontScaleChange)) !important;
+    min-height: calc(17rem + 8.5rem * var(--fontScaleChange)) !important;
+    max-height: calc(17rem + 8.5rem * var(--fontScaleChange)) !important;
+    flex-basis: calc(30rem + 15rem * var(--fontScaleChange));
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-right: 0;
+    align-self: center;
+}
+
+// Keep the compact stepper and reset aligned with the settings pills.
+.measureLineRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    height: calc(28rem + 42rem * var(--fontScaleChange));
+    flex-shrink: 0;
+}
+.measureLineRow > .label {
+    display: block;
+    min-width: 0;
+    flex-shrink: 1;
+    margin-right: 4rem;
+    white-space: normal;
+    line-height: calc(12rem + 12rem * var(--fontScaleChange));
+}
+.measureLineControls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.measureLineControls .measureLineReset {
+    margin-left: 4rem;
+    margin-right: 0;
+}
+.measureLineSwatch {
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+.measureLineSwatch .swatch {
+    width: calc(16rem + 8rem * var(--fontScaleChange));
+    min-width: calc(16rem + 8rem * var(--fontScaleChange));
+    max-width: calc(16rem + 8rem * var(--fontScaleChange));
+}
+.measureLineStepper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 0;
+}
+.measureLineValue, .measureOpacityValue {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: calc(32rem + 32rem * var(--fontScaleChange));
+    min-width: calc(32rem + 32rem * var(--fontScaleChange));
+    max-width: calc(32rem + 32rem * var(--fontScaleChange));
+    flex-basis: calc(32rem + 32rem * var(--fontScaleChange));
+    margin-left: 2rem;
+    margin-right: 2rem;
+    flex-shrink: 0;
+    text-align: center;
+    color: var(--textColorDim);
+    white-space: nowrap;
+}
+.measureOpacityValue {
+    justify-content: flex-end;
+    margin-right: 6rem;
+}
+.measureLineReset {
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-right: 0;
+}
+.geometrySection {
+    margin-top: 0;
+}
+.profileToggle.geometryLauncher {
+    margin-left: auto;
+    width: calc(52rem + 26rem * var(--fontScaleChange));
+    min-width: calc(52rem + 26rem * var(--fontScaleChange));
+    max-width: calc(52rem + 26rem * var(--fontScaleChange));
+    height: calc(32rem + 16rem * var(--fontScaleChange));
+    min-height: calc(32rem + 16rem * var(--fontScaleChange));
+    max-height: calc(32rem + 16rem * var(--fontScaleChange));
+}
+.geometryLauncher .icon {
+    width: calc(28rem + 14rem * var(--fontScaleChange));
+    height: calc(28rem + 14rem * var(--fontScaleChange));
+    opacity: 1;
+}
+.geometryPanel {
+    margin-top: 2rem;
+    padding-top: 4rem;
+    padding-right: 2rem;
+    padding-bottom: 4rem;
+    padding-left: 2rem;
+    background-color: rgba(9, 16, 24, 0.55);
+    border-top-left-radius: 4rem;
+    border-top-right-radius: 4rem;
+    border-bottom-left-radius: 4rem;
+    border-bottom-right-radius: 4rem;
+}
+.profileToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: calc(44rem + 22rem * var(--fontScaleChange));
+    min-width: calc(44rem + 22rem * var(--fontScaleChange));
+    max-width: calc(44rem + 22rem * var(--fontScaleChange));
+    height: calc(22rem + 11rem * var(--fontScaleChange));
+    min-height: calc(22rem + 11rem * var(--fontScaleChange));
+    max-height: calc(22rem + 11rem * var(--fontScaleChange));
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    flex-shrink: 0;
+    background-color: transparent;
+    box-shadow: inset 0 0 5rem rgba(128, 200, 222, 0.45);
+    border-top-width: 1rem;
+    border-right-width: 1rem;
+    border-bottom-width: 1rem;
+    border-left-width: 1rem;
+    border-top-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-top-color: rgba(164, 215, 228, 0.85);
+    border-right-color: rgba(164, 215, 228, 0.85);
+    border-bottom-color: rgba(164, 215, 228, 0.85);
+    border-left-color: rgba(164, 215, 228, 0.85);
+    border-top-left-radius: 4rem;
+    border-top-right-radius: 4rem;
+    border-bottom-left-radius: 4rem;
+    border-bottom-right-radius: 4rem;
+    color: #d7f7fb;
+    font-weight: 700;
+}
+.profileToggle:hover {
+    background-color: rgba(128, 200, 222, 0.10);
+}
+.profileLabel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.profileArrow {
+    width: calc(14rem + 7rem * var(--fontScaleChange));
+    height: calc(14rem + 7rem * var(--fontScaleChange));
+    margin-left: 2rem;
+    flex-shrink: 0;
+    opacity: 1;
+    pointer-events: none;
+}
+.profileMenu {
+    min-width: calc(80rem + 40rem * var(--fontScaleChange));
+    background-color: #1d303f;
+    border-top-left-radius: 4rem;
+    border-top-right-radius: 4rem;
+    border-bottom-left-radius: 4rem;
+    border-bottom-right-radius: 4rem;
+    color: #e2f2f7;
+}
+.profileScroll {
+    --contentPadding: 4rem;
+}
+.profileItem {
+    min-height: calc(28rem + 14rem * var(--fontScaleChange));
+    padding-left: 9rem;
+    padding-right: 9rem;
+    color: #e2f2f7;
+    text-align: left;
+    font-size: calc(16rem + 8rem * var(--fontScaleChange));
+}
+.profileItemContent {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.profileItem:hover {
+    background-color: rgba(92, 158, 174, 0.28);
+}
+.profileItemSelected {
+    background-color: rgba(80, 155, 173, 0.5);
+    color: #ffffff;
+    font-weight: 700;
+}
+.profileLogo {
+    width: calc(14rem + 7rem * var(--fontScaleChange));
+    height: calc(14rem + 7rem * var(--fontScaleChange));
+    flex-shrink: 0;
+}
+.profileCode {
+    white-space: nowrap;
+    font-weight: 700;
+    color: #83dce9;
+}
+
+
+.toggle.compactToggle.toggleOn {
+    background-color: rgba(24, 32, 39, 0.78) !important;
+}
+
+.rulerExtraHint {
+    position: absolute;
+    top: 88rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #75e8ff;
+    background-color: rgba(16, 25, 32, 0.88);
+    font-size: 22rem;
+    font-weight: bold;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+    padding-left: 18rem;
+    padding-right: 18rem;
+    border-top-left-radius: 6rem;
+    border-top-right-radius: 6rem;
+    border-bottom-left-radius: 6rem;
+    border-bottom-right-radius: 6rem;
+    pointer-events: none;
+    text-align: center;
+}
+
+// One button per row: the label, icon and visual pill share the same action.
+.clickableSettingRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    box-shadow: none !important;
+}
+.clickableSettingRow:hover .label {
+    color: #ffffff;
+}
+.clickableSettingRow .toggle {
+    pointer-events: none;
+}
+.compassToggleRow {
+    width: auto;
+    flex-shrink: 0;
+}
