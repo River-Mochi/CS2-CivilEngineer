@@ -161,7 +161,6 @@ namespace CivilEngineer.UI
             if (!Handoff.Acquired || Mod.Settings == null || m_RulerOpen || m_RoadMeasurementToolSystem == null
                 || (m_RoadMeasurementToolSystem.actionMode & Game.GameMode.GameOrEditor) == 0) return;
             ShowRuler();
-            if (m_RoadMeasurementToolSystem.activeTool is DefaultToolSystem) ResumeMeasure();
         }
 
         private void ShowRuler()
@@ -170,6 +169,7 @@ namespace CivilEngineer.UI
             m_RulerOpen = true;
             m_RoadEngineerSettingsPinned = false;
             UpdateIfChanged(m_RoadEngineerSettingsPinnedBinding, false);
+            if (m_RoadMeasurementToolSystem?.activeTool is DefaultToolSystem) ResumeMeasure();
         }
 
         private void ReleaseRuler()
