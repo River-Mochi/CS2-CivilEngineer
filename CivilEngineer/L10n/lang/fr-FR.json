@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "Annuler",
   "CivilEngineer.UI.Measure.Done": "Terminer",
   "CivilEngineer.UI.Measure.AreaClosed": "Surface fermée.",
+  "CivilEngineer.UI.Measure.ClearToStart": "Efface pour recommencer",
   "CivilEngineer.UI.Measure.Area": "Surface",
   "CivilEngineer.UI.Measure.Perimeter": "Périmètre",
   "CivilEngineer.UI.Measure.Perimeter3D": "Périmètre 3D",
