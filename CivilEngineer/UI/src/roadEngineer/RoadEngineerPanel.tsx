@@ -492,6 +492,11 @@ const MeasurePanel = () => {
                             () => trigger(CHANNEL, "ResetMeasureBackgroundColor"))}
                     </div>
                 </div>
+                {sizeStepper("CivilEngineer.UI.Measure.LineThickness", linePercent, 10, "SetMeasureLineWidthPercent")}
+                {sizeStepper("CivilEngineer.UI.Measure.PointSize", pointPercent, 0, "SetMeasurePointPercent")}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.GeometryZoomHint")} side="right">
+                    {option("CivilEngineer.UI.Measure.GeometryZoom", () => trigger(CHANNEL, "SetMeasureGeometryScaleWithZoom", !scaleWithZoom), scaleWithZoom)}
+                </SideTooltip>
                 </div>
                 <div className={styles.geometrySection}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Geometry")} side="right">
@@ -509,12 +514,6 @@ const MeasurePanel = () => {
                         {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
                         <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.HideAreaMouseHintsHint")} side="right">
                             {option("CivilEngineer.UI.Measure.HideAreaMouseHints", 9, hideAreaMouseHints)}
-                        </SideTooltip>
-                        <div className={styles.sectionDivider} />
-                        {sizeStepper("CivilEngineer.UI.Measure.LineThickness", linePercent, 10, "SetMeasureLineWidthPercent")}
-                        {sizeStepper("CivilEngineer.UI.Measure.PointSize", pointPercent, 0, "SetMeasurePointPercent")}
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.GeometryZoomHint")} side="right">
-                            {option("CivilEngineer.UI.Measure.GeometryZoom", () => trigger(CHANNEL, "SetMeasureGeometryScaleWithZoom", !scaleWithZoom), scaleWithZoom)}
                         </SideTooltip>
                     </div>}
                 </div>
