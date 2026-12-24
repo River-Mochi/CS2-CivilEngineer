@@ -32,6 +32,13 @@ namespace CivilEngineer
             {
                 { m_Settings.GetSettingsLocaleID(), "Civil Engineer (CIV) – 土木工程工具" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.Actions), "操作" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kDependency), "必要模組" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), "<安裝 Hover Colors> 後才能使用 CIV。\n點擊下方按鈕，然後重新啟動遊戲。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MissingHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), "<更新 Hover Colors> 後才能使用 CIV。\n點擊下方按鈕，然後重新啟動遊戲。" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.IncompatibleHCNotice)), string.Empty },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "取得 Hover Colors" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "在 Paradox Mods 開啟必要模組。" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "快捷鍵" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "現實工程指引" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "面板" },
