@@ -235,7 +235,7 @@ These are simplified gameplay references, not universal country-wide limits or r
 - Both are visual mods, designed for safe removal.
 - Remove CIV too if uninstalling HC.
 
-## BETA and save safety
+## Save safety
 
 - No custom objects added to your city.
 - Designed for safe removal; drawing labels return to vanilla behavior.
