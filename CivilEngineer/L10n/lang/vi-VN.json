@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "Hoàn tác",
   "CivilEngineer.UI.Measure.Done": "Xong",
   "CivilEngineer.UI.Measure.AreaClosed": "Đã khép vùng.",
+  "CivilEngineer.UI.Measure.ClearToStart": "Xóa để đo mới",
   "CivilEngineer.UI.Measure.Area": "Diện tích",
   "CivilEngineer.UI.Measure.Perimeter": "Chu vi",
   "CivilEngineer.UI.Measure.Perimeter3D": "Chu vi 3D",
