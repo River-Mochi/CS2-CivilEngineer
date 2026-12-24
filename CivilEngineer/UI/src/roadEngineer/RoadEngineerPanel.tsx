@@ -84,6 +84,8 @@ const rulerPanelOpen$ = bindValue<boolean>(CHANNEL, "RulerPanelOpen", false);
 const measureState$ = bindValue<number>(CHANNEL, "MeasureState", 0);
 const activeAreaKind$ = bindValue<number>(CHANNEL, "ActiveAreaKind", 0);
 const rulerSettingsOpen$ = bindValue<boolean>(CHANNEL, "RulerSettingsOpen", true);
+const canFillSurface$ = bindValue<boolean>(CHANNEL, "CanFillSurface", false);
+const surfaceFillFeedback$ = bindValue<string>(CHANNEL, "SurfaceFillFeedback", "");
 const areaSummary$ = bindValue<string>(CHANNEL, "AreaSummary", "");
 const areaTotals$ = bindValue<boolean>(CHANNEL, "AreaTotals", true);
 const areaContextKeys: LocaleKey[] = [
@@ -252,6 +254,8 @@ const MeasurePanel = () => {
     const measureActive = useValue(measureActive$);
     const areaSummary = useValue(areaSummary$);
     const showAreaTotals = useValue(areaTotals$);
+    const canFillSurface = useValue(canFillSurface$);
+    const surfaceFillFeedback = useValue(surfaceFillFeedback$);
     const [geometryOpen, setGeometryOpen] = useState(false);
     const localize = usePanelLocalization();
     const state = useValue(measureState$);
@@ -354,6 +358,9 @@ const MeasurePanel = () => {
     const liveArea = Boolean(areaSummary);
     const showNativeReading = showAreaTotals && liveArea;
     const [preview, perimeter, squareMeters, , elevation] = areaSummary.split("|");
+    const fillStatus = surfaceFillFeedback === "filled" ? "CivilEngineer.UI.Measure.SurfaceFilled"
+        : surfaceFillFeedback === "failed" ? "CivilEngineer.UI.Measure.SurfaceFillFailed"
+        : surfaceFillFeedback === "pending" ? "CivilEngineer.UI.Measure.SurfaceFillPending" : null;
     const nativeMetric = (key: LocaleKey, value: string) =>
         <div className={styles.row}><span className={styles.label}>{localize(key)}</span>
             <span className={styles.value}>{value}</span></div>;
@@ -499,14 +506,24 @@ const MeasurePanel = () => {
                 </SideTooltip>
                 </div>
                 <div className={styles.geometrySection}>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Geometry")} side="right">
-                        <Button className={`${styles.profileToggle} ${styles.geometryLauncher}`} variant="icon"
-                            focusKey={resolver.FOCUS_DISABLED} aria-label={localize("CivilEngineer.UI.Measure.Geometry")}
-                            aria-expanded={geometryOpen} onSelect={() => setGeometryOpen(!geometryOpen)}>
-                            <img src="Media/Game/Icons/SurfaceAreaTool.svg" className={styles.icon} alt="" />
-                            <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
-                        </Button>
-                    </SideTooltip>
+                    <div className={styles.geometryActions}>
+                        <SideTooltip tooltip={localize(!measureActive && closed ? "CivilEngineer.UI.Measure.SurfaceFillResume"
+                            : "CivilEngineer.UI.Measure.SurfaceFillHint")} side="right">
+                            <Button className={`${styles.measureAction} ${styles.surfaceFillAction} ${canFillSurface ? "" : styles.controlDisabled}`}
+                                variant="icon" disabled={!canFillSurface} onSelect={() => trigger(CHANNEL, "FillSurface")}>
+                                {localize("CivilEngineer.UI.Measure.FillSurface")}
+                            </Button>
+                        </SideTooltip>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Geometry")} side="right">
+                            <Button className={`${styles.profileToggle} ${styles.geometryLauncher}`} variant="icon"
+                                focusKey={resolver.FOCUS_DISABLED} aria-label={localize("CivilEngineer.UI.Measure.Geometry")}
+                                aria-expanded={geometryOpen} onSelect={() => setGeometryOpen(!geometryOpen)}>
+                                <img src="Media/Game/Icons/SurfaceAreaTool.svg" className={styles.icon} alt="" />
+                                <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
+                            </Button>
+                        </SideTooltip>
+                    </div>
+                    {fillStatus && <div className={styles.measureInstruction} role="status">{localize(fillStatus)}</div>}
                     {geometryOpen && <div className={styles.geometryPanel}>
                         <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
                             {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}

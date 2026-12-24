@@ -27,6 +27,8 @@ namespace CivilEngineer.UI
         private ValueBinding<string> m_MeasureLabels = null!;
         private ValueBinding<int> m_MeasurePointCount = null!;
         private ValueBinding<bool> m_MeasureClosed = null!;
+        private ValueBinding<bool> m_CanFillSurface = null!;
+        private ValueBinding<string> m_SurfaceFillFeedback = null!;
         private ValueBinding<string> m_MeasureArea = null!;
         private ValueBinding<bool> m_MeasureSurface = null!;
         private ValueBinding<bool> m_MeasureSnapNodes = null!;
@@ -70,6 +72,8 @@ namespace CivilEngineer.UI
             m_MeasurePointCount = AddValueBinding("MeasurePointCount", 0);
             AddValueBinding("MeasureMaxPoints", MeasureToolSystem.MaxPoints);
             m_MeasureClosed = AddValueBinding("MeasureClosed", false);
+            m_CanFillSurface = AddValueBinding("CanFillSurface", false);
+            m_SurfaceFillFeedback = AddValueBinding("SurfaceFillFeedback", string.Empty);
             m_MeasureArea = AddValueBinding("MeasureArea", string.Empty);
             m_MeasureSurface = AddValueBinding("MeasureSurface", Mod.Settings?.MeasureSurface ?? true);
             m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? false);
@@ -107,6 +111,10 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RulerOpen) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RulerOpen) m_MeasureTool.Undo(); }));
+            AddBinding(new TriggerBinding(Mod.ModId, "FillSurface", () =>
+            {
+                if (m_RulerOpen && Handoff.Acquired) m_MeasureTool.RequestSurfaceFill();
+            }));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRulerSettingsOpen",
                 open => { if (m_RulerOpen) UpdateIfChanged(m_RulerSettingsOpen, open); }));
             AddBinding(new TriggerBinding(Mod.ModId, "ResumeMeasure", ResumeMeasure));
@@ -276,6 +284,8 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_MeasureDistance, snapshot);
             UpdateIfChanged(m_MeasurePointCount, showRuler ? m_MeasureTool.PointCount : 0);
             UpdateIfChanged(m_MeasureClosed, showRuler && m_MeasureTool.Closed);
+            UpdateIfChanged(m_CanFillSurface, showRuler && Handoff.Acquired && m_MeasureTool.CanFillSurface);
+            UpdateIfChanged(m_SurfaceFillFeedback, showRuler ? m_MeasureTool.SurfaceFillFeedback : string.Empty);
             UpdateIfChanged(m_MeasureCurvedBoundary, showRuler && m_MeasureTool.CurvedBoundary);
             if (!m_RulerOpen || (m_MeasureStyleDirty && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
                 SaveMeasureLineStyle();

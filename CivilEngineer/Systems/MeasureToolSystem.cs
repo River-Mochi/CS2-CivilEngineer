@@ -20,7 +20,7 @@ namespace CivilEngineer.Systems
     using Unity.Mathematics;
     using UnityEngine;
 
-    // A bounded, read-only polyline ruler. No creation definitions, commands, or save data.
+    // A bounded polyline ruler with explicit surface placement for a closed boundary.
     public partial class MeasureToolSystem : ToolBaseSystem
     {
         private OverlayRenderSystem m_Overlay = null!;
@@ -101,6 +101,7 @@ namespace CivilEngineer.Systems
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
             m_Camera = World.GetOrCreateSystemManaged<CameraUpdateSystem>();
             InitializeAngleGuides();
+            InitializeSurfaceFill();
             m_NetworkSearch = World.GetOrCreateSystemManaged<Game.Net.SearchSystem>();
         }
 
@@ -125,6 +126,8 @@ namespace CivilEngineer.Systems
 
         protected override void OnStopRunning()
         {
+            CancelSurfaceFill();
+            applyMode = ApplyMode.None;
             // Keep placed measurements when the player switches tools.
             m_HasPreview = false;
             m_ClosingPreview = false;
@@ -151,6 +154,7 @@ namespace CivilEngineer.Systems
 
         internal void Clear()
         {
+            ResetSurfaceFill();
             m_Points.Clear();
             m_PointNodes.Clear();
             m_PointEdges.Clear();
@@ -180,6 +184,7 @@ namespace CivilEngineer.Systems
             if (count == 0) return;
             if (m_Closed)
             {
+                ResetSurfaceFill();
                 RemoveLastSegment();
                 m_Closed = false;
                 m_CurvedBoundary = false;
@@ -210,8 +215,7 @@ namespace CivilEngineer.Systems
                 m_CurvedBoundary = true;
                 break;
             }
-            // A chord polygon is not the area enclosed by a curved boundary.
-            m_Area = CurvedBoundary ? -1f : CalculateArea();
+            PrepareSurfaceFill();
             Finish();
         }
 
@@ -237,37 +241,6 @@ namespace CivilEngineer.Systems
                 m_Horizontal = 0f;
                 m_Direct = 0f;
             }
-        }
-
-        private float CalculateArea()
-        {
-            // Reject self-crossing polygons rather than reporting misleading signed area.
-            int count = m_Points.Length;
-            for (int i = 0; i < count; i++)
-            {
-                int next = (i + 1) % count;
-                float2 a = m_Points[i].xz;
-                float2 b = m_Points[next].xz;
-                if (math.distancesq(a, b) < 0.0001f) return -1f;
-                for (int j = i + 1; j < count; j++)
-                {
-                    int end = (j + 1) % count;
-                    if (j == next || end == i) continue;
-                    if (Intersects(a, b, m_Points[j].xz, m_Points[end].xz)) return -1f;
-                }
-            }
-
-            // Local origin and double accumulation reduce cancellation on large maps.
-            float2 origin = m_Points[0].xz;
-            double twiceArea = 0d;
-            for (int i = 0; i < count; i++)
-            {
-                float2 a = m_Points[i].xz - origin;
-                float2 b = m_Points[(i + 1) % count].xz - origin;
-                twiceArea += (double)a.x * b.y - (double)a.y * b.x;
-            }
-            float area = (float)(System.Math.Abs(twiceArea) * 0.5d);
-            return area > 0.0001f ? area : -1f;
         }
 
         private static double Cross(float2 a, float2 b, float2 c)
@@ -331,12 +304,14 @@ namespace CivilEngineer.Systems
         {
             m_AngleTooltips.Clear();
             if (m_ToolSystem.activeTool != this) return inputDeps;
+            applyMode = ApplyMode.None;
             if (cancelAction.WasPressedThisFrame())
             {
                 if (m_Points.Length > 0) Undo();
                 else Exit();
                 return inputDeps;
             }
+            UpdateSurfaceFill();
 
             bool worldInput = InputManager.instance.controlOverWorld
                 && !InputManager.instance.mouseOverUI

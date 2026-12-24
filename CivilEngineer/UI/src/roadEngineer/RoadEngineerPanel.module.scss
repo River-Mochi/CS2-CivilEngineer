@@ -1229,8 +1229,17 @@
 .geometrySection {
     margin-top: 0;
 }
+.geometryActions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.measureAction.surfaceFillAction {
+    margin-top: 0;
+    margin-right: 4rem;
+    min-height: calc(32rem + 16rem * var(--fontScaleChange));
+}
 .profileToggle.geometryLauncher {
-    margin-left: auto;
     width: calc(52rem + 26rem * var(--fontScaleChange));
     min-width: calc(52rem + 26rem * var(--fontScaleChange));
     max-width: calc(52rem + 26rem * var(--fontScaleChange));
