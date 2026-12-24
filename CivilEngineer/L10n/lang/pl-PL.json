@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "Cofnij",
   "CivilEngineer.UI.Measure.Done": "Gotowe",
   "CivilEngineer.UI.Measure.AreaClosed": "Obszar zamknięty.",
+  "CivilEngineer.UI.Measure.ClearToStart": "Wyczyść, aby zacząć od nowa",
   "CivilEngineer.UI.Measure.Area": "Pole",
   "CivilEngineer.UI.Measure.Perimeter": "Obwód",
   "CivilEngineer.UI.Measure.Perimeter3D": "Obwód 3D",
