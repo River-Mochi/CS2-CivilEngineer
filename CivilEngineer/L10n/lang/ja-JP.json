@@ -1,5 +1,5 @@
 {
-  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "不可視ネットワーク",
+  "CivilEngineer.UI.RoadEngineer.InvisibleNetworks": "不可視を表示",
   "CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint": "ゲームのネットワーク・オブジェクトマーカーを表示・非表示。",
   "CivilEngineer.UI.RoadEngineer.CostHint": "ゲームが算出した建設費の見積もり。",
   "CivilEngineer.UI.RoadEngineer.PanelTitle": "CIV 計測情報",

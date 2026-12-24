@@ -22,6 +22,7 @@ namespace CivilEngineer.Systems
         private const float kMarkerRadius = 60f;
         private const float kRefreshDistance = 8f;
         private const float kRefreshSeconds = 0.25f;
+        private const float kMaxCacheAge = 1f;
         // A nearby unrelated network must be on roughly the same level.
         // Directly hit network endpoints still use the full 3D snap radius.
         private const float kNearbyHeightTolerance = 3f;
@@ -259,21 +260,7 @@ namespace CivilEngineer.Systems
 
             ResolveHitNetwork(hit, out Entity hitNode, out hitEdge);
             float now = UnityEngine.Time.unscaledTime;
-            if (!m_SearchValid || now - m_SearchTime >= kRefreshSeconds
-                || math.distancesq(m_SearchCenter, point.xz) >= kRefreshDistance * kRefreshDistance)
-            {
-                m_SearchCenter = point.xz;
-                m_SearchTime = now;
-                m_SearchValid = true;
-                // The margin covers cursor movement between refreshes.
-                if (!CollectCandidates(point.xz, kMarkerRadius + kRefreshDistance))
-                {
-                    // Dense junctions must not return a misleading truncated nearest node.
-                    // Retry a smaller complete query, still with the movement margin.
-                    if (!CollectCandidates(point.xz, kSnapDistance + kRefreshDistance))
-                        m_Candidates.Clear();
-                }
-            }
+            RefreshCandidates(point.xz, now);
 
             float bestDistance = kSnapDistance * kSnapDistance;
             float3 best = point;
@@ -341,13 +328,38 @@ namespace CivilEngineer.Systems
             return best;
         }
 
-        private bool CollectCandidates(float2 center, float radius)
+        private void RefreshCandidates(float2 center, float now)
+        {
+            bool moved = math.distancesq(m_SearchCenter, center) >= kRefreshDistance * kRefreshDistance;
+            if (m_SearchValid && !moved && now - m_SearchTime < kRefreshSeconds) return;
+
+            var tree = m_NetworkSearch.GetNetSearchTree(true, out var dependency);
+            // Nearby rings and proximity snapping are optional. Wait for a
+            // ready tree on a later frame while preserving direct raycast hits.
+            if (!dependency.IsCompleted)
+            {
+                if (moved || now - m_SearchTime >= kMaxCacheAge)
+                {
+                    m_Candidates.Clear();
+                    m_SearchValid = false;
+                }
+                return;
+            }
+
+            // Complete even a finished job to release Unity's safety handles.
+            // The tree is read only on this thread and never retained.
+            dependency.Complete();
+            m_SearchCenter = center;
+            m_SearchTime = now;
+            m_SearchValid = true;
+            if (!CollectCandidates(tree, center, kMarkerRadius + kRefreshDistance)
+                && !CollectCandidates(tree, center, kSnapDistance + kRefreshDistance))
+                m_Candidates.Clear();
+        }
+
+        private bool CollectCandidates(NativeQuadTree<Entity, QuadTreeBoundsXZ> tree, float2 center, float radius)
         {
             m_Candidates.Clear();
-            var tree = m_NetworkSearch.GetNetSearchTree(true, out var dependency);
-            // Read synchronously, as in the existing bounded clearance query.
-            // No tree reader survives this call.
-            dependency.Complete();
             NodeSearchIterator iterator = new()
             {
                 Bounds = new Bounds2 { min = center - radius, max = center + radius },

@@ -16,7 +16,7 @@ The new Ruler lets you measure anywhere without building anything.
 - **Realistic Slope + Curves:** optional slope and curve-radius guidance for roads and conventional rail, inspired by the USA, Germany, China, Japan and India.
 - **Vertical clearance:** estimate the gap between crossing networks while drawing.
 - **Rmin and speed limits:** minimum curve radius in drawing labels, speed limits in Stats and current → replacement speed comparisons in Replace mode.
-- **Invisible networks:** toggle marker visibility.
+- **Show Invisible:** toggle marker visibility.
 - **New CIV and Ruler tabs:** customizable measurement appearance, zoom scaling, improved layout and game UI text scaling. All 15 languages updated.
 
 The short name is now **CIV**. Existing settings are preserved.
@@ -27,7 +27,7 @@ Smart Labels, Smooth Glide and Network Stats remain available. The new guidance 
 
 - **Network Stats:** length, distance, slope, elevation, height/depth, relief, turn angle, curve radius, speed limit and compass.
 - **Replace tool:** compare current and replacement speed limits.
-- **Invisible networks:** show or hide vanilla network and object markers.
+- **Show Invisible:** show or hide vanilla network and object markers.
 - **Smart Labels:** collision solver, fewer overlaps and less clutter. Keeps construction warnings.
 - **Smooth Glide:** labels glide back when space clears. Fewer jumps.
 - **Slope and rail curve indicators:** see when approaching or exceeding game limits.

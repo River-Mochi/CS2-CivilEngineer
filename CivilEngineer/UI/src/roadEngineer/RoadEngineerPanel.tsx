@@ -406,15 +406,15 @@ const MeasurePanel = () => {
                     <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
             </SideTooltip>
             {closed && !area && <div className={styles.measureInstruction}>{localize(curvedBoundary ? "CivilEngineer.UI.Measure.CurvedAreaUnavailable" : "CivilEngineer.UI.Measure.InvalidArea")}</div>}
-            <div className={`${styles.measureActions} ${styles.measurePrimaryActions} ${!measureActive ? styles.measureActionsPaused : ""}`}>
-                {!measureActive && <SideTooltip tooltip={localize(areaKind
+            {!measureActive && <div className={styles.measureResumeRow}><SideTooltip tooltip={localize(areaKind
                     ? "CivilEngineer.UI.Measure.SwitchToolHint" : "CivilEngineer.UI.Measure.Hint")} side="left">
                     <Button className={`${styles.measureAction} ${styles.measureResumeAction}`} variant="icon" onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
                         <div className={styles.measureResumeGlow} style={{ backgroundImage: `url(${rulerActionGlow})` }} />
                         <span className={styles.measureResumeText}>{localize(areaKind ? "CivilEngineer.UI.Measure.SwitchTool"
                             : pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}</span>
                     </Button>
-                </SideTooltip>}
+                </SideTooltip></div>}
+            <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button></SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : ""}`} variant="icon" disabled={state !== 1 || pointCount < 2}
@@ -904,7 +904,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     </div>
                 </SideTooltip>}
             </div>
-            {expanded && <div className={styles.settings}>
+            <div className={styles.settings}>
                 {rowToggle(localize("CivilEngineer.UI.RoadEngineer.HideRoadLabels"), hidden,
                     () => trigger(CHANNEL, "ToggleRoadLabels"), <img src={hidden ? eyeOff : eyeOn} className={styles.roadLabelEye} alt="" />)}
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
@@ -912,6 +912,8 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                         () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks),
                         <img src={invisibleIcon} className={styles.invisibleIcon} alt="" />)}
                 </SideTooltip>
+            </div>
+            {expanded && <div className={styles.settings}>
                 <div className={styles.primaryTools}>
                 <SideTooltip tooltip={<><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint1")}</div><div>{localize("CivilEngineer.UI.RoadEngineer.SmartHint2")}</div></>} side="right">
                     <div className={styles.settingRow}>

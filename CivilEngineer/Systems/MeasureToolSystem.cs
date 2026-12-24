@@ -28,6 +28,8 @@ namespace CivilEngineer.Systems
         internal const int MaxPoints = 64;
         private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
+        private const float kMaxCloseDistance = 12f;
+        private const float kCloseScreenPixels = 16f;
         private const float kMarkerSize = 0.65f;
         private FixedList4096Bytes<float3> m_Points;
         private FixedList4096Bytes<Entity> m_PointNodes;
@@ -282,13 +284,26 @@ namespace CivilEngineer.Systems
                 && ((cdA <= 0d && cdB >= 0d) || (cdA >= 0d && cdB <= 0d));
         }
 
-        private bool NearStart(float3 point)
+        private float ReadCloseDistance()
+        {
+            if (!CanClose) return kCloseDistance;
+            Camera camera = m_Camera.activeCamera;
+            if (camera == null || camera.orthographic || camera.pixelHeight <= 0) return kCloseDistance;
+            Transform view = camera.transform;
+            float depth = math.dot(m_Points[0] - (float3)view.position, (float3)view.forward);
+            float metersPerPixel = 2f * depth * math.tan(math.radians(camera.fieldOfView) * 0.5f) / camera.pixelHeight;
+            return math.isfinite(metersPerPixel)
+                ? math.clamp(kCloseScreenPixels * metersPerPixel, kCloseDistance, kMaxCloseDistance)
+                : kCloseDistance;
+        }
+
+        private bool NearStart(float3 point, float closeDistance)
         {
             if (!CanClose) return false;
             // Shrink the closure target for small polygons so the last vertex
             // does not overlap the first point's snap range.
             float lastToStartSq = math.distancesq(m_Points[m_Points.Length - 1], m_Points[0]);
-            float closeDistanceSq = math.min(kCloseDistance * kCloseDistance, lastToStartSq * 0.25f);
+            float closeDistanceSq = math.min(closeDistance * closeDistance, lastToStartSq * 0.25f);
             return lastToStartSq > 0.0001f && math.distancesq(point, m_Points[0]) <= closeDistanceSq;
         }
 
@@ -343,9 +358,10 @@ namespace CivilEngineer.Systems
             if (valid && (!m_Finished || atLimit))
             {
                 float3 point = SnapPoint(entity, hit.m_HitPosition, out Entity node, out Entity pointEdge, out Entity hitEdge);
-                bool closing = NearStart(hit.m_HitPosition);
-                // The 8 m network snap radius must not enlarge the 3 m closure target.
-                if (!closing && NearStart(point))
+                float closeDistance = ReadCloseDistance();
+                bool closing = NearStart(hit.m_HitPosition, closeDistance);
+                // The network snap must not enlarge the closure target.
+                if (!closing && NearStart(point, closeDistance))
                 {
                     point = hit.m_HitPosition;
                     node = Entity.Null;
