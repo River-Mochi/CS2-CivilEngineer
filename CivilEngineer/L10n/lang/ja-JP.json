@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "元に戻す",
   "CivilEngineer.UI.Measure.Done": "完了",
   "CivilEngineer.UI.Measure.AreaClosed": "面を閉じました。",
+  "CivilEngineer.UI.Measure.ClearToStart": "クリアして新規測定",
   "CivilEngineer.UI.Measure.Area": "面積",
   "CivilEngineer.UI.Measure.Perimeter": "周長",
   "CivilEngineer.UI.Measure.Perimeter3D": "3D周長",
