@@ -157,6 +157,7 @@
   "CivilEngineer.UI.Measure.Undo": "실행 취소",
   "CivilEngineer.UI.Measure.Done": "완료",
   "CivilEngineer.UI.Measure.AreaClosed": "영역 닫힘.",
+  "CivilEngineer.UI.Measure.ClearToStart": "지우고 새로 측정",
   "CivilEngineer.UI.Measure.Area": "면적",
   "CivilEngineer.UI.Measure.Perimeter": "둘레",
   "CivilEngineer.UI.Measure.Perimeter3D": "3D 둘레",
