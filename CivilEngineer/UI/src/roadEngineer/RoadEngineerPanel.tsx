@@ -415,11 +415,11 @@ const MeasurePanel = () => {
                     </Button>
                 </SideTooltip></div>}
             <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : ""}`} variant="icon" disabled={state !== 1 || pointCount < 2}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={state !== 1 || pointCount < 2}
                     onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button></SideTooltip>
             </div>
             {(areaKind !== 0 || showNativeReading) && <div className={styles.nativeMeasurement}>
@@ -567,29 +567,22 @@ export const RulerLabels = () => {
     return <div className={styles.rulerLabelOverlay} aria-hidden="true">
         {hint && <div className={styles.rulerExtraHint}>{hint}</div>}
         {snapshot.split(";").filter(Boolean).map(segment => {
-        const [id, x, y, meters, slope, perimeter] = segment.split("|").map(Number);
+        const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
         const isArea = id === -1 || id === -2;
         const fontSize = 13 * fontPercent / 100 * Math.max(1, Math.min(1.4, zoomScale));
         if (isArea) {
+            // Keep the floating readout compact; the panel retains decimal precision and perimeter.
             const areaText = (units ? meters / 64 : imperial ? meters / (0.9144 * 0.9144) : meters)
-                .toFixed(precise ? decimals : 1) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
+                .toFixed(0) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
             const areaTitle = localize("CivilEngineer.UI.Measure.Area");
-            const perimeterTitle = localize("CivilEngineer.UI.Measure.Perimeter");
-            const perimeterText = id === -2 && Number.isFinite(perimeter)
-                ? (units ? perimeter / 8 : imperial ? perimeter / 0.9144 : perimeter).toFixed(precise ? decimals : 1)
-                    + (units ? "\u00a0U" : imperial ? "\u00a0yd" : "\u00a0m")
-                : "";
-            const width = Math.ceil(Math.max(areaTitle.length + areaText.length,
-                perimeterText ? perimeterTitle.length + perimeterText.length : 0) * fontSize * 0.82 + 16);
+            // Allow full-width glyphs in translated titles without wrapping in Cohtml.
+            const titleWidth = Array.from(areaTitle).reduce((width, ch) => width + (ch.charCodeAt(0) > 255 ? 1.1 : 0.82), 0);
+            const width = Math.ceil((titleWidth + areaText.length * 0.82) * fontSize + 18);
             return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel}`}
-                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: "#f5f5f5", backgroundColor }}>
-                <div className={styles.rulerLabelLine} style={{ color: "#75dbe7" }}>{areaTitle}</div>
-                <div className={styles.rulerLabelLine}>{areaText}</div>
-                {perimeterText && <>
-                    <div className={styles.rulerLabelLine} style={{ color: "#75dbe7" }}>{perimeterTitle}</div>
-                    <div className={styles.rulerLabelLine}>{perimeterText}</div>
-                </>}
+                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", backgroundColor }}>
+                <span className={styles.rulerAreaTitle}>{areaTitle}</span>
+                <span className={styles.rulerAreaValue}>{areaText}</span>
             </div>;
         }
         const value = units ? meters / 8 : imperial ? meters / 0.9144 : meters;

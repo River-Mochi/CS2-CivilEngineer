@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 26" preserveAspectRatio="none">
   <g fill="none" stroke="#fff">
-    <rect x="2.5" y="2.5" width="175" height="21" rx="3" stroke-width="3" opacity=".045"/>
-    <rect x="1.5" y="1.5" width="177" height="23" rx="3" stroke-width="1.5" opacity=".13"/>
+    <rect x="3.5" y="3.5" width="173" height="19" rx="2.5" stroke-width="3" opacity=".13"/>
+    <rect x="2.5" y="2.5" width="175" height="21" rx="3" stroke-width="2" opacity=".30"/>
+    <rect x="1.5" y="1.5" width="177" height="23" rx="3" stroke-width="1.2" opacity=".72"/>
   </g>
 </svg>

@@ -13,6 +13,7 @@ namespace CivilEngineer.UI
     using Colossal.UI.Binding;
     using Game.Areas;
     using Game.Common;
+    using Game.Input;
     using Game.Prefabs;
     using Game.Tools;
     using Unity.Collections;
@@ -187,12 +188,34 @@ namespace CivilEngineer.UI
             summary = string.Concat(hovering ? "0" : "1", "|", Metric(horizontal), "|", Metric(squareMeters),
                 "||", hasHeights ? Metric(high - low) : "");
             // The ground summary is independent of the panel and border-length switch.
-            if (camera != null && TryGetNativeAreaLabelPosition(camera, nodes, count, out float2 center))
+            // Surface editing follows the live cursor, rather than projecting the entire
+            // polygon just to find a label position. Keep other native tools unchanged.
+            float2 position = default;
+            bool positioned = kind == AreaToolKind.Surface
+                ? TryGetSurfaceCursorLabelPosition(out position)
+                : camera != null && TryGetNativeAreaLabelPosition(camera, nodes, count, out position);
+            if (positioned)
             {
-                AppendMeasureLabel(-2, center, squareMeters, float.NaN);
-                m_MeasureLabelText.Append('|').Append(Metric(horizontal));
+                AppendMeasureLabel(-2, position, squareMeters, float.NaN);
                 edgeLabels = m_MeasureLabelText.ToString();
             }
+        }
+
+        private static bool TryGetSurfaceCursorLabelPosition(out float2 screen)
+        {
+            screen = default;
+            if (!InputManager.instance.mouseOnScreen || Screen.width <= 0 || Screen.height <= 0) return false;
+            Vector3 mouse = InputManager.instance.mousePosition;
+            float2 cursor = new(mouse.x / Screen.width, 1f - mouse.y / Screen.height);
+            if (!math.all(math.isfinite(cursor)) || math.any(cursor < 0f) || math.any(cursor > 1f)) return false;
+
+            // Use the overlay's normalized top-left coordinates. Keep the readout
+            // below the pointer, or above it near the bottom edge of the screen.
+            float offset = 0.028f;
+            float y = cursor.y + offset;
+            if (y > 0.96f) y = cursor.y - offset;
+            screen = new float2(math.clamp(cursor.x, 0.10f, 0.90f), math.clamp(y, 0.04f, 0.96f));
+            return true;
         }
 
         private static bool TryGetNativeAreaLabelPosition(Camera camera, DynamicBuffer<Node> nodes, int count, out float2 screen)
