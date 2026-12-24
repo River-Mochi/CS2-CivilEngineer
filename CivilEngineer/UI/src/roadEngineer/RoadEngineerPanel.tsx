@@ -384,8 +384,8 @@ const MeasurePanel = () => {
                 <span className={styles.measureInstruction}>{localize(!measureActive ? "CivilEngineer.UI.Measure.Paused"
                     : state === 0 ? "CivilEngineer.UI.Measure.PointA"
                     : closed ? "CivilEngineer.UI.Measure.AreaClosed"
-                    : pointCount === maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
                     : state === 2 ? "CivilEngineer.UI.Measure.Finished"
+                    : pointCount === maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
                     : pointCount >= 3 ? "CivilEngineer.UI.Measure.AddAreaPoints" : "CivilEngineer.UI.Measure.AddPoints")}</span>
                 {pointCount > 0 && <span className={styles.measureCount}>{pointCount}/{maxPoints}</span>}
             </div>
@@ -415,12 +415,12 @@ const MeasurePanel = () => {
                     </Button>
                 </SideTooltip></div>}
             <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
-                    onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button></SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : ""}`} variant="icon" disabled={state !== 1 || pointCount < 2}
-                    onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : ""}`} variant="icon" disabled={state !== 1 || pointCount < 2}
+                    onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                    onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button></SideTooltip>
             </div>
             {(areaKind !== 0 || showNativeReading) && <div className={styles.nativeMeasurement}>
                 <div className={styles.measureInstruction}>
@@ -535,8 +535,9 @@ export const RulerLabels = () => {
     const count = useValue(measurePointCount$);
     const maxPoints = useValue(measureMaxPoints$);
     const closed = useValue(measureClosed$);
-    const hint = active && extraHints && state !== 2 && !closed
-        ? localize(state === 0 ? "CivilEngineer.UI.Measure.PointA"
+    const hint = active && extraHints
+        ? localize(closed || state === 2 ? "CivilEngineer.UI.Measure.ClearToStart"
+            : state === 0 ? "CivilEngineer.UI.Measure.PointA"
             : count >= maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
             : count >= 3 ? "CivilEngineer.UI.Measure.AddAreaPoints" : "CivilEngineer.UI.Measure.AddPoints")
         : "";
