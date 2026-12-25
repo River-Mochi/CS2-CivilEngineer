@@ -766,6 +766,7 @@
 }
 
 .hoverSpeedBadge {
+    margin-right: 4rem;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -988,7 +989,7 @@
 }
 // Only actions that can actually be used receive the thin white border.
 .measurePrimaryActions .measureActionAvailable {
-    color: #ffffff !important;
+    color: rgba(255,255,255,0.84) !important;
     border-top-color: rgba(255,255,255,0.78) !important;
     border-right-color: rgba(255,255,255,0.78) !important;
     border-bottom-color: rgba(255,255,255,0.78) !important;
@@ -1006,10 +1007,10 @@
     min-width: 0;
     margin-left: 2rem;
     margin-right: 2rem;
-    border-top-color: rgba(255,255,255,0.88) !important;
-    border-right-color: rgba(255,255,255,0.88) !important;
-    border-bottom-color: rgba(255,255,255,0.88) !important;
-    border-left-color: rgba(255,255,255,0.88) !important;
+    border-top-color: rgba(255,255,255,0.72) !important;
+    border-right-color: rgba(255,255,255,0.72) !important;
+    border-bottom-color: rgba(255,255,255,0.72) !important;
+    border-left-color: rgba(255,255,255,0.72) !important;
     color: #ffffff !important;
     position: relative;
 }
@@ -1094,7 +1095,7 @@
 }
 .rulerAreaValue {
     color: #ffffff;
-    margin-left: 4rem;
+    margin-left: 6rem;
     flex-shrink: 0;
     white-space: nowrap;
 }

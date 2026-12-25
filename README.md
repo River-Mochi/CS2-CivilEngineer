@@ -59,7 +59,7 @@ Measure anywhere without building anything.
 - **Done** keeps the measurement visible. **Undo** removes the last action. **Clear** starts again.
 - Snap to network nodes, or enable Follow curve to measure along existing road, path and rail centerlines, including points between nodes. Solid lines show confirmed measurements, dashed lines show straight-distance fallback when a network route cannot be followed, and dotted lines show the live preview. Distance units and precision are shared with the CIV tab.
 - Measure elevated roads and bridges, or the ground beneath them.
-- Show border lengths while drawing or editing surfaces, extractor areas, districts and park districts. Perimeter and area appear on valid completed or hovered boundaries while the corresponding vanilla area tool is active.
+- Show border lengths while drawing or editing surfaces, extractor areas, districts and park districts. The panel shows perimeter and area for valid completed or hovered boundaries while the corresponding vanilla area tool is active. The floating area and border length labels can be switched off separately.
 
 Use the Ruler's gear to customize line thickness, line and text colors, text size, background opacity and extra hints. Measurement text grows gently as you zoom out. Ruler appearance is independent of Stats labels.
 

@@ -13,7 +13,6 @@ namespace CivilEngineer.UI
     using Colossal.UI.Binding;
     using Game.Areas;
     using Game.Common;
-    using Game.Input;
     using Game.Prefabs;
     using Game.Tools;
     using Unity.Collections;
@@ -71,12 +70,14 @@ namespace CivilEngineer.UI
             AreaToolKind kind = areaTool == null ? AreaToolKind.None : GetAreaToolKind(prefab);
             bool supported = kind != AreaToolKind.None && kind != AreaToolKind.Unsupported;
             bool labels = supported && Mod.Settings?.AreaEdgeLengths == true;
-            bool totals = supported && Mod.Settings?.AreaTotals == true;
+            bool showAreaLabel = supported && Mod.Settings?.AreaTotals == true;
+            // Panel totals remain available with the floating labels switched off.
+            bool totals = supported && (m_RulerOpen || showAreaLabel);
             string summary = string.Empty;
             string edgeLabels = string.Empty;
             if (areaTool != null && areaTool.actualMode == AreaToolSystem.Mode.Edit && (labels || totals))
             {
-                ReadNativeArea(areaTool, prefab, kind, labels, totals, out edgeLabels, out summary);
+                ReadNativeArea(areaTool, prefab, kind, labels, totals, showAreaLabel, out edgeLabels, out summary);
             }
 
             UpdateIfChanged(m_ActiveAreaKind, (int)kind);
@@ -84,10 +85,10 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_AreaSummary, summary);
             UpdateIfChanged(m_AreaEdgeLengths, Mod.Settings?.AreaEdgeLengths == true);
             UpdateIfChanged(m_AreaTotals, Mod.Settings?.AreaTotals ?? true);
-            return labels || totals;
+            return labels || showAreaLabel;
         }
 
-        private void ReadNativeArea(AreaToolSystem tool, Entity prefab, AreaToolKind kind, bool labels, bool totals,
+        private void ReadNativeArea(AreaToolSystem tool, Entity prefab, AreaToolKind kind, bool labels, bool totals, bool showAreaLabel,
             out string edgeLabels, out string summary)
         {
             edgeLabels = summary = string.Empty;
@@ -95,7 +96,7 @@ namespace CivilEngineer.UI
             dependency.Complete();
             if (!points.IsCreated || points.Length == 0) return;
 
-            Camera? camera = (labels || totals) ? m_MeasureCamera.activeCamera ?? Camera.main : null;
+            Camera? camera = (labels || showAreaLabel) ? m_MeasureCamera.activeCamera ?? Camera.main : null;
             m_MeasureLabelText.Clear();
             AreaToolSystem.State state = tool.state;
             bool creating = state == AreaToolSystem.State.Create;
@@ -187,35 +188,13 @@ namespace CivilEngineer.UI
             if (!math.isfinite(squareMeters) || squareMeters <= 0f) return;
             summary = string.Concat(hovering ? "0" : "1", "|", Metric(horizontal), "|", Metric(squareMeters),
                 "||", hasHeights ? Metric(high - low) : "");
-            // The ground summary is independent of the panel and border-length switch.
-            // Surface editing follows the live cursor, rather than projecting the entire
-            // polygon just to find a label position. Keep other native tools unchanged.
-            float2 position = default;
-            bool positioned = kind == AreaToolKind.Surface
-                ? TryGetSurfaceCursorLabelPosition(out position)
-                : camera != null && TryGetNativeAreaLabelPosition(camera, nodes, count, out position);
-            if (positioned)
+            // Keep the Area label away from vanilla cursor hints. If the projected
+            // center does not fit, the existing polygon placement rules find a fallback.
+            if (showAreaLabel && camera != null && TryGetNativeAreaLabelPosition(camera, nodes, count, out float2 center))
             {
-                AppendMeasureLabel(-2, position, squareMeters, float.NaN);
+                AppendMeasureLabel(-2, center, squareMeters, float.NaN);
                 edgeLabels = m_MeasureLabelText.ToString();
             }
-        }
-
-        private static bool TryGetSurfaceCursorLabelPosition(out float2 screen)
-        {
-            screen = default;
-            if (!InputManager.instance.mouseOnScreen || Screen.width <= 0 || Screen.height <= 0) return false;
-            Vector3 mouse = InputManager.instance.mousePosition;
-            float2 cursor = new(mouse.x / Screen.width, 1f - mouse.y / Screen.height);
-            if (!math.all(math.isfinite(cursor)) || math.any(cursor < 0f) || math.any(cursor > 1f)) return false;
-
-            // Use the overlay's normalized top-left coordinates. Keep the readout
-            // below the pointer, or above it near the bottom edge of the screen.
-            float offset = 0.028f;
-            float y = cursor.y + offset;
-            if (y > 0.96f) y = cursor.y - offset;
-            screen = new float2(math.clamp(cursor.x, 0.10f, 0.90f), math.clamp(y, 0.04f, 0.96f));
-            return true;
         }
 
         private static bool TryGetNativeAreaLabelPosition(Camera camera, DynamicBuffer<Node> nodes, int count, out float2 screen)

@@ -352,7 +352,7 @@ const MeasurePanel = () => {
         </div>;
     };
     const liveArea = Boolean(areaSummary);
-    const showNativeReading = showAreaTotals && liveArea;
+    const showNativeReading = liveArea;
     const [preview, perimeter, squareMeters, , elevation] = areaSummary.split("|");
     const nativeMetric = (key: LocaleKey, value: string) =>
         <div className={styles.row}><span className={styles.label}>{localize(key)}</span>
@@ -428,8 +428,8 @@ const MeasurePanel = () => {
                     {liveArea && preview === "1" ? " · " + localize("CivilEngineer.UI.Measure.AreaPreview") : ""}
                 </div>
                 {showNativeReading && <>
-                    {nativeMetric("CivilEngineer.UI.Measure.Perimeter", distance(Number(perimeter)))}
                     {nativeMetric("CivilEngineer.UI.Measure.Area", areaText(Number(squareMeters)))}
+                    {nativeMetric("CivilEngineer.UI.Measure.Perimeter", distance(Number(perimeter)))}
                     {elevation && nativeMetric("CivilEngineer.UI.Measure.ElevationRange", height(Number(elevation)))}
                 </>}
             </div>}
@@ -511,7 +511,9 @@ const MeasurePanel = () => {
                         <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
                             {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
                         </SideTooltip>
-                        {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaTotalsHint")} side="right">
+                            {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                        </SideTooltip>
                         <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.HideAreaMouseHintsHint")} side="right">
                             {option("CivilEngineer.UI.Measure.HideAreaMouseHints", 9, hideAreaMouseHints)}
                         </SideTooltip>
@@ -577,8 +579,10 @@ export const RulerLabels = () => {
                 .toFixed(0) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
             const areaTitle = localize("CivilEngineer.UI.Measure.Area");
             // Allow full-width glyphs in translated titles without wrapping in Cohtml.
-            const titleWidth = Array.from(areaTitle).reduce((width, ch) => width + (ch.charCodeAt(0) > 255 ? 1.1 : 0.82), 0);
-            const width = Math.ceil((titleWidth + areaText.length * 0.82) * fontSize + 18);
+            const textWidth = (text: string) => Array.from(text).reduce((width, ch) =>
+                width + (ch.charCodeAt(0) > 255 ? 1.05 : ch === " " || ch === "\u00a0" ? 0.32
+                    : ch === "m" || ch === "w" || ch === "M" || ch === "W" ? 0.9 : 0.64), 0);
+            const width = Math.ceil((textWidth(areaTitle) + textWidth(areaText)) * fontSize + 16);
             return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel}`}
                 style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", backgroundColor }}>
                 <span className={styles.rulerAreaTitle}>{areaTitle}</span>
