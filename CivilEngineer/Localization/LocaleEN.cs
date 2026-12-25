@@ -96,10 +96,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Mountain road references (USA)**\n" +
                     "- <Local/collector roads: 9–17%> (up to 60 mph).\n" +
-                    "- <Highways: 5–6%> (50–60 mph bands).\n" +
-                    "Works with any country profile; inactive in Vanilla.\n" +
+                    "- <Highways: 5–6%> (50–60 mph bands).\n\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "San Francisco trams" },
@@ -107,9 +107,9 @@ namespace CivilEngineer
                     "**J-Church slope example:** <9%>.\n" +
                     "Applies to tram tracks and roads with tram lanes.\n" +
                     "Choose only one San Francisco option.\n" +
-                    "Works with any country profile; inactive in Vanilla.\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "San Francisco cable cars" },
@@ -117,18 +117,18 @@ namespace CivilEngineer
                     "**Powell-Hyde slope example:** <21%>.\n" +
                     "Uses tram tracks and roads with tram lanes as substitutes for cable cars.\n" +
                     "Choose only one San Francisco option.\n" +
-                    "Works with any country profile; inactive in Vanilla.\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "S-Bahn-style subways" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Steep urban passenger routes:** <4%> slope reference.\n" +
                     "Applies to subways, not freight or main-line tracks.\n" +
-                    "Works with any country profile; inactive in Vanilla.\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
