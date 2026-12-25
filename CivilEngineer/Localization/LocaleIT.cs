@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Riferimenti per strade di montagna (USA)**\n" +
                     "- <Strade locali/collettrici: 9–17%> (fino a 60 mph).\n" +
-                    "- <Autostrade: 5–6%> (fasce 50–60 mph).\n" +
-                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
+                    "- <Autostrade: 5–6%> (fasce 50–60 mph).\n\n" +
+                    "▪ Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
-                    "Solo colori di avviso; limiti del gioco invariati."
+                    "▪ Solo colori di avviso; limiti del gioco invariati."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Tram di San Francisco" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**Esempio di pendenza J-Church:** <9%>.\n" +
                     "Si applica ai binari tranviari e alle strade con tram.\n" +
                     "Scegli una sola opzione di San Francisco.\n" +
-                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
+                    "▪ Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
-                    "Solo colori di avviso; limiti del gioco invariati."
+                    "▪ Solo colori di avviso; limiti del gioco invariati."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Tram a fune di San Francisco" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Esempio di pendenza Powell-Hyde:** <21%>.\n" +
                     "Usa i binari tranviari e le strade con tram per simulare i tram a fune.\n" +
                     "Scegli una sola opzione di San Francisco.\n" +
-                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
+                    "▪ Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
-                    "Solo colori di avviso; limiti del gioco invariati."
+                    "▪ Solo colori di avviso; limiti del gioco invariati."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Metro in stile S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Linee urbane passeggeri ripide:** pendenza di riferimento del <4%>.\n" +
                     "Si applica alla metro, non alle linee merci o principali.\n" +
-                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
+                    "▪ Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
-                    "Solo colori di avviso; limiti del gioco invariati."
+                    "▪ Solo colori di avviso; limiti del gioco invariati."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- Posizionamento migliore, meno sovrapposizioni.\n" +
                     "- Nasconde costi e suggerimenti del mouse; mantiene misure e avvisi.\n" +
                     "\n" +
-                    "Predefinito: <L>. Rimuovi la scorciatoia se non serve."
+                    "<Non assegnato per impostazione predefinita>. Scegli una scorciatoia."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Etichette smart" },
 

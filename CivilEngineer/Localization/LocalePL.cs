@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Wartości dla dróg górskich (USA)**\n" +
                     "- <Drogi lokalne/zbiorcze: 9–17%> (do 60 mph).\n" +
-                    "- <Autostrady: 5–6%> (zakres 50–60 mph).\n" +
-                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
+                    "- <Autostrady: 5–6%> (zakres 50–60 mph).\n\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Tramwaje w San Francisco" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**Przykład nachylenia J-Church:** <9%>.\n" +
                     "Dotyczy torów tramwajowych i ulic z tramwajami.\n" +
                     "Wybierz tylko jedną opcję San Francisco.\n" +
-                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Tramwaje linowe w San Francisco" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Przykład nachylenia Powell-Hyde:** <21%>.\n" +
                     "Tory i ulice tramwajowe służą do odwzorowania tramwajów linowych.\n" +
                     "Wybierz tylko jedną opcję San Francisco.\n" +
-                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Metro w stylu S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Strome miejskie trasy pasażerskie:** nachylenie odniesienia <4%>.\n" +
                     "Dotyczy metra, nie kolei towarowej ani głównych linii.\n" +
-                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- Lepsze rozmieszczenie, mniej nakładania.\n" +
                     "- Ukrywa koszt i podpowiedzi myszy; pozostawia pomiary i ostrzeżenia.\n" +
                     "\n" +
-                    "Domyślnie: <L>. Usuń skrót, jeśli niepotrzebny."
+                    "<Domyślnie bez przypisania>. Wybierz własny skrót."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Sprytne etykiety" },
 

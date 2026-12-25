@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Références des routes de montagne (États-Unis)**\n" +
                     "- <Voies locales/collectrices : 9–17 %> (jusqu'à 60 mph).\n" +
-                    "- <Autoroutes : 5–6 %> (plages de 50–60 mph).\n" +
-                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
+                    "- <Autoroutes : 5–6 %> (plages de 50–60 mph).\n\n" +
+                    "▪ Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
-                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                    "▪ Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Tramways de San Francisco" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**Exemple de pente J-Church :** <9 %>.\n" +
                     "S'applique aux voies de tram et aux rues avec tram.\n" +
                     "Choisissez une seule option de San Francisco.\n" +
-                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
+                    "▪ Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
-                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                    "▪ Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Tramways à câble de San Francisco" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Exemple de pente Powell-Hyde :** <21 %>.\n" +
                     "Utilise les voies de tram et les rues avec tram pour simuler les tramways à câble.\n" +
                     "Choisissez une seule option de San Francisco.\n" +
-                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
+                    "▪ Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
-                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                    "▪ Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Métro de type S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Lignes urbaines voyageurs en forte pente :** référence de pente de <4 %>.\n" +
                     "S'applique au métro, pas au fret ni aux grandes lignes.\n" +
-                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
+                    "▪ Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
-                    "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
+                    "▪ Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "États-Unis" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- Meilleur placement, moins de chevauchements.\n" +
                     "- Masque les coûts et aides souris ; conserve mesures et avertissements.\n" +
                     "\n" +
-                    "Défaut : <L>. Supprime le raccourci si inutile."
+                    "<Non attribué par défaut>. Choisis ton raccourci."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Étiquettes intelligentes" },
 

@@ -186,7 +186,7 @@ namespace CivilEngineer
                     "- Smarter placement, fewer overlaps.\n" +
                     "- Hides cost and mouse hints; keeps measurements and warnings.\n" +
                     "\n" +
-                    "Default: <L>. Clear the shortcut if unwanted."
+                    "<Unbound by default>. Choose your own shortcut."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smart Labels" },
 

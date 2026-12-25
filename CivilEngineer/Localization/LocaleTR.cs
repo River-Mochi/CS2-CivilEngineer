@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Dağ yolu referansları (ABD)**\n" +
                     "- <Yerel/toplayıcı yollar: %9–17> (60 mph'ye kadar).\n" +
-                    "- <Otoyollar: %5–6> (50–60 mph aralığı).\n" +
-                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
+                    "- <Otoyollar: %5–6> (50–60 mph aralığı).\n\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "San Francisco tramvayları" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**J-Church eğim örneği:** <%9>.\n" +
                     "Tramvay rayları ve tramvaylı yollar için geçerlidir.\n" +
                     "Yalnızca bir San Francisco seçeneği seçin.\n" +
-                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "San Francisco kablolu tramvayları" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Powell-Hyde eğim örneği:** <%21>.\n" +
                     "Kablolu tramvayları temsil etmek için tramvay raylarını ve tramvaylı yolları kullanır.\n" +
                     "Yalnızca bir San Francisco seçeneği seçin.\n" +
-                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "S-Bahn tarzı metro" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Dik kent içi yolcu hatları:** <%4> eğim referansı.\n" +
                     "Metro için geçerlidir; yük veya ana hatlar için değil.\n" +
-                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "ABD" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- Daha iyi yerleşim, daha az üst üste binme.\n" +
                     "- Maliyet ve fare ipuçlarını gizler; ölçümleri ve uyarıları korur.\n" +
                     "\n" +
-                    "Varsayılan: <L>. İstemiyorsanız kısayolu kaldırın."
+                    "<Varsayılan olarak atanmamış>. Kendi kısayolunuzu seçin."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Akıllı etiketler" },
 

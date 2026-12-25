@@ -38,7 +38,7 @@ Smart Labels, Smooth Glide and Network Stats remain available. The new guidance 
 ## Get started
 
 - **Protractor button** or **Shift + L:** open/close the panel.
-- **L:** toggle Smart Labels.
+- **Smart Labels:** assign an optional shortcut in Options (unbound by default).
 - **Smooth Glide:** assign an optional shortcut in Options (unbound by default).
 - **Eye:** show/hide drawing labels.
 - **Gear:** show/hide settings.

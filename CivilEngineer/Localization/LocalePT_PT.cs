@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Referências de estradas de montanha (EUA)**\n" +
                     "- <Vias locais/distribuidoras: 9–17%> (até 60 mph).\n" +
-                    "- <Autoestradas: 5–6%> (intervalos de 50–60 mph).\n" +
-                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
+                    "- <Autoestradas: 5–6%> (intervalos de 50–60 mph).\n\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Elétricos de São Francisco" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**Exemplo de inclinação J-Church:** <9%>.\n" +
                     "Aplica-se a carris de elétrico e ruas com elétrico.\n" +
                     "Escolhe apenas uma opção de São Francisco.\n" +
-                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Elétricos de cabo de São Francisco" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Exemplo de inclinação Powell-Hyde:** <21%>.\n" +
                     "Usa carris de elétrico e ruas com elétrico para simular elétricos de cabo.\n" +
                     "Escolhe apenas uma opção de São Francisco.\n" +
-                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Metro estilo S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Linhas urbanas íngremes de passageiros:** referência de inclinação de <4%>.\n" +
                     "Aplica-se ao metro, não a linhas de mercadorias ou principais.\n" +
-                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "EUA" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- Melhor posicionamento, menos sobreposição.\n" +
                     "- Oculta custos e sugestões do rato; mantém medidas e avisos.\n" +
                     "\n" +
-                    "Predefinição: <L>. Remova o atalho se não precisar."
+                    "<Sem atalho por predefinição>. Escolha o seu atalho."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Etiquetas inteligentes" },
 

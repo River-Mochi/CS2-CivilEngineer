@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Tham chiếu đường miền núi (Mỹ)**\n" +
                     "- <Đường địa phương/gom: 9–17%> (đến 60 mph).\n" +
-                    "- <Cao tốc: 5–6%> (dải 50–60 mph).\n" +
-                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
+                    "- <Cao tốc: 5–6%> (dải 50–60 mph).\n\n" +
+                    "▪ Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
-                    "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
+                    "▪ Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Xe điện San Francisco" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**Ví dụ độ dốc tuyến J-Church:** <9%>.\n" +
                     "Áp dụng cho ray xe điện và đường có ray xe điện.\n" +
                     "Chỉ chọn một tùy chọn San Francisco.\n" +
-                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
+                    "▪ Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
-                    "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
+                    "▪ Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Xe điện kéo cáp San Francisco" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Ví dụ độ dốc tuyến Powell-Hyde:** <21%>.\n" +
                     "Dùng ray xe điện và đường có ray để mô phỏng xe điện kéo cáp.\n" +
                     "Chỉ chọn một tùy chọn San Francisco.\n" +
-                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
+                    "▪ Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
-                    "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
+                    "▪ Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Tàu điện ngầm kiểu S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Tuyến chở khách đô thị dốc:** độ dốc tham chiếu <4%>.\n" +
                     "Áp dụng cho tàu điện ngầm, không phải đường sắt hàng hóa hay chính tuyến.\n" +
-                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
+                    "▪ Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
-                    "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
+                    "▪ Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "Mỹ" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- Bố trí tốt hơn, ít chồng lấn.\n" +
                     "- Ẩn chi phí và gợi ý chuột; giữ số đo và cảnh báo.\n" +
                     "\n" +
-                    "Mặc định: <L>. Xóa phím tắt nếu không cần."
+                    "<Mặc định chưa gán>. Chọn phím tắt riêng."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Nhãn thông minh" },
 

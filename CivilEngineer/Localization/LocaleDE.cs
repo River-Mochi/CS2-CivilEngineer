@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Richtwerte für Gebirgsstraßen (USA)**\n" +
                     "- <Anlieger-/Sammelstraßen: 9–17 %> (bis 60 mph).\n" +
-                    "- <Autobahnen: 5–6 %> (Bereich 50–60 mph).\n" +
-                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
+                    "- <Autobahnen: 5–6 %> (Bereich 50–60 mph).\n\n" +
+                    "▪ Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
-                    "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
+                    "▪ Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Straßenbahnen San Francisco" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**Steigungsbeispiel J-Church:** <9 %>.\n" +
                     "Gilt für Straßenbahngleise und Straßen mit Straßenbahn.\n" +
                     "Nur eine San-Francisco-Option auswählen.\n" +
-                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
+                    "▪ Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
-                    "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
+                    "▪ Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Kabelstraßenbahnen San Francisco" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Steigungsbeispiel Powell-Hyde:** <21 %>.\n" +
                     "Nutzt Straßenbahngleise und Straßen mit Straßenbahn als Ersatz für Kabelstraßenbahnen.\n" +
                     "Nur eine San-Francisco-Option auswählen.\n" +
-                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
+                    "▪ Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
-                    "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
+                    "▪ Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "U-Bahn im S-Bahn-Stil" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Steile städtische Personenverkehrsstrecken:** <4 %> Steigungsrichtwert.\n" +
                     "Gilt für U-Bahnen, nicht für Güter- oder Hauptbahnen.\n" +
-                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
+                    "▪ Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
-                    "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
+                    "▪ Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- Bessere Platzierung, weniger Überlappungen.\n" +
                     "- Blendet Kosten und Maushinweise aus; Maße und Warnungen bleiben sichtbar.\n" +
                     "\n" +
-                    "Standard: <L>. Bei Bedarf die Belegung löschen."
+                    "<Standardmäßig unbelegt>. Wähle ein eigenes Tastenkürzel."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smarte Labels" },
 

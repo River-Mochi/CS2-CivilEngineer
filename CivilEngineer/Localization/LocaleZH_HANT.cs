@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**山區道路參考（美國）**\n" +
                     "- <地方/集散道路：9–17%>（最高 60 mph）。\n" +
-                    "- <高速公路：5–6%>（50–60 mph 級距）。\n" +
-                    "可搭配任意國家設定；原版模式下不生效。\n" +
+                    "- <高速公路：5–6%>（50–60 mph 級距）。\n\n" +
+                    "▪ 可搭配任意國家設定；原版模式下不生效。\n" +
                     "\n" +
-                    "僅改變提示顏色，不改變遊戲限制。"
+                    "▪ 僅改變提示顏色，不改變遊戲限制。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "舊金山路面電車" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**J-Church 路線坡度範例：** <9%>。\n" +
                     "適用於路面電車專用軌道及含電車軌道的道路。\n" +
                     "舊金山選項只能啟用一個。\n" +
-                    "可搭配任意國家設定；原版模式下不生效。\n" +
+                    "▪ 可搭配任意國家設定；原版模式下不生效。\n" +
                     "\n" +
-                    "僅改變提示顏色，不改變遊戲限制。"
+                    "▪ 僅改變提示顏色，不改變遊戲限制。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "舊金山纜車" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Powell-Hyde 路線坡度範例：** <21%>。\n" +
                     "使用電車軌道及含軌道路模擬地面纜車。\n" +
                     "舊金山選項只能啟用一個。\n" +
-                    "可搭配任意國家設定；原版模式下不生效。\n" +
+                    "▪ 可搭配任意國家設定；原版模式下不生效。\n" +
                     "\n" +
-                    "僅改變提示顏色，不改變遊戲限制。"
+                    "▪ 僅改變提示顏色，不改變遊戲限制。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "S-Bahn式地下鐵" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**陡峭都市客運路線：** 坡度參考 <4%>。\n" +
                     "適用於地下鐵，不適用於貨運或幹線鐵路。\n" +
-                    "可搭配任意國家設定；原版模式下不生效。\n" +
+                    "▪ 可搭配任意國家設定；原版模式下不生效。\n" +
                     "\n" +
-                    "僅改變提示顏色，不改變遊戲限制。"
+                    "▪ 僅改變提示顏色，不改變遊戲限制。"
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "原版" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "美國" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- 最佳化位置，減少重疊。\n" +
                     "- 隱藏費用和滑鼠提示，保留測量值和警告。\n" +
                     "\n" +
-                    "預設：<L>。不需要時可清除快捷鍵。"
+                    "<預設未綁定>。可自行設定快捷鍵。"
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "智慧標籤" },
 

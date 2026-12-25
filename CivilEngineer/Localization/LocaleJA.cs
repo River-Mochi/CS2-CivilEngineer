@@ -90,10 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**山岳道路の参考値（米国）**\n" +
                     "- <生活道路・集散道路: 9–17%>（60 mph以下）。\n" +
-                    "- <高速道路: 5–6%>（50–60 mph帯）。\n" +
-                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
+                    "- <高速道路: 5–6%>（50–60 mph帯）。\n\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "サンフランシスコの路面電車" },
@@ -101,9 +101,9 @@ namespace CivilEngineer
                     "**J-Church線の勾配例:** <9%>。\n" +
                     "路面電車の専用軌道と併用軌道の道路に適用します。\n" +
                     "サンフランシスコの設定はどちらか一つを選択します。\n" +
-                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "サンフランシスコのケーブルカー" },
@@ -111,18 +111,18 @@ namespace CivilEngineer
                     "**Powell-Hyde線の勾配例:** <21%>。\n" +
                     "路面電車の専用・併用軌道でケーブルカーを再現します。\n" +
                     "サンフランシスコの設定はどちらか一つを選択します。\n" +
-                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Sバーン風地下鉄" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**急勾配の都市旅客路線:** 勾配参考値<4%>。\n" +
                     "地下鉄向けで、貨物・幹線鉄道には適用しません。\n" +
-                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "バニラ" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "米国" },
@@ -180,7 +180,7 @@ namespace CivilEngineer
                     "- 配置を改善し、重なりを減らします。\n" +
                     "- 費用とマウスのヒントを非表示にし、測定値と警告は残します。\n" +
                     "\n" +
-                    "既定: <L>。不要ならショートカットを解除してください。"
+                    "<既定では未割り当て>。好きなショートカットを設定できます。"
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "スマートラベル" },
 

@@ -42,7 +42,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 *   **Network Stats:** length, distance, slope, elevation, height/depth, relief, angles, curve radius, speed limit and compass.
 *   **Smart Labels (Collision Solver):** automatically reposition drawing labels to reduce overlaps. Hide unnecessary cost and mouse tooltips.
 *   **Smooth Glide:** labels glide back into place when space clears, reducing jarring jumps.
-*   **Smart Slope Colors:** green, yellow and red slope guidance adapts to vanilla and custom network assets.
+*   **Smart Slope Colors:** yellow and red slope warnings adapt to vanilla and custom network assets.
 *   **Real Precision:** up to 2 decimal places from raw game measurements, not just extra digits added to already rounded vanilla numbers.
 *   **Custom Labels:** change background and text colors, font size, bold text, decimals and angle arc color.
 *   **Style Presets:** save your favorite label style, switch between Mod and Game styles, and undo style changes.
@@ -51,7 +51,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 ### Get Started
 
 *   Click the **Protractor button** (top right) or press **Shift + L** to open CIV Stats.
-*   Smart Labels and Glide can be turned on/off independently.
+*   Smooth Glide can be turned off separately; it requires Smart Labels.
 *   Choose meters, yards or zoning units, Azimuth or Bearing compass.
 *   Vanilla follows native steep-slope warnings. Realistic profiles add advisory slope and curve guidance without changing construction limits.
 *   Hover over controls for quick help.
@@ -61,7 +61,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 
 **[Hover Colors (HC)](https://mods.paradoxplaza.com/mods/146044/Windows).**
 
-*   HC works independently, but Civil Engineer requires HC for its color formatting.
+*   HC works independently, but Civil Engineer requires a compatible version of HC.
 *   **Lightweight visual mods.** No Harmony patches.
 *   **Safe to remove anytime.** No custom objects added to your city. Uninstall returns to vanilla overlapping labels :)
 
@@ -112,7 +112,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 *   **网络数据面板：** 长度、距离、坡度、高程、高度/深度、高差、角度、曲线半径、限速和方向。
 *   **智能标签（碰撞避让）：** 自动调整标签位置，减少重叠，隐藏多余的费用和鼠标提示。
 *   **平滑移动：** 空间充足时，标签平滑回到原位，减少影响视觉体验的突然跳动。
-*   **智能坡度颜色：** 根据原版及自定义网络资产的坡度限制自动调整绿、黄、红三色提示。
+*   **智能坡度颜色：** 根据原版及自定义路网资产的坡度限制显示黄色和红色警告。
 *   **精准测量：** 使用游戏原始数据，支持最多两位小数，而非简单增加原版数值的小数位。
 *   **自定义标签：** 调整背景颜色、文字颜色、字体大小、粗体、小数位和角度弧线颜色。
 *   **样式预设：** 保存喜欢的样式，快速切换模组与原版样式，撤销样式修改。
@@ -121,14 +121,14 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 ### 使用说明
 
 *   点击量角器图标或按 Shift + L 打开面板。
-*   智能标签和平滑移动可独立开启或关闭。
+*   平滑移动可单独关闭，启用时需要智能标签。
 *   支持米、码和分区网格单位，以及方位角和象限角。
 *   默认模式遵循原版坡度警告；真实设计参考仅提供辅助提示，不改变游戏建造限制。
 *   鼠标悬停在按钮上即可查看帮助，更多设置及自定义快捷键请前往游戏选项菜单。
 
 ### 兼容性
 
-*   **需要前置模组：[Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) 1.5.0 或更新版本。**
+*   **需要前置模组：[Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) 1.5.0 或兼容的更新版本。**
 *   轻量视觉模组，无 Harmony 补丁。
 *   不向存档添加自定义物体，可随时安全卸载，恢复原版效果。
 *   如果卸载 Hover Colors，请同时卸载 Civil Engineer。
