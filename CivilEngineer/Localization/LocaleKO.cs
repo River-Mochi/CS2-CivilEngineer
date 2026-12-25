@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Paradox Mods에서 필수 모드를 엽니다." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "키 설정" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "현실적인 설계 안내" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "특수 경사 기준" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "패널" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "키 설정" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "**경사와 최소 곡선 반경 Rmin**에 따라 안내 색상이 노란색 또는 빨간색으로 바뀝니다.\n" +
                     "- 건설 제한은 변경하지 않습니다.\n" +
                     "- Anarchy로 게임 경고를 끈 경우에도 유용합니다.\n" +
+                    "- 아래 특수 경사 기준은 모든 국가 프로필과 함께 사용할 수 있습니다(바닐라 제외).\n" +
                     "\n" +
                     "**바닐라:** 빨간색은 게임의 과도한 경사 경고를 따릅니다.\n" +
                     "**미국:** 국지·집산 도로, 고속도로; 일반 철도 <2%>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**산악 도로 참고값(미국)**\n" +
                     "- <국지·집산 도로: 9–17%> (60 mph 이하).\n" +
                     "- <고속도로: 5–6%> (50–60 mph 구간).\n" +
+                    "모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
                     "안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**J-Church 경사 사례:** <9%>.\n" +
                     "트램 선로와 트램이 있는 도로에 적용됩니다.\n" +
                     "샌프란시스코 옵션은 하나만 선택하세요.\n" +
+                    "모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
                     "안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Powell-Hyde 경사 사례:** <21%>.\n" +
                     "트램 선로와 트램이 있는 도로로 케이블카를 표현합니다.\n" +
                     "샌프란시스코 옵션은 하나만 선택하세요.\n" +
+                    "모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
                     "안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**가파른 도시 여객 노선:** 경사 참고값 <4%>.\n" +
                     "지하철에 적용하며 화물·간선 철도에는 적용하지 않습니다.\n" +
+                    "모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
                     "안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },

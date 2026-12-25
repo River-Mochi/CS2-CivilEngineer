@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Gerekli modu Paradox Mods üzerinde aç." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Kısayollar" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Gerçekçi tasarım rehberi" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Özel eğim kuralları" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Kısayollar" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "**Eğim ve minimum kurp yarıçapı Rmin** için uyarı renkleri sarıya veya kırmızıya döner.\n" +
                     "- İnşaat sınırlarını değiştirmez.\n" +
                     "- Anarchy ile oyun uyarıları kapalıyken kullanışlıdır.\n" +
+                    "- Aşağıdaki özel eğim kuralları her ülke profiliyle kullanılabilir; Vanilla hariç.\n" +
                     "\n" +
                     "**Vanilla:** Kırmızı renk oyunun aşırı eğim uyarısını izler.\n" +
                     "**ABD:** Yerel/toplayıcı yollar, otoyollar; geleneksel demiryolu <%2>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Dağ yolu referansları (ABD)**\n" +
                     "- <Yerel/toplayıcı yollar: %9–17> (60 mph'ye kadar).\n" +
                     "- <Otoyollar: %5–6> (50–60 mph aralığı).\n" +
+                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
                     "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**J-Church eğim örneği:** <%9>.\n" +
                     "Tramvay rayları ve tramvaylı yollar için geçerlidir.\n" +
                     "Yalnızca bir San Francisco seçeneği seçin.\n" +
+                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
                     "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Powell-Hyde eğim örneği:** <%21>.\n" +
                     "Kablolu tramvayları temsil etmek için tramvay raylarını ve tramvaylı yolları kullanır.\n" +
                     "Yalnızca bir San Francisco seçeneği seçin.\n" +
+                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
                     "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Dik kent içi yolcu hatları:** <%4> eğim referansı.\n" +
                     "Metro için geçerlidir; yük veya ana hatlar için değil.\n" +
+                    "Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
                     "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },

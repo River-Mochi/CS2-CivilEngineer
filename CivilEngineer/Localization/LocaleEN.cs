@@ -47,6 +47,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Open the required mod on Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Key Bindings" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistic Guidance" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Special slope overrides" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Key bindings" },
 
@@ -78,6 +79,7 @@ namespace CivilEngineer
                     "Advisory colors turn yellow or red for **slope and curve Rmin**.\n" +
                     "- Does not change construction limits.\n" +
                     "- Useful with Anarchy when vanilla warnings are disabled.\n" +
+                    "- Special slope overrides below work with any country, not Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Red follows the game's excessive-slope warning.\n" +
                     "**USA:** Local/collector roads, highways; conventional rail <2%>.\n" +
@@ -95,6 +97,7 @@ namespace CivilEngineer
                     "**Mountain road references (USA)**\n" +
                     "- <Local/collector roads: 9–17%> (up to 60 mph).\n" +
                     "- <Highways: 5–6%> (50–60 mph bands).\n" +
+                    "Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
                     "Advisory colors only; game limits stay unchanged."
                 },
@@ -104,6 +107,7 @@ namespace CivilEngineer
                     "**J-Church slope example:** <9%>.\n" +
                     "Applies to tram tracks and roads with tram lanes.\n" +
                     "Choose only one San Francisco option.\n" +
+                    "Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
                     "Advisory colors only; game limits stay unchanged."
                 },
@@ -113,6 +117,7 @@ namespace CivilEngineer
                     "**Powell-Hyde slope example:** <21%>.\n" +
                     "Uses tram tracks and roads with tram lanes as substitutes for cable cars.\n" +
                     "Choose only one San Francisco option.\n" +
+                    "Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
                     "Advisory colors only; game limits stay unchanged."
                 },
@@ -121,6 +126,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Steep urban passenger routes:** <4%> slope reference.\n" +
                     "Applies to subways, not freight or main-line tracks.\n" +
+                    "Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
                     "Advisory colors only; game limits stay unchanged."
                 },

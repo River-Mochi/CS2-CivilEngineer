@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Apri il mod richiesto su Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Tasti rapidi" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Guida realistica" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Pendenze speciali" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Pannello" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Tasti rapidi" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "I colori di avviso diventano gialli o rossi per **pendenza e raggio Rmin**.\n" +
                     "- Non cambia i limiti di costruzione.\n" +
                     "- Utile con Anarchy se gli avvisi del gioco sono disattivati.\n" +
+                    "- Le pendenze speciali qui sotto funzionano con ogni profilo nazionale, non con Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Il rosso segue l'avviso di pendenza eccessiva del gioco.\n" +
                     "**USA:** Strade locali/collettrici, autostrade; ferrovia tradizionale <2%>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Riferimenti per strade di montagna (USA)**\n" +
                     "- <Strade locali/collettrici: 9–17%> (fino a 60 mph).\n" +
                     "- <Autostrade: 5–6%> (fasce 50–60 mph).\n" +
+                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
                     "Solo colori di avviso; limiti del gioco invariati."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**Esempio di pendenza J-Church:** <9%>.\n" +
                     "Si applica ai binari tranviari e alle strade con tram.\n" +
                     "Scegli una sola opzione di San Francisco.\n" +
+                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
                     "Solo colori di avviso; limiti del gioco invariati."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Esempio di pendenza Powell-Hyde:** <21%>.\n" +
                     "Usa i binari tranviari e le strade con tram per simulare i tram a fune.\n" +
                     "Scegli una sola opzione di San Francisco.\n" +
+                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
                     "Solo colori di avviso; limiti del gioco invariati."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Linee urbane passeggeri ripide:** pendenza di riferimento del <4%>.\n" +
                     "Si applica alla metro, non alle linee merci o principali.\n" +
+                    "Funziona con ogni profilo nazionale; inattivo in Vanilla.\n" +
                     "\n" +
                     "Solo colori di avviso; limiti del gioco invariati."
                 },

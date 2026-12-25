@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "เปิดม็อดที่จำเป็นใน Paradox Mods" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "ปุ่มลัด" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "แนวทางสมจริง" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "เกณฑ์ความชันพิเศษ" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "แผง" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "ปุ่มลัด" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "สีเตือนเปลี่ยนเป็นเหลืองหรือแดงสำหรับ **ความชันและรัศมีโค้งต่ำสุด Rmin**\n" +
                     "- ไม่เปลี่ยนขีดจำกัดการก่อสร้าง\n" +
                     "- มีประโยชน์เมื่อใช้ Anarchy และปิดคำเตือนของเกม\n" +
+                    "- เกณฑ์ความชันพิเศษด้านล่างใช้ร่วมกับโปรไฟล์ทุกประเทศได้ ยกเว้น วานิลลา\n" +
                     "\n" +
                     "**วานิลลา:** สีแดงอิงตามคำเตือนความชันเกินของเกม\n" +
                     "**สหรัฐฯ:** ถนนท้องถิ่น/ถนนรวมการจราจร ทางด่วน รถไฟทั่วไป <2%>\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**ค่าอ้างอิงถนนภูเขา (สหรัฐฯ)**\n" +
                     "- <ถนนท้องถิ่น/ถนนรวมการจราจร: 9–17%> (ไม่เกิน 60 mph)\n" +
                     "- <ทางหลวง: 5–6%> (ช่วง 50–60 mph)\n" +
+                    "ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลใน วานิลลา\n" +
                     "\n" +
                     "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**ตัวอย่างความชันสาย J-Church:** <9%>\n" +
                     "ใช้กับรางรถรางและถนนที่มีรางรถราง\n" +
                     "เลือกตัวเลือกซานฟรานซิสโกได้เพียงหนึ่งแบบ\n" +
+                    "ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลใน วานิลลา\n" +
                     "\n" +
                     "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**ตัวอย่างความชันสาย Powell-Hyde:** <21%>\n" +
                     "ใช้รางรถรางและถนนที่มีรางเพื่อจำลองรถรางลากสายเคเบิล\n" +
                     "เลือกตัวเลือกซานฟรานซิสโกได้เพียงหนึ่งแบบ\n" +
+                    "ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลใน วานิลลา\n" +
                     "\n" +
                     "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**เส้นทางผู้โดยสารในเมืองที่ลาดชัน:** ความชันอ้างอิง <4%>\n" +
                     "ใช้กับรถไฟใต้ดิน ไม่ใช่รถไฟสินค้าหรือสายหลัก\n" +
+                    "ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลใน วานิลลา\n" +
                     "\n" +
                     "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },

@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Ouvre le mod requis sur Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Raccourcis" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Aide à la conception réaliste" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Pentes spéciales" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panneau" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Raccourcis" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "Les couleurs d'avertissement passent au jaune ou au rouge pour la **pente et le rayon Rmin**.\n" +
                     "- Ne modifie pas les limites de construction.\n" +
                     "- Utile avec Anarchy si les avertissements du jeu sont désactivés.\n" +
+                    "- Les pentes spéciales ci-dessous fonctionnent avec tout profil de pays, sauf Vanilla.\n" +
                     "\n" +
                     "**Vanilla :** Le rouge suit l'avertissement de pente excessive du jeu.\n" +
                     "**États-Unis :** Voies locales/collectrices, autoroutes ; rail conventionnel <2 %>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Références des routes de montagne (États-Unis)**\n" +
                     "- <Voies locales/collectrices : 9–17 %> (jusqu'à 60 mph).\n" +
                     "- <Autoroutes : 5–6 %> (plages de 50–60 mph).\n" +
+                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
                     "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**Exemple de pente J-Church :** <9 %>.\n" +
                     "S'applique aux voies de tram et aux rues avec tram.\n" +
                     "Choisissez une seule option de San Francisco.\n" +
+                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
                     "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Exemple de pente Powell-Hyde :** <21 %>.\n" +
                     "Utilise les voies de tram et les rues avec tram pour simuler les tramways à câble.\n" +
                     "Choisissez une seule option de San Francisco.\n" +
+                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
                     "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Lignes urbaines voyageurs en forte pente :** référence de pente de <4 %>.\n" +
                     "S'applique au métro, pas au fret ni aux grandes lignes.\n" +
+                    "Compatible avec tout profil de pays ; inactif en Vanilla.\n" +
                     "\n" +
                     "Couleurs d'avertissement uniquement ; limites du jeu inchangées."
                 },

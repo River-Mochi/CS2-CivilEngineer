@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Otwórz wymagany mod w Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Skróty" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistyczne wskazówki" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Specjalne nachylenia" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Skróty" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "Kolory ostrzegawcze zmieniają się na żółte lub czerwone dla **nachylenia i promienia Rmin**.\n" +
                     "- Nie zmienia limitów budowy.\n" +
                     "- Przydatne z Anarchy, gdy ostrzeżenia gry są wyłączone.\n" +
+                    "- Poniższe specjalne nachylenia działają z każdym profilem kraju, ale nie z Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Czerwony odpowiada ostrzeżeniu gry o zbyt dużym nachyleniu.\n" +
                     "**USA:** Drogi lokalne/zbiorcze, autostrady; kolej konwencjonalna <2%>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Wartości dla dróg górskich (USA)**\n" +
                     "- <Drogi lokalne/zbiorcze: 9–17%> (do 60 mph).\n" +
                     "- <Autostrady: 5–6%> (zakres 50–60 mph).\n" +
+                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
                     "Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**Przykład nachylenia J-Church:** <9%>.\n" +
                     "Dotyczy torów tramwajowych i ulic z tramwajami.\n" +
                     "Wybierz tylko jedną opcję San Francisco.\n" +
+                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
                     "Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Przykład nachylenia Powell-Hyde:** <21%>.\n" +
                     "Tory i ulice tramwajowe służą do odwzorowania tramwajów linowych.\n" +
                     "Wybierz tylko jedną opcję San Francisco.\n" +
+                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
                     "Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Strome miejskie trasy pasażerskie:** nachylenie odniesienia <4%>.\n" +
                     "Dotyczy metra, nie kolei towarowej ani głównych linii.\n" +
+                    "Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
                     "Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },

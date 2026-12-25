@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Paradox Modsで必須Modを開きます。" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "キー設定" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "現実の設計基準" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "特別な勾配基準" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "パネル" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "キー設定" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "**勾配と最小曲線半径Rmin**の参考値に応じて黄色または赤で表示します。\n" +
                     "- 建設制限は変わりません。\n" +
                     "- Anarchyでゲームの警告を無効にしているときにも便利です。\n" +
+                    "- 下の特別な勾配基準はどの国とも併用できます（バニラを除く）。\n" +
                     "\n" +
                     "**バニラ:** 赤はゲームの急勾配警告に従います。\n" +
                     "**米国:** 生活道路・集散道路、高速道路、在来鉄道<2%>。\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**山岳道路の参考値（米国）**\n" +
                     "- <生活道路・集散道路: 9–17%>（60 mph以下）。\n" +
                     "- <高速道路: 5–6%>（50–60 mph帯）。\n" +
+                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
                     "色の目安のみ。ゲームの建設制限は変わりません。"
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**J-Church線の勾配例:** <9%>。\n" +
                     "路面電車の専用軌道と併用軌道の道路に適用します。\n" +
                     "サンフランシスコの設定はどちらか一つを選択します。\n" +
+                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
                     "色の目安のみ。ゲームの建設制限は変わりません。"
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Powell-Hyde線の勾配例:** <21%>。\n" +
                     "路面電車の専用・併用軌道でケーブルカーを再現します。\n" +
                     "サンフランシスコの設定はどちらか一つを選択します。\n" +
+                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
                     "色の目安のみ。ゲームの建設制限は変わりません。"
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**急勾配の都市旅客路線:** 勾配参考値<4%>。\n" +
                     "地下鉄向けで、貨物・幹線鉄道には適用しません。\n" +
+                    "どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
                     "色の目安のみ。ゲームの建設制限は変わりません。"
                 },

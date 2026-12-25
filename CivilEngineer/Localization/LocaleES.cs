@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Abre el mod requerido en Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Atajos" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Guía realista" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Pendientes especiales" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Atajos" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "Los colores de aviso pasan a amarillo o rojo para **pendiente y radio mínimo Rmin**.\n" +
                     "- No cambia los límites de construcción.\n" +
                     "- Útil con Anarchy si los avisos del juego están desactivados.\n" +
+                    "- Las pendientes especiales de abajo funcionan con cualquier país, no en Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** El rojo sigue el aviso de pendiente excesiva del juego.\n" +
                     "**EE. UU.:** Vías locales/colectoras, autopistas; ferrocarril convencional <2%>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Referencias de carreteras de montaña (EE. UU.)**\n" +
                     "- <Vías locales/colectoras: 9–17%> (hasta 60 mph).\n" +
                     "- <Autopistas: 5–6%> (intervalos de 50–60 mph).\n" +
+                    "Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
                     "Solo colores de aviso; los límites del juego no cambian."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**Ejemplo de pendiente J-Church:** <9%>.\n" +
                     "Se aplica a vías de tranvía y calles con tranvía.\n" +
                     "Elige solo una opción de San Francisco.\n" +
+                    "Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
                     "Solo colores de aviso; los límites del juego no cambian."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Ejemplo de pendiente Powell-Hyde:** <21%>.\n" +
                     "Usa vías de tranvía y calles con tranvía para simular los tranvías de cable.\n" +
                     "Elige solo una opción de San Francisco.\n" +
+                    "Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
                     "Solo colores de aviso; los límites del juego no cambian."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Rutas urbanas empinadas de pasajeros:** referencia de pendiente del <4%>.\n" +
                     "Se aplica al metro, no a mercancías ni a líneas principales.\n" +
+                    "Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
                     "Solo colores de aviso; los límites del juego no cambian."
                 },

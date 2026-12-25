@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Mở mod bắt buộc trên Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Phím tắt" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Hướng dẫn thực tế" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Độ dốc đặc biệt" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Bảng" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Phím tắt" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "Màu cảnh báo chuyển sang vàng hoặc đỏ cho **độ dốc và bán kính cong tối thiểu Rmin**.\n" +
                     "- Không thay đổi giới hạn xây dựng.\n" +
                     "- Hữu ích khi dùng Anarchy và tắt cảnh báo mặc định của game.\n" +
+                    "- Các độ dốc đặc biệt bên dưới dùng được với mọi hồ sơ quốc gia, trừ Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Màu đỏ theo cảnh báo độ dốc quá lớn của game.\n" +
                     "**Mỹ:** Đường địa phương/đường gom, cao tốc; đường sắt thường <2%>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Tham chiếu đường miền núi (Mỹ)**\n" +
                     "- <Đường địa phương/gom: 9–17%> (đến 60 mph).\n" +
                     "- <Cao tốc: 5–6%> (dải 50–60 mph).\n" +
+                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
                     "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**Ví dụ độ dốc tuyến J-Church:** <9%>.\n" +
                     "Áp dụng cho ray xe điện và đường có ray xe điện.\n" +
                     "Chỉ chọn một tùy chọn San Francisco.\n" +
+                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
                     "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Ví dụ độ dốc tuyến Powell-Hyde:** <21%>.\n" +
                     "Dùng ray xe điện và đường có ray để mô phỏng xe điện kéo cáp.\n" +
                     "Chỉ chọn một tùy chọn San Francisco.\n" +
+                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
                     "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Tuyến chở khách đô thị dốc:** độ dốc tham chiếu <4%>.\n" +
                     "Áp dụng cho tàu điện ngầm, không phải đường sắt hàng hóa hay chính tuyến.\n" +
+                    "Dùng được với mọi hồ sơ quốc gia; không áp dụng trong Vanilla.\n" +
                     "\n" +
                     "Chỉ đổi màu cảnh báo; giới hạn game giữ nguyên."
                 },

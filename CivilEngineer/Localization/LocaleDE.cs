@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Öffne den erforderlichen Mod auf Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Tastenkürzel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistische Planungshilfe" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Besondere Steigungswerte" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Tastenkürzel" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "Die Hinweisfarben wechseln bei **Steigung und Kurvenradius Rmin** zu Gelb oder Rot.\n" +
                     "- Ändert keine Baugrenzen.\n" +
                     "- Hilfreich mit Anarchy, wenn Spielwarnungen deaktiviert sind.\n" +
+                    "- Die folgenden besonderen Steigungswerte sind mit jedem Länderprofil nutzbar, nicht mit Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Rot folgt der Spielwarnung bei zu großer Steigung.\n" +
                     "**USA:** Anlieger-/Sammelstraßen, Freeways; konventionelle Bahn <2 %>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Richtwerte für Gebirgsstraßen (USA)**\n" +
                     "- <Anlieger-/Sammelstraßen: 9–17 %> (bis 60 mph).\n" +
                     "- <Autobahnen: 5–6 %> (Bereich 50–60 mph).\n" +
+                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
                     "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**Steigungsbeispiel J-Church:** <9 %>.\n" +
                     "Gilt für Straßenbahngleise und Straßen mit Straßenbahn.\n" +
                     "Nur eine San-Francisco-Option auswählen.\n" +
+                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
                     "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Steigungsbeispiel Powell-Hyde:** <21 %>.\n" +
                     "Nutzt Straßenbahngleise und Straßen mit Straßenbahn als Ersatz für Kabelstraßenbahnen.\n" +
                     "Nur eine San-Francisco-Option auswählen.\n" +
+                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
                     "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Steile städtische Personenverkehrsstrecken:** <4 %> Steigungsrichtwert.\n" +
                     "Gilt für U-Bahnen, nicht für Güter- oder Hauptbahnen.\n" +
+                    "Mit jedem Länderprofil nutzbar; in Vanilla inaktiv.\n" +
                     "\n" +
                     "Nur Hinweisfarben; Spielgrenzen bleiben unverändert."
                 },

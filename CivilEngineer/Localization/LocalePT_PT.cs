@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Abre o mod necessário no Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Atalhos" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Orientação realista" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Inclinações especiais" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Painel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Atalhos" },
 
@@ -72,6 +73,7 @@ namespace CivilEngineer
                     "As cores de aviso passam a amarelo ou vermelho para **inclinação e raio mínimo Rmin**.\n" +
                     "- Não altera os limites de construção.\n" +
                     "- Útil com Anarchy quando os avisos do jogo estão desativados.\n" +
+                    "- As inclinações especiais abaixo funcionam com qualquer país, exceto Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** O vermelho segue o aviso de inclinação excessiva do jogo.\n" +
                     "**EUA:** Vias locais/distribuidoras, autoestradas; ferrovia convencional <2%>.\n" +
@@ -89,6 +91,7 @@ namespace CivilEngineer
                     "**Referências de estradas de montanha (EUA)**\n" +
                     "- <Vias locais/distribuidoras: 9–17%> (até 60 mph).\n" +
                     "- <Autoestradas: 5–6%> (intervalos de 50–60 mph).\n" +
+                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
                     "Apenas cores de aviso; os limites do jogo não mudam."
                 },
@@ -98,6 +101,7 @@ namespace CivilEngineer
                     "**Exemplo de inclinação J-Church:** <9%>.\n" +
                     "Aplica-se a carris de elétrico e ruas com elétrico.\n" +
                     "Escolhe apenas uma opção de São Francisco.\n" +
+                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
                     "Apenas cores de aviso; os limites do jogo não mudam."
                 },
@@ -107,6 +111,7 @@ namespace CivilEngineer
                     "**Exemplo de inclinação Powell-Hyde:** <21%>.\n" +
                     "Usa carris de elétrico e ruas com elétrico para simular elétricos de cabo.\n" +
                     "Escolhe apenas uma opção de São Francisco.\n" +
+                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
                     "Apenas cores de aviso; os limites do jogo não mudam."
                 },
@@ -115,6 +120,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Linhas urbanas íngremes de passageiros:** referência de inclinação de <4%>.\n" +
                     "Aplica-se ao metro, não a linhas de mercadorias ou principais.\n" +
+                    "Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
                     "Apenas cores de aviso; os limites do jogo não mudam."
                 },

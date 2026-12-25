@@ -89,7 +89,7 @@ These are reasons for selecting the countries, not a list of all currently imple
 
 Optional overrides apply only when a country profile is selected. Vanilla disables all realistic guidance, including special cases. Native construction warnings remain independent of the selected guidance.
 
-Four optional settings live in the Civil Engineer Options menu under Realistic Guidance. All start off:
+Four optional settings live in the Civil Engineer Options menu under Special slope overrides. Enable them alongside any country profile; all start off:
 - **Mountain roads (USA):** MassDOT mountain-road grades of 9–17% for local/collector roads up to 60 mph (about 97 km/h); 5–6% for highways in the 50–60 mph bands. Outside supported bands, the original guidance remains.
 - **San Francisco trams:** a 9% slope example from the J-Church line, for standalone tram tracks and roads confirmed to carry tram lanes.
 - **San Francisco cable cars:** a 21% slope example from Powell-Hyde. CS2 has no separate cable-car network type; enable this only for intentional cable-car-style builds using tram tracks or roads with tram lanes. Both San Francisco values are observed route examples from the [SFMTA archive](https://archives.sfmta.com/cms/rhome/geninfo.htm), not universal rail design limits.
