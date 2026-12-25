@@ -95,6 +95,10 @@ namespace CivilEngineer
                 setting,
                 new CivilEngineerSettings(this));
 
+            LogUtils.Info(() => $"{ModTag} Loaded settings: CIV font {setting.RoadLabelFontPercent}%, "
+                + $"Ruler line {System.Math.Round(setting.MeasureLineWidth / CivilEngineerSettings.kDefaultMeasureLineWidth * 100f)}%, "
+                + $"points {setting.MeasurePointPercent}%, text {setting.MeasureTextPercent}%.");
+
             setting.RegisterInOptionsUI();
             setting.RegisterKeyBindings();
 
@@ -120,6 +124,7 @@ namespace CivilEngineer
 
         public void OnDispose()
         {
+            Settings?.FlushPendingAppearanceSave();
             Handoff.Release();
             Settings?.UnregisterInOptionsUI();
             Settings = null;

@@ -49,13 +49,13 @@ namespace CivilEngineer.UI
             RegisterRoadEngineerBindings();
             RegisterRoadSpeedBindings();
             RegisterMeasureBindings();
-            m_FilterBinding = AddValueBinding("RoadAngleTooltipsHidden", false);
+            m_FilterBinding = AddValueBinding("RoadAngleTooltipsHidden", Mod.Settings?.RoadAngleTooltipsHidden ?? false);
             m_StyleBinding = AddValueBinding("RoadMeasurementStyleActive", false);
             m_ReadyBinding = AddValueBinding("RoadEngineerReady", false);
-            m_LauncherLocationBinding = AddValueBinding("LauncherLocation", CivilEngineerSettings.kLauncherTopRight);
-            m_MeasurementSystemBinding = AddValueBinding("MeasurementSystem", 0);
+            m_LauncherLocationBinding = AddValueBinding("LauncherLocation", Mod.Settings?.LauncherLocation ?? CivilEngineerSettings.kLauncherTopRight);
+            m_MeasurementSystemBinding = AddValueBinding("MeasurementSystem", Mod.Settings?.MeasurementSystem ?? 0);
             m_ConstructionCostSource = World.GetExistingSystemManaged<RoadAngleTooltipFilterSystem>();
-            m_ShowNetworkCostBinding = AddValueBinding("ShowNetworkCost", false);
+            m_ShowNetworkCostBinding = AddValueBinding("ShowNetworkCost", Mod.Settings?.ShowNetworkCost ?? false);
             m_ConstructionCostBinding = AddValueBinding("NetworkConstructionCost", -1);
             m_ConstructionCostUnaffordableBinding = AddValueBinding("NetworkCostUnaffordable", false);
             m_MarkerRenderingSystem = World.GetOrCreateSystemManaged<Game.Rendering.RenderingSystem>();
@@ -124,7 +124,7 @@ namespace CivilEngineer.UI
         {
             if (!Handoff.Acquired || Mod.Settings == null) return;
             if (m_RulerOpen)
-                UpdateIfChanged(m_RulerSettingsOpen, !m_RulerSettingsOpen.value);
+                SetRulerSettingsPreference(!m_RulerSettingsOpen.value);
             else if (IsPanelVisible() && m_RoadEngineerSettingsOpen)
                 ClosePanel();
             else if (!IsPanelVisible() && (m_LastSelectedTab == PanelTab.Ruler || m_RoadMeasurementToolSystem?.activeTool is AreaToolSystem))
@@ -174,6 +174,7 @@ namespace CivilEngineer.UI
 
         private void ReleaseRuler()
         {
+            SaveMeasureLineStyle();
             if (m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool) m_MeasureTool.Exit();
         }
 
@@ -186,14 +187,16 @@ namespace CivilEngineer.UI
 
         protected override void OnGamePreload(Colossal.Serialization.Entities.Purpose purpose, Game.GameMode mode)
         {
+            SaveMeasureLineStyle();
             m_LastSelectedTab = PanelTab.Stats;
             m_RulerOpen = false;
-            UpdateIfChanged(m_RulerSettingsOpen, true);
+            UpdateIfChanged(m_RulerSettingsOpen, Mod.Settings?.RulerSettingsExpanded ?? true);
             base.OnGamePreload(purpose, mode);
         }
 
         protected override void OnDestroy()
         {
+            SaveMeasureLineStyle();
             Handoff.Release();
             base.OnDestroy();
         }

@@ -156,6 +156,8 @@ namespace CivilEngineer
 
         // Ruler preferences are independent of Smart Labels and engineering profiles.
         [SettingsUIHidden]
+        public bool RulerSettingsExpanded { get; set; } = true;
+        [SettingsUIHidden]
         public bool MeasureSurface { get; set; } = true;
         [SettingsUIHidden]
         public bool MeasureSnapNodes { get; set; }
@@ -345,6 +347,7 @@ namespace CivilEngineer
             RoadEngineerEnabled = true;
             RoadEngineerMatchHC = false;
             RoadEngineerPanelOpacity = 80;
+            RulerSettingsExpanded = true;
             MeasureSurface = true;
             MeasureSnapNodes = false;
             MeasureSegmentSlopes = false;
