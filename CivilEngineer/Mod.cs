@@ -35,7 +35,12 @@ namespace CivilEngineer
         internal const string kToggleSmoothGlideActionName = "ToggleSmoothGlide";
 
         // AssemblyVersion is fixed for cross-mod compatibility; FileVersion tracks the release.
-        public static readonly string ModVersion = GetModVersion();
+        public static readonly string ModVersion =
+            Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version is string fileVersion
+                && System.Version.TryParse(fileVersion, out System.Version? version)
+                && version != null && version.Build >= 0
+                ? version.ToString(3)
+                : "Unknown";
 
 #if DEBUG
         public const string BuildDisplayName = "Debug";
@@ -49,17 +54,6 @@ namespace CivilEngineer
             LogManager.GetLogger(ModId).SetShowsErrorsInUI(false);
 
         public static CivilEngineerSettings? Settings { get; private set; }
-
-        private static string GetModVersion()
-        {
-            string? fileVersion = Assembly.GetExecutingAssembly()
-                .GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
-
-            return System.Version.TryParse(fileVersion, out System.Version? version)
-                && version != null && version.Build >= 0
-                ? version.ToString(3)
-                : "Unknown";
-        }
 
         public void OnLoad(UpdateSystem updateSystem)
         {
