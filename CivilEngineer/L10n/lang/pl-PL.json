@@ -111,6 +111,8 @@
   "CivilEngineer.UI.RoadEngineer.LabelPresets": "Presety etykiet",
   "CivilEngineer.UI.RoadEngineer.LoadPreset": "Wczyt. 1",
   "CivilEngineer.UI.RoadEngineer.SavePreset": "Zapisz 1",
+  "CivilEngineer.UI.RoadEngineer.PresetSaved": "Zapisano",
+  "CivilEngineer.UI.RoadEngineer.PresetApplied": "Zastos.",
   "CivilEngineer.UI.RoadEngineer.RestoreLast": "Cofnij styl",
   "CivilEngineer.UI.RoadEngineer.RestoreLastHint": "Cofnij ostatnią zmianę stylu.",
   "CivilEngineer.UI.RoadEngineer.ModDefault": "Styl moda",

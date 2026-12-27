@@ -463,6 +463,9 @@
     flex-shrink: 1;
     font-size: calc(11rem + 11rem * var(--fontScaleChange));
 }
+.resetButton.presetFeedback {
+    color: #8de5a0 !important;
+}
 .presetSave, .backupButton {
     margin-left: 4rem;
 }

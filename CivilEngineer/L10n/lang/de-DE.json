@@ -111,6 +111,8 @@
   "CivilEngineer.UI.RoadEngineer.LabelPresets": "Labelvorlagen",
   "CivilEngineer.UI.RoadEngineer.LoadPreset": "Laden 1",
   "CivilEngineer.UI.RoadEngineer.SavePreset": "Speich. 1",
+  "CivilEngineer.UI.RoadEngineer.PresetSaved": "Gespeich.",
+  "CivilEngineer.UI.RoadEngineer.PresetApplied": "Angewandt",
   "CivilEngineer.UI.RoadEngineer.RestoreLast": "Stil zurück",
   "CivilEngineer.UI.RoadEngineer.RestoreLastHint": "Letzte Stiländerung rückgängig.",
   "CivilEngineer.UI.RoadEngineer.ModDefault": "Mod-Stil",

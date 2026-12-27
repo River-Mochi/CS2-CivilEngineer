@@ -111,6 +111,8 @@
   "CivilEngineer.UI.RoadEngineer.LabelPresets": "標籤預設",
   "CivilEngineer.UI.RoadEngineer.LoadPreset": "讀取 1",
   "CivilEngineer.UI.RoadEngineer.SavePreset": "儲存 1",
+  "CivilEngineer.UI.RoadEngineer.PresetSaved": "已儲存",
+  "CivilEngineer.UI.RoadEngineer.PresetApplied": "已套用",
   "CivilEngineer.UI.RoadEngineer.RestoreLast": "復原樣式",
   "CivilEngineer.UI.RoadEngineer.RestoreLastHint": "復原上次標籤樣式變更。",
   "CivilEngineer.UI.RoadEngineer.ModDefault": "模組樣式",

@@ -111,6 +111,8 @@
   "CivilEngineer.UI.RoadEngineer.LabelPresets": "标签预设",
   "CivilEngineer.UI.RoadEngineer.LoadPreset": "读取 1",
   "CivilEngineer.UI.RoadEngineer.SavePreset": "保存 1",
+  "CivilEngineer.UI.RoadEngineer.PresetSaved": "已保存",
+  "CivilEngineer.UI.RoadEngineer.PresetApplied": "已应用",
   "CivilEngineer.UI.RoadEngineer.RestoreLast": "撤销样式",
   "CivilEngineer.UI.RoadEngineer.RestoreLastHint": "撤销上次标签样式更改。",
   "CivilEngineer.UI.RoadEngineer.ModDefault": "模组样式",

@@ -51,6 +51,7 @@ const quadrant$ = bindValue<boolean>(CHANNEL, "RoadQuadrantBearing", false);
 const hidden$ = bindValue<boolean>(CHANNEL, "RoadLabelsHidden", false);
 const customPreset$ = bindValue<boolean>(CHANNEL, "RoadCustomPresetAvailable", false);
 const automaticBackup$ = bindValue<boolean>(CHANNEL, "RoadAutomaticPresetBackupAvailable", false);
+const presetFeedback$ = bindValue<number>(CHANNEL, "RoadPresetFeedback", 0);
 const selectedSlopeLimit$ = bindValue<number>(CHANNEL, "RoadSelectedSlopeLimit", -1);
 const showRoadSpeed$ = bindValue<boolean>(CHANNEL, "ShowRoadSpeed", true);
 const showRoadDirection$ = bindValue<boolean>(CHANNEL, "ShowRoadDirection", true);
@@ -639,14 +640,70 @@ export const ReplaceSpeedMarker = () => {
     </div>;
 };
 
+// Match feedback to this mounted row's latest request; a retained binding cannot
+// flash an old confirmation when the panel reopens. No interval or idle timer.
+type PresetAction = "load" | "save";
+const kPresetFeedbackMs = 600;
+let presetRequestSequence = 0;
+
+const RoadPresetRow = ({ focus }: { focus: React.ComponentProps<typeof Button>["focusKey"] }) => {
+    const localize = usePanelLocalization();
+    const customPreset = useValue(customPreset$);
+    const automaticBackup = useValue(automaticBackup$);
+    const acknowledged = useValue(presetFeedback$);
+    const pending = useRef<{ id: number; action: PresetAction } | null>(null);
+    const timer = useRef<number | null>(null);
+    const [feedback, setFeedback] = useState<PresetAction | null>(null);
+
+    const clearTimer = useCallback(() => {
+        if (timer.current !== null) {
+            window.clearTimeout(timer.current);
+            timer.current = null;
+        }
+    }, []);
+    useEffect(() => () => clearTimer(), [clearTimer]);
+    useEffect(() => {
+        const request = pending.current;
+        if (request === null || acknowledged !== request.id) return;
+        pending.current = null;
+        clearTimer();
+        setFeedback(request.action);
+        timer.current = window.setTimeout(() => {
+            timer.current = null;
+            setFeedback(null);
+        }, kPresetFeedbackMs);
+    }, [acknowledged, clearTimer]);
+
+    const requestPreset = (action: PresetAction) => {
+        if (action === "load" && !customPreset) return;
+        presetRequestSequence = Math.max(presetRequestSequence, acknowledged);
+        presetRequestSequence = presetRequestSequence >= 2147483647 ? 1 : presetRequestSequence + 1;
+        pending.current = { id: presetRequestSequence, action };
+        trigger(CHANNEL, action === "load" ? "RestoreRoadCustomPreset" : "SaveRoadCustomPreset", presetRequestSequence);
+    };
+
+    return <div className={styles.customPresetRow}>
+        <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
+            <Button className={`${styles.resetButton} ${styles.presetSlot} ${feedback === "load" ? styles.presetFeedback : ""}`} variant="icon" focusKey={focus}
+                disabled={!customPreset} onSelect={() => requestPreset("load")}>{localize(feedback === "load" ? "CivilEngineer.UI.RoadEngineer.PresetApplied" : "CivilEngineer.UI.RoadEngineer.LoadPreset")}</Button>
+        </SideTooltip>
+        <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
+            <Button className={`${styles.resetButton} ${styles.presetSave} ${feedback === "save" ? styles.presetFeedback : ""}`} variant="icon" focusKey={focus}
+                onSelect={() => requestPreset("save")}>{localize(feedback === "save" ? "CivilEngineer.UI.RoadEngineer.PresetSaved" : "CivilEngineer.UI.RoadEngineer.SavePreset")}</Button>
+        </SideTooltip>
+        <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.RestoreLastHint")} side="right">
+            <Button className={`${styles.resetButton} ${styles.backupButton}`} variant="icon" focusKey={focus}
+                disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("CivilEngineer.UI.RoadEngineer.RestoreLast")}</Button>
+        </SideTooltip>
+    </div>;
+};
+
 const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; textColor: Color; cityPanel: boolean }) => {
     const localize = usePanelLocalization();
     const smoothRecovery = useValue(smoothRecovery$);
     const bold = useValue(bold$);
     const quadrant = useValue(quadrant$);
     const hidden = useValue(hidden$);
-    const customPreset = useValue(customPreset$);
-    const automaticBackup = useValue(automaticBackup$);
     const selectedSlopeLimit = useValue(selectedSlopeLimit$);
     const showNetworkCost = useValue(showNetworkCost$);
     const showRoadSpeed = useValue(showRoadSpeed$);
@@ -933,20 +990,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     ? { maxHeight: settingsHeight.available, height: fullView && settingsHeight.content > 0 ? settingsHeight.content : undefined }
                     : undefined}>
                 <div className={styles.settingsContent} ref={settingsContentRef}>
-                <div className={styles.customPresetRow}>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
-                            disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.LoadPreset")}</Button>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.presetSave}`} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.SavePreset")}</Button>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.RestoreLastHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.backupButton}`} variant="icon" focusKey={focus}
-                            disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("CivilEngineer.UI.RoadEngineer.RestoreLast")}</Button>
-                    </SideTooltip>
-                </div>
+                <RoadPresetRow focus={focus} />
                 <div className={styles.resetRow}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ModDefaultHint")} side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}

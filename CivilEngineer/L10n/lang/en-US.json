@@ -111,6 +111,8 @@
   "CivilEngineer.UI.RoadEngineer.LabelPresets": "Label presets",
   "CivilEngineer.UI.RoadEngineer.LoadPreset": "Load 1",
   "CivilEngineer.UI.RoadEngineer.SavePreset": "Save 1",
+  "CivilEngineer.UI.RoadEngineer.PresetSaved": "Saved",
+  "CivilEngineer.UI.RoadEngineer.PresetApplied": "Applied",
   "CivilEngineer.UI.RoadEngineer.RestoreLast": "Undo style",
   "CivilEngineer.UI.RoadEngineer.RestoreLastHint": "Undo the last label style change.",
   "CivilEngineer.UI.RoadEngineer.ModDefault": "Mod style",

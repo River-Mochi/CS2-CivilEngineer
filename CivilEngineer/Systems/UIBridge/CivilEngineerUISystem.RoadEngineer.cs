@@ -67,6 +67,7 @@ namespace CivilEngineer.UI
         private ValueBinding<bool> m_RoadQuadrantBearing = null!;
         private ValueBinding<bool> m_RoadLabelsHidden = null!;
         private ValueBinding<bool> m_RoadCustomPresetAvailable = null!;
+        private ValueBinding<int> m_RoadPresetFeedback = null!;
         private ValueBinding<bool> m_RoadAutomaticPresetBackupAvailable = null!;
 
         private void RegisterRoadEngineerBindings()
@@ -119,13 +120,14 @@ namespace CivilEngineer.UI
             m_RoadQuadrantBearing = AddValueBinding("RoadQuadrantBearing", Mod.Settings?.RoadQuadrantBearing ?? false);
             m_RoadLabelsHidden = AddValueBinding("RoadLabelsHidden", Mod.Settings?.RoadLabelsHidden ?? false);
             m_RoadCustomPresetAvailable = AddValueBinding("RoadCustomPresetAvailable", !string.IsNullOrEmpty(Mod.Settings?.RoadCustomPreset));
+            m_RoadPresetFeedback = AddValueBinding("RoadPresetFeedback", 0);
             m_RoadAutomaticPresetBackupAvailable = AddValueBinding("RoadAutomaticPresetBackupAvailable", !string.IsNullOrEmpty(Mod.Settings?.RoadAutomaticPresetBackup));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadSmoothRecovery", SetRoadSmoothRecovery));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadLabelBold", ToggleRoadLabelBold));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadQuadrantBearing", ToggleRoadQuadrantBearing));
             AddBinding(new TriggerBinding(Mod.ModId, "ToggleRoadLabels", ToggleRoadLabels));
-            AddBinding(new TriggerBinding(Mod.ModId, "RestoreRoadCustomPreset", RestoreRoadCustomPreset));
-            AddBinding(new TriggerBinding(Mod.ModId, "SaveRoadCustomPreset", SaveRoadCustomPreset));
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "RestoreRoadCustomPreset", RestoreRoadCustomPreset));
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "SaveRoadCustomPreset", SaveRoadCustomPreset));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRoadStyleColorEditing", SetRoadStyleColorEditing));
             AddBinding(new TriggerBinding(Mod.ModId, "RestoreRoadAutomaticPresetBackup", RestoreRoadAutomaticPresetBackup));
             AddBinding(new TriggerBinding<float, float, float>(Mod.ModId, "SetRoadBadgeTextColor", SetRoadBadgeTextColor));
@@ -270,25 +272,31 @@ namespace CivilEngineer.UI
             if (color && m_RoadStyleColorEditing) m_RoadStyleColorCaptured = true;
         }
 
-        private void SaveRoadCustomPreset()
+        private void SaveRoadCustomPreset(int requestId)
         {
             CivilEngineerSettings? settings = Mod.Settings;
-            if (settings == null) return;
+            if (settings == null || requestId <= 0) return;
             settings.RoadCustomPreset = settings.CaptureRoadLabelPreset();
             settings.ApplyAndSave();
             SyncRoadEngineerSettings();
+            // Acknowledge the captured preset, not completion of asynchronous disk I/O.
+            UpdateIfChanged(m_RoadPresetFeedback, requestId);
         }
 
-        private void RestoreRoadCustomPreset()
+        private void RestoreRoadCustomPreset(int requestId)
         {
             CivilEngineerSettings? settings = Mod.Settings;
-            if (settings == null) return;
+            if (settings == null || requestId <= 0 || string.IsNullOrEmpty(settings.RoadCustomPreset)) return;
             string current = settings.CaptureRoadLabelPreset();
-            if (current == settings.RoadCustomPreset
-                || !settings.RestoreRoadLabelPreset(settings.RoadCustomPreset)) return;
-            settings.RoadAutomaticPresetBackup = current;
-            settings.ApplyAndSave();
-            SyncRoadEngineerSettings();
+            if (current != settings.RoadCustomPreset)
+            {
+                if (!settings.RestoreRoadLabelPreset(settings.RoadCustomPreset)) return;
+                settings.RoadAutomaticPresetBackup = current;
+                settings.ApplyAndSave();
+                SyncRoadEngineerSettings();
+            }
+            // Already-matching presets are successful no-ops; do not rewrite settings.
+            UpdateIfChanged(m_RoadPresetFeedback, requestId);
         }
 
         private void RestoreRoadAutomaticPresetBackup()

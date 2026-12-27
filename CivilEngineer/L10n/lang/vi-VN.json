@@ -111,6 +111,8 @@
   "CivilEngineer.UI.RoadEngineer.LabelPresets": "Mẫu nhãn",
   "CivilEngineer.UI.RoadEngineer.LoadPreset": "Tải 1",
   "CivilEngineer.UI.RoadEngineer.SavePreset": "Lưu 1",
+  "CivilEngineer.UI.RoadEngineer.PresetSaved": "Đã lưu",
+  "CivilEngineer.UI.RoadEngineer.PresetApplied": "Đã áp dụng",
   "CivilEngineer.UI.RoadEngineer.RestoreLast": "Hoàn tác",
   "CivilEngineer.UI.RoadEngineer.RestoreLastHint": "Hoàn tác thay đổi kiểu cuối.",
   "CivilEngineer.UI.RoadEngineer.ModDefault": "Kiểu mod",

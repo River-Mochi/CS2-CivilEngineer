@@ -111,6 +111,8 @@
   "CivilEngineer.UI.RoadEngineer.LabelPresets": "Etiket önayarları",
   "CivilEngineer.UI.RoadEngineer.LoadPreset": "Yükle 1",
   "CivilEngineer.UI.RoadEngineer.SavePreset": "Kaydet 1",
+  "CivilEngineer.UI.RoadEngineer.PresetSaved": "Kaydedildi",
+  "CivilEngineer.UI.RoadEngineer.PresetApplied": "Uygulandı",
   "CivilEngineer.UI.RoadEngineer.RestoreLast": "Geri al",
   "CivilEngineer.UI.RoadEngineer.RestoreLastHint": "Son stil değişikliğini geri al.",
   "CivilEngineer.UI.RoadEngineer.ModDefault": "Mod stili",
