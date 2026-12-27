@@ -139,10 +139,10 @@ namespace CivilEngineer
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Panel Style" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)),
-                    "Choose **Minimalist black** or **Vanilla blue-gray**.\n" +
+                    "Choose **Black minimalist** or **Vanilla blue-gray**.\n" +
                     "Opacity changes the background only."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist black (Default)" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Black minimalist (Default)" },
                 { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Vanilla blue-gray" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel Opacity" },
