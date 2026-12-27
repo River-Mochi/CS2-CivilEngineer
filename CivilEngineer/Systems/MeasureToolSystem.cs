@@ -25,7 +25,7 @@ namespace CivilEngineer.Systems
     {
         private OverlayRenderSystem m_Overlay = null!;
         private CameraUpdateSystem m_Camera = null!;
-        internal const int MaxPoints = 64;
+        internal const int kMaxPoints = 64;
         private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
         private const float kMaxCloseDistance = 12f;
@@ -94,8 +94,8 @@ namespace CivilEngineer.Systems
         protected override void OnCreate()
         {
             base.OnCreate();
-            m_Segments = new NativeList<MeasuredSegment>(MaxPoints, Allocator.Persistent);
-            m_DrawPoints = new NativeArray<float3>(MaxPoints, Allocator.Persistent);
+            m_Segments = new NativeList<MeasuredSegment>(kMaxPoints, Allocator.Persistent);
+            m_DrawPoints = new NativeArray<float3>(kMaxPoints, Allocator.Persistent);
             m_DrawNearbyMarkers = new NativeArray<float3>(kMaxMarkers, Allocator.Persistent);
             m_DrawPreviewSegment = new NativeArray<MeasuredSegment>(1, Allocator.Persistent);
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
@@ -215,6 +215,8 @@ namespace CivilEngineer.Systems
                 m_CurvedBoundary = true;
                 break;
             }
+            // A chord polygon is not the area enclosed by a curved boundary.
+            m_Area = CurvedBoundary ? -1f : CalculateArea();
             PrepareSurfaceFill();
             Finish();
         }
@@ -241,6 +243,37 @@ namespace CivilEngineer.Systems
                 m_Horizontal = 0f;
                 m_Direct = 0f;
             }
+        }
+
+        private float CalculateArea()
+        {
+            // Reject self-crossing polygons rather than reporting misleading signed area.
+            int count = m_Points.Length;
+            for (int i = 0; i < count; i++)
+            {
+                int next = (i + 1) % count;
+                float2 a = m_Points[i].xz;
+                float2 b = m_Points[next].xz;
+                if (math.distancesq(a, b) < 0.0001f) return -1f;
+                for (int j = i + 1; j < count; j++)
+                {
+                    int end = (j + 1) % count;
+                    if (j == next || end == i) continue;
+                    if (Intersects(a, b, m_Points[j].xz, m_Points[end].xz)) return -1f;
+                }
+            }
+
+            // Local origin and double accumulation reduce cancellation on large maps.
+            float2 origin = m_Points[0].xz;
+            double twiceArea = 0d;
+            for (int i = 0; i < count; i++)
+            {
+                float2 a = m_Points[i].xz - origin;
+                float2 b = m_Points[(i + 1) % count].xz - origin;
+                twiceArea += (double)a.x * b.y - (double)a.y * b.x;
+            }
+            float area = (float)(System.Math.Abs(twiceArea) * 0.5d);
+            return area > 0.0001f ? area : -1f;
         }
 
         private static double Cross(float2 a, float2 b, float2 c)
@@ -282,7 +315,7 @@ namespace CivilEngineer.Systems
 
         private void AddPoint(float3 point, Entity node, Entity pointEdge, Entity hitEdge)
         {
-            if (m_Points.Length >= MaxPoints) return;
+            if (m_Points.Length >= kMaxPoints) return;
             if (m_Points.Length > 0)
             {
                 if (math.distancesq(point, m_Points[m_Points.Length - 1]) < 0.0001f) return;
@@ -291,7 +324,7 @@ namespace CivilEngineer.Systems
             m_Points.Add(point);
             m_PointNodes.Add(node);
             m_PointEdges.Add(pointEdge);
-            if (m_Points.Length >= MaxPoints) Finish();
+            if (m_Points.Length >= kMaxPoints) Finish();
         }
 
         internal void Exit()
@@ -329,7 +362,7 @@ namespace CivilEngineer.Systems
             if (!CanSnap) ResetNodeSearch();
             // At the point limit, only closure is allowed; the closing edge
             // is implicit and does not use another point slot.
-            bool atLimit = m_Points.Length >= MaxPoints && !m_Closed;
+            bool atLimit = m_Points.Length >= kMaxPoints && !m_Closed;
             if (valid && (!m_Finished || atLimit))
             {
                 float3 point = SnapPoint(entity, hit.m_HitPosition, out Entity node, out Entity pointEdge, out Entity hitEdge);
@@ -358,7 +391,7 @@ namespace CivilEngineer.Systems
                 }
 
                 if (!m_Closed && m_Points.Length > 0
-                    && (m_Points.Length >= MaxPoints ? closing : !m_Finished))
+                    && (m_Points.Length >= kMaxPoints ? closing : !m_Finished))
                 {
                     m_Preview = point;
                     m_HasPreview = math.distancesq(m_Points[m_Points.Length - 1], point) >= 0.0001f;
@@ -428,7 +461,7 @@ namespace CivilEngineer.Systems
             public float3 Forward;
             public float WorldPerPixelAtUnitDepth;
 
-            public float Scale(float3 anchor, float baseline, float referencePixels)
+            public readonly float Scale(float3 anchor, float baseline, float referencePixels)
             {
                 if (WorldPerPixelAtUnitDepth <= 0f) return 1f;
                 float depth = math.dot(Forward, anchor - Position);
@@ -438,7 +471,7 @@ namespace CivilEngineer.Systems
                 return math.lerp(1f, math.clamp(factor, 1f, 12f), blend);
             }
 
-            public float RingScale(float3 anchor, float diameter)
+            public readonly float RingScale(float3 anchor, float diameter)
             {
                 if (WorldPerPixelAtUnitDepth <= 0f) return 1f;
                 float depth = math.dot(Forward, anchor - Position);
@@ -468,8 +501,12 @@ namespace CivilEngineer.Systems
             public bool HasPreview;
             public bool ClosingPreview;
 
+            private int m_RemainingExtraSolidLines;
+
             public void Execute()
             {
+                // Keep pathological measurements bounded even across many followed edges.
+                m_RemainingExtraSolidLines = 1024;
                 Color gold = new(1f, 0.83f, 0.25f, 1f);
                 float3 lift = new(0f, 0.3f, 0f);
                 for (int i = 0; PointScale > 0f && i < NearbyMarkerCount; i++)
@@ -532,6 +569,62 @@ namespace CivilEngineer.Systems
                 }
             }
 
+            // The native absolute overlay fits a plane to the Bezier control points.
+            // On a road with vertical curvature that plane can become a visible wall.
+            // Match FitQuad's normal calculation and keep the native fast path for
+            // ordinary curves. Do not project to terrain: bridges need their true Y.
+            private static bool NeedsSolidCurveFallback(Bezier4x3 curve)
+            {
+                float3 chord = curve.d - curve.a;
+                float chordLength = math.length(chord);
+                if (chordLength <= 0.1f) return false;
+
+                float3 direction = chord / chordLength;
+                float3 first = math.cross(direction, curve.b - curve.a);
+                float3 last = math.cross(direction, curve.d - curve.c);
+                if (first.y < 0f) first = -first;
+                if (last.y < 0f) last = -last;
+                float3 normal = first + last;
+                normal = math.lerp(new float3(0f, 1f, 0f), normal,
+                    math.saturate(math.length(normal) / chordLength * 10f));
+
+                // A plane normal more than 30 degrees from up is too tilted
+                // for a thin road-centerline overlay.
+                return math.lengthsq(normal.xz) > normal.y * normal.y / 3f;
+            }
+
+            private void DrawSolidCurve(Bezier4x3 curve)
+            {
+                if (!NeedsSolidCurveFallback(curve))
+                {
+                    Buffer.DrawCurve(LineColor, curve, WidthAt(MathUtils.Position(curve, 0.5f)));
+                    return;
+                }
+
+                // Sample the original 3D curve; only rendering is approximated.
+                // Bound the chord interpolation error using the cubic's second
+                // derivative, with a hard cap on primitives per affected curve.
+                const float kChordTolerance = 0.075f;
+                const int kMaxSections = 32;
+                float3 first = curve.b - curve.a;
+                float3 middle = curve.c - curve.b;
+                float3 last = curve.d - curve.c;
+                float curvature = math.max(math.length(middle - first), math.length(last - middle));
+                int count = (int)math.clamp(math.ceil(math.sqrt(curvature * 0.75f / kChordTolerance)),
+                    2f, (float)kMaxSections);
+                // Always retain at least a midpoint; limit extra detail across this job.
+                count = math.min(count, 2 + m_RemainingExtraSolidLines);
+                m_RemainingExtraSolidLines -= count - 2;
+                float3 a = curve.a;
+                for (int i = 1; i <= count; i++)
+                {
+                    float3 b = i == count ? curve.d : MathUtils.Position(curve, (float)i / count);
+                    Buffer.DrawLine(LineColor, new Line3.Segment(a, b),
+                        WidthAt((a + b) * 0.5f), cameraFacing: true);
+                    a = b;
+                }
+            }
+
             private void DrawSegment(MeasuredSegment segment, float3 lift, bool preview)
             {
                 if (segment.Chain.Length > 0)
@@ -544,7 +637,7 @@ namespace CivilEngineer.Systems
                         part.c += lift;
                         part.d += lift;
                         if (preview) DrawPattern(part, true, math.max(1, 48 / segment.Chain.Length));
-                        else Buffer.DrawCurve(LineColor, part, WidthAt(MathUtils.Position(part, 0.5f)));
+                        else DrawSolidCurve(part);
                     }
                 }
                 else if (segment.Curved)
@@ -555,7 +648,7 @@ namespace CivilEngineer.Systems
                     curve.c += lift;
                     curve.d += lift;
                     if (preview) DrawPattern(curve, true);
-                    else Buffer.DrawCurve(LineColor, curve, WidthAt(MathUtils.Position(curve, 0.5f)));
+                    else DrawSolidCurve(curve);
                 }
                 else
                 {

@@ -41,6 +41,7 @@ import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
 import invisibleIcon from "../../images/invisible-network.svg";
+import invisibleBrightIcon from "../../images/invisible-network-bright.svg";
 import rulerActionGlow from "../../images/ruler-action-glow.svg";
 
 
@@ -356,7 +357,7 @@ const MeasurePanel = () => {
         </div>;
     };
     const liveArea = Boolean(areaSummary);
-    const showNativeReading = showAreaTotals && liveArea;
+    const showNativeReading = liveArea;
     const [preview, perimeter, squareMeters, , elevation] = areaSummary.split("|");
     const fillStatus = surfaceFillFeedback === "filled" ? "CivilEngineer.UI.Measure.SurfaceFilled"
         : surfaceFillFeedback === "failed" ? "CivilEngineer.UI.Measure.SurfaceFillFailed"
@@ -413,20 +414,19 @@ const MeasurePanel = () => {
                     <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
             </SideTooltip>
             {closed && !area && <div className={styles.measureInstruction}>{localize(curvedBoundary ? "CivilEngineer.UI.Measure.CurvedAreaUnavailable" : "CivilEngineer.UI.Measure.InvalidArea")}</div>}
-            {!measureActive && <div className={styles.measureResumeRow}><SideTooltip tooltip={localize(areaKind
-                    ? "CivilEngineer.UI.Measure.SwitchToolHint" : "CivilEngineer.UI.Measure.Hint")} side="left">
+            {!measureActive && <div className={styles.measureResumeRow}>
                     <Button className={`${styles.measureAction} ${styles.measureResumeAction}`} variant="icon" onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
                         <div className={styles.measureResumeGlow} style={{ backgroundImage: `url(${rulerActionGlow})` }} />
                         <span className={styles.measureResumeText}>{localize(areaKind ? "CivilEngineer.UI.Measure.SwitchTool"
                             : pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}</span>
                     </Button>
-                </SideTooltip></div>}
+                </div>}
             <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : ""}`} variant="icon" disabled={state !== 1 || pointCount < 2}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={state !== 1 || pointCount < 2}
                     onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : ""}`} variant="icon" disabled={pointCount === 0}
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button></SideTooltip>
             </div>
             {(areaKind !== 0 || showNativeReading) && <div className={styles.nativeMeasurement}>
@@ -435,8 +435,8 @@ const MeasurePanel = () => {
                     {liveArea && preview === "1" ? " · " + localize("CivilEngineer.UI.Measure.AreaPreview") : ""}
                 </div>
                 {showNativeReading && <>
-                    {nativeMetric("CivilEngineer.UI.Measure.Perimeter", distance(Number(perimeter)))}
                     {nativeMetric("CivilEngineer.UI.Measure.Area", areaText(Number(squareMeters)))}
+                    {nativeMetric("CivilEngineer.UI.Measure.Perimeter", distance(Number(perimeter)))}
                     {elevation && nativeMetric("CivilEngineer.UI.Measure.ElevationRange", height(Number(elevation)))}
                 </>}
             </div>}
@@ -528,7 +528,9 @@ const MeasurePanel = () => {
                         <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
                             {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
                         </SideTooltip>
-                        {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaTotalsHint")} side="right">
+                            {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                        </SideTooltip>
                         <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.HideAreaMouseHintsHint")} side="right">
                             {option("CivilEngineer.UI.Measure.HideAreaMouseHints", 9, hideAreaMouseHints)}
                         </SideTooltip>
@@ -584,29 +586,24 @@ export const RulerLabels = () => {
     return <div className={styles.rulerLabelOverlay} aria-hidden="true">
         {hint && <div className={styles.rulerExtraHint}>{hint}</div>}
         {snapshot.split(";").filter(Boolean).map(segment => {
-        const [id, x, y, meters, slope, perimeter] = segment.split("|").map(Number);
+        const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
         const isArea = id === -1 || id === -2;
         const fontSize = 13 * fontPercent / 100 * Math.max(1, Math.min(1.4, zoomScale));
         if (isArea) {
+            // Keep the floating readout compact; the panel retains decimal precision and perimeter.
             const areaText = (units ? meters / 64 : imperial ? meters / (0.9144 * 0.9144) : meters)
-                .toFixed(precise ? decimals : 1) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
+                .toFixed(0) + (units ? "\u00a0U²" : imperial ? "\u00a0yd²" : "\u00a0m²");
             const areaTitle = localize("CivilEngineer.UI.Measure.Area");
-            const perimeterTitle = localize("CivilEngineer.UI.Measure.Perimeter");
-            const perimeterText = id === -2 && Number.isFinite(perimeter)
-                ? (units ? perimeter / 8 : imperial ? perimeter / 0.9144 : perimeter).toFixed(precise ? decimals : 1)
-                    + (units ? "\u00a0U" : imperial ? "\u00a0yd" : "\u00a0m")
-                : "";
-            const width = Math.ceil(Math.max(areaTitle.length + areaText.length,
-                perimeterText ? perimeterTitle.length + perimeterText.length : 0) * fontSize * 0.82 + 16);
+            // Allow full-width glyphs in translated titles without wrapping in Cohtml.
+            const textWidth = (text: string) => Array.from(text).reduce((width, ch) =>
+                width + (ch.charCodeAt(0) > 255 ? 1.05 : ch === " " || ch === "\u00a0" ? 0.32
+                    : ch === "m" || ch === "w" || ch === "M" || ch === "W" ? 0.9 : 0.64), 0);
+            const width = Math.ceil((textWidth(areaTitle) + textWidth(areaText)) * fontSize + 16);
             return <div key={id} className={`${styles.rulerLabel} ${styles.rulerAreaLabel}`}
-                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", color: "#f5f5f5", backgroundColor }}>
-                <div className={styles.rulerLabelLine} style={{ color: "#75dbe7" }}>{areaTitle}</div>
-                <div className={styles.rulerLabelLine}>{areaText}</div>
-                {perimeterText && <>
-                    <div className={styles.rulerLabelLine} style={{ color: "#75dbe7" }}>{perimeterTitle}</div>
-                    <div className={styles.rulerLabelLine}>{perimeterText}</div>
-                </>}
+                style={{ left: x * 100 + "%", top: y * 100 + "%", fontSize: fontSize + "rem", width: width + "rem", backgroundColor }}>
+                <span className={styles.rulerAreaTitle}>{areaTitle}</span>
+                <span className={styles.rulerAreaValue}>{areaText}</span>
             </div>;
         }
         const value = units ? meters / 8 : imperial ? meters / 0.9144 : meters;
@@ -931,7 +928,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
                     {rowToggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks,
                         () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks),
-                        <img src={invisibleIcon} className={styles.invisibleIcon} alt="" />)}
+                        <img src={invisibleNetworks ? invisibleBrightIcon : invisibleIcon} className={styles.invisibleIcon} alt="" />)}
                 </SideTooltip>
             </div>
             {expanded && <div className={styles.settings}>
@@ -991,7 +988,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
-                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.arcAngleIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><span className={styles.arcAngleLabel}>{localize("CivilEngineer.UI.RoadEngineer.ArcColor")}<img src={arcAngleIcon} className={styles.arcAngleIcon} alt="" /></span></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}

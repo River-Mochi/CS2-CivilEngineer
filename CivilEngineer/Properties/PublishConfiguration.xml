@@ -4,32 +4,12 @@
 <!--Name of the mod to display to players-->
 <DisplayName Value="Civil Engineer" />
 <!--Short description of the mod-->
-<ShortDescription Value="Smart Labels, network Stats, Total Ruler, area measurements, realistic slope and curve guidance, vertical clearance." />
+<ShortDescription Value="Smart Labels, network Stats, CIV Ruler, area measurements, realistic slope and curve guidance, vertical clearance." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
 ## Civil Engineer [CIV]
 
 **Build with precision, not overlapping labels.**
-
-### New in 2.0 — Total Ruler
-
-*   **Total Ruler:** measure distances, elevation, slopes and live angles with up to 64 points. Close a loop for area and perimeter.
-*   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
-*   **Area tools:** border lengths, perimeter and area for surfaces, extractors, districts and park districts.
-*   **Realistic Slope + Curves:** five country profiles for roads and conventional rail. Optional mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slope guidance. Native warnings remain.
-*   **Vertical Clearance:** estimate the gap between crossing networks.
-*   **Rmin and Speed Limits:** minimum curve radius on drawing labels, plus speed comparisons in Replace mode.
-*   **New CIV and Ruler tabs:** customizable colors, sizes and zoom scaling. Existing settings are preserved.
-
-### Why these five countries?
-
-*   🇨🇳 China — modern highways and high-speed rail.
-*   🇩🇪 Germany — Autobahns, rail and urban transit.
-*   🇮🇳 India — mountain roads and broad-gauge rail.
-*   🇯🇵 Japan — narrow streets, steep terrain and rail.
-*   🇺🇸 USA — highway geometry and speed-based curves.
-
-Different engineering traditions inspire the profiles. Guidance is simplified for CS2.
 
 ### Quick Start
 
@@ -42,7 +22,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 *   **Network Stats:** length, distance, slope, elevation, height/depth, relief, angles, curve radius, speed limit and compass.
 *   **Smart Labels (Collision Solver):** automatically reposition drawing labels to reduce overlaps. Hide unnecessary cost and mouse tooltips.
 *   **Smooth Glide:** labels glide back into place when space clears, reducing jarring jumps.
-*   **Smart Slope Colors:** green, yellow and red slope guidance adapts to vanilla and custom network assets.
+*   **Smart Slope Colors:** yellow and red slope warnings adapt to vanilla and custom network assets.
 *   **Real Precision:** up to 2 decimal places from raw game measurements, not just extra digits added to already rounded vanilla numbers.
 *   **Custom Labels:** change background and text colors, font size, bold text, decimals and angle arc color.
 *   **Style Presets:** save your favorite label style, switch between Mod and Game styles, and undo style changes.
@@ -51,18 +31,34 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 ### Get Started
 
 *   Click the **Protractor button** (top right) or press **Shift + L** to open CIV Stats.
-*   Smart Labels and Glide can be turned on/off independently.
+*   Smooth Glide can be turned off separately; it requires Smart Labels.
 *   Choose meters, yards or zoning units, Azimuth or Bearing compass.
 *   Vanilla follows native steep-slope warnings. Realistic profiles add advisory slope and curve guidance without changing construction limits.
 *   Hover over controls for quick help.
 *   More settings and optional hotkeys in the Options menu.
 
+
+### New CIV Ruler in 2.0
+
+*   **CIV Ruler:** measure distances, elevation, slopes and live angles with up to 64 points. Close a loop for area and perimeter.
+*   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
+*   **Area tools:** border lengths, perimeter and area for surfaces, extractors, districts and park districts.
+*   **Vertical Clearance:** estimate the gap between crossing networks.
+*   **Rmin and Speed Limits:** minimum curve radius on drawing labels, plus speed comparisons in Replace mode.
+*   **New CIV and Ruler tabs:** customizable colors, sizes and zoom scaling.
+
+### New Realistic Advisor in 2.0
+
+*   **Realistic Slope + Curves:** pick from 5 country profiles for roads and conventional rail (or pick vanilla).
+*   Options menu has more overrides for: mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slope guidance. Native warnings remain.
+*   Guidance is simplified for CS2, and is color indicators only, no construction is stopped.
+
 ### Required Mod + Compatibility
 
 **[Hover Colors (HC)](https://mods.paradoxplaza.com/mods/146044/Windows).**
 
-*   HC works independently, but Civil Engineer requires HC for its color formatting.
-*   **Lightweight visual mods.** No Harmony patches.
+*   HC works independently, but Civil Engineer requires a compatible version of HC.
+*   **Lightweight visual mods.** No Harmony patches. Mostly runs when drawing a road, then goes back to sleep.
 *   **Safe to remove anytime.** No custom objects added to your city. Uninstall returns to vanilla overlapping labels :)
 
 ### Feedback and Support
@@ -86,7 +82,6 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 *   **Smooth Glide:** reduces jarring jumps which can be distracting. Labels glide to their preferred positions as space clears instead of flipping rapidly to a new spot.
 *   **Precision:** uses raw game measurements for decimals, and adaptive network slope limits.
 
-
 ┌──────────────────────────────────────┐
 
 ## Civil Engineer [CIV] · 土木工程师
@@ -103,16 +98,14 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 *   **真实坡度与曲线：** 五国道路及普通铁路参考标准，可选山地道路、旧金山电车/缆车及 S-Bahn 式地铁坡度提示，保留原版警告。
 *   **垂直净空：** 估算交叉网络之间的净空高度。
 *   **最小曲线半径与限速：** 绘制时显示 Rmin，替换道路时比较限速。
-*   **新版 CIV 与测量尺标签页：** 自定义颜色、大小及缩放效果。原有设置保留。
-
-五国参考灵感：中国现代公路与高铁、德国高速公路与轨道交通、印度山地道路与宽轨铁路、日本窄路与山地铁路、美国公路设计。提示针对游戏简化。
+*   **新版 CIV 与测量尺标签页：** 自定义颜色、大小及缩放效果。
 
 ### 主要功能
 
 *   **网络数据面板：** 长度、距离、坡度、高程、高度/深度、高差、角度、曲线半径、限速和方向。
 *   **智能标签（碰撞避让）：** 自动调整标签位置，减少重叠，隐藏多余的费用和鼠标提示。
 *   **平滑移动：** 空间充足时，标签平滑回到原位，减少影响视觉体验的突然跳动。
-*   **智能坡度颜色：** 根据原版及自定义网络资产的坡度限制自动调整绿、黄、红三色提示。
+*   **智能坡度颜色：** 根据原版及自定义路网资产的坡度限制显示黄色和红色警告。
 *   **精准测量：** 使用游戏原始数据，支持最多两位小数，而非简单增加原版数值的小数位。
 *   **自定义标签：** 调整背景颜色、文字颜色、字体大小、粗体、小数位和角度弧线颜色。
 *   **样式预设：** 保存喜欢的样式，快速切换模组与原版样式，撤销样式修改。
@@ -121,14 +114,14 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 ### 使用说明
 
 *   点击量角器图标或按 Shift + L 打开面板。
-*   智能标签和平滑移动可独立开启或关闭。
+*   平滑移动可单独关闭，启用时需要智能标签。
 *   支持米、码和分区网格单位，以及方位角和象限角。
 *   默认模式遵循原版坡度警告；真实设计参考仅提供辅助提示，不改变游戏建造限制。
 *   鼠标悬停在按钮上即可查看帮助，更多设置及自定义快捷键请前往游戏选项菜单。
 
 ### 兼容性
 
-*   **需要前置模组：[Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) 1.5.0 或更新版本。**
+*   **需要前置模组：[Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) 1.5.0 或兼容的更新版本。**
 *   轻量视觉模组，无 Harmony 补丁。
 *   不向存档添加自定义物体，可随时安全卸载，恢复原版效果。
 *   如果卸载 Hover Colors，请同时卸载 Civil Engineer。
@@ -147,21 +140,23 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 
 反馈与建议：[Discord](https://discord.gg/gwXgvtyhjc) | [GitHub](https://github.com/River-Mochi/CS2-CivilEngineer) | [论坛](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
 
-tags: civil engineer, road rail engineer, road tools, precision, slope, gradient, curve radius, angles, collision solver, smart labels, network stats, measurements, clean UI
+tags: road tools, gradient, surveying, topography, alignment, infrastructure, clean UI
 
 </LongDescription>
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail01.jpg" />
 <!--Screenshot, can be set multiple times-->
 <Screenshot Value="Properties/10-image-CollisionSolver.jpg" />
-<Screenshot Value="Properties/15-image-NetworkStats.jpg" />
-<Screenshot Value="Properties/20-image-NetworkStats-Settings.jpg" />
+<Screenshot Value="Properties/15-image-CivStats.jpg" />
+<Screenshot Value="Properties/20-image-CivStats-Settings.jpg" />
+<Screenshot Value="Properties/29-image-Ruler01.jpg" />
+<Screenshot Value="Properties/30-image-Ruler02.jpg" />
 <!--Tag, can be set multiple times-->
 <Tag Value="" />
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/" />
 <!--Version of the mod-->
-<ModVersion Value="2.0.0" />
+<ModVersion Value="2.0.1" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -170,17 +165,12 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <RequiredDLC Value="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Total Ruler: measure horizontal and 3D distances, elevation, slopes and live angles with up to 64 points.
-- Close a loop for area and perimeter. Undo, pause, resume or clear measurements.
-- Measure terrain and bridges, snap to network nodes, and follow road, rail and path curves between nodes.
-- Surface, extractor, district and park district border lengths, perimeter and area.
-- Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance, with optional mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slopes.
-- Vertical clearance estimates between crossing networks; minimum curve radius (Rmin) in drawing labels.
-- Speed limits in Stats and current → replacement speed comparisons in Replace mode.
-- Toggle invisible network visibility.
-- New CIV and Ruler tabs, customizable measurement colors, text, line thickness, point size and zoom scaling.
-- Improved panel layout, UI text scaling and tooltips. Updated all 15 languages.
-- Renamed the short name from CEN to CIV without changing existing saved settings.
+- Vanilla blue-gray is now the default panel style.
+- Recent major changes:
+*   Added CIV Ruler: measure everything, with Surface area + perimeter options.
+*   Added Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance
+* Options menu has more: mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slopes..
+* Added Speed limits
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />

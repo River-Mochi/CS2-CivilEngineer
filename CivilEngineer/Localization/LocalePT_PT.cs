@@ -41,12 +41,13 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Abre o mod necessário no Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Atalhos" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Orientação realista" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Inclinações especiais" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Painel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Atalhos" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Localização do botão do painel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.LauncherLocation)),
-                    "Escolha um canto superior + menu universal de mods ou somente o menu.\n" +
+                    "Escolha um canto superior + menu universal de mods ou apenas o menu.\n" +
                     "\n" +
                     "**Menu universal de mods** = ícone da Paradox no canto inferior direito.\n" +
                     "O botão do canto muda de posição imediatamente."
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "As cores de aviso passam a amarelo ou vermelho para **inclinação e raio mínimo Rmin**.\n" +
                     "- Não altera os limites de construção.\n" +
                     "- Útil com Anarchy quando os avisos do jogo estão desativados.\n" +
+                    "- As inclinações especiais abaixo funcionam com qualquer país, exceto Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** O vermelho segue o aviso de inclinação excessiva do jogo.\n" +
-                    "**EUA:** Vias locais/distribuidoras, autoestradas; ferrovia convencional <2%>.\n" +
-                    "**China:** Vias urbanas, autoestradas; ferrovia mista <0,6%>.\n" +
+                    "**EUA:** Vias locais/distribuidoras, curvas de autoestrada conforme a velocidade; ferrovia convencional <2%>.\n" +
+                    "**China:** Vias urbanas, autoestradas modernas; ferrovia mista <0,6%>.\n" +
                     "**Alemanha:** Vias urbanas/rurais, Autobahn; ferrovia principal <1,25%, Rmin 300 m>.\n" +
                     "**Índia:** Vias distritais, estradas nacionais e vias rápidas; bitola larga <cerca de 0,67%>.\n" +
                     "**Japão:** Vias urbanas estreitas, autoestradas; ferrovia convencional <2,5%>.\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Referências de estradas de montanha (EUA)**\n" +
                     "- <Vias locais/distribuidoras: 9–17%> (até 60 mph).\n" +
-                    "- <Autoestradas: 5–6%> (intervalos de 50–60 mph).\n" +
+                    "- <Autoestradas: 5–6%> (intervalos de 50–60 mph).\n\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Elétricos de São Francisco" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**Exemplo de inclinação J-Church:** <9%>.\n" +
                     "Aplica-se a carris de elétrico e ruas com elétrico.\n" +
                     "Escolhe apenas uma opção de São Francisco.\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Elétricos de cabo de São Francisco" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**Exemplo de inclinação Powell-Hyde:** <21%>.\n" +
                     "Usa carris de elétrico e ruas com elétrico para simular elétricos de cabo.\n" +
                     "Escolhe apenas uma opção de São Francisco.\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Metro estilo S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Linhas urbanas íngremes de passageiros:** referência de inclinação de <4%>.\n" +
                     "Aplica-se ao metro, não a linhas de mercadorias ou principais.\n" +
+                    "▪ Funciona com qualquer perfil de país; inativo no Vanilla.\n" +
                     "\n" +
-                    "Apenas cores de aviso; os limites do jogo não mudam."
+                    "▪ Apenas cores de aviso; os limites do jogo não mudam."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "EUA" },
@@ -130,18 +136,18 @@ namespace CivilEngineer
                     "Escolha **Preto minimalista** ou **Azul-acinzentado do jogo**.\n" +
                     "A opacidade altera apenas o fundo."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Preto minimalista (predefinição)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Azul-acinzentado do jogo" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Preto minimalista" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Azul-acinzentado do jogo (predefinição)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacidade do painel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
-                    "Ajusta somente o **fundo do painel**.\n" +
+                    "Ajusta apenas o **fundo do painel**.\n" +
                     "Texto e ícones continuam opacos."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Registar limites de inclinação" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
-                    "Registra os limites de inclinação de vias, caminhos e carris carregados em <CivilEngineer.log>.\n" +
+                    "Regista os limites de inclinação de vias, caminhos e carris carregados em <CivilEngineer.log>.\n" +
                     "\n" +
                     "O relatório explica o limite atual do jogo e o do ativo carregado."
                 },
@@ -163,7 +169,7 @@ namespace CivilEngineer
                     "**Ativado (recomendado):** Abre ao traçar vias, caminhos ou carris.\n" +
                     "**Desativado:** Abre com o botão do transferidor ou o atalho do painel.\n" +
                     "\n" +
-                    "- Os etiquetas inteligentes funcionam mesmo com o painel fechado.\n" +
+                    "- As etiquetas inteligentes funcionam mesmo com o painel fechado.\n" +
                     "- Arraste para mover; a posição é guardada automaticamente.\n" +
                     "- X fecha temporariamente. Com a abertura automática ativa, o painel volta na próxima ferramenta de traçado."
                 },
@@ -174,13 +180,13 @@ namespace CivilEngineer
                     "- Melhor posicionamento, menos sobreposição.\n" +
                     "- Oculta custos e sugestões do rato; mantém medidas e avisos.\n" +
                     "\n" +
-                    "Predefinição: <L>. Remova o atalho se não precisar."
+                    "<Sem atalho por predefinição>. Escolha o seu atalho."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Etiquetas inteligentes" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Olho, mostrar/ocultar etiquetas" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)),
-                    "Mostra ou oculta imediatamente os etiquetas de medição ao traçar redes.\n" +
+                    "Mostra ou oculta imediatamente as etiquetas de medição ao traçar redes.\n" +
                     "\n" +
                     "<Sem atalho por predefinição>. Escolha o seu atalho."
                 },
@@ -188,7 +194,7 @@ namespace CivilEngineer
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Retorno suave" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)),
-                    "Ativa ou desativa o **Retorno suave** dos etiquetas de traçado.\n" +
+                    "Ativa ou desativa o **Retorno suave** das etiquetas de traçado.\n" +
                     "Requer etiquetas inteligentes.\n" +
                     "\n" +
                     "<Sem atalho por predefinição>. Remova os atalhos desnecessários."

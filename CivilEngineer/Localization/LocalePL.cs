@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Otwórz wymagany mod w Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Skróty" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistyczne wskazówki" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Specjalne nachylenia" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Skróty" },
 
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "Kolory ostrzegawcze zmieniają się na żółte lub czerwone dla **nachylenia i promienia Rmin**.\n" +
                     "- Nie zmienia limitów budowy.\n" +
                     "- Przydatne z Anarchy, gdy ostrzeżenia gry są wyłączone.\n" +
+                    "- Poniższe specjalne nachylenia działają z każdym profilem kraju, ale nie z Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Czerwony odpowiada ostrzeżeniu gry o zbyt dużym nachyleniu.\n" +
-                    "**USA:** Drogi lokalne/zbiorcze, autostrady; kolej konwencjonalna <2%>.\n" +
-                    "**Chiny:** Drogi miejskie, autostrady; kolej mieszana <0,6%>.\n" +
+                    "**USA:** Drogi lokalne/zbiorcze, łuki autostrad zależne od prędkości; kolej konwencjonalna <2%>.\n" +
+                    "**Chiny:** Drogi miejskie, nowoczesne autostrady; kolej mieszana <0,6%>.\n" +
                     "**Niemcy:** Drogi miejskie/wiejskie, Autobahn; kolej główna <1,25%, Rmin 300 m>.\n" +
                     "**Indie:** Drogi okręgowe, główne i ekspresowe; kolej szerokotorowa <ok. 0,67%>.\n" +
                     "**Japonia:** Wąskie drogi miejskie, autostrady; kolej konwencjonalna <2,5%>.\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Wartości dla dróg górskich (USA)**\n" +
                     "- <Drogi lokalne/zbiorcze: 9–17%> (do 60 mph).\n" +
-                    "- <Autostrady: 5–6%> (zakres 50–60 mph).\n" +
+                    "- <Autostrady: 5–6%> (zakres 50–60 mph).\n\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Tramwaje w San Francisco" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**Przykład nachylenia J-Church:** <9%>.\n" +
                     "Dotyczy torów tramwajowych i ulic z tramwajami.\n" +
                     "Wybierz tylko jedną opcję San Francisco.\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Tramwaje linowe w San Francisco" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**Przykład nachylenia Powell-Hyde:** <21%>.\n" +
                     "Tory i ulice tramwajowe służą do odwzorowania tramwajów linowych.\n" +
                     "Wybierz tylko jedną opcję San Francisco.\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Metro w stylu S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Strome miejskie trasy pasażerskie:** nachylenie odniesienia <4%>.\n" +
                     "Dotyczy metra, nie kolei towarowej ani głównych linii.\n" +
+                    "▪ Działa z każdym profilem kraju; nie działa w Vanilla.\n" +
                     "\n" +
-                    "Tylko kolory ostrzegawcze; limity gry bez zmian."
+                    "▪ Tylko kolory ostrzegawcze; limity gry bez zmian."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
@@ -130,8 +136,8 @@ namespace CivilEngineer
                     "Wybierz **Minimalistyczny czarny** lub **Niebieskoszary jak w grze**.\n" +
                     "Krycie zmienia tylko tło."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistyczny czarny (domyślnie)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Niebieskoszary jak w grze" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistyczny czarny" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Niebieskoszary jak w grze (domyślnie)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Krycie panelu" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -174,7 +180,7 @@ namespace CivilEngineer
                     "- Lepsze rozmieszczenie, mniej nakładania.\n" +
                     "- Ukrywa koszt i podpowiedzi myszy; pozostawia pomiary i ostrzeżenia.\n" +
                     "\n" +
-                    "Domyślnie: <L>. Usuń skrót, jeśli niepotrzebny."
+                    "<Domyślnie bez przypisania>. Wybierz własny skrót."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Sprytne etykiety" },
 

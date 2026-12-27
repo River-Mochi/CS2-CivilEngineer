@@ -40,8 +40,8 @@ namespace CivilEngineer.Systems
             try
             {
                 MethodInfo? method = typeof(GuideLinesSystem).GetMethod("DrawAngleIndicator",
-                    BindingFlags.NonPublic | BindingFlags.Static);
-                if (method == null) throw new MissingMethodException("GuideLinesSystem.DrawAngleIndicator");
+                    BindingFlags.NonPublic | BindingFlags.Static)
+                    ?? throw new MissingMethodException("GuideLinesSystem.DrawAngleIndicator");
                 m_DrawNativeAngle = (DrawNativeAngle)Delegate.CreateDelegate(typeof(DrawNativeAngle), method);
             }
             catch (Exception exception)

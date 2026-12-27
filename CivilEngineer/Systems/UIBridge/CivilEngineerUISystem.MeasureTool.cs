@@ -53,7 +53,6 @@ namespace CivilEngineer.UI
         private ValueBinding<float> m_MeasureBackgroundB = null!;
         private ValueBinding<float> m_MeasureBackgroundA = null!;
         private ValueBinding<float> m_MeasureZoomScale = null!;
-        private bool m_MeasureStyleDirty;
         private float m_MeasureStyleChangeTime;
         private readonly StringBuilder m_MeasureLabelText = new(1024);
 
@@ -63,14 +62,14 @@ namespace CivilEngineer.UI
             m_MeasureCamera = World.GetOrCreateSystemManaged<Game.Rendering.CameraUpdateSystem>();
             m_MeasureActive = AddValueBinding("MeasureActive", false);
             m_RulerPanelOpen = AddValueBinding("RulerPanelOpen", false);
-            m_RulerSettingsOpen = AddValueBinding("RulerSettingsOpen", true);
+            m_RulerSettingsOpen = AddValueBinding("RulerSettingsOpen", Mod.Settings?.RulerSettingsExpanded ?? true);
             m_MeasureZoomScale = AddValueBinding("MeasureZoomScale", 1f);
             RegisterAreaMeasureBindings();
             m_MeasureState = AddValueBinding("MeasureState", 0);
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
             m_MeasureLabels = AddValueBinding("MeasureLabels", string.Empty);
             m_MeasurePointCount = AddValueBinding("MeasurePointCount", 0);
-            AddValueBinding("MeasureMaxPoints", MeasureToolSystem.MaxPoints);
+            AddValueBinding("MeasureMaxPoints", MeasureToolSystem.kMaxPoints);
             m_MeasureClosed = AddValueBinding("MeasureClosed", false);
             m_CanFillSurface = AddValueBinding("CanFillSurface", false);
             m_SurfaceFillFeedback = AddValueBinding("SurfaceFillFeedback", string.Empty);
@@ -83,11 +82,11 @@ namespace CivilEngineer.UI
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
             m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? false);
             m_MeasureCurvedBoundary = AddValueBinding("MeasureCurvedBoundary", false);
-            m_MeasureLineR = AddValueBinding("MeasureLineR", CivilEngineerSettings.kDefaultMeasureLineR);
-            m_MeasureLineG = AddValueBinding("MeasureLineG", CivilEngineerSettings.kDefaultMeasureLineG);
-            m_MeasureLineB = AddValueBinding("MeasureLineB", CivilEngineerSettings.kDefaultMeasureLineB);
-            m_MeasureLineWidth = AddValueBinding("MeasureLineWidth", CivilEngineerSettings.kDefaultMeasureLineWidth);
-            m_MeasurePointPercent = AddValueBinding("MeasurePointPercent", 100);
+            m_MeasureLineR = AddValueBinding("MeasureLineR", Mod.Settings?.MeasureLineR ?? CivilEngineerSettings.kDefaultMeasureLineR);
+            m_MeasureLineG = AddValueBinding("MeasureLineG", Mod.Settings?.MeasureLineG ?? CivilEngineerSettings.kDefaultMeasureLineG);
+            m_MeasureLineB = AddValueBinding("MeasureLineB", Mod.Settings?.MeasureLineB ?? CivilEngineerSettings.kDefaultMeasureLineB);
+            m_MeasureLineWidth = AddValueBinding("MeasureLineWidth", Mod.Settings?.MeasureLineWidth ?? CivilEngineerSettings.kDefaultMeasureLineWidth);
+            m_MeasurePointPercent = AddValueBinding("MeasurePointPercent", Mod.Settings?.MeasurePointPercent ?? 100);
             m_MeasureGeometryScaleWithZoom = AddValueBinding("MeasureGeometryScaleWithZoom", Mod.Settings?.MeasureGeometryScaleWithZoom ?? true);
             m_MeasureTextR = AddValueBinding("MeasureTextR", Mod.Settings?.MeasureTextR ?? 1f);
             m_MeasureTextG = AddValueBinding("MeasureTextG", Mod.Settings?.MeasureTextG ?? 227f / 255f);
@@ -115,8 +114,7 @@ namespace CivilEngineer.UI
             {
                 if (m_RulerOpen && Handoff.Acquired) m_MeasureTool.RequestSurfaceFill();
             }));
-            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRulerSettingsOpen",
-                open => { if (m_RulerOpen) UpdateIfChanged(m_RulerSettingsOpen, open); }));
+            AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRulerSettingsOpen", SetRulerSettingsPreference));
             AddBinding(new TriggerBinding(Mod.ModId, "ResumeMeasure", ResumeMeasure));
             AddBinding(new TriggerBinding(Mod.ModId, "ClearMeasure", ClearMeasure));
         }
@@ -144,9 +142,21 @@ namespace CivilEngineer.UI
             Mod.Settings.ApplyAndSave();
         }
 
+        private void SetRulerSettingsPreference(bool open)
+        {
+            CivilEngineerSettings? settings = Mod.Settings;
+            if (settings == null || !m_RulerOpen) return;
+            if (settings.RulerSettingsExpanded != open)
+            {
+                settings.RulerSettingsExpanded = open;
+                settings.ApplyAndSave();
+            }
+            UpdateIfChanged(m_RulerSettingsOpen, open);
+        }
+
         private void MarkMeasureAppearanceDirty()
         {
-            m_MeasureStyleDirty = true;
+            Mod.Settings?.MarkAppearanceSavePending();
             m_MeasureStyleChangeTime = UnityEngine.Time.unscaledTime;
         }
 
@@ -174,16 +184,17 @@ namespace CivilEngineer.UI
         private void SetMeasureTextPercent(int percent)
         {
             if (Mod.Settings == null || !m_RulerOpen) return;
-            Mod.Settings.MeasureTextPercent = math.clamp(percent, 70, 200);
-            MarkMeasureAppearanceDirty();
+            percent = math.clamp(percent, 70, 200);
+            if (Mod.Settings.MeasureTextPercent == percent) return;
+            Mod.Settings.MeasureTextPercent = percent;
+            Mod.Settings.ApplyAndSave();
         }
 
         private void ResetMeasureTextStyle()
         {
             if (Mod.Settings == null || !m_RulerOpen) return;
             Mod.Settings.ResetMeasureTextStyle();
-            MarkMeasureAppearanceDirty();
-            SaveMeasureLineStyle();
+            Mod.Settings.ApplyAndSave();
         }
 
         private void ResetMeasureBackgroundColor()
@@ -191,8 +202,7 @@ namespace CivilEngineer.UI
             CivilEngineerSettings? settings = Mod.Settings;
             if (settings == null || !m_RulerOpen) return;
             settings.ResetMeasureBackgroundStyle();
-            MarkMeasureAppearanceDirty();
-            SaveMeasureLineStyle();
+            settings.ApplyAndSave();
         }
 
         private void SetMeasureLineColor(float r, float g, float b)
@@ -203,37 +213,38 @@ namespace CivilEngineer.UI
             settings.MeasureLineR = math.saturate(r);
             settings.MeasureLineG = math.saturate(g);
             settings.MeasureLineB = math.saturate(b);
-            m_MeasureStyleDirty = true;
-            m_MeasureStyleChangeTime = UnityEngine.Time.unscaledTime;
+            MarkMeasureAppearanceDirty();
         }
 
         private void SetMeasureLineWidthPercent(int percent)
         {
             if (Mod.Settings == null || !m_RulerOpen) return;
-            Mod.Settings.MeasureLineWidth = CivilEngineerSettings.kDefaultMeasureLineWidth * (math.clamp(percent, 10, 300) / 100f);
-            MarkMeasureAppearanceDirty();
+            float width = CivilEngineerSettings.kDefaultMeasureLineWidth * (math.clamp(percent, 10, 300) / 100f);
+            if (ApproxEqual(Mod.Settings.MeasureLineWidth, width)) return;
+            Mod.Settings.MeasureLineWidth = width;
+            Mod.Settings.ApplyAndSave();
         }
 
         private void SetMeasurePointPercent(int percent)
         {
             if (Mod.Settings == null || !m_RulerOpen) return;
-            Mod.Settings.MeasurePointPercent = math.clamp(percent, 0, 300);
-            MarkMeasureAppearanceDirty();
+            percent = math.clamp(percent, 0, 300);
+            if (Mod.Settings.MeasurePointPercent == percent) return;
+            Mod.Settings.MeasurePointPercent = percent;
+            Mod.Settings.ApplyAndSave();
         }
 
         private void SetMeasureGeometryScaleWithZoom(bool enabled)
         {
             if (Mod.Settings == null || !m_RulerOpen) return;
+            if (Mod.Settings.MeasureGeometryScaleWithZoom == enabled) return;
             Mod.Settings.MeasureGeometryScaleWithZoom = enabled;
-            MarkMeasureAppearanceDirty();
-            SaveMeasureLineStyle();
+            Mod.Settings.ApplyAndSave();
         }
 
         private void SaveMeasureLineStyle()
         {
-            if (!m_MeasureStyleDirty || Mod.Settings == null) return;
-            m_MeasureStyleDirty = false;
-            Mod.Settings.ApplyAndSave();
+            Mod.Settings?.FlushPendingAppearanceSave();
         }
 
         private void ResetMeasureLineColor()
@@ -242,8 +253,7 @@ namespace CivilEngineer.UI
             Mod.Settings.MeasureLineR = CivilEngineerSettings.kDefaultMeasureLineR;
             Mod.Settings.MeasureLineG = CivilEngineerSettings.kDefaultMeasureLineG;
             Mod.Settings.MeasureLineB = CivilEngineerSettings.kDefaultMeasureLineB;
-            m_MeasureStyleDirty = true;
-            SaveMeasureLineStyle();
+            Mod.Settings.ApplyAndSave();
         }
 
         private void ResumeMeasure()
@@ -287,12 +297,14 @@ namespace CivilEngineer.UI
             UpdateIfChanged(m_CanFillSurface, showRuler && Handoff.Acquired && m_MeasureTool.CanFillSurface);
             UpdateIfChanged(m_SurfaceFillFeedback, showRuler ? m_MeasureTool.SurfaceFillFeedback : string.Empty);
             UpdateIfChanged(m_MeasureCurvedBoundary, showRuler && m_MeasureTool.CurvedBoundary);
-            if (!m_RulerOpen || (m_MeasureStyleDirty && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
+            if (!m_RulerOpen || (Mod.Settings?.HasPendingAppearanceSave == true
+                && UnityEngine.Time.unscaledTime - m_MeasureStyleChangeTime >= 0.4f))
                 SaveMeasureLineStyle();
             UpdateIfChanged(m_MeasureArea, showRuler && m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
                 ? m_MeasureTool.Area.ToString("F2", CultureInfo.InvariantCulture) : string.Empty);
             if (showRuler && Mod.Settings != null)
             {
+                UpdateIfChanged(m_RulerSettingsOpen, Mod.Settings.RulerSettingsExpanded);
                 UpdateIfChanged(m_MeasureSurface, Mod.Settings.MeasureSurface);
                 UpdateIfChanged(m_MeasureSnapNodes, Mod.Settings.MeasureSnapNodes);
                 UpdateIfChanged(m_MeasureSegmentSlopes, Mod.Settings.MeasureSegmentSlopes);
@@ -329,8 +341,8 @@ namespace CivilEngineer.UI
             if (camera == null) camera = UnityEngine.Camera.main;
             if (camera == null || !m_MeasureTool.HasDistance) return string.Empty;
             FixedLabelPositions positions = default;
-            var terrain = m_RoadEngineerTerrain;
-            var heightData = terrain != null ? terrain.GetHeightData() : default;
+            Game.Simulation.TerrainSystem? terrain = m_RoadEngineerTerrain;
+            Game.Simulation.TerrainHeightData heightData = terrain != null ? terrain.GetHeightData() : default;
             m_MeasureLabelText.Clear();
             // The area label gets first choice of space; segment labels yield to it.
             if (m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
@@ -339,7 +351,7 @@ namespace CivilEngineer.UI
                 positions.ReserveArea(areaPosition);
                 AppendMeasureLabel(-1, areaPosition, m_MeasureTool.Area, float.NaN);
             }
-            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.MaxPoints + 1; i--)
+            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.kMaxPoints + 1; i--)
             {
                 MeasureToolSystem.MeasuredSegment segment = m_MeasureTool.GetSegment(i);
                 float3 a = segment.Start;

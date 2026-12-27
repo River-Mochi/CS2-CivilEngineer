@@ -34,8 +34,13 @@ namespace CivilEngineer
         internal const string kToggleRoadLabelsActionName = "ToggleRoadLabels";
         internal const string kToggleSmoothGlideActionName = "ToggleSmoothGlide";
 
+        // AssemblyVersion is fixed for cross-mod compatibility; FileVersion tracks the release.
         public static readonly string ModVersion =
-            Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
+            Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version is string fileVersion
+                && System.Version.TryParse(fileVersion, out System.Version? version)
+                && version != null && version.Build >= 0
+                ? version.ToString(3)
+                : "Unknown";
 
 #if DEBUG
         public const string BuildDisplayName = "Debug";
@@ -95,6 +100,10 @@ namespace CivilEngineer
                 setting,
                 new CivilEngineerSettings(this));
 
+            LogUtils.Info(() => $"{ModTag} Loaded settings: CIV font {setting.RoadLabelFontPercent}%, "
+                + $"Ruler line {System.Math.Round(setting.MeasureLineWidth / CivilEngineerSettings.kDefaultMeasureLineWidth * 100f)}%, "
+                + $"points {setting.MeasurePointPercent}%, text {setting.MeasureTextPercent}%.");
+
             setting.RegisterInOptionsUI();
             setting.RegisterKeyBindings();
 
@@ -120,6 +129,7 @@ namespace CivilEngineer
 
         public void OnDispose()
         {
+            Settings?.FlushPendingAppearanceSave();
             Handoff.Release();
             Settings?.UnregisterInOptionsUI();
             Settings = null;

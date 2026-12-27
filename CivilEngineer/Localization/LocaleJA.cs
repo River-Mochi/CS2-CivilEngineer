@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Paradox Modsで必須Modを開きます。" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "キー設定" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "現実の設計基準" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "特別な勾配基準" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "パネル" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "キー設定" },
 
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "**勾配と最小曲線半径Rmin**の参考値に応じて黄色または赤で表示します。\n" +
                     "- 建設制限は変わりません。\n" +
                     "- Anarchyでゲームの警告を無効にしているときにも便利です。\n" +
+                    "- 下の特別な勾配基準はどの国とも併用できます（バニラを除く）。\n" +
                     "\n" +
                     "**バニラ:** 赤はゲームの急勾配警告に従います。\n" +
-                    "**米国:** 生活道路・集散道路、高速道路、在来鉄道<2%>。\n" +
-                    "**中国:** 都市道路、高速道路、貨客混用鉄道<0.6%>。\n" +
+                    "**米国:** 生活道路・集散道路、速度に応じた高速道路の曲線、在来鉄道<2%>。\n" +
+                    "**中国:** 都市道路、近代的な高速道路、貨客混用鉄道<0.6%>。\n" +
                     "**ドイツ:** 都市・地方道路、アウトバーン、幹線鉄道<1.25%、Rmin 300 m>。\n" +
                     "**インド:** 地区道路、幹線道路、高速道路、広軌鉄道<約0.67%>。\n" +
                     "**日本:** 狭い都市道路、高速道路、在来鉄道<2.5%>。\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**山岳道路の参考値（米国）**\n" +
                     "- <生活道路・集散道路: 9–17%>（60 mph以下）。\n" +
-                    "- <高速道路: 5–6%>（50–60 mph帯）。\n" +
+                    "- <高速道路: 5–6%>（50–60 mph帯）。\n\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "サンフランシスコの路面電車" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**J-Church線の勾配例:** <9%>。\n" +
                     "路面電車の専用軌道と併用軌道の道路に適用します。\n" +
                     "サンフランシスコの設定はどちらか一つを選択します。\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "サンフランシスコのケーブルカー" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**Powell-Hyde線の勾配例:** <21%>。\n" +
                     "路面電車の専用・併用軌道でケーブルカーを再現します。\n" +
                     "サンフランシスコの設定はどちらか一つを選択します。\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Sバーン風地下鉄" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**急勾配の都市旅客路線:** 勾配参考値<4%>。\n" +
                     "地下鉄向けで、貨物・幹線鉄道には適用しません。\n" +
+                    "▪ どの国の基準とも併用可能。バニラでは無効です。\n" +
                     "\n" +
-                    "色の目安のみ。ゲームの建設制限は変わりません。"
+                    "▪ 色の目安のみ。ゲームの建設制限は変わりません。"
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "バニラ" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "米国" },
@@ -130,8 +136,8 @@ namespace CivilEngineer
                     "**シンプルな黒**または**ゲーム風の青灰色**を選択します。\n" +
                     "不透明度は背景にのみ適用します。"
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "シンプルな黒（既定）" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "ゲーム風の青灰色" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "シンプルな黒" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "ゲーム風の青灰色（既定）" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ パネルの不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -174,7 +180,7 @@ namespace CivilEngineer
                     "- 配置を改善し、重なりを減らします。\n" +
                     "- 費用とマウスのヒントを非表示にし、測定値と警告は残します。\n" +
                     "\n" +
-                    "既定: <L>。不要ならショートカットを解除してください。"
+                    "<既定では未割り当て>。好きなショートカットを設定できます。"
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "スマートラベル" },
 

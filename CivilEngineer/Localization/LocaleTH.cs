@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "เปิดม็อดที่จำเป็นใน Paradox Mods" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "ปุ่มลัด" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "แนวทางสมจริง" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "เกณฑ์ความชันพิเศษ" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "แผง" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "ปุ่มลัด" },
 
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "สีเตือนเปลี่ยนเป็นเหลืองหรือแดงสำหรับ **ความชันและรัศมีโค้งต่ำสุด Rmin**\n" +
                     "- ไม่เปลี่ยนขีดจำกัดการก่อสร้าง\n" +
                     "- มีประโยชน์เมื่อใช้ Anarchy และปิดคำเตือนของเกม\n" +
+                    "- เกณฑ์ความชันพิเศษด้านล่างใช้ร่วมกับโปรไฟล์ทุกประเทศได้ ยกเว้น วานิลลา\n" +
                     "\n" +
                     "**วานิลลา:** สีแดงอิงตามคำเตือนความชันเกินของเกม\n" +
-                    "**สหรัฐฯ:** ถนนท้องถิ่น/ถนนรวมการจราจร ทางด่วน รถไฟทั่วไป <2%>\n" +
-                    "**จีน:** ถนนในเมือง ทางหลวง รถไฟโดยสารและสินค้า <0.6%>\n" +
+                    "**สหรัฐฯ:** ถนนท้องถิ่น/ถนนรวมการจราจร โค้งทางด่วนตามความเร็ว รถไฟทั่วไป <2%>\n" +
+                    "**จีน:** ถนนในเมือง ทางหลวงสมัยใหม่ รถไฟโดยสารและสินค้า <0.6%>\n" +
                     "**เยอรมนี:** ถนนในเมือง/ชนบท ออโตบาห์น รถไฟสายหลัก <1.25%, Rmin 300 m>\n" +
                     "**อินเดีย:** ถนนระดับเขต ทางหลวง ทางด่วน รถไฟรางกว้าง <ประมาณ 0.67%>\n" +
                     "**ญี่ปุ่น:** ถนนในเมืองแคบ ทางหลวง รถไฟทั่วไป <2.5%>\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**ค่าอ้างอิงถนนภูเขา (สหรัฐฯ)**\n" +
                     "- <ถนนท้องถิ่น/ถนนรวมการจราจร: 9–17%> (ไม่เกิน 60 mph)\n" +
-                    "- <ทางหลวง: 5–6%> (ช่วง 50–60 mph)\n" +
+                    "- <ทางหลวง: 5–6%> (ช่วง 50–60 mph)\n\n" +
+                    "▪ ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลในวานิลลา\n" +
                     "\n" +
-                    "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
+                    "▪ เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "รถรางซานฟรานซิสโก" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**ตัวอย่างความชันสาย J-Church:** <9%>\n" +
                     "ใช้กับรางรถรางและถนนที่มีรางรถราง\n" +
                     "เลือกตัวเลือกซานฟรานซิสโกได้เพียงหนึ่งแบบ\n" +
+                    "▪ ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลในวานิลลา\n" +
                     "\n" +
-                    "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
+                    "▪ เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "รถรางลากสายเคเบิลซานฟรานซิสโก" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**ตัวอย่างความชันสาย Powell-Hyde:** <21%>\n" +
                     "ใช้รางรถรางและถนนที่มีรางเพื่อจำลองรถรางลากสายเคเบิล\n" +
                     "เลือกตัวเลือกซานฟรานซิสโกได้เพียงหนึ่งแบบ\n" +
+                    "▪ ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลในวานิลลา\n" +
                     "\n" +
-                    "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
+                    "▪ เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "รถไฟใต้ดินแบบ S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**เส้นทางผู้โดยสารในเมืองที่ลาดชัน:** ความชันอ้างอิง <4%>\n" +
                     "ใช้กับรถไฟใต้ดิน ไม่ใช่รถไฟสินค้าหรือสายหลัก\n" +
+                    "▪ ใช้ร่วมกับโปรไฟล์ทุกประเทศได้ แต่ไม่มีผลในวานิลลา\n" +
                     "\n" +
-                    "เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
+                    "▪ เปลี่ยนเพียงสีเตือน ขีดจำกัดของเกมไม่เปลี่ยน"
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "วานิลลา" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "สหรัฐฯ" },
@@ -130,8 +136,8 @@ namespace CivilEngineer
                     "เลือก **ดำเรียบ** หรือ **น้ำเงินเทาแบบเกม**\n" +
                     "ความทึบเปลี่ยนเฉพาะพื้นหลัง"
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "ดำเรียบ (ค่าเริ่มต้น)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "น้ำเงินเทาแบบเกม" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "ดำเรียบ" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "น้ำเงินเทาแบบเกม (ค่าเริ่มต้น)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ ความทึบของแผง" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -174,7 +180,7 @@ namespace CivilEngineer
                     "- จัดวางดีขึ้น ลดการซ้อนทับ\n" +
                     "- ซ่อนค่าก่อสร้างและคำแนะนำเมาส์ แต่คงค่าการวัดและคำเตือน\n" +
                     "\n" +
-                    "ค่าเริ่มต้น: <L> ลบปุ่มลัดได้หากไม่ต้องการ"
+                    "<ยังไม่กำหนดปุ่มลัด> เลือกปุ่มลัดเองได้"
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "ป้ายอัจฉริยะ" },
 

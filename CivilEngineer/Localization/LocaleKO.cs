@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Paradox Mods에서 필수 모드를 엽니다." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "키 설정" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "현실적인 설계 안내" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "특수 경사 기준" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "패널" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "키 설정" },
 
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "**경사와 최소 곡선 반경 Rmin**에 따라 안내 색상이 노란색 또는 빨간색으로 바뀝니다.\n" +
                     "- 건설 제한은 변경하지 않습니다.\n" +
                     "- Anarchy로 게임 경고를 끈 경우에도 유용합니다.\n" +
+                    "- 아래 특수 경사 기준은 모든 국가 프로필과 함께 사용할 수 있습니다(바닐라 제외).\n" +
                     "\n" +
                     "**바닐라:** 빨간색은 게임의 과도한 경사 경고를 따릅니다.\n" +
-                    "**미국:** 국지·집산 도로, 고속도로; 일반 철도 <2%>.\n" +
-                    "**중국:** 도시 도로, 고속도로; 여객·화물 혼용 철도 <0.6%>.\n" +
+                    "**미국:** 국지·집산 도로, 속도에 따른 고속도로 곡선; 일반 철도 <2%>.\n" +
+                    "**중국:** 도시 도로, 현대식 고속도로; 여객·화물 혼용 철도 <0.6%>.\n" +
                     "**독일:** 도시·지방 도로, 아우토반; 간선 철도 <1.25%, Rmin 300 m>.\n" +
                     "**인도:** 지역 도로, 간선·고속도로; 광궤 철도 <약 0.67%>.\n" +
                     "**일본:** 좁은 도시 도로, 고속도로; 일반 철도 <2.5%>.\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**산악 도로 참고값(미국)**\n" +
                     "- <국지·집산 도로: 9–17%> (60 mph 이하).\n" +
-                    "- <고속도로: 5–6%> (50–60 mph 구간).\n" +
+                    "- <고속도로: 5–6%> (50–60 mph 구간).\n\n" +
+                    "▪ 모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
-                    "안내 색상만 바뀌며 게임 제한은 그대로입니다."
+                    "▪ 안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "샌프란시스코 트램" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**J-Church 경사 사례:** <9%>.\n" +
                     "트램 선로와 트램이 있는 도로에 적용됩니다.\n" +
                     "샌프란시스코 옵션은 하나만 선택하세요.\n" +
+                    "▪ 모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
-                    "안내 색상만 바뀌며 게임 제한은 그대로입니다."
+                    "▪ 안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "샌프란시스코 케이블카" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**Powell-Hyde 경사 사례:** <21%>.\n" +
                     "트램 선로와 트램이 있는 도로로 케이블카를 표현합니다.\n" +
                     "샌프란시스코 옵션은 하나만 선택하세요.\n" +
+                    "▪ 모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
-                    "안내 색상만 바뀌며 게임 제한은 그대로입니다."
+                    "▪ 안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "S-Bahn 스타일 지하철" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**가파른 도시 여객 노선:** 경사 참고값 <4%>.\n" +
                     "지하철에 적용하며 화물·간선 철도에는 적용하지 않습니다.\n" +
+                    "▪ 모든 국가 프로필과 함께 사용 가능하며 바닐라에서는 적용되지 않습니다.\n" +
                     "\n" +
-                    "안내 색상만 바뀌며 게임 제한은 그대로입니다."
+                    "▪ 안내 색상만 바뀌며 게임 제한은 그대로입니다."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "바닐라" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "미국" },
@@ -130,8 +136,8 @@ namespace CivilEngineer
                     "**미니멀 블랙** 또는 **게임의 청회색**을 선택합니다.\n" +
                     "불투명도는 배경에만 적용됩니다."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "미니멀 블랙 (기본)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "게임의 청회색" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "미니멀 블랙" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "게임의 청회색 (기본)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 패널 불투명도" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -174,7 +180,7 @@ namespace CivilEngineer
                     "- 더 나은 배치, 겹침 감소.\n" +
                     "- 비용과 마우스 힌트를 숨기고 측정값과 경고는 유지합니다.\n" +
                     "\n" +
-                    "기본: <L>. 필요 없으면 단축키를 해제하세요."
+                    "<기본적으로 미지정>. 원하는 단축키를 설정하세요."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "스마트 라벨" },
 

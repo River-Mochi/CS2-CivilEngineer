@@ -4,13 +4,13 @@
 
 Better measurements. Fewer overlapping labels. Cleaner road guides.
 
-## Civil Engineer 2.0 — Total Ruler (in development)
+## Civil Engineer 2.0 — CIV Ruler
 
 **Measure everything — roads, rails, paths, terrain, bridges and areas.**
 
 The new Ruler lets you measure anywhere without building anything.
 
-- **Total Ruler:** up to 64 points for horizontal and 3D distances, elevations, slopes and live angles. Close a loop for area and perimeter; pause, resume, undo or clear.
+- **CIV Ruler:** up to 64 points for horizontal and 3D distances, elevations, slopes and live angles. Close a loop for area and perimeter; pause, resume, undo or clear.
 - **Network snapping and curve following:** measure terrain, bridges and connected roads, rails and paths, including points between nodes.
 - **Area tools:** measure border lengths, perimeter and area for surfaces, extractors, districts and park districts.
 - **Realistic Slope + Curves:** optional slope and curve-radius guidance for roads and conventional rail, inspired by the USA, Germany, China, Japan and India.
@@ -18,8 +18,6 @@ The new Ruler lets you measure anywhere without building anything.
 - **Rmin and speed limits:** minimum curve radius in drawing labels, speed limits in Stats and current → replacement speed comparisons in Replace mode.
 - **Show Invisible:** toggle marker visibility.
 - **New CIV and Ruler tabs:** customizable measurement appearance, zoom scaling, improved layout and game UI text scaling. All 15 languages updated.
-
-The short name is now **CIV**. Existing settings are preserved.
 
 Smart Labels, Smooth Glide and Network Stats remain available. The new guidance is advisory; it does not change vanilla construction restrictions.
 
@@ -38,7 +36,7 @@ Smart Labels, Smooth Glide and Network Stats remain available. The new guidance 
 ## Get started
 
 - **Protractor button** or **Shift + L:** open/close the panel.
-- **L:** toggle Smart Labels.
+- **Smart Labels:** assign an optional shortcut in Options (unbound by default).
 - **Smooth Glide:** assign an optional shortcut in Options (unbound by default).
 - **Eye:** show/hide drawing labels.
 - **Gear:** show/hide settings.
@@ -49,7 +47,7 @@ With Auto show enabled, the panel opens when drawing roads, paths or tracks. The
 
 Settings save automatically. Use Save 1 / Load 1 for a favorite appearance, or Undo style to restore the previous look.
 
-## Total Ruler
+## CIV Ruler
 
 Measure anywhere without building anything.
 
@@ -59,7 +57,7 @@ Measure anywhere without building anything.
 - **Done** keeps the measurement visible. **Undo** removes the last action. **Clear** starts again.
 - Snap to network nodes, or enable Follow curve to measure along existing road, path and rail centerlines, including points between nodes. Solid lines show confirmed measurements, dashed lines show straight-distance fallback when a network route cannot be followed, and dotted lines show the live preview. Distance units and precision are shared with the CIV tab.
 - Measure elevated roads and bridges, or the ground beneath them.
-- Show border lengths while drawing or editing surfaces, extractor areas, districts and park districts. Perimeter and area appear on valid completed or hovered boundaries while the corresponding vanilla area tool is active.
+- Show border lengths while drawing or editing surfaces, extractor areas, districts and park districts. The panel shows perimeter and area for valid completed or hovered boundaries while the corresponding vanilla area tool is active. The floating area and border length labels can be switched off separately.
 
 Use the Ruler's gear to customize line thickness, line and text colors, text size, background opacity and extra hints. Measurement text grows gently as you zoom out. Ruler appearance is independent of Stats labels.
 
@@ -89,7 +87,7 @@ These are reasons for selecting the countries, not a list of all currently imple
 
 Optional overrides apply only when a country profile is selected. Vanilla disables all realistic guidance, including special cases. Native construction warnings remain independent of the selected guidance.
 
-Four optional settings live in the Civil Engineer Options menu under Realistic Guidance. All start off:
+Four optional settings live in the Civil Engineer Options menu under Special slope overrides. Enable them alongside any country profile; all start off:
 - **Mountain roads (USA):** MassDOT mountain-road grades of 9–17% for local/collector roads up to 60 mph (about 97 km/h); 5–6% for highways in the 50–60 mph bands. Outside supported bands, the original guidance remains.
 - **San Francisco trams:** a 9% slope example from the J-Church line, for standalone tram tracks and roads confirmed to carry tram lanes.
 - **San Francisco cable cars:** a 21% slope example from Powell-Hyde. CS2 has no separate cable-car network type; enable this only for intentional cable-car-style builds using tram tracks or roads with tram lanes. Both San Francisco values are observed route examples from the [SFMTA archive](https://archives.sfmta.com/cms/rhome/geninfo.htm), not universal rail design limits.

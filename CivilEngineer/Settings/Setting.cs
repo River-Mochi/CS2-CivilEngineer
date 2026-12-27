@@ -17,8 +17,8 @@ namespace CivilEngineer
 
     [FileLocation("ModsSettings/CivilEngineer/CivilEngineer")]
     [SettingsUITabOrder(Actions, KeyBindings, About)]
-    [SettingsUIGroupOrder(kDependency, kRealistic, kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
-    [SettingsUIShowGroupName(kDependency, kRealistic, kPanel, kKeyBindings, kDebug)]
+    [SettingsUIGroupOrder(kDependency, kRealistic, kSpecialCases, kPanel, kKeyBindings, kAboutInfo, kAboutLinks, kDebug)]
+    [SettingsUIShowGroupName(kDependency, kRealistic, kSpecialCases, kPanel, kKeyBindings, kDebug)]
     public partial class CivilEngineerSettings : ModSetting
     {
         internal const string kDependency = "kDependency";
@@ -85,6 +85,7 @@ namespace CivilEngineer
             }
         }
         internal const string kRealistic = "kRealistic";
+        internal const string kSpecialCases = "kSpecialCases";
         internal const string kPanel = "kPanel";
         internal const string kKeyBindings = "kKeyBindings";
 
@@ -181,7 +182,7 @@ namespace CivilEngineer
         }
 
         // Player-selected special reference cases; Vanilla always ignores them.
-        [SettingsUISection(Actions, kRealistic)]
+        [SettingsUISection(Actions, kSpecialCases)]
         public bool MountainRoads { get; set; }
 
         private bool m_SanFranciscoTrams;
@@ -190,7 +191,7 @@ namespace CivilEngineer
         public bool DisableSanFranciscoTrams => SanFranciscoCableCars;
         public bool DisableSanFranciscoCableCars => SanFranciscoTrams;
 
-        [SettingsUISection(Actions, kRealistic)]
+        [SettingsUISection(Actions, kSpecialCases)]
         [SettingsUIDisableByCondition(typeof(CivilEngineerSettings), nameof(DisableSanFranciscoTrams))]
         public bool SanFranciscoTrams
         {
@@ -202,7 +203,7 @@ namespace CivilEngineer
             }
         }
 
-        [SettingsUISection(Actions, kRealistic)]
+        [SettingsUISection(Actions, kSpecialCases)]
         [SettingsUIDisableByCondition(typeof(CivilEngineerSettings), nameof(DisableSanFranciscoCableCars))]
         public bool SanFranciscoCableCars
         {
@@ -214,7 +215,7 @@ namespace CivilEngineer
             }
         }
 
-        [SettingsUISection(Actions, kRealistic)]
+        [SettingsUISection(Actions, kSpecialCases)]
         public bool SBahnSubways { get; set; }
 
         public DropdownItem<int>[] GetEngineeringProfileItems()

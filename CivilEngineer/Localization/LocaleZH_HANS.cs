@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "在 Paradox Mods 打开必需模组。" },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "快捷键" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "现实工程指引" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "特殊坡度参考" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "面板" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "快捷键" },
 
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "**坡度和最小曲线半径 Rmin** 的提示颜色会变为黄色或红色。\n" +
                     "- 不改变建造限制。\n" +
                     "- 使用 Anarchy 关闭原版警告时也有帮助。\n" +
+                    "- 下方的特殊坡度参考可搭配任意国家配置，原版模式除外。\n" +
                     "\n" +
                     "**原版：** 红色对应游戏的坡度过大警告。\n" +
-                    "**美国：** 地方/集散道路、高速公路；普通铁路 <2%>。\n" +
-                    "**中国：** 城市道路、高速公路；客货混运铁路 <0.6%>。\n" +
+                    "**美国：** 地方/集散道路、按速度设计的高速公路曲线；普通铁路 <2%>。\n" +
+                    "**中国：** 城市道路、现代高速公路；客货混运铁路 <0.6%>。\n" +
                     "**德国：** 城市/乡村道路、Autobahn；干线铁路 <1.25%，Rmin 300 m>。\n" +
                     "**印度：** 地区道路、干线公路、快速路；宽轨铁路 <约 0.67%>。\n" +
                     "**日本：** 狭窄城市道路、高速公路；普通铁路 <2.5%>。\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**山地道路参考（美国）**\n" +
                     "- <地方/集散道路：9–17%>（最高 60 mph）。\n" +
-                    "- <高速公路：5–6%>（50–60 mph 档）。\n" +
+                    "- <高速公路：5–6%>（50–60 mph 档）。\n\n" +
+                    "▪ 可搭配任意国家配置；原版模式下不生效。\n" +
                     "\n" +
-                    "仅改变提示颜色，不改变游戏限制。"
+                    "▪ 仅改变提示颜色，不改变游戏限制。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "旧金山有轨电车" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**J-Church 线路坡度示例：** <9%>。\n" +
                     "适用于有轨电车专用轨道及含电车轨道的道路。\n" +
                     "旧金山选项只能启用一个。\n" +
+                    "▪ 可搭配任意国家配置；原版模式下不生效。\n" +
                     "\n" +
-                    "仅改变提示颜色，不改变游戏限制。"
+                    "▪ 仅改变提示颜色，不改变游戏限制。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "旧金山缆车" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**Powell-Hyde 线路坡度示例：** <21%>。\n" +
                     "使用电车轨道及含轨道路模拟地面缆车。\n" +
                     "旧金山选项只能启用一个。\n" +
+                    "▪ 可搭配任意国家配置；原版模式下不生效。\n" +
                     "\n" +
-                    "仅改变提示颜色，不改变游戏限制。"
+                    "▪ 仅改变提示颜色，不改变游戏限制。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "S-Bahn式地铁" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**陡峭城市客运线路：** 坡度参考 <4%>。\n" +
                     "适用于地铁，不适用于货运或干线铁路。\n" +
+                    "▪ 可搭配任意国家配置；原版模式下不生效。\n" +
                     "\n" +
-                    "仅改变提示颜色，不改变游戏限制。"
+                    "▪ 仅改变提示颜色，不改变游戏限制。"
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "原版" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "美国" },
@@ -130,8 +136,8 @@ namespace CivilEngineer
                     "选择**极简黑色**或**原版蓝灰色**。\n" +
                     "不透明度仅影响背景。"
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "极简黑色（默认）" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "原版蓝灰色" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "极简黑色" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "原版蓝灰色（默认）" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 面板不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -174,7 +180,7 @@ namespace CivilEngineer
                     "- 优化位置，减少重叠。\n" +
                     "- 隐藏费用和鼠标提示，保留测量值和警告。\n" +
                     "\n" +
-                    "默认：<L>。不需要时可清除快捷键。"
+                    "<默认未绑定>。可自行设置快捷键。"
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "智能标签" },
 

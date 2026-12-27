@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Gerekli modu Paradox Mods üzerinde aç." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Kısayollar" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Gerçekçi tasarım rehberi" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Özel eğim kuralları" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Kısayollar" },
 
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "**Eğim ve minimum kurp yarıçapı Rmin** için uyarı renkleri sarıya veya kırmızıya döner.\n" +
                     "- İnşaat sınırlarını değiştirmez.\n" +
                     "- Anarchy ile oyun uyarıları kapalıyken kullanışlıdır.\n" +
+                    "- Aşağıdaki özel eğim kuralları her ülke profiliyle kullanılabilir; Vanilla hariç.\n" +
                     "\n" +
                     "**Vanilla:** Kırmızı renk oyunun aşırı eğim uyarısını izler.\n" +
-                    "**ABD:** Yerel/toplayıcı yollar, otoyollar; geleneksel demiryolu <%2>.\n" +
-                    "**Çin:** Şehir yolları, otoyollar; karma trafikli demiryolu <%0,6>.\n" +
+                    "**ABD:** Yerel/toplayıcı yollar, hıza bağlı otoyol kurpları; geleneksel demiryolu <%2>.\n" +
+                    "**Çin:** Şehir yolları, modern otoyollar; karma trafikli demiryolu <%0,6>.\n" +
                     "**Almanya:** Şehir/kırsal yollar, Autobahn; ana hat <%1,25, Rmin 300 m>.\n" +
                     "**Hindistan:** Bölge yolları, karayolları, ekspres yollar; geniş hat <yaklaşık %0,67>.\n" +
                     "**Japonya:** Dar şehir yolları, otoyollar; geleneksel demiryolu <%2,5>.\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Dağ yolu referansları (ABD)**\n" +
                     "- <Yerel/toplayıcı yollar: %9–17> (60 mph'ye kadar).\n" +
-                    "- <Otoyollar: %5–6> (50–60 mph aralığı).\n" +
+                    "- <Otoyollar: %5–6> (50–60 mph aralığı).\n\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "San Francisco tramvayları" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**J-Church eğim örneği:** <%9>.\n" +
                     "Tramvay rayları ve tramvaylı yollar için geçerlidir.\n" +
                     "Yalnızca bir San Francisco seçeneği seçin.\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "San Francisco kablolu tramvayları" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**Powell-Hyde eğim örneği:** <%21>.\n" +
                     "Kablolu tramvayları temsil etmek için tramvay raylarını ve tramvaylı yolları kullanır.\n" +
                     "Yalnızca bir San Francisco seçeneği seçin.\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "S-Bahn tarzı metro" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Dik kent içi yolcu hatları:** <%4> eğim referansı.\n" +
                     "Metro için geçerlidir; yük veya ana hatlar için değil.\n" +
+                    "▪ Her ülke profiliyle çalışır; Vanilla’da etkisizdir.\n" +
                     "\n" +
-                    "Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
+                    "▪ Yalnızca uyarı renkleri değişir; oyun sınırları aynı kalır."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "ABD" },
@@ -130,8 +136,8 @@ namespace CivilEngineer
                     "**Minimalist siyah** veya **Oyundaki mavi-gri** stilini seçin.\n" +
                     "Opaklık yalnızca arka planı değiştirir."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist siyah (varsayılan)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Oyundaki mavi-gri" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist siyah" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Oyundaki mavi-gri (varsayılan)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel opaklığı" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -174,7 +180,7 @@ namespace CivilEngineer
                     "- Daha iyi yerleşim, daha az üst üste binme.\n" +
                     "- Maliyet ve fare ipuçlarını gizler; ölçümleri ve uyarıları korur.\n" +
                     "\n" +
-                    "Varsayılan: <L>. İstemiyorsanız kısayolu kaldırın."
+                    "<Varsayılan olarak atanmamış>. Kendi kısayolunuzu seçin."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Akıllı etiketler" },
 

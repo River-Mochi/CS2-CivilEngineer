@@ -24,10 +24,21 @@ namespace CivilEngineer
         private readonly object m_SaveGate = new();
         private bool m_SaveInProgress;
         private bool m_SaveAgainRequested;
+        // Color-picker drags can emit many updates. Keep their pending save on
+        // the settings object so disposal cannot lose it with the UI system.
+        internal bool HasPendingAppearanceSave { get; private set; }
+
+        internal void MarkAppearanceSavePending() => HasPendingAppearanceSave = true;
+
+        internal void FlushPendingAppearanceSave()
+        {
+            if (HasPendingAppearanceSave) ApplyAndSave();
+        }
 
         public override async void ApplyAndSave()
         {
             Apply();
+            HasPendingAppearanceSave = false;
             await SaveSpecificSettingQueuedAsync();
         }
 

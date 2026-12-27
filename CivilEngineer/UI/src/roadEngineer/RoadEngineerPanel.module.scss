@@ -65,6 +65,7 @@
     padding-left: 0;
     color: #d7e5ed;
     font-size: calc(11rem * var(--fontScale) + 12.65rem * var(--fontScaleChange));
+    font-weight: 700;
     white-space: nowrap;
     border-bottom-width: 2rem;
     border-bottom-style: solid;
@@ -166,6 +167,10 @@
 }
 .iconButton.gearActive:hover {
     background-color: rgba(255, 255, 255, 0.16) !important;
+    border-top-color: transparent !important;
+    border-right-color: transparent !important;
+    border-bottom-color: transparent !important;
+    border-left-color: transparent !important;
     border-top-left-radius: 50%;
     border-top-right-radius: 50%;
     border-bottom-left-radius: 50%;
@@ -242,7 +247,7 @@
     margin-left: 3rem;
     padding-left: 5rem;
     padding-right: 5rem;
-    color: rgba(255,255,255,0.48) !important;
+    color: rgba(255,255,255,0.82) !important;
     background-color: rgba(24,32,39,0.78) !important;
     border-top-width: 1rem;
     border-top-style: solid;
@@ -741,6 +746,15 @@
     transform: none;
 }
 
+.arcAngleLabel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    white-space: normal;
+}
+.arcAngleLabel .arcAngleIcon {
+    margin-left: 7rem;
+}
 .arcAngleIcon {
     width: calc(19rem + 9.5rem * var(--fontScaleChange));
     height: calc(19rem + 9.5rem * var(--fontScaleChange));
@@ -766,6 +780,7 @@
 }
 
 .hoverSpeedBadge {
+    margin-right: 4rem;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -986,6 +1001,14 @@
     margin-right: 2rem;
     box-sizing: border-box;
 }
+// Only actions that can actually be used receive the thin white border.
+.measurePrimaryActions .measureActionAvailable {
+    color: rgba(255,255,255,0.84) !important;
+    border-top-color: rgba(255,255,255,0.78) !important;
+    border-right-color: rgba(255,255,255,0.78) !important;
+    border-bottom-color: rgba(255,255,255,0.78) !important;
+    border-left-color: rgba(255,255,255,0.78) !important;
+}
 // A separate row avoids Cohtml's unsupported mixed-unit calc().
 .measureResumeRow {
     display: flex;
@@ -998,10 +1021,12 @@
     min-width: 0;
     margin-left: 2rem;
     margin-right: 2rem;
-    border-top-color: rgba(255,255,255,0.48) !important;
-    border-right-color: rgba(255,255,255,0.48) !important;
-    border-bottom-color: rgba(255,255,255,0.48) !important;
-    border-left-color: rgba(255,255,255,0.48) !important;
+    border-top-color: rgba(255,255,255,0.72) !important;
+    border-right-color: rgba(255,255,255,0.72) !important;
+    border-bottom-color: rgba(255,255,255,0.34) !important;
+    box-shadow: 0 2rem 2rem rgba(0,0,0,0.55) !important;
+    border-left-color: rgba(255,255,255,0.72) !important;
+    color: #ffffff !important;
     position: relative;
 }
 .measureResumeGlow {
@@ -1016,6 +1041,7 @@
     opacity: 1;
 }
 .measureResumeText {
+    color: #ffffff !important;
     position: relative;
     pointer-events: none;
 }
@@ -1069,11 +1095,24 @@
 }
 
 .rulerAreaLabel {
-    color: #75dbe7;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    color: #ffffff;
     font-weight: 700;
     transform: translate(-50%, -50%);
     align-items: center;
     justify-content: center;
+}
+.rulerAreaTitle {
+    color: #75dbe7;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.rulerAreaValue {
+    color: #ffffff;
+    margin-left: 6rem;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 .rulerLabelLine.rulerSlopeLine {
     display: flex;

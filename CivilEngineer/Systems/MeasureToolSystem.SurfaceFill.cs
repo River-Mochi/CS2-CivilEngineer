@@ -28,7 +28,7 @@ namespace CivilEngineer.Systems
 
         private const int MaxSurfaceVertices = 256;
         private const float CurveTolerance = 0.25f;
-        private readonly List<float2> m_SurfaceVertices = new(MaxPoints);
+        private readonly List<float2> m_SurfaceVertices = new(kMaxPoints);
         private SurfaceFillState m_SurfaceFillState;
         private EntityQuery m_SurfaceFillPrefabs;
         private EntityQuery m_SurfaceFillPreviews;
@@ -247,11 +247,8 @@ namespace CivilEngineer.Systems
         private void PrepareSurfaceFill()
         {
             m_SurfaceVertices.Clear();
-            m_Area = -1f;
-            if (!TryBuildSurfaceRing() || !TryGetPolygonArea(m_SurfaceVertices, out float area)) return;
-
-            // The measurement UI still reports exact polygon area only for straight boundaries.
-            if (!m_CurvedBoundary) m_Area = area;
+            // Fill validation is deliberately separate from the published Ruler area calculation.
+            if (!TryBuildSurfaceRing() || !TryGetPolygonArea(m_SurfaceVertices, out _)) return;
             // AreaInitializeSystem uses this as snap distance. Native validation uses half.
             if (HasSurfaceEdgeLengths(AreaUtils.GetMinNodeDistance(AreaType.Surface) * 0.5f))
                 m_SurfaceFillState = SurfaceFillState.Ready;

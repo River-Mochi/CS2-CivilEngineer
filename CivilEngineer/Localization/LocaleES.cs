@@ -41,6 +41,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Abre el mod requerido en Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Atajos" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Guía realista" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Pendientes especiales" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Atajos" },
 
@@ -72,10 +73,11 @@ namespace CivilEngineer
                     "Los colores de aviso pasan a amarillo o rojo para **pendiente y radio mínimo Rmin**.\n" +
                     "- No cambia los límites de construcción.\n" +
                     "- Útil con Anarchy si los avisos del juego están desactivados.\n" +
+                    "- Las pendientes especiales de abajo funcionan con cualquier país, no en Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** El rojo sigue el aviso de pendiente excesiva del juego.\n" +
-                    "**EE. UU.:** Vías locales/colectoras, autopistas; ferrocarril convencional <2%>.\n" +
-                    "**China:** Vías urbanas, autopistas; ferrocarril mixto <0,6%>.\n" +
+                    "**EE. UU.:** Vías locales/colectoras, curvas de autopista según velocidad; ferrocarril convencional <2%>.\n" +
+                    "**China:** Vías urbanas, autopistas modernas; ferrocarril mixto <0,6%>.\n" +
                     "**Alemania:** Vías urbanas/rurales, Autobahn; ferrocarril principal <1,25%, Rmin 300 m>.\n" +
                     "**India:** Vías distritales, carreteras y autovías; vía ancha <aprox. 0,67%>.\n" +
                     "**Japón:** Vías urbanas estrechas, autopistas; tren convencional <2,5%>.\n" +
@@ -88,9 +90,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Referencias de carreteras de montaña (EE. UU.)**\n" +
                     "- <Vías locales/colectoras: 9–17%> (hasta 60 mph).\n" +
-                    "- <Autopistas: 5–6%> (intervalos de 50–60 mph).\n" +
+                    "- <Autopistas: 5–6%> (intervalos de 50–60 mph).\n\n" +
+                    "▪ Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
-                    "Solo colores de aviso; los límites del juego no cambian."
+                    "▪ Solo colores de aviso; los límites del juego no cambian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "Tranvías de San Francisco" },
@@ -98,8 +101,9 @@ namespace CivilEngineer
                     "**Ejemplo de pendiente J-Church:** <9%>.\n" +
                     "Se aplica a vías de tranvía y calles con tranvía.\n" +
                     "Elige solo una opción de San Francisco.\n" +
+                    "▪ Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
-                    "Solo colores de aviso; los límites del juego no cambian."
+                    "▪ Solo colores de aviso; los límites del juego no cambian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "Tranvías de cable de San Francisco" },
@@ -107,16 +111,18 @@ namespace CivilEngineer
                     "**Ejemplo de pendiente Powell-Hyde:** <21%>.\n" +
                     "Usa vías de tranvía y calles con tranvía para simular los tranvías de cable.\n" +
                     "Elige solo una opción de San Francisco.\n" +
+                    "▪ Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
-                    "Solo colores de aviso; los límites del juego no cambian."
+                    "▪ Solo colores de aviso; los límites del juego no cambian."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "Metro estilo S-Bahn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Rutas urbanas empinadas de pasajeros:** referencia de pendiente del <4%>.\n" +
                     "Se aplica al metro, no a mercancías ni a líneas principales.\n" +
+                    "▪ Funciona con cualquier perfil de país; no en Vanilla.\n" +
                     "\n" +
-                    "Solo colores de aviso; los límites del juego no cambian."
+                    "▪ Solo colores de aviso; los límites del juego no cambian."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "EE. UU." },
@@ -130,8 +136,8 @@ namespace CivilEngineer
                     "Elige **Negro minimalista** o **Azul grisáceo del juego**.\n" +
                     "La opacidad solo afecta al fondo."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Negro minimalista (predeterminado)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Azul grisáceo del juego" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Negro minimalista" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Azul grisáceo del juego (predeterminado)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacidad del panel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -174,7 +180,7 @@ namespace CivilEngineer
                     "- Mejor colocación, menos solapamientos.\n" +
                     "- Oculta costes y ayudas del ratón; conserva medidas y avisos.\n" +
                     "\n" +
-                    "Predeterminado: <L>. Borra el atajo si no lo necesitas."
+                    "<Sin asignar por defecto>. Elige tu propio atajo."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Etiquetas inteligentes" },
 

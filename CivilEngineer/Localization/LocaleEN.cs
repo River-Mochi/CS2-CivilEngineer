@@ -47,6 +47,7 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.OpenHoverColors)), "Open the required mod on Paradox Mods." },
                 { m_Settings.GetOptionTabLocaleID(CivilEngineerSettings.KeyBindings), "Key Bindings" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kRealistic), "Realistic Guidance" },
+                { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kSpecialCases), "Special slope overrides" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kPanel), "Panel" },
                 { m_Settings.GetOptionGroupLocaleID(CivilEngineerSettings.kKeyBindings), "Key bindings" },
 
@@ -78,10 +79,11 @@ namespace CivilEngineer
                     "Advisory colors turn yellow or red for **slope and curve Rmin**.\n" +
                     "- Does not change construction limits.\n" +
                     "- Useful with Anarchy when vanilla warnings are disabled.\n" +
+                    "- Special slope overrides below work with any country, not Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Red follows the game's excessive-slope warning.\n" +
-                    "**USA:** Local/collector roads, highways; conventional rail <2%>.\n" +
-                    "**China:** Urban roads, highways; mixed-traffic rail <0.6%>.\n" +
+                    "**USA:** Local/collector roads, speed-based highway curves; conventional rail <2%>.\n" +
+                    "**China:** Urban roads, modern highways; mixed-traffic rail <0.6%>.\n" +
                     "**Germany:** Urban/rural roads, Autobahn; main-line rail <1.25%, Rmin 300 m>.\n" +
                     "**India:** District roads, highways, expressways; broad-gauge rail <about 0.67%>.\n" +
                     "**Japan:** Narrow urban roads, highways; conventional rail <2.5%>.\n" +
@@ -94,9 +96,10 @@ namespace CivilEngineer
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.MountainRoads)),
                     "**Mountain road references (USA)**\n" +
                     "- <Local/collector roads: 9–17%> (up to 60 mph).\n" +
-                    "- <Highways: 5–6%> (50–60 mph bands).\n" +
+                    "- <Highways: 5–6%> (50–60 mph bands).\n\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoTrams)), "San Francisco trams" },
@@ -104,8 +107,9 @@ namespace CivilEngineer
                     "**J-Church slope example:** <9%>.\n" +
                     "Applies to tram tracks and roads with tram lanes.\n" +
                     "Choose only one San Francisco option.\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SanFranciscoCableCars)), "San Francisco cable cars" },
@@ -113,16 +117,18 @@ namespace CivilEngineer
                     "**Powell-Hyde slope example:** <21%>.\n" +
                     "Uses tram tracks and roads with tram lanes as substitutes for cable cars.\n" +
                     "Choose only one San Francisco option.\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.SBahnSubways)), "S-Bahn-style subways" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.SBahnSubways)),
                     "**Steep urban passenger routes:** <4%> slope reference.\n" +
                     "Applies to subways, not freight or main-line tracks.\n" +
+                    "▪ Works with any country profile; inactive in Vanilla.\n" +
                     "\n" +
-                    "Advisory colors only; game limits stay unchanged."
+                    "▪ Advisory colors only; game limits stay unchanged."
                 },
                 { m_Settings.GetEngineeringProfileLocaleID("Adaptive"), "Vanilla" },
                 { m_Settings.GetEngineeringProfileLocaleID("USA"), "USA" },
@@ -133,11 +139,11 @@ namespace CivilEngineer
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)), "▪ Panel Style" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelStyle)),
-                    "Choose **Minimalist black** or **Vanilla blue-gray**.\n" +
+                    "Choose **Black minimalist** or **Vanilla blue-gray**.\n" +
                     "Opacity changes the background only."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist black (Default)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Vanilla blue-gray" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Black minimalist" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Vanilla blue-gray (Default)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel Opacity" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
@@ -180,7 +186,7 @@ namespace CivilEngineer
                     "- Smarter placement, fewer overlaps.\n" +
                     "- Hides cost and mouse hints; keeps measurements and warnings.\n" +
                     "\n" +
-                    "Default: <L>. Clear the shortcut if unwanted."
+                    "<Unbound by default>. Choose your own shortcut."
                 },
                 { m_Settings.GetBindingKeyLocaleID(Mod.kToggleRoadAngleTooltipsActionName), "Smart Labels" },
 
