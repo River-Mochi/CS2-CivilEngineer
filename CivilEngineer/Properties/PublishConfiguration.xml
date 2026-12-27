@@ -29,7 +29,7 @@
 *   Japan — narrow streets, steep terrain and rail.
 *   USA — highway geometry and speed-based curves.
 
-Different engineering traditions inspire the profiles. Guidance is simplified for CS2, and is color indicators only, no construction stoppage.
+Guidance is simplified for CS2, and is color indicators only, no construction is stopped.
 
 ### Quick Start
 
@@ -62,7 +62,7 @@ Different engineering traditions inspire the profiles. Guidance is simplified fo
 **[Hover Colors (HC)](https://mods.paradoxplaza.com/mods/146044/Windows).**
 
 *   HC works independently, but Civil Engineer requires a compatible version of HC.
-*   **Lightweight visual mods.** No Harmony patches.
+*   **Lightweight visual mods.** No Harmony patches. Mostly runs when drawing a road, then goes back to sleep.
 *   **Safe to remove anytime.** No custom objects added to your city. Uninstall returns to vanilla overlapping labels :)
 
 ### Feedback and Support
