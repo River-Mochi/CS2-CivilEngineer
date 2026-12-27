@@ -17,21 +17,6 @@
 *   And if you want extra details, the Stats mini-panel can be set to auto-open when you select any road/rail/path to draw. Or keep it closed and Smart Labels helps when you start drawing.
 *   Gear icon to show/hide settings. Customizable colors, click "Game Style" to reset to game's black+white.
 
-### New CIV Ruler in 2.0
-
-*   **CIV Ruler:** measure distances, elevation, slopes and live angles with up to 64 points. Close a loop for area and perimeter.
-*   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
-*   **Area tools:** border lengths, perimeter and area for surfaces, extractors, districts and park districts.
-*   **Vertical Clearance:** estimate the gap between crossing networks.
-*   **Rmin and Speed Limits:** minimum curve radius on drawing labels, plus speed comparisons in Replace mode.
-*   **New CIV and Ruler tabs:** customizable colors, sizes and zoom scaling.
-
-### New Realistic Advisor in 2.0
-
-*   **Realistic Slope + Curves:** pick from 5 country profiles for roads and conventional rail (or pick vanilla).
-*   Options menu has more overrides for: mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slope guidance. Native warnings remain.
-*   Guidance is simplified for CS2, and is color indicators only, no construction is stopped.
-
 ### Features
 
 *   **Network Stats:** length, distance, slope, elevation, height/depth, relief, angles, curve radius, speed limit and compass.
@@ -51,6 +36,22 @@
 *   Vanilla follows native steep-slope warnings. Realistic profiles add advisory slope and curve guidance without changing construction limits.
 *   Hover over controls for quick help.
 *   More settings and optional hotkeys in the Options menu.
+
+
+### New CIV Ruler in 2.0
+
+*   **CIV Ruler:** measure distances, elevation, slopes and live angles with up to 64 points. Close a loop for area and perimeter.
+*   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
+*   **Area tools:** border lengths, perimeter and area for surfaces, extractors, districts and park districts.
+*   **Vertical Clearance:** estimate the gap between crossing networks.
+*   **Rmin and Speed Limits:** minimum curve radius on drawing labels, plus speed comparisons in Replace mode.
+*   **New CIV and Ruler tabs:** customizable colors, sizes and zoom scaling.
+
+### New Realistic Advisor in 2.0
+
+*   **Realistic Slope + Curves:** pick from 5 country profiles for roads and conventional rail (or pick vanilla).
+*   Options menu has more overrides for: mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slope guidance. Native warnings remain.
+*   Guidance is simplified for CS2, and is color indicators only, no construction is stopped.
 
 ### Required Mod + Compatibility
 
@@ -165,6 +166,11 @@ tags: road tools, gradient, surveying, topography, alignment, infrastructure, cl
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
 - Vanilla blue-gray is now the default panel style.
+- Recent major changes:
+*   Added CIV Ruler: measure everything, with Surface area + perimeter options.
+*   Added Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance
+* Options menu has more: mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slopes..
+* Added Speed limits
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
