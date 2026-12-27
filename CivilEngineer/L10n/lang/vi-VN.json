@@ -39,7 +39,7 @@
   "CivilEngineer.UI.RoadEngineer.Elevation": "Cao độ",
   "CivilEngineer.UI.RoadEngineer.HeightDepth": "Cao/sâu",
   "CivilEngineer.UI.RoadEngineer.Relief": "Chênh cao",
-  "CivilEngineer.UI.RoadEngineer.TurnRadius": "Góc / R",
+  "CivilEngineer.UI.RoadEngineer.TurnRadius": "Đường cong/Rmin",
   "CivilEngineer.UI.RoadEngineer.Compass": "La bàn",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Tổng chiều dài gồm cả đường cong.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Khoảng cách thẳng giữa hai đầu.",

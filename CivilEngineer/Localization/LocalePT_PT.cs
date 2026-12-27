@@ -47,7 +47,7 @@ namespace CivilEngineer
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.LauncherLocation)), "▪ Localização do botão do painel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.LauncherLocation)),
-                    "Escolha um canto superior + menu universal de mods ou somente o menu.\n" +
+                    "Escolha um canto superior + menu universal de mods ou apenas o menu.\n" +
                     "\n" +
                     "**Menu universal de mods** = ícone da Paradox no canto inferior direito.\n" +
                     "O botão do canto muda de posição imediatamente."
@@ -141,13 +141,13 @@ namespace CivilEngineer
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacidade do painel" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
-                    "Ajusta somente o **fundo do painel**.\n" +
+                    "Ajusta apenas o **fundo do painel**.\n" +
                     "Texto e ícones continuam opacos."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)), "Registar limites de inclinação" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.DumpNetworkSlopeLimits)),
-                    "Registra os limites de inclinação de vias, caminhos e carris carregados em <CivilEngineer.log>.\n" +
+                    "Regista os limites de inclinação de vias, caminhos e carris carregados em <CivilEngineer.log>.\n" +
                     "\n" +
                     "O relatório explica o limite atual do jogo e o do ativo carregado."
                 },
@@ -169,7 +169,7 @@ namespace CivilEngineer
                     "**Ativado (recomendado):** Abre ao traçar vias, caminhos ou carris.\n" +
                     "**Desativado:** Abre com o botão do transferidor ou o atalho do painel.\n" +
                     "\n" +
-                    "- Os etiquetas inteligentes funcionam mesmo com o painel fechado.\n" +
+                    "- As etiquetas inteligentes funcionam mesmo com o painel fechado.\n" +
                     "- Arraste para mover; a posição é guardada automaticamente.\n" +
                     "- X fecha temporariamente. Com a abertura automática ativa, o painel volta na próxima ferramenta de traçado."
                 },
@@ -186,7 +186,7 @@ namespace CivilEngineer
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)), "Olho, mostrar/ocultar etiquetas" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleRoadLabelsBinding)),
-                    "Mostra ou oculta imediatamente os etiquetas de medição ao traçar redes.\n" +
+                    "Mostra ou oculta imediatamente as etiquetas de medição ao traçar redes.\n" +
                     "\n" +
                     "<Sem atalho por predefinição>. Escolha o seu atalho."
                 },
@@ -194,7 +194,7 @@ namespace CivilEngineer
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)), "Retorno suave" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.ToggleSmoothGlideBinding)),
-                    "Ativa ou desativa o **Retorno suave** dos etiquetas de traçado.\n" +
+                    "Ativa ou desativa o **Retorno suave** das etiquetas de traçado.\n" +
                     "Requer etiquetas inteligentes.\n" +
                     "\n" +
                     "<Sem atalho por predefinição>. Remova os atalhos desnecessários."

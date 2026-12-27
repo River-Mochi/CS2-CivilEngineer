@@ -39,7 +39,7 @@
   "CivilEngineer.UI.RoadEngineer.Elevation": "海拔",
   "CivilEngineer.UI.RoadEngineer.HeightDepth": "高度/深度",
   "CivilEngineer.UI.RoadEngineer.Relief": "高差",
-  "CivilEngineer.UI.RoadEngineer.TurnRadius": "轉角 / R",
+  "CivilEngineer.UI.RoadEngineer.TurnRadius": "曲線/Rmin",
   "CivilEngineer.UI.RoadEngineer.Compass": "羅盤",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "包含曲線的總長度。",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "起點與終點之間的直線距離。",

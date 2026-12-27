@@ -39,7 +39,7 @@
   "CivilEngineer.UI.RoadEngineer.Elevation": "Höhe",
   "CivilEngineer.UI.RoadEngineer.HeightDepth": "Höhe/Tiefe",
   "CivilEngineer.UI.RoadEngineer.Relief": "Höhendifferenz",
-  "CivilEngineer.UI.RoadEngineer.TurnRadius": "Winkel / R",
+  "CivilEngineer.UI.RoadEngineer.TurnRadius": "Kurve/Rmin",
   "CivilEngineer.UI.RoadEngineer.Compass": "Kompass",
   "CivilEngineer.UI.RoadEngineer.LengthHint": "Gesamtlänge mit Kurven.",
   "CivilEngineer.UI.RoadEngineer.DistanceHint": "Luftlinie zwischen den Endpunkten.",

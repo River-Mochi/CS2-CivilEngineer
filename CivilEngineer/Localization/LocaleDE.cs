@@ -76,7 +76,7 @@ namespace CivilEngineer
                     "- Die folgenden besonderen Steigungswerte sind mit jedem Länderprofil nutzbar, nicht mit Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Rot folgt der Spielwarnung bei zu großer Steigung.\n" +
-                    "**USA:** Anlieger-/Sammelstraßen, Freeways; konventionelle Bahn <2 %>.\n" +
+                    "**USA:** Anlieger-/Sammelstraßen, Autobahnen; konventionelle Bahn <2 %>.\n" +
                     "**China:** Stadtstraßen, Schnellstraßen; Bahn mit Mischverkehr <0,6 %>.\n" +
                     "**Deutschland:** Stadt-/Landstraßen, Autobahnen; Hauptbahn <1,25 %, Rmin 300 m>.\n" +
                     "**Indien:** Bezirks-, Fern- und Schnellstraßen; Breitspurbahn <ca. 0,67 %>.\n" +
