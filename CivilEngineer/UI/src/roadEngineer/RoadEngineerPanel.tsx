@@ -407,14 +407,13 @@ const MeasurePanel = () => {
                     <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
             </SideTooltip>
             {closed && !area && <div className={styles.measureInstruction}>{localize(curvedBoundary ? "CivilEngineer.UI.Measure.CurvedAreaUnavailable" : "CivilEngineer.UI.Measure.InvalidArea")}</div>}
-            {!measureActive && <div className={styles.measureResumeRow}><SideTooltip tooltip={localize(areaKind
-                    ? "CivilEngineer.UI.Measure.SwitchToolHint" : "CivilEngineer.UI.Measure.Hint")} side="left">
+            {!measureActive && <div className={styles.measureResumeRow}>
                     <Button className={`${styles.measureAction} ${styles.measureResumeAction}`} variant="icon" onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
                         <div className={styles.measureResumeGlow} style={{ backgroundImage: `url(${rulerActionGlow})` }} />
                         <span className={styles.measureResumeText}>{localize(areaKind ? "CivilEngineer.UI.Measure.SwitchTool"
                             : pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}</span>
                     </Button>
-                </SideTooltip></div>}
+                </div>}
             <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
