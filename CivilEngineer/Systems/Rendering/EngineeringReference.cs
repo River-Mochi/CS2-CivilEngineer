@@ -123,19 +123,15 @@ namespace CivilEngineer.Systems
             bool sanFranciscoTrams, bool sanFranciscoCableCars, bool sBahnSubways)
         {
             if (profile == 0 || !math.isfinite(kmh) || kmh <= 0f) return default;
-            switch (trackType)
+            return trackType switch
             {
-                case Game.Net.TrackTypes.Train:
-                    return Train(profile, kmh);
-                case Game.Net.TrackTypes.Tram:
-                    return sanFranciscoTrams || sanFranciscoCableCars
-                        ? SanFranciscoTram(default, sanFranciscoCableCars) : default;
-                case Game.Net.TrackTypes.Subway:
-                    // Passenger-only S-Bahn practice, not a general U-Bahn standard.
-                    return sBahnSubways ? new EngineeringReference("SBahnSubway", 4f, 0f) : default;
-                default:
-                    return default;
-            }
+                Game.Net.TrackTypes.Train => Train(profile, kmh),
+                Game.Net.TrackTypes.Tram => sanFranciscoTrams || sanFranciscoCableCars
+                    ? SanFranciscoTram(default, sanFranciscoCableCars) : default,
+                // Passenger-only S-Bahn practice, not a general U-Bahn standard.
+                Game.Net.TrackTypes.Subway => sBahnSubways ? new EngineeringReference("SBahnSubway", 4f, 0f) : default,
+                _ => default,
+            };
         }
 
         internal static EngineeringReference Train(int profile, float kmh)

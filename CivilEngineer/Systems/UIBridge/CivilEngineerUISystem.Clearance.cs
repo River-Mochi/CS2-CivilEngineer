@@ -110,8 +110,8 @@ namespace CivilEngineer.UI
                     float available = math.abs(previewY - otherY) + upper.m_HeightRange.min - lower.m_SurfaceHeight.max;
                     if (!math.isfinite(available)) continue;
 
-                    var previewMask = NetUtils.GetCollisionMask(previewData, true);
-                    var otherMask = NetUtils.GetCollisionMask(existingData, true);
+                    CollisionMask previewMask = NetUtils.GetCollisionMask(previewData, true);
+                    CollisionMask otherMask = NetUtils.GetCollisionMask(existingData, true);
                     if ((previewMask & otherMask) == 0 || CommonUtils.ExclusiveGroundCollision(previewMask, otherMask)) continue;
                     Game.Net.ValidationHelpers.Check3DCollisionMasks(previewMask, otherMask, previewData, existingData,
                         out NetCompositionData checkedPreview, out NetCompositionData checkedExisting);
@@ -195,7 +195,7 @@ namespace CivilEngineer.UI
             public NativeList<Entity> Candidates;
             public bool Overflow;
 
-            public bool Intersect(QuadTreeBoundsXZ bounds) => !Overflow && MathUtils.Intersect(bounds.m_Bounds.xz, Bounds);
+            public readonly bool Intersect(QuadTreeBoundsXZ bounds) => !Overflow && MathUtils.Intersect(bounds.m_Bounds.xz, Bounds);
 
             public void Iterate(QuadTreeBoundsXZ bounds, Entity entity)
             {

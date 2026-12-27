@@ -64,7 +64,7 @@ namespace CivilEngineer.Systems
         }
 
         // Immutable geometry selected at click time. Not an ECS component.
-        // Persistent native storage holds at most MaxPoints of these, including closure.
+        // Persistent native storage holds at most kMaxPoints of these, including closure.
         internal struct MeasuredSegment
         {
             public Bezier4x3 Curve;
@@ -75,7 +75,7 @@ namespace CivilEngineer.Systems
             public float Length;
             public float3 Anchor;
 
-            public float3 Start => Curve.a;
+            public readonly float3 Start => Curve.a;
             public float3 End => Chain.Length > 0 ? Chain[Chain.Length - 1].d : Curve.d;
             public float2 StartDirection => Curved ? MathUtils.Tangent(Curve.xz, 0f) : End.xz - Start.xz;
             public float2 EndDirection => Curved ? MathUtils.Tangent(Chain.Length > 0 ? Chain[Chain.Length - 1].xz : Curve.xz, 1f) : End.xz - Start.xz;
@@ -333,7 +333,7 @@ namespace CivilEngineer.Systems
             bool moved = math.distancesq(m_SearchCenter, center) >= kRefreshDistance * kRefreshDistance;
             if (m_SearchValid && !moved && now - m_SearchTime < kRefreshSeconds) return;
 
-            var tree = m_NetworkSearch.GetNetSearchTree(true, out var dependency);
+            NativeQuadTree<Entity, QuadTreeBoundsXZ> tree = m_NetworkSearch.GetNetSearchTree(true, out Unity.Jobs.JobHandle dependency);
             // Nearby rings and proximity snapping are optional. Wait for a
             // ready tree on a later frame while preserving direct raycast hits.
             if (!dependency.IsCompleted)
@@ -412,7 +412,7 @@ namespace CivilEngineer.Systems
             public FixedList4096Bytes<Entity> Entities;
             public bool Overflow;
 
-            public bool Intersect(QuadTreeBoundsXZ bounds) => !Overflow && MathUtils.Intersect(bounds.m_Bounds.xz, Bounds);
+            public readonly bool Intersect(QuadTreeBoundsXZ bounds) => !Overflow && MathUtils.Intersect(bounds.m_Bounds.xz, Bounds);
 
             public void Iterate(QuadTreeBoundsXZ bounds, Entity entity)
             {
@@ -773,8 +773,7 @@ namespace CivilEngineer.Systems
             }
             if (selected == Entity.Null)
             {
-                MeasuredSegment chain;
-                if (hitEdge != Entity.Null && TryFollowChain(from, node, start, point, out chain, finalEdge: hitEdge))
+                if (hitEdge != Entity.Null && TryFollowChain(from, node, start, point, out MeasuredSegment chain, finalEdge: hitEdge))
                     return chain;
                 if (TryFollowChain(from, node, start, point, out chain))
                     return chain;

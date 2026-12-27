@@ -25,7 +25,7 @@ namespace CivilEngineer.Systems
     {
         private OverlayRenderSystem m_Overlay = null!;
         private CameraUpdateSystem m_Camera = null!;
-        internal const int MaxPoints = 64;
+        internal const int kMaxPoints = 64;
         private const float kSnapDistance = 8f;
         private const float kCloseDistance = 3f;
         private const float kMaxCloseDistance = 12f;
@@ -94,8 +94,8 @@ namespace CivilEngineer.Systems
         protected override void OnCreate()
         {
             base.OnCreate();
-            m_Segments = new NativeList<MeasuredSegment>(MaxPoints, Allocator.Persistent);
-            m_DrawPoints = new NativeArray<float3>(MaxPoints, Allocator.Persistent);
+            m_Segments = new NativeList<MeasuredSegment>(kMaxPoints, Allocator.Persistent);
+            m_DrawPoints = new NativeArray<float3>(kMaxPoints, Allocator.Persistent);
             m_DrawNearbyMarkers = new NativeArray<float3>(kMaxMarkers, Allocator.Persistent);
             m_DrawPreviewSegment = new NativeArray<MeasuredSegment>(1, Allocator.Persistent);
             m_Overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
@@ -309,7 +309,7 @@ namespace CivilEngineer.Systems
 
         private void AddPoint(float3 point, Entity node, Entity pointEdge, Entity hitEdge)
         {
-            if (m_Points.Length >= MaxPoints) return;
+            if (m_Points.Length >= kMaxPoints) return;
             if (m_Points.Length > 0)
             {
                 if (math.distancesq(point, m_Points[m_Points.Length - 1]) < 0.0001f) return;
@@ -318,7 +318,7 @@ namespace CivilEngineer.Systems
             m_Points.Add(point);
             m_PointNodes.Add(node);
             m_PointEdges.Add(pointEdge);
-            if (m_Points.Length >= MaxPoints) Finish();
+            if (m_Points.Length >= kMaxPoints) Finish();
         }
 
         internal void Exit()
@@ -354,7 +354,7 @@ namespace CivilEngineer.Systems
             if (!CanSnap) ResetNodeSearch();
             // At the point limit, only closure is allowed; the closing edge
             // is implicit and does not use another point slot.
-            bool atLimit = m_Points.Length >= MaxPoints && !m_Closed;
+            bool atLimit = m_Points.Length >= kMaxPoints && !m_Closed;
             if (valid && (!m_Finished || atLimit))
             {
                 float3 point = SnapPoint(entity, hit.m_HitPosition, out Entity node, out Entity pointEdge, out Entity hitEdge);
@@ -383,7 +383,7 @@ namespace CivilEngineer.Systems
                 }
 
                 if (!m_Closed && m_Points.Length > 0
-                    && (m_Points.Length >= MaxPoints ? closing : !m_Finished))
+                    && (m_Points.Length >= kMaxPoints ? closing : !m_Finished))
                 {
                     m_Preview = point;
                     m_HasPreview = math.distancesq(m_Points[m_Points.Length - 1], point) >= 0.0001f;
@@ -453,7 +453,7 @@ namespace CivilEngineer.Systems
             public float3 Forward;
             public float WorldPerPixelAtUnitDepth;
 
-            public float Scale(float3 anchor, float baseline, float referencePixels)
+            public readonly float Scale(float3 anchor, float baseline, float referencePixels)
             {
                 if (WorldPerPixelAtUnitDepth <= 0f) return 1f;
                 float depth = math.dot(Forward, anchor - Position);
@@ -463,7 +463,7 @@ namespace CivilEngineer.Systems
                 return math.lerp(1f, math.clamp(factor, 1f, 12f), blend);
             }
 
-            public float RingScale(float3 anchor, float diameter)
+            public readonly float RingScale(float3 anchor, float diameter)
             {
                 if (WorldPerPixelAtUnitDepth <= 0f) return 1f;
                 float depth = math.dot(Forward, anchor - Position);

@@ -67,7 +67,7 @@ namespace CivilEngineer.UI
             m_MeasureDistance = AddValueBinding("MeasureDistance", string.Empty);
             m_MeasureLabels = AddValueBinding("MeasureLabels", string.Empty);
             m_MeasurePointCount = AddValueBinding("MeasurePointCount", 0);
-            AddValueBinding("MeasureMaxPoints", MeasureToolSystem.MaxPoints);
+            AddValueBinding("MeasureMaxPoints", MeasureToolSystem.kMaxPoints);
             m_MeasureClosed = AddValueBinding("MeasureClosed", false);
             m_MeasureArea = AddValueBinding("MeasureArea", string.Empty);
             m_MeasureSurface = AddValueBinding("MeasureSurface", Mod.Settings?.MeasureSurface ?? true);
@@ -331,8 +331,8 @@ namespace CivilEngineer.UI
             if (camera == null) camera = UnityEngine.Camera.main;
             if (camera == null || !m_MeasureTool.HasDistance) return string.Empty;
             FixedLabelPositions positions = default;
-            var terrain = m_RoadEngineerTerrain;
-            var heightData = terrain != null ? terrain.GetHeightData() : default;
+            Game.Simulation.TerrainSystem? terrain = m_RoadEngineerTerrain;
+            Game.Simulation.TerrainHeightData heightData = terrain != null ? terrain.GetHeightData() : default;
             m_MeasureLabelText.Clear();
             // The area label gets first choice of space; segment labels yield to it.
             if (m_MeasureTool.Closed && m_MeasureTool.Area >= 0f
@@ -341,7 +341,7 @@ namespace CivilEngineer.UI
                 positions.ReserveArea(areaPosition);
                 AppendMeasureLabel(-1, areaPosition, m_MeasureTool.Area, float.NaN);
             }
-            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.MaxPoints + 1; i--)
+            for (int i = m_MeasureTool.SegmentCount - 1; i >= 0 && positions.Count < MeasureToolSystem.kMaxPoints + 1; i--)
             {
                 MeasureToolSystem.MeasuredSegment segment = m_MeasureTool.GetSegment(i);
                 float3 a = segment.Start;

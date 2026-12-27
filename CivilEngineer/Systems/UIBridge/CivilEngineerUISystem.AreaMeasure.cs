@@ -62,7 +62,7 @@ namespace CivilEngineer.UI
 
         private bool UpdateAreaMeasureBindings()
         {
-            var areaTool = m_RoadMeasurementToolSystem?.activeTool as AreaToolSystem;
+            AreaToolSystem? areaTool = m_RoadMeasurementToolSystem?.activeTool as AreaToolSystem;
             Entity prefab = Entity.Null;
             if (areaTool?.prefab != null && m_RoadEngineerPrefabs != null)
                 m_RoadEngineerPrefabs.TryGetEntity(areaTool.prefab, out prefab);
@@ -92,7 +92,7 @@ namespace CivilEngineer.UI
             out string edgeLabels, out string summary)
         {
             edgeLabels = summary = string.Empty;
-            var points = tool.GetControlPoints(out var moveStartPositions, out var dependency);
+            NativeList<ControlPoint> points = tool.GetControlPoints(out NativeList<ControlPoint> moveStartPositions, out Unity.Jobs.JobHandle dependency);
             dependency.Complete();
             if (!points.IsCreated || points.Length == 0) return;
 
@@ -105,7 +105,7 @@ namespace CivilEngineer.UI
                 && points[points.Length - 1].m_Position.Equals(points[0].m_Position);
 
             Entity original = Entity.Null;
-            var targets = hovering ? points : moveStartPositions;
+            NativeList<ControlPoint> targets = hovering ? points : moveStartPositions;
             if (!creating)
             {
                 // A shared border may have several targets. Measure the primary matching area.
@@ -130,12 +130,12 @@ namespace CivilEngineer.UI
                 Entity generated = hasHeights ? FindNativePreview(kind, prefab, tool.recreate, true) : Entity.Null;
                 DynamicBuffer<Node> generatedNodes = generated == Entity.Null
                     ? default : EntityManager.GetBuffer<Node>(generated, isReadOnly: true);
-                int first = math.max(0, points.Length - 1 - MeasureToolSystem.MaxPoints);
+                int first = math.max(0, points.Length - 1 - MeasureToolSystem.kMaxPoints);
                 for (int i = first; i < points.Length - 1; i++)
                 {
                     ControlPoint a = points[i];
                     ControlPoint b = points[i + 1];
-                    if (a.Equals(default(ControlPoint)) || b.Equals(default(ControlPoint))) continue;
+                    if (a.Equals(default) || b.Equals(default)) continue;
                     bool useNativeHeights = generatedNodes.IsCreated && i + 1 < generatedNodes.Length
                         && generatedNodes[i].m_Position.xz.Equals(a.m_Position.xz)
                         && generatedNodes[i + 1].m_Position.xz.Equals(b.m_Position.xz);
@@ -151,7 +151,7 @@ namespace CivilEngineer.UI
             if ((EntityManager.GetComponentData<Area>(area).m_Flags & (AreaFlags.Complete | AreaFlags.Slave)) != AreaFlags.Complete)
                 return;
 
-            var nodes = EntityManager.GetBuffer<Node>(area, isReadOnly: true);
+            DynamicBuffer<Node> nodes = EntityManager.GetBuffer<Node>(area, isReadOnly: true);
             int count = nodes.Length;
             if (count > 1 && nodes[count - 1].m_Position.Equals(nodes[0].m_Position)) count--;
             if (count < 3 || (closing && !MatchesClosingPoints(nodes, count, points))) return;
@@ -161,7 +161,7 @@ namespace CivilEngineer.UI
             float high = float.NegativeInfinity;
             // Native ordinary areas are a single ring of straight edges. Generated slave areas
             // with hole-bridging edges are filtered above. Use vanilla's XZ triangulated area.
-            int firstEdge = totals ? 0 : math.max(0, count - MeasureToolSystem.MaxPoints);
+            int firstEdge = totals ? 0 : math.max(0, count - MeasureToolSystem.kMaxPoints);
             for (int i = firstEdge; i < count; i++)
             {
                 float3 a = nodes[i].m_Position;
@@ -177,7 +177,7 @@ namespace CivilEngineer.UI
                     }
                 }
 
-                if (labels && camera != null && i >= count - MeasureToolSystem.MaxPoints)
+                if (labels && camera != null && i >= count - MeasureToolSystem.kMaxPoints)
                     AppendNativeEdge(camera, i, a, b, hasHeights);
             }
             edgeLabels = m_MeasureLabelText.ToString();
@@ -224,7 +224,7 @@ namespace CivilEngineer.UI
 
         private Entity FindNativePreview(AreaToolKind kind, Entity prefab, Entity original, bool creating)
         {
-            using var candidates = m_AreaPreviewQuery.ToEntityArray(Allocator.Temp);
+            using NativeArray<Entity> candidates = m_AreaPreviewQuery.ToEntityArray(Allocator.Temp);
             Entity match = Entity.Null;
             foreach (Entity candidate in candidates)
             {
