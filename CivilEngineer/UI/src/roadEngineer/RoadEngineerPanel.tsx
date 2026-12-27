@@ -38,7 +38,7 @@ import styles from "./RoadEngineerPanel.module.scss";
 import { LocaleKey, usePanelLocalization } from "../localization";
 import { engineeringStatus, formatMinimumRadius, quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
 import eyeOn from "../../images/EyeOnTransparent.svg";
-import eyeOff from "../../images/road-label-eye-hidden.svg";
+import eyeOff from "../../images/EyeOffRedSlash.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
 import invisibleIcon from "../../images/invisible-network.svg";
 import invisibleBrightIcon from "../../images/invisible-network-bright.svg";
