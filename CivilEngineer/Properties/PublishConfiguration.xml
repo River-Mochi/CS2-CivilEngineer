@@ -11,31 +11,26 @@
 
 **Build with precision, not overlapping labels.**
 
-### New in 2.0 — CIV Ruler
-
-*   **CIV Ruler:** measure distances, elevation, slopes and live angles with up to 64 points. Close a loop for area and perimeter.
-*   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
-*   **Area tools:** border lengths, perimeter and area for surfaces, extractors, districts and park districts.
-*   **Realistic Slope + Curves:** five country profiles for roads and conventional rail. Optional mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slope guidance. Native warnings remain.
-*   **Vertical Clearance:** estimate the gap between crossing networks.
-*   **Rmin and Speed Limits:** minimum curve radius on drawing labels, plus speed comparisons in Replace mode.
-*   **New CIV and Ruler tabs:** customizable colors, sizes and zoom scaling.
-
-### Why these five countries for Realistic Advisor?
-
-*   China — modern highways and high-speed rail.
-*   Germany — Autobahns, rail and urban transit.
-*   India — mountain roads and broad-gauge rail.
-*   Japan — narrow streets, steep terrain and rail.
-*   USA — highway geometry and speed-based curves.
-
-Guidance is simplified for CS2, and is color indicators only, no construction is stopped.
-
 ### Quick Start
 
 *   Just leave Smart Labels [On] 💡, nothing else you need to do!
 *   And if you want extra details, the Stats mini-panel can be set to auto-open when you select any road/rail/path to draw. Or keep it closed and Smart Labels helps when you start drawing.
 *   Gear icon to show/hide settings. Customizable colors, click "Game Style" to reset to game's black+white.
+
+### New CIV Ruler in 2.0
+
+*   **CIV Ruler:** measure distances, elevation, slopes and live angles with up to 64 points. Close a loop for area and perimeter.
+*   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
+*   **Area tools:** border lengths, perimeter and area for surfaces, extractors, districts and park districts.
+*   **Vertical Clearance:** estimate the gap between crossing networks.
+*   **Rmin and Speed Limits:** minimum curve radius on drawing labels, plus speed comparisons in Replace mode.
+*   **New CIV and Ruler tabs:** customizable colors, sizes and zoom scaling.
+
+### New Realistic Advisor in 2.0
+
+*   **Realistic Slope + Curves:** pick from 5 country profiles for roads and conventional rail (or pick vanilla).
+*   Options menu has more overrides for: mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slope guidance. Native warnings remain.
+*   Guidance is simplified for CS2, and is color indicators only, no construction is stopped.
 
 ### Features
 
@@ -86,7 +81,6 @@ Guidance is simplified for CS2, and is color indicators only, no construction is
 *   **Smooth Glide:** reduces jarring jumps which can be distracting. Labels glide to their preferred positions as space clears instead of flipping rapidly to a new spot.
 *   **Precision:** uses raw game measurements for decimals, and adaptive network slope limits.
 
-
 ┌──────────────────────────────────────┐
 
 ## Civil Engineer [CIV] · 土木工程师
@@ -104,8 +98,6 @@ Guidance is simplified for CS2, and is color indicators only, no construction is
 *   **垂直净空：** 估算交叉网络之间的净空高度。
 *   **最小曲线半径与限速：** 绘制时显示 Rmin，替换道路时比较限速。
 *   **新版 CIV 与测量尺标签页：** 自定义颜色、大小及缩放效果。
-
-五国参考灵感：中国现代公路与高铁、德国高速公路与轨道交通、印度山地道路与宽轨铁路、日本窄路与山地铁路、美国公路设计。提示针对游戏简化。
 
 ### 主要功能
 
@@ -147,7 +139,7 @@ Guidance is simplified for CS2, and is color indicators only, no construction is
 
 反馈与建议：[Discord](https://discord.gg/gwXgvtyhjc) | [GitHub](https://github.com/River-Mochi/CS2-CivilEngineer) | [论坛](https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/)
 
-tags: civil engineer, road rail engineer, road tools, precision, slope, gradient, curve radius, angles, collision solver, smart labels, network stats, measurements, clean UI
+tags: road tools, gradient, surveying, topography, alignment, infrastructure, clean UI
 
 </LongDescription>
 <!--Thumbnail-->
