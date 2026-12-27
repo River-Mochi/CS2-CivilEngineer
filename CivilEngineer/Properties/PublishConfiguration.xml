@@ -170,17 +170,18 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <RequiredDLC Value="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Total Ruler: measure horizontal and 3D distances, elevation, slopes and live angles with up to 64 points.
-- Close a loop for area and perimeter. Undo, pause, resume or clear measurements.
+- Major Update:
+- Toggle invisible network to show/hide.
+- Added Civ Ruler mod to Civ Engineer: measure horizontal and 3D distances, elevation, slopes and live angles with up to 64 points.
+- Close polygons for area and perimeter. Undo, pause, resume or clear measurements.
 - Measure terrain and bridges, snap to network nodes, and follow road, rail and path curves between nodes.
 - Surface, extractor, district and park district border lengths, perimeter and area.
 - Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance, with optional mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slopes.
 - Vertical clearance estimates between crossing networks; minimum curve radius (Rmin) in drawing labels.
-- Speed limits in Stats and current → replacement speed comparisons in Replace mode.
-- Toggle invisible network visibility.
+- Speed limits in Stats and current -> replacement speed comparisons in Replace mode.
 - New CIV and Ruler tabs, customizable measurement colors, text, line thickness, point size and zoom scaling.
 - Improved panel layout, UI text scaling and tooltips. Updated all 15 languages.
-- Renamed the short name from CEN to CIV without changing existing saved settings.
+- New short name is CIV (old name CEN).
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
