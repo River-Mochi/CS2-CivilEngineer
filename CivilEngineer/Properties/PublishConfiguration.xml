@@ -11,7 +11,7 @@
 
 **Build with precision, not overlapping labels.**
 
-### New in 2.0 — Total Ruler
+### New in 2.0 — Civil Ruler
 
 *   **Total Ruler:** measure distances, elevation, slopes and live angles with up to 64 points. Close a loop for area and perimeter.
 *   **Measure anywhere:** terrain, bridges and connected roads, rails or paths. Snap to nodes or follow curves between nodes.
@@ -23,11 +23,11 @@
 
 ### Why these five countries?
 
-*   🇨🇳 China — modern highways and high-speed rail.
-*   🇩🇪 Germany — Autobahns, rail and urban transit.
-*   🇮🇳 India — mountain roads and broad-gauge rail.
-*   🇯🇵 Japan — narrow streets, steep terrain and rail.
-*   🇺🇸 USA — highway geometry and speed-based curves.
+*   China — modern highways and high-speed rail.
+*   Germany — Autobahns, rail and urban transit.
+*   India — mountain roads and broad-gauge rail.
+*   Japan — narrow streets, steep terrain and rail.
+*   USA — highway geometry and speed-based curves.
 
 Different engineering traditions inspire the profiles. Guidance is simplified for CS2.
 
