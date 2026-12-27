@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "เลือก **ดำเรียบ** หรือ **น้ำเงินเทาแบบเกม**\n" +
                     "ความทึบเปลี่ยนเฉพาะพื้นหลัง"
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "ดำเรียบ (ค่าเริ่มต้น)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "น้ำเงินเทาแบบเกม" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "ดำเรียบ" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "น้ำเงินเทาแบบเกม (ค่าเริ่มต้น)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ ความทึบของแผง" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

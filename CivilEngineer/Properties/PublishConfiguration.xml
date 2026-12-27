@@ -155,7 +155,7 @@ tags: road tools, gradient, surveying, topography, alignment, infrastructure, cl
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/civil-engineer.1953315/" />
 <!--Version of the mod-->
-<ModVersion Value="2.0.0" />
+<ModVersion Value="2.0.1" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -164,17 +164,7 @@ tags: road tools, gradient, surveying, topography, alignment, infrastructure, cl
 <RequiredDLC Value="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Major Update:
-- Toggle invisible network to show/hide.
-- Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance. Additional options in Options menu for San Francisco and S-Bahn
-- Added CIV Ruler: measure horizontal and 3D distances, elevation, slopes and live angles with up to 64 points.
-- Close polygons for area and perimeter. Undo, pause, resume or clear measurements.
-- Measure terrain and bridges, snap to network nodes, and follow road, rail and path curves between nodes.
-- Surface, extractor, district and park district border lengths, perimeter and area.
-- Vertical clearance estimates between crossing networks; minimum curve radius (Rmin) in drawing labels.
-- Speed limits in Stats and current -> replacement speed comparisons in Replace mode.
-- New CIV and Ruler tabs, customizable measurement colors, text, line thickness, point size and zoom scaling.
-- Improved panel layout, UI text scaling and tooltips. Updated all 15 languages.
+- Vanilla blue-gray is now the default panel style.
 </ChangeLog>
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />

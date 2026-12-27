@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "Scegli **Nero minimalista** o **Blu-grigio del gioco**.\n" +
                     "L'opacità cambia solo lo sfondo."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Nero minimalista (predefinito)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Blu-grigio del gioco" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Nero minimalista" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Blu-grigio del gioco (predefinito)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Opacità pannello" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

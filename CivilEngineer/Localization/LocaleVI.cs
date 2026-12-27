@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "Chọn **Đen tối giản** hoặc **Xanh xám như trò chơi**.\n" +
                     "Độ đục chỉ thay đổi nền."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Đen tối giản (mặc định)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Xanh xám như trò chơi" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Đen tối giản" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Xanh xám như trò chơi (mặc định)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Độ đục của bảng" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

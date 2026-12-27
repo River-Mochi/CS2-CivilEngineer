@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "Wähle **Minimalistisches Schwarz** oder **Blaugrau wie im Spiel**.\n" +
                     "Die Deckkraft betrifft nur den Hintergrund."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistisches Schwarz (Standard)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Blaugrau wie im Spiel" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistisches Schwarz" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Blaugrau wie im Spiel (Standard)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel-Deckkraft" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

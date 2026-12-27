@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "**Minimalist siyah** veya **Oyundaki mavi-gri** stilini seçin.\n" +
                     "Opaklık yalnızca arka planı değiştirir."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist siyah (varsayılan)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Oyundaki mavi-gri" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalist siyah" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Oyundaki mavi-gri (varsayılan)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Panel opaklığı" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

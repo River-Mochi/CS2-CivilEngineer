@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "选择**极简黑色**或**原版蓝灰色**。\n" +
                     "不透明度仅影响背景。"
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "极简黑色（默认）" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "原版蓝灰色" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "极简黑色" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "原版蓝灰色（默认）" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 面板不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

@@ -345,7 +345,7 @@ namespace CivilEngineer
             RoadLastBuiltinPreset = string.Empty;
             RoadAutomaticPresetBackup = string.Empty;
             RoadEngineerEnabled = true;
-            RoadEngineerMatchHC = false;
+            RoadEngineerMatchHC = true;
             RoadEngineerPanelOpacity = 80;
             RulerSettingsExpanded = true;
             MeasureSurface = true;

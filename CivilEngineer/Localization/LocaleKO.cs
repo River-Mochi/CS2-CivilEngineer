@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "**미니멀 블랙** 또는 **게임의 청회색**을 선택합니다.\n" +
                     "불투명도는 배경에만 적용됩니다."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "미니멀 블랙 (기본)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "게임의 청회색" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "미니멀 블랙" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "게임의 청회색 (기본)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ 패널 불투명도" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "Wybierz **Minimalistyczny czarny** lub **Niebieskoszary jak w grze**.\n" +
                     "Krycie zmienia tylko tło."
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistyczny czarny (domyślnie)" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Niebieskoszary jak w grze" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "Minimalistyczny czarny" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "Niebieskoszary jak w grze (domyślnie)" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ Krycie panelu" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),

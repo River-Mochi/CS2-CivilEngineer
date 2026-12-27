@@ -136,8 +136,8 @@ namespace CivilEngineer
                     "**シンプルな黒**または**ゲーム風の青灰色**を選択します。\n" +
                     "不透明度は背景にのみ適用します。"
                 },
-                { m_Settings.GetPanelStyleLocaleID("Black"), "シンプルな黒（既定）" },
-                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "ゲーム風の青灰色" },
+                { m_Settings.GetPanelStyleLocaleID("Black"), "シンプルな黒" },
+                { m_Settings.GetPanelStyleLocaleID("BlueGray"), "ゲーム風の青灰色（既定）" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)), "▪ パネルの不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CivilEngineerSettings.RoadEngineerPanelOpacity)),
