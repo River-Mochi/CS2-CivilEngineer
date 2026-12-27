@@ -38,7 +38,7 @@ import styles from "./RoadEngineerPanel.module.scss";
 import { LocaleKey, usePanelLocalization } from "../localization";
 import { engineeringStatus, formatMinimumRadius, quadrantBearing, slopeStatus } from "./RoadEngineerFormat";
 import eyeOn from "../../images/EyeOnTransparent.svg";
-import eyeOff from "../../images/EyeOffRedSlash.svg";
+import eyeOff from "../../images/road-label-eye-hidden.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
 import invisibleIcon from "../../images/invisible-network.svg";
 import invisibleBrightIcon from "../../images/invisible-network-bright.svg";
@@ -972,7 +972,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
-                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><span className={styles.arcAngleLabel}><img src={arcAngleIcon} className={styles.arcAngleIcon} alt="" />{localize("CivilEngineer.UI.RoadEngineer.ArcColor")}</span></SideTooltip><div className={styles.buttons}>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><span className={styles.arcAngleLabel}>{localize("CivilEngineer.UI.RoadEngineer.ArcColor")}<img src={arcAngleIcon} className={styles.arcAngleIcon} alt="" /></span></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
