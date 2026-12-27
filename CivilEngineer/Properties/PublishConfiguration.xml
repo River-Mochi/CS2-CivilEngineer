@@ -174,11 +174,11 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <ChangeLog>
 - Major Update:
 - Toggle invisible network to show/hide.
+- Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance. Additional options in Options menu for San Francisco and S-Bahn
 - Added CIV Ruler: measure horizontal and 3D distances, elevation, slopes and live angles with up to 64 points.
 - Close polygons for area and perimeter. Undo, pause, resume or clear measurements.
 - Measure terrain and bridges, snap to network nodes, and follow road, rail and path curves between nodes.
 - Surface, extractor, district and park district border lengths, perimeter and area.
-- Realistic profiles for USA, Germany, China, Japan and India: road and rail guidance, with optional mountain-road, San Francisco tram/cable-car and S-Bahn-style subway slopes.
 - Vertical clearance estimates between crossing networks; minimum curve radius (Rmin) in drawing labels.
 - Speed limits in Stats and current -> replacement speed comparisons in Replace mode.
 - New CIV and Ruler tabs, customizable measurement colors, text, line thickness, point size and zoom scaling.
