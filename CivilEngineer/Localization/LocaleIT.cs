@@ -76,8 +76,8 @@ namespace CivilEngineer
                     "- Le pendenze speciali qui sotto funzionano con ogni profilo nazionale, non con Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Il rosso segue l'avviso di pendenza eccessiva del gioco.\n" +
-                    "**USA:** Strade locali/collettrici, autostrade; ferrovia tradizionale <2%>.\n" +
-                    "**Cina:** Strade urbane, autostrade; ferrovia mista <0,6%>.\n" +
+                    "**USA:** Strade locali/collettrici, curve autostradali in base alla velocità; ferrovia tradizionale <2%>.\n" +
+                    "**Cina:** Strade urbane, autostrade moderne; ferrovia mista <0,6%>.\n" +
                     "**Germania:** Strade urbane/rurali, Autobahn; ferrovia principale <1,25%, Rmin 300 m>.\n" +
                     "**India:** Strade distrettuali, statali e superstrade; scartamento largo <circa 0,67%>.\n" +
                     "**Giappone:** Strade urbane strette, autostrade; ferrovia tradizionale <2,5%>.\n" +

@@ -76,8 +76,8 @@ namespace CivilEngineer
                     "- Las pendientes especiales de abajo funcionan con cualquier país, no en Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** El rojo sigue el aviso de pendiente excesiva del juego.\n" +
-                    "**EE. UU.:** Vías locales/colectoras, autopistas; ferrocarril convencional <2%>.\n" +
-                    "**China:** Vías urbanas, autopistas; ferrocarril mixto <0,6%>.\n" +
+                    "**EE. UU.:** Vías locales/colectoras, curvas de autopista según velocidad; ferrocarril convencional <2%>.\n" +
+                    "**China:** Vías urbanas, autopistas modernas; ferrocarril mixto <0,6%>.\n" +
                     "**Alemania:** Vías urbanas/rurales, Autobahn; ferrocarril principal <1,25%, Rmin 300 m>.\n" +
                     "**India:** Vías distritales, carreteras y autovías; vía ancha <aprox. 0,67%>.\n" +
                     "**Japón:** Vías urbanas estrechas, autopistas; tren convencional <2,5%>.\n" +

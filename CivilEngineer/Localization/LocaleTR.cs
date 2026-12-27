@@ -76,8 +76,8 @@ namespace CivilEngineer
                     "- Aşağıdaki özel eğim kuralları her ülke profiliyle kullanılabilir; Vanilla hariç.\n" +
                     "\n" +
                     "**Vanilla:** Kırmızı renk oyunun aşırı eğim uyarısını izler.\n" +
-                    "**ABD:** Yerel/toplayıcı yollar, otoyollar; geleneksel demiryolu <%2>.\n" +
-                    "**Çin:** Şehir yolları, otoyollar; karma trafikli demiryolu <%0,6>.\n" +
+                    "**ABD:** Yerel/toplayıcı yollar, hıza bağlı otoyol kurpları; geleneksel demiryolu <%2>.\n" +
+                    "**Çin:** Şehir yolları, modern otoyollar; karma trafikli demiryolu <%0,6>.\n" +
                     "**Almanya:** Şehir/kırsal yollar, Autobahn; ana hat <%1,25, Rmin 300 m>.\n" +
                     "**Hindistan:** Bölge yolları, karayolları, ekspres yollar; geniş hat <yaklaşık %0,67>.\n" +
                     "**Japonya:** Dar şehir yolları, otoyollar; geleneksel demiryolu <%2,5>.\n" +

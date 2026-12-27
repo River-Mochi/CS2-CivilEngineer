@@ -76,8 +76,8 @@ namespace CivilEngineer
                     "- Poniższe specjalne nachylenia działają z każdym profilem kraju, ale nie z Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Czerwony odpowiada ostrzeżeniu gry o zbyt dużym nachyleniu.\n" +
-                    "**USA:** Drogi lokalne/zbiorcze, autostrady; kolej konwencjonalna <2%>.\n" +
-                    "**Chiny:** Drogi miejskie, autostrady; kolej mieszana <0,6%>.\n" +
+                    "**USA:** Drogi lokalne/zbiorcze, łuki autostrad zależne od prędkości; kolej konwencjonalna <2%>.\n" +
+                    "**Chiny:** Drogi miejskie, nowoczesne autostrady; kolej mieszana <0,6%>.\n" +
                     "**Niemcy:** Drogi miejskie/wiejskie, Autobahn; kolej główna <1,25%, Rmin 300 m>.\n" +
                     "**Indie:** Drogi okręgowe, główne i ekspresowe; kolej szerokotorowa <ok. 0,67%>.\n" +
                     "**Japonia:** Wąskie drogi miejskie, autostrady; kolej konwencjonalna <2,5%>.\n" +

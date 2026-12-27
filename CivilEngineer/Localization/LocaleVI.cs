@@ -76,8 +76,8 @@ namespace CivilEngineer
                     "- Các độ dốc đặc biệt bên dưới dùng được với mọi hồ sơ quốc gia, trừ Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Màu đỏ theo cảnh báo độ dốc quá lớn của game.\n" +
-                    "**Mỹ:** Đường địa phương/đường gom, cao tốc; đường sắt thường <2%>.\n" +
-                    "**Trung Quốc:** Đường đô thị, cao tốc; đường sắt hỗn hợp <0,6%>.\n" +
+                    "**Mỹ:** Đường địa phương/đường gom, đường cong cao tốc theo tốc độ; đường sắt thường <2%>.\n" +
+                    "**Trung Quốc:** Đường đô thị, cao tốc hiện đại; đường sắt hỗn hợp <0,6%>.\n" +
                     "**Đức:** Đường đô thị/nông thôn, Autobahn; đường sắt chính tuyến <1,25%, Rmin 300 m>.\n" +
                     "**Ấn Độ:** Đường cấp huyện, quốc lộ, cao tốc; đường sắt khổ rộng <khoảng 0,67%>.\n" +
                     "**Nhật Bản:** Đường đô thị hẹp, cao tốc; đường sắt thường <2,5%>.\n" +

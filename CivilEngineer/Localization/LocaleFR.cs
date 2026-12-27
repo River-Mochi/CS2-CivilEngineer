@@ -76,8 +76,8 @@ namespace CivilEngineer
                     "- Les pentes spéciales ci-dessous fonctionnent avec tout profil de pays, sauf Vanilla.\n" +
                     "\n" +
                     "**Vanilla :** Le rouge suit l'avertissement de pente excessive du jeu.\n" +
-                    "**États-Unis :** Voies locales/collectrices, autoroutes ; rail conventionnel <2 %>.\n" +
-                    "**Chine :** Voirie urbaine, autoroutes ; rail mixte <0,6 %>.\n" +
+                    "**États-Unis :** Voies locales/collectrices, courbes autoroutières selon la vitesse ; rail conventionnel <2 %>.\n" +
+                    "**Chine :** Voirie urbaine, autoroutes modernes ; rail mixte <0,6 %>.\n" +
                     "**Allemagne :** Routes urbaines/rurales, Autobahn ; lignes principales <1,25 %, Rmin 300 m>.\n" +
                     "**Inde :** Routes de district, grands axes, voies rapides ; voie large <env. 0,67 %>.\n" +
                     "**Japon :** Rues étroites, autoroutes ; rail conventionnel <2,5 %>.\n" +

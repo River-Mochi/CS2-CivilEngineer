@@ -82,8 +82,8 @@ namespace CivilEngineer
                     "- Special slope overrides below work with any country, not Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** Red follows the game's excessive-slope warning.\n" +
-                    "**USA:** Local/collector roads, highways; conventional rail <2%>.\n" +
-                    "**China:** Urban roads, highways; mixed-traffic rail <0.6%>.\n" +
+                    "**USA:** Local/collector roads, speed-based highway curves; conventional rail <2%>.\n" +
+                    "**China:** Urban roads, modern highways; mixed-traffic rail <0.6%>.\n" +
                     "**Germany:** Urban/rural roads, Autobahn; main-line rail <1.25%, Rmin 300 m>.\n" +
                     "**India:** District roads, highways, expressways; broad-gauge rail <about 0.67%>.\n" +
                     "**Japan:** Narrow urban roads, highways; conventional rail <2.5%>.\n" +

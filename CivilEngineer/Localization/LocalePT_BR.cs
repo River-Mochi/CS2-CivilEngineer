@@ -76,8 +76,8 @@ namespace CivilEngineer
                     "- As inclinações especiais abaixo funcionam com qualquer país, exceto Vanilla.\n" +
                     "\n" +
                     "**Vanilla:** O vermelho segue o aviso de inclinação excessiva do jogo.\n" +
-                    "**EUA:** Vias locais/coletoras, rodovias expressas; ferrovia convencional <2%>.\n" +
-                    "**China:** Vias urbanas, rodovias; ferrovia mista <0,6%>.\n" +
+                    "**EUA:** Vias locais/coletoras, curvas rodoviárias conforme a velocidade; ferrovia convencional <2%>.\n" +
+                    "**China:** Vias urbanas, rodovias modernas; ferrovia mista <0,6%>.\n" +
                     "**Alemanha:** Vias urbanas/rurais, Autobahn; ferrovia principal <1,25%, Rmin 300 m>.\n" +
                     "**Índia:** Vias distritais, rodovias e vias expressas; bitola larga <cerca de 0,67%>.\n" +
                     "**Japão:** Vias urbanas estreitas, rodovias; ferrovia convencional <2,5%>.\n" +
