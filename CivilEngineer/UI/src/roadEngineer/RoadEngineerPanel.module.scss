@@ -65,6 +65,7 @@
     padding-left: 0;
     color: #d7e5ed;
     font-size: calc(11rem * var(--fontScale) + 12.65rem * var(--fontScaleChange));
+    font-weight: 700;
     white-space: nowrap;
     border-bottom-width: 2rem;
     border-bottom-style: solid;
@@ -166,6 +167,10 @@
 }
 .iconButton.gearActive:hover {
     background-color: rgba(255, 255, 255, 0.16) !important;
+    border-top-color: transparent !important;
+    border-right-color: transparent !important;
+    border-bottom-color: transparent !important;
+    border-left-color: transparent !important;
     border-top-left-radius: 50%;
     border-top-right-radius: 50%;
     border-bottom-left-radius: 50%;
@@ -741,6 +746,15 @@
     transform: none;
 }
 
+.arcAngleLabel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    white-space: normal;
+}
+.arcAngleLabel .arcAngleIcon {
+    margin-right: 4rem;
+}
 .arcAngleIcon {
     width: calc(19rem + 9.5rem * var(--fontScaleChange));
     height: calc(19rem + 9.5rem * var(--fontScaleChange));

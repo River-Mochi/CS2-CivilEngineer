@@ -41,6 +41,7 @@ import eyeOn from "../../images/EyeOnTransparent.svg";
 import eyeOff from "../../images/EyeOffRedSlash.svg";
 import compassIcon from "../../images/compass-svgrepo-com.svg";
 import invisibleIcon from "../../images/invisible-network.svg";
+import invisibleBrightIcon from "../../images/invisible-network-bright.svg";
 import rulerActionGlow from "../../images/ruler-action-glow.svg";
 
 
@@ -911,7 +912,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                 <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworksHint")} side="right">
                     {rowToggle(localize("CivilEngineer.UI.RoadEngineer.InvisibleNetworks"), invisibleNetworks,
                         () => trigger(CHANNEL, "SetInvisibleNetworksVisible", !invisibleNetworks),
-                        <img src={invisibleIcon} className={styles.invisibleIcon} alt="" />)}
+                        <img src={invisibleNetworks ? invisibleBrightIcon : invisibleIcon} className={styles.invisibleIcon} alt="" />)}
                 </SideTooltip>
             </div>
             {expanded && <div className={styles.settings}>
@@ -971,7 +972,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     <RoadColorField value={badge} alpha={true} onChange={setBadge} onPicker={direction => { trigger(CHANNEL, "SetRoadStyleColorEditing", direction !== null); setPicker(direction); }} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetBackground"), () => trigger(CHANNEL, "ResetRoadBadgeBackground"))}
                 </div></div>
-                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><img src={arcAngleIcon} className={styles.arcAngleIcon} alt={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} /></SideTooltip><div className={styles.buttons}>
+                <div className={styles.settingRow}><SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ArcColor")} side="right"><span className={styles.arcAngleLabel}><img src={arcAngleIcon} className={styles.arcAngleIcon} alt="" />{localize("CivilEngineer.UI.RoadEngineer.ArcColor")}</span></SideTooltip><div className={styles.buttons}>
                     <RoadColorField value={{r:arcR,g:arcG,b:arcB,a:1}} alpha={false}
                         onChange={v => trigger("HoverColors", "SetAngleArcColor", v.r, v.g, v.b)} onPicker={setPicker} />
                     {resetColor(localize("CivilEngineer.UI.RoadEngineer.ResetArc"), () => trigger("HoverColors", "ResetAngleArcColor"))}
