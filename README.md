@@ -4,13 +4,13 @@
 
 Better measurements. Fewer overlapping labels. Cleaner road guides.
 
-## Civil Engineer 2.0 — Total Ruler (in development)
+## Civil Engineer 2.0 — CIV Ruler
 
 **Measure everything — roads, rails, paths, terrain, bridges and areas.**
 
 The new Ruler lets you measure anywhere without building anything.
 
-- **Total Ruler:** up to 64 points for horizontal and 3D distances, elevations, slopes and live angles. Close a loop for area and perimeter; pause, resume, undo or clear.
+- **CIV Ruler:** up to 64 points for horizontal and 3D distances, elevations, slopes and live angles. Close a loop for area and perimeter; pause, resume, undo or clear.
 - **Network snapping and curve following:** measure terrain, bridges and connected roads, rails and paths, including points between nodes.
 - **Area tools:** measure border lengths, perimeter and area for surfaces, extractors, districts and park districts.
 - **Realistic Slope + Curves:** optional slope and curve-radius guidance for roads and conventional rail, inspired by the USA, Germany, China, Japan and India.
@@ -18,8 +18,6 @@ The new Ruler lets you measure anywhere without building anything.
 - **Rmin and speed limits:** minimum curve radius in drawing labels, speed limits in Stats and current → replacement speed comparisons in Replace mode.
 - **Show Invisible:** toggle marker visibility.
 - **New CIV and Ruler tabs:** customizable measurement appearance, zoom scaling, improved layout and game UI text scaling. All 15 languages updated.
-
-The short name is now **CIV**. Existing settings are preserved.
 
 Smart Labels, Smooth Glide and Network Stats remain available. The new guidance is advisory; it does not change vanilla construction restrictions.
 
@@ -49,7 +47,7 @@ With Auto show enabled, the panel opens when drawing roads, paths or tracks. The
 
 Settings save automatically. Use Save 1 / Load 1 for a favorite appearance, or Undo style to restore the previous look.
 
-## Total Ruler
+## CIV Ruler
 
 Measure anywhere without building anything.
 
