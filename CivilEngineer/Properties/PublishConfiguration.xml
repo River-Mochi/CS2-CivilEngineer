@@ -154,8 +154,10 @@ tags: civil engineer, road rail engineer, road tools, precision, slope, gradient
 <Thumbnail Value="Properties/Thumbnail01.jpg" />
 <!--Screenshot, can be set multiple times-->
 <Screenshot Value="Properties/10-image-CollisionSolver.jpg" />
-<Screenshot Value="Properties/15-image-NetworkStats.jpg" />
-<Screenshot Value="Properties/20-image-NetworkStats-Settings.jpg" />
+<Screenshot Value="Properties/15-image-CivStats.jpg" />
+<Screenshot Value="Properties/20-image-CivStats-Settings.jpg" />
+<Screenshot Value="Properties/29-image-Ruler01.jpg" />
+<Screenshot Value="Properties/30-image-Ruler02.jpg" />
 <!--Tag, can be set multiple times-->
 <Tag Value="" />
 <!--Link to the forum post where the mod can be discussed-->
