@@ -75,12 +75,12 @@ namespace CivilEngineer.UI
             m_SurfaceFillFeedback = AddValueBinding("SurfaceFillFeedback", string.Empty);
             m_MeasureArea = AddValueBinding("MeasureArea", string.Empty);
             m_MeasureSurface = AddValueBinding("MeasureSurface", Mod.Settings?.MeasureSurface ?? true);
-            m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? false);
+            m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? true);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureExtraHints = AddValueBinding("MeasureExtraHints", Mod.Settings?.MeasureExtraHints ?? true);
             m_HideAreaMouseHints = AddValueBinding("HideAreaMouseHints", Mod.Settings?.HideAreaMouseHints ?? false);
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
-            m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? false);
+            m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? true);
             m_MeasureCurvedBoundary = AddValueBinding("MeasureCurvedBoundary", false);
             m_MeasureLineR = AddValueBinding("MeasureLineR", Mod.Settings?.MeasureLineR ?? CivilEngineerSettings.kDefaultMeasureLineR);
             m_MeasureLineG = AddValueBinding("MeasureLineG", Mod.Settings?.MeasureLineG ?? CivilEngineerSettings.kDefaultMeasureLineG);
@@ -110,9 +110,9 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RulerOpen) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RulerOpen) m_MeasureTool.Undo(); }));
-            AddBinding(new TriggerBinding(Mod.ModId, "FillSurface", () =>
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "FillSurface", material =>
             {
-                if (m_RulerOpen && Handoff.Acquired) m_MeasureTool.RequestSurfaceFill();
+                if (m_RulerOpen && Handoff.Acquired) m_MeasureTool.RequestSurfaceFill(material);
             }));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRulerSettingsOpen", SetRulerSettingsPreference));
             AddBinding(new TriggerBinding(Mod.ModId, "ResumeMeasure", ResumeMeasure));

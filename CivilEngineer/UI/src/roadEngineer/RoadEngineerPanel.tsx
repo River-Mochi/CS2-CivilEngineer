@@ -51,6 +51,7 @@ const quadrant$ = bindValue<boolean>(CHANNEL, "RoadQuadrantBearing", false);
 const hidden$ = bindValue<boolean>(CHANNEL, "RoadLabelsHidden", false);
 const customPreset$ = bindValue<boolean>(CHANNEL, "RoadCustomPresetAvailable", false);
 const automaticBackup$ = bindValue<boolean>(CHANNEL, "RoadAutomaticPresetBackupAvailable", false);
+const presetFeedback$ = bindValue<number>(CHANNEL, "RoadPresetFeedback", 0);
 const selectedSlopeLimit$ = bindValue<number>(CHANNEL, "RoadSelectedSlopeLimit", -1);
 const showRoadSpeed$ = bindValue<boolean>(CHANNEL, "ShowRoadSpeed", true);
 const showRoadDirection$ = bindValue<boolean>(CHANNEL, "ShowRoadDirection", true);
@@ -102,12 +103,12 @@ const measureMaxPoints$ = bindValue<number>(CHANNEL, "MeasureMaxPoints", 64);
 const measureClosed$ = bindValue<boolean>(CHANNEL, "MeasureClosed", false);
 const measureArea$ = bindValue<string>(CHANNEL, "MeasureArea", "");
 const measureSurface$ = bindValue<boolean>(CHANNEL, "MeasureSurface", true);
-const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", false);
+const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", true);
 const measureSegmentSlopes$ = bindValue<boolean>(CHANNEL, "MeasureSegmentSlopes", false);
 const measureExtraHints$ = bindValue<boolean>(CHANNEL, "MeasureExtraHints", true);
 const hideAreaMouseHints$ = bindValue<boolean>(CHANNEL, "HideAreaMouseHints", false);
 const measureLiveAngle$ = bindValue<boolean>(CHANNEL, "MeasureLiveAngle", false);
-const measureFollowNetwork$ = bindValue<boolean>(CHANNEL, "MeasureFollowNetwork", false);
+const measureFollowNetwork$ = bindValue<boolean>(CHANNEL, "MeasureFollowNetwork", true);
 const measureCurvedBoundary$ = bindValue<boolean>(CHANNEL, "MeasureCurvedBoundary", false);
 const measureLineR$ = bindValue<number>(CHANNEL, "MeasureLineR", 0.18);
 const measureLineG$ = bindValue<number>(CHANNEL, "MeasureLineG", 0.88);
@@ -263,6 +264,28 @@ const MeasurePanel = () => {
     const pointCount = useValue(measurePointCount$);
     const maxPoints = useValue(measureMaxPoints$);
     const closed = useValue(measureClosed$);
+    const [material, setMaterial] = useState(0);
+    const [autoFill, setAutoFill] = useState(false);
+    const [dockLeft, setDockLeft] = useState(true);
+    const wasClosed = useRef(closed);
+    const awaitingFill = useRef(false);
+    const painterOpen = geometryOpen && showSettings;
+    useEffect(() => {
+        const justClosed = closed && !wasClosed.current;
+        wasClosed.current = closed;
+        if (!closed || !painterOpen || !autoFill || !measureActive) {
+            awaitingFill.current = false;
+            return;
+        }
+        if (justClosed) awaitingFill.current = true;
+        if (awaitingFill.current && canFillSurface) {
+            awaitingFill.current = false;
+            trigger(CHANNEL, "FillSurface", material);
+        }
+    }, [closed, painterOpen, autoFill, measureActive, canFillSurface, material]);
+    useEffect(() => {
+        if (!painterOpen || !measureActive) setAutoFill(false);
+    }, [painterOpen, measureActive]);
     const area = useValue(measureArea$);
     const surface = useValue(measureSurface$);
     const snap = useValue(measureSnapNodes$);
@@ -313,6 +336,18 @@ const MeasurePanel = () => {
     const { panelElementRef, panelOffset, panelDragging, handlePanelDragStart } = usePanelDrag(
         "road", { left: 0, top: 0 }, positionSet ? { left: offsetX, top: offsetY } : null, savePosition,
         !showSettings ? false : geometryOpen ? undefined : true);
+    const painterRef = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+        if (!painterOpen) return;
+        const place = () => {
+            const rect = panelElementRef.current?.getBoundingClientRect();
+            if (rect) setDockLeft(rect.left >= window.innerWidth - rect.right);
+        };
+        place();
+        window.addEventListener("resize", place);
+        return () => window.removeEventListener("resize", place);
+    }, [painterOpen, panelDragging, panelElementRef]);
+    const materials = [localize("CivilEngineer.UI.Measure.Concrete"), localize("CivilEngineer.UI.Measure.Grass")];
     const snapshot = useValue(measureDistance$);
     const measurement = useValue(measurementSystem$);
     const gameImperial = useGameImperialUnits();
@@ -370,17 +405,17 @@ const MeasurePanel = () => {
             backgroundColor: matchHC ? "transparent" : cssColor(20 / 255, 27 / 255, 34 / 255, panelAlpha),
             backgroundImage: matchHC ? "linear-gradient(" + cssColor(39 / 255, 61 / 255, 72 / 255, panelAlpha) + "," + cssColor(29 / 255, 42 / 255, 59 / 255, panelAlpha) + ")" : "none" }}>
         <SideTooltipProvider anchorRef={panelElementRef} panelRef={panelElementRef}
-            disabled={picker !== null} preferOppositeSide={true} adaptivePanelWidth={true}>
+            disabled={picker !== null || panelDragging} preferOppositeSide={true} adaptivePanelWidth={true}>
         <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
             <PanelTabs ruler onDrag={handlePanelDragStart} />
-            <SideTooltip tooltip={localize(showSettings ? "CivilEngineer.UI.RoadEngineer.HideSettings" : "CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
+            <SideTooltip tooltip={localize(showSettings ? "CivilEngineer.UI.RoadEngineer.HideSettings" : "CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above" align="end">
                 <Button className={`${roundButton} ${styles.iconButton} ${showSettings ? styles.gearActive : ""}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
                     aria-label={localize("CivilEngineer.UI.Measure.Settings")} aria-pressed={showSettings}
                     onSelect={() => trigger(CHANNEL, "SetRulerSettingsOpen", !showSettings)}>
                     <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
                 </Button>
             </SideTooltip>
-            <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above">
+            <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above" align="end">
                 <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
                     aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")} onSelect={() => trigger(CHANNEL, "ClosePanel")}>
                     <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
@@ -507,40 +542,68 @@ const MeasurePanel = () => {
                 </div>
                 <div className={styles.geometrySection}>
                     <div className={styles.geometryActions}>
-                        <SideTooltip tooltip={localize(!measureActive && closed ? "CivilEngineer.UI.Measure.SurfaceFillResume"
-                            : "CivilEngineer.UI.Measure.SurfaceFillHint")} side="right">
-                            <Button className={`${styles.measureAction} ${styles.surfaceFillAction} ${canFillSurface ? "" : styles.controlDisabled}`}
-                                variant="icon" disabled={!canFillSurface} onSelect={() => trigger(CHANNEL, "FillSurface")}>
-                                {localize("CivilEngineer.UI.Measure.FillSurface")}
-                            </Button>
-                        </SideTooltip>
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.Geometry")} side="right">
-                            <Button className={`${styles.profileToggle} ${styles.geometryLauncher}`} variant="icon"
-                                focusKey={resolver.FOCUS_DISABLED} aria-label={localize("CivilEngineer.UI.Measure.Geometry")}
-                                aria-expanded={geometryOpen} onSelect={() => setGeometryOpen(!geometryOpen)}>
-                                <img src="Media/Game/Icons/SurfaceAreaTool.svg" className={styles.icon} alt="" />
-                                <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
-                            </Button>
-                        </SideTooltip>
+                        <Button className={`${styles.measureAction} ${styles.painterLauncher}`} variant="icon"
+                            focusKey={resolver.FOCUS_DISABLED} aria-expanded={painterOpen} onSelect={() => setGeometryOpen(!geometryOpen)}>
+                            <img src="Media/Game/Icons/SurfaceAreaTool.svg" className={styles.icon} alt="" />
+                            <span>{localize("CivilEngineer.UI.Measure.Painter")}</span>
+                            <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
+                        </Button>
                     </div>
-                    {fillStatus && <div className={styles.measureInstruction} role="status">{localize(fillStatus)}</div>}
-                    {geometryOpen && <div className={styles.geometryPanel}>
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
-                            {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
-                        </SideTooltip>
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaTotalsHint")} side="right">
-                            {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
-                        </SideTooltip>
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.HideAreaMouseHintsHint")} side="right">
-                            {option("CivilEngineer.UI.Measure.HideAreaMouseHints", 9, hideAreaMouseHints)}
-                        </SideTooltip>
-                    </div>}
                 </div>
             </div>}
         </div>
         <div className={styles.footer}>
+            {showSettings && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
+                onSelect={() => trigger(CHANNEL, "SetRulerSettingsOpen", false)}>{localize("CivilEngineer.UI.RoadEngineer.HideSettings")}</Button>}
             <PanelDragGrip dragging={panelDragging} onDrag={handlePanelDragStart} />
         </div>
+        {painterOpen && <div ref={painterRef} className={styles.painterPanel}
+            style={dockLeft ? { right: "100%" } : { left: "100%" }}>
+            <SideTooltipProvider anchorRef={painterRef} panelRef={painterRef} disabled={panelDragging || picker !== null}
+                adaptivePanelWidth={true} preferOppositeSide={true}>
+                <div className={styles.row}>
+                    <span className={styles.value}>{localize("CivilEngineer.UI.Measure.Painter")}</span>
+                    <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
+                        aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} onSelect={() => setGeometryOpen(false)}>
+                        <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
+                    </Button>
+                </div>
+                <div className={styles.row}>
+                    <span>{localize("CivilEngineer.UI.Measure.AreaSurface")}</span>
+                    <Dropdown alignment="right" theme={{ ...resolver.commonDropdownTheme, dropdownMenu: styles.profileMenu,
+                        dropdownItem: styles.profileItem, scrollable: styles.profileScroll }}
+                        content={materials.map((name, index) =>
+                            <DropdownItem key={index} value={index} selected={material === index}
+                                onChange={() => setMaterial(index)}><span>{name}</span></DropdownItem>)}>
+                        <DropdownToggle className={styles.materialToggle} tooltip={materials[material]} showHint={true}
+                            aria-label={materials[material]}><span>{materials[material]}</span>
+                            <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
+                        </DropdownToggle>
+                    </Dropdown>
+                </div>
+                {option("CivilEngineer.UI.Measure.AutoFill", () => setAutoFill(!autoFill), autoFill, !measureActive)}
+                <Button className={`${styles.measureAction} ${styles.painterLauncher} ${canFillSurface ? "" : styles.controlDisabled}`}
+                    variant="icon" disabled={!canFillSurface} onSelect={() => trigger(CHANNEL, "FillSurface", material)}>
+                    {localize("CivilEngineer.UI.Measure.FillSurface")}
+                </Button>
+                <div className={styles.measureInstruction} role="status">
+                    {fillStatus ? localize(fillStatus) : !measureActive ? localize("CivilEngineer.UI.Measure.SurfaceFillResume")
+                        : !closed ? localize("CivilEngineer.UI.Measure.ClosePoints")
+                        : !canFillSurface ? localize("CivilEngineer.UI.Measure.InvalidFill") : localize("CivilEngineer.UI.Measure.SurfaceFillHint")}
+                </div>
+                <div className={styles.geometryPanel}>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side={dockLeft ? "left" : "right"}>
+                            {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
+                        </SideTooltip>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaTotalsHint")} side={dockLeft ? "left" : "right"}>
+                            {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                        </SideTooltip>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.HideAreaMouseHintsHint")} side={dockLeft ? "left" : "right"}>
+                            {option("CivilEngineer.UI.Measure.HideAreaMouseHints", 9, hideAreaMouseHints)}
+                        </SideTooltip>
+                </div>
+            </SideTooltipProvider>
+        </div>}
         </SideTooltipProvider>
     </div>;
 };
@@ -656,14 +719,70 @@ export const ReplaceSpeedMarker = () => {
     </div>;
 };
 
+// Match feedback to this mounted row's latest request; a retained binding cannot
+// flash an old confirmation when the panel reopens. No interval or idle timer.
+type PresetAction = "load" | "save";
+const kPresetFeedbackMs = 600;
+let presetRequestSequence = 0;
+
+const RoadPresetRow = ({ focus }: { focus: React.ComponentProps<typeof Button>["focusKey"] }) => {
+    const localize = usePanelLocalization();
+    const customPreset = useValue(customPreset$);
+    const automaticBackup = useValue(automaticBackup$);
+    const acknowledged = useValue(presetFeedback$);
+    const pending = useRef<{ id: number; action: PresetAction } | null>(null);
+    const timer = useRef<number | null>(null);
+    const [feedback, setFeedback] = useState<PresetAction | null>(null);
+
+    const clearTimer = useCallback(() => {
+        if (timer.current !== null) {
+            window.clearTimeout(timer.current);
+            timer.current = null;
+        }
+    }, []);
+    useEffect(() => () => clearTimer(), [clearTimer]);
+    useEffect(() => {
+        const request = pending.current;
+        if (request === null || acknowledged !== request.id) return;
+        pending.current = null;
+        clearTimer();
+        setFeedback(request.action);
+        timer.current = window.setTimeout(() => {
+            timer.current = null;
+            setFeedback(null);
+        }, kPresetFeedbackMs);
+    }, [acknowledged, clearTimer]);
+
+    const requestPreset = (action: PresetAction) => {
+        if (action === "load" && !customPreset) return;
+        presetRequestSequence = Math.max(presetRequestSequence, acknowledged);
+        presetRequestSequence = presetRequestSequence >= 2147483647 ? 1 : presetRequestSequence + 1;
+        pending.current = { id: presetRequestSequence, action };
+        trigger(CHANNEL, action === "load" ? "RestoreRoadCustomPreset" : "SaveRoadCustomPreset", presetRequestSequence);
+    };
+
+    return <div className={styles.customPresetRow}>
+        <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
+            <Button className={`${styles.resetButton} ${styles.presetSlot} ${feedback === "load" ? styles.presetFeedback : ""}`} variant="icon" focusKey={focus}
+                disabled={!customPreset} onSelect={() => requestPreset("load")}>{localize(feedback === "load" ? "CivilEngineer.UI.RoadEngineer.PresetApplied" : "CivilEngineer.UI.RoadEngineer.LoadPreset")}</Button>
+        </SideTooltip>
+        <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
+            <Button className={`${styles.resetButton} ${styles.presetSave} ${feedback === "save" ? styles.presetFeedback : ""}`} variant="icon" focusKey={focus}
+                onSelect={() => requestPreset("save")}>{localize(feedback === "save" ? "CivilEngineer.UI.RoadEngineer.PresetSaved" : "CivilEngineer.UI.RoadEngineer.SavePreset")}</Button>
+        </SideTooltip>
+        <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.RestoreLastHint")} side="right">
+            <Button className={`${styles.resetButton} ${styles.backupButton}`} variant="icon" focusKey={focus}
+                disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("CivilEngineer.UI.RoadEngineer.RestoreLast")}</Button>
+        </SideTooltip>
+    </div>;
+};
+
 const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; textColor: Color; cityPanel: boolean }) => {
     const localize = usePanelLocalization();
     const smoothRecovery = useValue(smoothRecovery$);
     const bold = useValue(bold$);
     const quadrant = useValue(quadrant$);
     const hidden = useValue(hidden$);
-    const customPreset = useValue(customPreset$);
-    const automaticBackup = useValue(automaticBackup$);
     const selectedSlopeLimit = useValue(selectedSlopeLimit$);
     const showNetworkCost = useValue(showNetworkCost$);
     const showRoadSpeed = useValue(showRoadSpeed$);
@@ -860,14 +979,14 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
             <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
                 <PanelTabs ruler={false} onDrag={handlePanelDragStart} />
-                <SideTooltip tooltip={expanded ? localize("CivilEngineer.UI.RoadEngineer.HideSettings") : localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
+                <SideTooltip tooltip={expanded ? localize("CivilEngineer.UI.RoadEngineer.HideSettings") : localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above" align="end">
                     <Button className={`${roundButton} ${styles.iconButton} ${expanded ? styles.gearActive : ""}`}
                         variant="icon" focusKey={focus} onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", !expanded)}
                         aria-label={localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} aria-pressed={expanded}>
                         <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above">
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above" align="end">
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
                         onSelect={() => trigger(CHANNEL, "ClosePanel")} aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}>
                         <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
@@ -950,20 +1069,7 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
                     ? { maxHeight: settingsHeight.available, height: fullView && settingsHeight.content > 0 ? settingsHeight.content : undefined }
                     : undefined}>
                 <div className={styles.settingsContent} ref={settingsContentRef}>
-                <div className={styles.customPresetRow}>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.LoadPresetHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.presetSlot}`} variant="icon" focusKey={focus}
-                            disabled={!customPreset} onSelect={() => trigger(CHANNEL, "RestoreRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.LoadPreset")}</Button>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.SavePresetHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.presetSave}`} variant="icon" focusKey={focus}
-                            onSelect={() => trigger(CHANNEL, "SaveRoadCustomPreset")}>{localize("CivilEngineer.UI.RoadEngineer.SavePreset")}</Button>
-                    </SideTooltip>
-                    <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.RestoreLastHint")} side="right">
-                        <Button className={`${styles.resetButton} ${styles.backupButton}`} variant="icon" focusKey={focus}
-                            disabled={!automaticBackup} onSelect={() => trigger(CHANNEL, "RestoreRoadAutomaticPresetBackup")}>{localize("CivilEngineer.UI.RoadEngineer.RestoreLast")}</Button>
-                    </SideTooltip>
-                </div>
+                <RoadPresetRow focus={focus} />
                 <div className={styles.resetRow}>
                     <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ModDefaultHint")} side="right">
                         <Button className={styles.resetButton} variant="icon" focusKey={focus}

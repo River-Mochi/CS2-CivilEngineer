@@ -63,9 +63,13 @@ namespace CivilEngineer.Systems
             });
         }
 
-        internal void RequestSurfaceFill()
+        private bool m_FillWithGrass;
+
+        internal void RequestSurfaceFill(int material)
         {
-            if (CanFillSurface) m_SurfaceFillState = SurfaceFillState.Queued;
+            if (!CanFillSurface || (material != 0 && material != 1)) return;
+            m_FillWithGrass = material == 1;
+            m_SurfaceFillState = SurfaceFillState.Queued;
         }
 
         private void UpdateSurfaceFill()
@@ -123,11 +127,11 @@ namespace CivilEngineer.Systems
             // Built-in prefab IDs can carry an asset hash. Resolve the actual loaded
             // entities by name within the rendered surface prefab archetypes.
             using var candidates = m_SurfaceFillPrefabs.ToEntityArray(Allocator.Temp);
-            Entity grass = Entity.Null;
+            string requested = m_FillWithGrass ? "Grass Surface 01" : "Concrete Surface 01";
             foreach (Entity candidate in candidates)
             {
                 if (!m_PrefabSystem.TryGetPrefab<SurfacePrefab>(candidate, out var prefab) || !prefab.isBuiltin
-                    || (prefab.name != "Concrete Surface 01" && prefab.name != "Grass Surface 01")) continue;
+                    || prefab.name != requested) continue;
 
                 AreaGeometryData geometry = EntityManager.GetComponentData<AreaGeometryData>(candidate);
                 if (geometry.m_Type != AreaType.Surface
@@ -135,10 +139,9 @@ namespace CivilEngineer.Systems
                     || (EntityManager.HasBuffer<Game.Prefabs.SubArea>(candidate)
                         && EntityManager.GetBuffer<Game.Prefabs.SubArea>(candidate, isReadOnly: true).Length != 0)) continue;
 
-                if (prefab.name == "Concrete Surface 01") return candidate;
-                grass = candidate;
+                return candidate;
             }
-            return grass;
+            return Entity.Null;
         }
 
         private void ValidateSurfacePreview()

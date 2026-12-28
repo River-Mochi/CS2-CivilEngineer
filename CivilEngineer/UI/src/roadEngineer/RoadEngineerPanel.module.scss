@@ -463,6 +463,14 @@
     flex-shrink: 1;
     font-size: calc(11rem + 11rem * var(--fontScaleChange));
 }
+.resetButton.presetFeedback {
+    color: #c9fbd1 !important;
+    background-color: rgba(45, 110, 66, 0.82) !important;
+    border-top-color: rgba(141, 229, 160, 0.8) !important;
+    border-right-color: rgba(141, 229, 160, 0.8) !important;
+    border-bottom-color: rgba(141, 229, 160, 0.8) !important;
+    border-left-color: rgba(141, 229, 160, 0.8) !important;
+}
 .presetSave, .backupButton {
     margin-left: 4rem;
 }
@@ -1273,23 +1281,48 @@
     align-items: center;
     justify-content: flex-end;
 }
-.measureAction.surfaceFillAction {
-    margin-top: 0;
-    margin-right: 4rem;
-    min-height: calc(32rem + 16rem * var(--fontScaleChange));
+.painterPanel {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding-top: 8rem;
+    padding-right: 9rem;
+    padding-bottom: 9rem;
+    padding-left: 9rem;
+    background-color: rgba(24, 37, 47, 0.98);
+    border-top-left-radius: 6rem;
+    border-top-right-radius: 6rem;
+    border-bottom-left-radius: 6rem;
+    border-bottom-right-radius: 6rem;
+    pointer-events: auto;
+    z-index: 5;
 }
-.profileToggle.geometryLauncher {
-    width: calc(52rem + 26rem * var(--fontScaleChange));
-    min-width: calc(52rem + 26rem * var(--fontScaleChange));
-    max-width: calc(52rem + 26rem * var(--fontScaleChange));
-    height: calc(32rem + 16rem * var(--fontScaleChange));
-    min-height: calc(32rem + 16rem * var(--fontScaleChange));
-    max-height: calc(32rem + 16rem * var(--fontScaleChange));
+.painterPanel .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(28rem + 22rem * var(--fontScaleChange));
 }
-.geometryLauncher .icon {
-    width: calc(28rem + 14rem * var(--fontScaleChange));
-    height: calc(28rem + 14rem * var(--fontScaleChange));
-    opacity: 1;
+.measureAction.painterLauncher {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    min-height: calc(28rem + 22rem * var(--fontScaleChange));
+}
+.materialToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: calc(96rem + 96rem * var(--fontScaleChange));
+    color: white;
+    background-color: rgba(63, 105, 125, 0.55);
+}
+.painterPanel .measureInstruction {
+    white-space: normal;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
 }
 .geometryPanel {
     margin-top: 2rem;
