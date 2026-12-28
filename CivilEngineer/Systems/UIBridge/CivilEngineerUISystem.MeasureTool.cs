@@ -27,6 +27,8 @@ namespace CivilEngineer.UI
         private ValueBinding<string> m_MeasureLabels = null!;
         private ValueBinding<int> m_MeasurePointCount = null!;
         private ValueBinding<bool> m_MeasureClosed = null!;
+        private ValueBinding<bool> m_SurfaceBrushActive = null!;
+        private ValueBinding<string> m_SurfaceBrushStatus = null!;
         private ValueBinding<bool> m_CanFillSurface = null!;
         private ValueBinding<string> m_SurfaceFillFeedback = null!;
         private ValueBinding<string> m_MeasureArea = null!;
@@ -71,6 +73,8 @@ namespace CivilEngineer.UI
             m_MeasurePointCount = AddValueBinding("MeasurePointCount", 0);
             AddValueBinding("MeasureMaxPoints", MeasureToolSystem.kMaxPoints);
             m_MeasureClosed = AddValueBinding("MeasureClosed", false);
+            m_SurfaceBrushActive = AddValueBinding("SurfaceBrushActive", false);
+            m_SurfaceBrushStatus = AddValueBinding("SurfaceBrushStatus", string.Empty);
             m_CanFillSurface = AddValueBinding("CanFillSurface", false);
             m_SurfaceFillFeedback = AddValueBinding("SurfaceFillFeedback", string.Empty);
             m_MeasureArea = AddValueBinding("MeasureArea", string.Empty);
@@ -108,8 +112,13 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding(Mod.ModId, "SaveMeasureLineStyle", SaveMeasureLineStyle));
             AddBinding(new TriggerBinding(Mod.ModId, "ResetMeasureLineColor", ResetMeasureLineColor));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
-            AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RulerOpen) m_MeasureTool.Finish(); }));
-            AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RulerOpen) m_MeasureTool.Undo(); }));
+            AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RulerOpen && !m_MeasureTool.BrushMode) m_MeasureTool.Finish(); }));
+            AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RulerOpen && !m_MeasureTool.BrushMode) m_MeasureTool.Undo(); }));
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "SelectPainterSurface", SelectPainterSurface));
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "StartSurfaceBrush", StartSurfaceBrush));
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "SetSurfaceBrushSize", diameter => m_MeasureTool.SetBrushSize(diameter)));
+            AddBinding(new TriggerBinding(Mod.ModId, "ClearSurfaceBrush", () => m_MeasureTool.ClearBrush()));
+            AddBinding(new TriggerBinding(Mod.ModId, "StopSurfaceBrush", () => m_MeasureTool.StopBrush()));
             AddBinding(new TriggerBinding<int>(Mod.ModId, "FillSurface", material =>
             {
                 if (m_RulerOpen && Handoff.Acquired) m_MeasureTool.RequestSurfaceFill(material);
@@ -256,21 +265,44 @@ namespace CivilEngineer.UI
             Mod.Settings.ApplyAndSave();
         }
 
+        private void SelectPainterSurface(int material)
+        {
+            if (!m_RulerOpen || !Handoff.Acquired || m_RoadMeasurementToolSystem == null
+                || (m_RoadMeasurementToolSystem.actionMode & GameMode.GameOrEditor) == 0
+                || !m_MeasureTool.TryGetPainterPrefab(material, out Game.Prefabs.SurfacePrefab prefab)) return;
+            m_MeasureTool.StopBrush();
+            if (m_RoadMeasurementToolSystem.ActivatePrefabTool(prefab)
+                && m_RoadMeasurementToolSystem.activeTool is Game.Tools.AreaToolSystem areaTool)
+                areaTool.mode = Game.Tools.AreaToolSystem.Mode.Edit;
+        }
+
+        private void StartSurfaceBrush(int diameter)
+        {
+            if (!m_RulerOpen || !Handoff.Acquired || m_RoadMeasurementToolSystem == null
+                || !m_RoadMeasurementToolSystem.actionMode.IsGame()) return;
+            m_MeasureTool.StartBrush(diameter);
+            m_RoadMeasurementToolSystem.activeTool = m_MeasureTool;
+        }
+
         private void ResumeMeasure()
         {
             if (!m_RulerOpen || !Handoff.Acquired || Mod.Settings == null || m_RoadMeasurementToolSystem == null
                 || (m_RoadMeasurementToolSystem.actionMode & GameMode.GameOrEditor) == 0) return;
+            m_MeasureTool.StopBrush();
             m_RoadMeasurementToolSystem.activeTool = m_MeasureTool;
         }
 
         private void ClearMeasure()
         {
-            if (m_RulerOpen) m_MeasureTool.Clear();
+            if (m_RulerOpen && !m_MeasureTool.BrushMode) m_MeasureTool.Clear();
         }
 
         private void UpdateMeasureBindings()
         {
-            bool active = m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool;
+            bool brushActive = m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool && m_MeasureTool.BrushMode;
+            bool active = m_RoadMeasurementToolSystem?.activeTool == m_MeasureTool && !brushActive;
+            UpdateIfChanged(m_SurfaceBrushActive, brushActive);
+            UpdateIfChanged(m_SurfaceBrushStatus, brushActive ? m_MeasureTool.BrushStatus : string.Empty);
             bool areaLabels = UpdateAreaMeasureBindings();
             bool showRuler = m_RulerOpen;
             UpdateIfChanged(m_MeasureActive, active);

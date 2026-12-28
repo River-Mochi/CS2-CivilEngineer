@@ -44,7 +44,7 @@ namespace CivilEngineer.Systems
             SurfaceFillState.Failed => "failed",
             _ => string.Empty,
         };
-        internal bool CanFillSurface => m_Closed && m_ToolSystem.activeTool == this && m_ToolSystem.actionMode.IsGame()
+        internal bool CanFillSurface => (m_BrushMode ? m_BrushReady : m_Closed) && m_ToolSystem.activeTool == this && m_ToolSystem.actionMode.IsGame()
             && !GameManager.instance.isGameLoading
             && (m_SurfaceFillState == SurfaceFillState.Ready || m_SurfaceFillState == SurfaceFillState.Failed);
 
@@ -97,7 +97,7 @@ namespace CivilEngineer.Systems
                 return;
             }
 
-            m_SurfaceFillPrefab = FindSurfaceFillPrefab();
+            m_SurfaceFillPrefab = FindSurfaceFillPrefab(m_FillWithGrass ? 1 : 0);
             if (m_SurfaceFillPrefab == Entity.Null)
             {
                 RejectSurfaceFill("The vanilla fill surface prefab is unavailable.");
@@ -122,12 +122,20 @@ namespace CivilEngineer.Systems
             m_SurfaceFillState = SurfaceFillState.Validating;
         }
 
-        private Entity FindSurfaceFillPrefab()
+        internal bool TryGetPainterPrefab(int material, out SurfacePrefab prefab)
+        {
+            prefab = null!;
+            if (material != 0 && material != 1) return false;
+            Entity entity = FindSurfaceFillPrefab(material);
+            return entity != Entity.Null && m_PrefabSystem.TryGetPrefab<SurfacePrefab>(entity, out prefab);
+        }
+
+        private Entity FindSurfaceFillPrefab(int material)
         {
             // Built-in prefab IDs can carry an asset hash. Resolve the actual loaded
             // entities by name within the rendered surface prefab archetypes.
             using var candidates = m_SurfaceFillPrefabs.ToEntityArray(Allocator.Temp);
-            string requested = m_FillWithGrass ? "Grass Surface 01" : "Concrete Surface 01";
+            string requested = material == 1 ? "Grass Surface 01" : "Concrete Surface 01";
             foreach (Entity candidate in candidates)
             {
                 if (!m_PrefabSystem.TryGetPrefab<SurfacePrefab>(candidate, out var prefab) || !prefab.isBuiltin

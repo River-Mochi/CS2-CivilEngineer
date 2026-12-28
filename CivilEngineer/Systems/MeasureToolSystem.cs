@@ -126,6 +126,7 @@ namespace CivilEngineer.Systems
 
         protected override void OnStopRunning()
         {
+            StopBrush();
             CancelSurfaceFill();
             applyMode = ApplyMode.None;
             // Keep placed measurements when the player switches tools.
@@ -137,6 +138,7 @@ namespace CivilEngineer.Systems
 
         protected override void OnGamePreload(Colossal.Serialization.Entities.Purpose purpose, Game.GameMode mode)
         {
+            StopBrush();
             Clear();
             base.OnGamePreload(purpose, mode);
         }
@@ -145,7 +147,7 @@ namespace CivilEngineer.Systems
         {
             base.InitializeRaycast();
             m_ToolRaycastSystem.typeMask = TypeMask.Terrain;
-            if (Mod.Settings?.MeasureSurface == true)
+            if (!m_BrushMode && Mod.Settings?.MeasureSurface == true)
             {
                 m_ToolRaycastSystem.typeMask |= TypeMask.Net | TypeMask.StaticObjects;
                 m_ToolRaycastSystem.netLayerMask = Game.Net.Layer.All;
@@ -338,6 +340,7 @@ namespace CivilEngineer.Systems
             m_AngleTooltips.Clear();
             if (m_ToolSystem.activeTool != this) return inputDeps;
             applyMode = ApplyMode.None;
+            if (m_BrushMode) return UpdateBrush(inputDeps);
             if (cancelAction.WasPressedThisFrame())
             {
                 if (m_Points.Length > 0) Undo();

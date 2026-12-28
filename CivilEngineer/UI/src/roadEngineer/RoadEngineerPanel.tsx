@@ -86,6 +86,8 @@ const rulerPanelOpen$ = bindValue<boolean>(CHANNEL, "RulerPanelOpen", false);
 const measureState$ = bindValue<number>(CHANNEL, "MeasureState", 0);
 const activeAreaKind$ = bindValue<number>(CHANNEL, "ActiveAreaKind", 0);
 const rulerSettingsOpen$ = bindValue<boolean>(CHANNEL, "RulerSettingsOpen", true);
+const surfaceBrushActive$ = bindValue<boolean>(CHANNEL, "SurfaceBrushActive", false);
+const surfaceBrushStatus$ = bindValue<string>(CHANNEL, "SurfaceBrushStatus", "");
 const canFillSurface$ = bindValue<boolean>(CHANNEL, "CanFillSurface", false);
 const surfaceFillFeedback$ = bindValue<string>(CHANNEL, "SurfaceFillFeedback", "");
 const areaSummary$ = bindValue<string>(CHANNEL, "AreaSummary", "");
@@ -259,33 +261,29 @@ const MeasurePanel = () => {
     const canFillSurface = useValue(canFillSurface$);
     const surfaceFillFeedback = useValue(surfaceFillFeedback$);
     const [geometryOpen, setGeometryOpen] = useState(false);
+    const [areaOptionsOpen, setAreaOptionsOpen] = useState(false);
+    const [mode, setMode] = useState(0);
+    const [brushSize, setBrushSize] = useState(24);
+    const brushActive = useValue(surfaceBrushActive$);
+    const brushStatus = useValue(surfaceBrushStatus$);
     const localize = usePanelLocalization();
     const state = useValue(measureState$);
     const pointCount = useValue(measurePointCount$);
     const maxPoints = useValue(measureMaxPoints$);
     const closed = useValue(measureClosed$);
     const [material, setMaterial] = useState(0);
-    const [autoFill, setAutoFill] = useState(false);
     const [dockLeft, setDockLeft] = useState(true);
-    const wasClosed = useRef(closed);
-    const awaitingFill = useRef(false);
     const painterOpen = geometryOpen && showSettings;
-    useEffect(() => {
-        const justClosed = closed && !wasClosed.current;
-        wasClosed.current = closed;
-        if (!closed || !painterOpen || !autoFill || !measureActive) {
-            awaitingFill.current = false;
-            return;
-        }
-        if (justClosed) awaitingFill.current = true;
-        if (awaitingFill.current && canFillSurface) {
-            awaitingFill.current = false;
-            trigger(CHANNEL, "FillSurface", material);
-        }
-    }, [closed, painterOpen, autoFill, measureActive, canFillSurface, material]);
-    useEffect(() => {
-        if (!painterOpen || !measureActive) setAutoFill(false);
-    }, [painterOpen, measureActive]);
+    const activateMode = (next: number, selected = material) => {
+        setMode(next);
+        if (next === 0) trigger(CHANNEL, "SelectPainterSurface", selected);
+        else if (next === 1) trigger(CHANNEL, "StartSurfaceBrush", brushSize);
+        else trigger(CHANNEL, "ResumeMeasure");
+    };
+    const closePainter = () => {
+        setGeometryOpen(false);
+        if (brushActive) trigger(CHANNEL, "StopSurfaceBrush");
+    };
     const area = useValue(measureArea$);
     const surface = useValue(measureSurface$);
     const snap = useValue(measureSnapNodes$);
@@ -321,7 +319,8 @@ const MeasurePanel = () => {
     useEffect(() => {
         if (!showSettings) {
             setPicker(null);
-            setGeometryOpen(false);
+            closePainter();
+            setAreaOptionsOpen(false);
             saveLine();
         }
     }, [showSettings]);
@@ -335,7 +334,7 @@ const MeasurePanel = () => {
     }, []);
     const { panelElementRef, panelOffset, panelDragging, handlePanelDragStart } = usePanelDrag(
         "road", { left: 0, top: 0 }, positionSet ? { left: offsetX, top: offsetY } : null, savePosition,
-        !showSettings ? false : geometryOpen ? undefined : true);
+        !showSettings ? false : geometryOpen || areaOptionsOpen ? undefined : true);
     const painterRef = useRef<HTMLDivElement>(null);
     useLayoutEffect(() => {
         if (!painterOpen) return;
@@ -393,6 +392,10 @@ const MeasurePanel = () => {
     };
     const liveArea = Boolean(areaSummary);
     const showNativeReading = liveArea;
+    const pointsActive = areaKind === 1;
+    const painterBusy = surfaceFillFeedback === "pending";
+    const selectedActive = mode === 0 ? pointsActive : mode === 1 ? brushActive : measureActive;
+    const painting = brushActive || (painterOpen && mode === 0 && pointsActive);
     const [preview, perimeter, squareMeters, , elevation] = areaSummary.split("|");
     const fillStatus = surfaceFillFeedback === "filled" ? "CivilEngineer.UI.Measure.SurfaceFilled"
         : surfaceFillFeedback === "failed" ? "CivilEngineer.UI.Measure.SurfaceFillFailed"
@@ -424,14 +427,15 @@ const MeasurePanel = () => {
         </div>
         <div className={styles.summary}>
             <div className={styles.measureStatus}>
-                <span className={styles.measureInstruction}>{localize(!measureActive ? "CivilEngineer.UI.Measure.Paused"
+                <span className={styles.measureInstruction}>{localize(brushActive ? "CivilEngineer.UI.Measure.BrushActive" : painting ? "CivilEngineer.UI.Measure.PointsActive" : !measureActive ? "CivilEngineer.UI.Measure.Paused"
                     : state === 0 ? "CivilEngineer.UI.Measure.PointA"
                     : closed ? "CivilEngineer.UI.Measure.AreaClosed"
                     : state === 2 ? "CivilEngineer.UI.Measure.Finished"
                     : pointCount === maxPoints ? "CivilEngineer.UI.Measure.PointLimit"
                     : pointCount >= 3 ? "CivilEngineer.UI.Measure.AddAreaPoints" : "CivilEngineer.UI.Measure.AddPoints")}</span>
-                {pointCount > 0 && <span className={styles.measureCount}>{pointCount}/{maxPoints}</span>}
+                {!painting && pointCount > 0 && <span className={styles.measureCount}>{pointCount}/{maxPoints}</span>}
             </div>
+            {!painting && <>
             {closed && <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaHint")} side="left">
                 <div className={styles.row}><span className={styles.measureAreaLabel}>{localize("CivilEngineer.UI.Measure.Area")}</span>
                     <span className={`${styles.value} ${styles.measureAreaValue}`}>{area && Number.isFinite(Number(area)) ? areaText(Number(area)) : "—"}</span></div>
@@ -449,21 +453,22 @@ const MeasurePanel = () => {
                     <span className={styles.value}>{valid ? height(values[2]) : "—"}</span></div>
             </SideTooltip>
             {closed && !area && <div className={styles.measureInstruction}>{localize(curvedBoundary ? "CivilEngineer.UI.Measure.CurvedAreaUnavailable" : "CivilEngineer.UI.Measure.InvalidArea")}</div>}
-            {!measureActive && <div className={styles.measureResumeRow}>
+            {!measureActive && !brushActive && <div className={styles.measureResumeRow}>
                     <Button className={`${styles.measureAction} ${styles.measureResumeAction}`} variant="icon" onSelect={() => trigger(CHANNEL, "ResumeMeasure")}>
                         <div className={styles.measureResumeGlow} style={{ backgroundImage: `url(${rulerActionGlow})` }} />
                         <span className={styles.measureResumeText}>{localize(areaKind ? "CivilEngineer.UI.Measure.SwitchTool"
                             : pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}</span>
                     </Button>
                 </div>}
-            <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
+            {!brushActive && <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={state !== 1 || pointCount < 2}
                     onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
                     onSelect={() => trigger(CHANNEL, "UndoMeasure")}>{localize("CivilEngineer.UI.Measure.Undo")}</Button></SideTooltip>
-            </div>
+            </div>}
+            </>}
             {(areaKind !== 0 || showNativeReading) && <div className={styles.nativeMeasurement}>
                 <div className={styles.measureInstruction}>
                     {localize(areaContextKeys[areaKind] ?? areaContextKeys[0])}
@@ -541,9 +546,24 @@ const MeasurePanel = () => {
                 </SideTooltip>
                 </div>
                 <div className={styles.geometrySection}>
+                    <Button className={`${styles.measureAction} ${styles.painterLauncher}`} variant="icon"
+                        focusKey={resolver.FOCUS_DISABLED} aria-expanded={areaOptionsOpen} onSelect={() => setAreaOptionsOpen(!areaOptionsOpen)}>
+                        <span>{localize("CivilEngineer.UI.Measure.AreaSettings")}</span><img src={chevronDownIcon} className={styles.profileArrow} alt="" />
+                    </Button>
+                    {areaOptionsOpen && <div className={styles.geometryPanel}>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side="right">
+                            {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
+                        </SideTooltip>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaTotalsHint")} side="right">
+                            {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
+                        </SideTooltip>
+                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.HideAreaMouseHintsHint")} side="right">
+                            {option("CivilEngineer.UI.Measure.HideAreaMouseHints", 9, hideAreaMouseHints)}
+                        </SideTooltip>
+                    </div>}
                     <div className={styles.geometryActions}>
                         <Button className={`${styles.measureAction} ${styles.painterLauncher}`} variant="icon"
-                            focusKey={resolver.FOCUS_DISABLED} aria-expanded={painterOpen} onSelect={() => setGeometryOpen(!geometryOpen)}>
+                            focusKey={resolver.FOCUS_DISABLED} aria-expanded={painterOpen} onSelect={() => { if (painterOpen) closePainter(); else { setGeometryOpen(true); activateMode(0); } }}>
                             <img src="Media/Game/Icons/SurfaceAreaTool.svg" className={styles.icon} alt="" />
                             <span>{localize("CivilEngineer.UI.Measure.Painter")}</span>
                             <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
@@ -564,43 +584,59 @@ const MeasurePanel = () => {
                 <div className={styles.row}>
                     <span className={styles.value}>{localize("CivilEngineer.UI.Measure.Painter")}</span>
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
-                        aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} onSelect={() => setGeometryOpen(false)}>
+                        aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} onSelect={closePainter}>
                         <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
                     </Button>
                 </div>
+                <div className={styles.painterModes}>
+                    {(["CivilEngineer.UI.Measure.PainterPoints", "CivilEngineer.UI.Measure.PainterBrush", "CivilEngineer.UI.Measure.PainterRuler"] as const).map((name, index) =>
+                        <Button key={name} className={`${styles.measureAction} ${styles.painterMode} ${mode === index && selectedActive ? styles.painterModeActive : ""}`}
+                            variant="icon" disabled={painterBusy} aria-pressed={mode === index && selectedActive}
+                            onSelect={() => activateMode(index)}>{localize(name)}</Button>)}
+                </div>
                 <div className={styles.row}>
                     <span>{localize("CivilEngineer.UI.Measure.AreaSurface")}</span>
-                    <Dropdown alignment="right" theme={{ ...resolver.commonDropdownTheme, dropdownMenu: styles.profileMenu,
+                    <Dropdown alignment="right" theme={{ ...resolver.commonDropdownTheme, dropdownToggle: styles.materialToggle,
+                        label: styles.profileLabel, dropdownMenu: styles.profileMenu,
                         dropdownItem: styles.profileItem, scrollable: styles.profileScroll }}
                         content={materials.map((name, index) =>
                             <DropdownItem key={index} value={index} selected={material === index}
-                                onChange={() => setMaterial(index)}><span>{name}</span></DropdownItem>)}>
+                                onChange={() => { if (!painterBusy) { setMaterial(index); if (mode === 0) activateMode(0, index); } }}>
+                                <span className={styles.profileItemContent}>{name}</span></DropdownItem>)}>
                         <DropdownToggle className={styles.materialToggle} tooltip={materials[material]} showHint={true}
                             aria-label={materials[material]}><span>{materials[material]}</span>
                             <img src={chevronDownIcon} className={styles.profileArrow} alt="" />
                         </DropdownToggle>
                     </Dropdown>
                 </div>
-                {option("CivilEngineer.UI.Measure.AutoFill", () => setAutoFill(!autoFill), autoFill, !measureActive)}
-                <Button className={`${styles.measureAction} ${styles.painterLauncher} ${canFillSurface ? "" : styles.controlDisabled}`}
-                    variant="icon" disabled={!canFillSurface} onSelect={() => trigger(CHANNEL, "FillSurface", material)}>
-                    {localize("CivilEngineer.UI.Measure.FillSurface")}
-                </Button>
-                <div className={styles.measureInstruction} role="status">
-                    {fillStatus ? localize(fillStatus) : !measureActive ? localize("CivilEngineer.UI.Measure.SurfaceFillResume")
+                {mode === 1 && <div className={styles.row}>
+                    <span>{localize("CivilEngineer.UI.Measure.BrushSize")}</span>
+                    <div className={styles.measureLineStepper}>
+                        <Button className={styles.fontStep} variant="icon" disabled={brushSize <= 16 || brushStatus === "drawing" || painterBusy}
+                            onSelect={() => { setBrushSize(brushSize - 8); trigger(CHANNEL, "SetSurfaceBrushSize", brushSize - 8); }}>−</Button>
+                        <span className={styles.measureLineValue}>{brushSize} m</span>
+                        <Button className={styles.fontStep} variant="icon" disabled={brushSize >= 64 || brushStatus === "drawing" || painterBusy}
+                            onSelect={() => { setBrushSize(brushSize + 8); trigger(CHANNEL, "SetSurfaceBrushSize", brushSize + 8); }}>+</Button>
+                    </div>
+                </div>}
+                {!selectedActive && <Button className={`${styles.measureAction} ${styles.measureActionAvailable}`}
+                    variant="icon" onSelect={() => activateMode(mode)}>{localize("CivilEngineer.UI.Measure.PainterActivate")}</Button>}
+                {mode !== 0 && selectedActive && <div className={styles.painterModes}>
+                    {mode === 1 && <Button className={styles.measureAction} variant="icon" disabled={painterBusy}
+                        onSelect={() => trigger(CHANNEL, "ClearSurfaceBrush")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button>}
+                    <Button className={`${styles.measureAction} ${canFillSurface ? styles.measureActionAvailable : styles.controlDisabled}`}
+                        variant="icon" disabled={!canFillSurface} onSelect={() => trigger(CHANNEL, "FillSurface", material)}>
+                        {localize("CivilEngineer.UI.Measure.FillSurface")}
+                    </Button>
+                </div>}
+                <div className={styles.painterHint} role="status">
+                    {mode === 0 ? localize(pointsActive ? "CivilEngineer.UI.Measure.PainterPointsHint" : "CivilEngineer.UI.Measure.PainterInactive")
+                        : !selectedActive ? localize("CivilEngineer.UI.Measure.PainterInactive")
+                        : fillStatus ? localize(fillStatus)
+                        : mode === 1 ? localize(brushStatus === "ready" ? "CivilEngineer.UI.Measure.BrushReady"
+                            : brushStatus === "invalid" ? "CivilEngineer.UI.Measure.BrushInvalid" : "CivilEngineer.UI.Measure.BrushHint")
                         : !closed ? localize("CivilEngineer.UI.Measure.ClosePoints")
                         : !canFillSurface ? localize("CivilEngineer.UI.Measure.InvalidFill") : localize("CivilEngineer.UI.Measure.SurfaceFillHint")}
-                </div>
-                <div className={styles.geometryPanel}>
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaEdgeLengthsHint")} side={dockLeft ? "left" : "right"}>
-                            {option("CivilEngineer.UI.Measure.AreaEdgeLengths", 6, areaEdgeLengths)}
-                        </SideTooltip>
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.AreaTotalsHint")} side={dockLeft ? "left" : "right"}>
-                            {option("CivilEngineer.UI.Measure.AreaTotals", 8, showAreaTotals)}
-                        </SideTooltip>
-                        <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.HideAreaMouseHintsHint")} side={dockLeft ? "left" : "right"}>
-                            {option("CivilEngineer.UI.Measure.HideAreaMouseHints", 9, hideAreaMouseHints)}
-                        </SideTooltip>
                 </div>
             </SideTooltipProvider>
         </div>}
@@ -626,7 +662,10 @@ export const RulerLabels = () => {
     const rulerSnapshot = useValue(measureLabels$);
     const areaSnapshot = useValue(areaEdgeLabel$);
     const showSlopes = useValue(measureSegmentSlopes$);
-    const snapshot = active ? rulerSnapshot : areaSnapshot;
+    const nativeEdges = useValue(areaEdgeLengths$);
+    const nativeArea = useValue(areaTotals$);
+    const brushActive = useValue(surfaceBrushActive$);
+    const snapshot = brushActive ? "" : active ? rulerSnapshot : areaSnapshot;
     const slopes = active && showSlopes;
     const textR = useValue(measureTextR$);
     const textG = useValue(measureTextG$);
@@ -652,6 +691,7 @@ export const RulerLabels = () => {
         const [id, x, y, meters, slope] = segment.split("|").map(Number);
         if (![id, x, y, meters].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 || meters < 0) return null;
         const isArea = id === -1 || id === -2;
+        if (!active && (isArea ? !nativeArea : !nativeEdges)) return null;
         const fontSize = 13 * fontPercent / 100 * Math.max(1, Math.min(1.4, zoomScale));
         if (isArea) {
             // Keep the floating readout compact; the panel retains decimal precision and perimeter.
