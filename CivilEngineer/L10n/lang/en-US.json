@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "Show/hide drawing labels.",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "Hide road labels",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "Show settings",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Close for now. Auto show reopens next tool session.",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Close",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "Close panel",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "Are you sure?",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "Disable Auto show panel?",

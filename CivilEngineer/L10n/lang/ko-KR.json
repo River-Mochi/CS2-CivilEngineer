@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "그리기 라벨 표시/숨기기.",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "도로 라벨 숨기기",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "설정 표시",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "잠시 닫기. 자동 표시 시 다음 도구에서 열림.",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "닫기",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "패널 닫기",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "확인",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "자동 표시를 끌까요?",

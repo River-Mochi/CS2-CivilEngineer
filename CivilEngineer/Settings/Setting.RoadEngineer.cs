@@ -160,7 +160,7 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool MeasureSurface { get; set; } = true;
         [SettingsUIHidden]
-        public bool MeasureSnapNodes { get; set; }
+        public bool MeasureSnapNodes { get; set; } = true;
         [SettingsUIHidden]
         public bool MeasureSegmentSlopes { get; set; }
         [SettingsUIHidden]
@@ -202,7 +202,7 @@ namespace CivilEngineer
         [SettingsUIHidden]
         public bool HideAreaMouseHints { get; set; }
         [SettingsUIHidden]
-        public bool MeasureFollowNetwork { get; set; }
+        public bool MeasureFollowNetwork { get; set; } = true;
         internal const float kDefaultMeasureLineR = 0.18f;
         internal const float kDefaultMeasureLineG = 0.88f;
         internal const float kDefaultMeasureLineB = 1f;
@@ -349,14 +349,14 @@ namespace CivilEngineer
             RoadEngineerPanelOpacity = 80;
             RulerSettingsExpanded = true;
             MeasureSurface = true;
-            MeasureSnapNodes = false;
+            MeasureSnapNodes = true;
             MeasureSegmentSlopes = false;
             ResetMeasureTextStyle();
             ResetMeasureBackgroundStyle();
             MeasureLiveAngle = false;
             MeasureExtraHints = true;
             HideAreaMouseHints = false;
-            MeasureFollowNetwork = false;
+            MeasureFollowNetwork = true;
             ResetMeasureLineStyle();
             RoadEngineerPositionSet = false;
             RoadEngineerOffsetX = 0;

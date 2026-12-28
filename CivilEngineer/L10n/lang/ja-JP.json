@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "作図ラベルの表示切替。",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "道路ラベルを非表示",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "設定を表示",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "一時的に閉じる。自動表示なら次の作図時に開く。",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "閉じる",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "パネルを閉じる",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "確認",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "自動表示をオフにしますか？",

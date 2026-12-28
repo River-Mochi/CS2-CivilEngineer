@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "Çizim etiketlerini göster/gizle.",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "Yol etiketlerini gizle",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "Ayarları göster",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Geçici kapat. Otomatik gösterim açıksa sonraki araçta açılır.",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Kapat",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "Paneli kapat",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "Emin misiniz?",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "Otomatik açma kapatılsın mı?",

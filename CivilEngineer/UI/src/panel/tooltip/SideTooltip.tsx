@@ -38,8 +38,8 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 export type SideTooltipSide = "left" | "right" | "above" | "below";
 
 // Horizontal alignment for above/below only. "start" keeps the long-standing behavior of
-// sitting flush with the panel's left edge, so existing tooltips are unaffected.
-export type SideTooltipAlign = "start" | "center";
+// sitting flush with the panel's left edge. "end" sits flush with the right edge.
+export type SideTooltipAlign = "start" | "center" | "end";
 
 type ShowFn = (owner: object, side: SideTooltipSide, content: ReactNode, controlRect: DOMRect, align: SideTooltipAlign) => void;
 
@@ -124,13 +124,16 @@ export const SideTooltipProvider = ({ anchorRef, panelRef, disabled = false, pan
             // No tooltip is ever measured here, so "does it fit above" uses a generous fixed
             // allowance instead. Falls back sideways rather than below, which would land the
             // title-bar tooltip on top of the panel body.
-            placed = "right";
+            placed = align !== "end" || panel.right + GAP_PX + maxWidth <= window.innerWidth - EDGE_PX ? "right"
+                : panel.left - GAP_PX - maxWidth >= EDGE_PX ? "left" : "below";
         }
 
-        // Centered variants hang off the panel's midpoint instead of its left edge.
-        const centered = align === "center" && (placed === "above" || placed === "below");
-        const alignedLeft = centered ? panelLeft + panel.width / 2 : panelLeft;
-        const alignX = centered ? "translateX(-50%) " : "";
+        // Above/below tips can align with either panel edge or the midpoint without measuring the tip.
+        const horizontal = placed === "above" || placed === "below";
+        const centered = horizontal && align === "center";
+        const endAligned = horizontal && align === "end";
+        const alignedLeft = panelLeft + (endAligned ? panel.width : centered ? panel.width / 2 : 0);
+        const alignX = endAligned ? "translateX(-100%) " : centered ? "translateX(-50%) " : "";
 
         if (placed === "left") {
             setTip({ owner, content, left: panelLeft - GAP_PX, top: controlMidY, transform: "translate(-100%, -50%)", maxWidth });

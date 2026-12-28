@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "Mostra/nascondi etichette.",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "Nascondi etichette stradali",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "Mostra impostazioni",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Chiudi per ora. Riapre al prossimo uso se automatico.",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Chiudi",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "Chiudi pannello",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "Sei sicuro?",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "Disattivare apertura automatica?",

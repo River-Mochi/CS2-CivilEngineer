@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "顯示/隱藏繪製標籤。",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "隱藏道路標籤",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "顯示設定",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "暫時關閉。開啟自動顯示後，下次使用工具時開啟。",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "關閉",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "關閉面板",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "確定嗎？",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "關閉自動顯示面板？",

@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "Zeichenlabels ein/aus.",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "Straßenbeschriftungen ausblenden",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "Einstellungen zeigen",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Vorübergehend schließen. Automatik öffnet beim nächsten Werkzeug.",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "Schließen",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "Panel schließen",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "Sicher?",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "Automatisches Öffnen ausschalten?",

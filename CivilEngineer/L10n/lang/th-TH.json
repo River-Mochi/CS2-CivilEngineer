@@ -80,7 +80,7 @@
   "CivilEngineer.UI.RoadEngineer.EyeHint": "แสดง/ซ่อนป้ายขณะวาด",
   "CivilEngineer.UI.RoadEngineer.HideRoadLabels": "ซ่อนป้ายชื่อถนน",
   "CivilEngineer.UI.RoadEngineer.ShowSettings": "แสดงการตั้งค่า",
-  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "ปิดชั่วคราว เปิดใหม่เมื่อใช้เครื่องมือครั้งถัดไปหากเปิดอัตโนมัติ",
+  "CivilEngineer.UI.RoadEngineer.ClosePanelHint": "ปิด",
   "CivilEngineer.UI.RoadEngineer.ClosePanel": "ปิดแผง",
   "CivilEngineer.UI.RoadEngineer.ConfirmTitle": "แน่ใจไหม?",
   "CivilEngineer.UI.RoadEngineer.ConfirmAutoOff": "ปิดการเปิดแผงอัตโนมัติ?",

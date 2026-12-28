@@ -8,7 +8,7 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
-import { Button, Dropdown, DropdownToggle, DropdownItem, Scrollable, Tooltip } from "cs2/ui";
+import { Button, Dropdown, DropdownToggle, DropdownItem, Scrollable } from "cs2/ui";
 import { LocalizedNumber, Unit, useLocalization } from "cs2/l10n";
 import type { LocElementType } from "cs2/l10n";
 import { Color } from "cs2/bindings";
@@ -101,12 +101,12 @@ const measureMaxPoints$ = bindValue<number>(CHANNEL, "MeasureMaxPoints", 64);
 const measureClosed$ = bindValue<boolean>(CHANNEL, "MeasureClosed", false);
 const measureArea$ = bindValue<string>(CHANNEL, "MeasureArea", "");
 const measureSurface$ = bindValue<boolean>(CHANNEL, "MeasureSurface", true);
-const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", false);
+const measureSnapNodes$ = bindValue<boolean>(CHANNEL, "MeasureSnapNodes", true);
 const measureSegmentSlopes$ = bindValue<boolean>(CHANNEL, "MeasureSegmentSlopes", false);
 const measureExtraHints$ = bindValue<boolean>(CHANNEL, "MeasureExtraHints", true);
 const hideAreaMouseHints$ = bindValue<boolean>(CHANNEL, "HideAreaMouseHints", false);
 const measureLiveAngle$ = bindValue<boolean>(CHANNEL, "MeasureLiveAngle", false);
-const measureFollowNetwork$ = bindValue<boolean>(CHANNEL, "MeasureFollowNetwork", false);
+const measureFollowNetwork$ = bindValue<boolean>(CHANNEL, "MeasureFollowNetwork", true);
 const measureCurvedBoundary$ = bindValue<boolean>(CHANNEL, "MeasureCurvedBoundary", false);
 const measureLineR$ = bindValue<number>(CHANNEL, "MeasureLineR", 0.18);
 const measureLineG$ = bindValue<number>(CHANNEL, "MeasureLineG", 0.88);
@@ -248,15 +248,6 @@ const RepeatStepButton = ({ label, value, step, min, max, onChange, className, f
         disabled={inactive} {...mouse} onSelect={select}>{step < 0 ? "−" : "+"}</Button>;
 };
 
-// Research only: use a real, non-interactive anchor that spans the Ruler summary's
-// 9rem horizontal padding. This avoids a duck-typed HTMLElement and measures
-// the row at its actual vertical position, without adding a flex item.
-const nativeTooltipAnchorStyle: React.CSSProperties = {
-    position: "absolute", left: "-9rem", right: "-9rem", top: 0, bottom: 0, pointerEvents: "none",
-};
-const nativeTooltipActionAnchorStyle: React.CSSProperties = { ...nativeTooltipAnchorStyle, top: "3rem" };
-const nativeTooltipAnchorRowStyle: React.CSSProperties = { position: "relative" };
-
 const MeasurePanel = () => {
     const areaKind = useValue(activeAreaKind$);
     const showSettings = useValue(rulerSettingsOpen$);
@@ -319,9 +310,6 @@ const MeasurePanel = () => {
     const { panelElementRef, panelOffset, panelDragging, handlePanelDragStart } = usePanelDrag(
         "road", { left: 0, top: 0 }, positionSet ? { left: offsetX, top: offsetY } : null, savePosition,
         !showSettings ? false : geometryOpen ? undefined : true);
-    const nativeHorizontalAnchor = useRef<HTMLSpanElement>(null);
-    const nativeActionsAnchor = useRef<HTMLSpanElement>(null);
-    const nativeTooltipDisabled = picker !== null || panelDragging;
     const snapshot = useValue(measureDistance$);
     const measurement = useValue(measurementSystem$);
     const gameImperial = useGameImperialUnits();
@@ -376,19 +364,17 @@ const MeasurePanel = () => {
             backgroundColor: matchHC ? "transparent" : cssColor(20 / 255, 27 / 255, 34 / 255, panelAlpha),
             backgroundImage: matchHC ? "linear-gradient(" + cssColor(39 / 255, 61 / 255, 72 / 255, panelAlpha) + "," + cssColor(29 / 255, 42 / 255, 59 / 255, panelAlpha) + ")" : "none" }}>
         <SideTooltipProvider anchorRef={panelElementRef} panelRef={panelElementRef}
-            disabled={picker !== null} preferOppositeSide={true} adaptivePanelWidth={true}>
+            disabled={picker !== null || panelDragging} preferOppositeSide={true} adaptivePanelWidth={true}>
         <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
             <PanelTabs ruler onDrag={handlePanelDragStart} />
-            <Tooltip tooltip={localize(showSettings ? "CivilEngineer.UI.RoadEngineer.HideSettings" : "CivilEngineer.UI.RoadEngineer.ShowSettings")}
-                direction="up" alignment="start" anchorElRef={panelElementRef} delayTime={0}
-                hideOnInteraction={true} disabled={nativeTooltipDisabled}>
+            <SideTooltip tooltip={localize(showSettings ? "CivilEngineer.UI.RoadEngineer.HideSettings" : "CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above" align="end">
                 <Button className={`${roundButton} ${styles.iconButton} ${showSettings ? styles.gearActive : ""}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
                     aria-label={localize("CivilEngineer.UI.Measure.Settings")} aria-pressed={showSettings}
                     onSelect={() => trigger(CHANNEL, "SetRulerSettingsOpen", !showSettings)}>
                     <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
                 </Button>
-            </Tooltip>
-            <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above">
+            </SideTooltip>
+            <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above" align="end">
                 <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
                     aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")} onSelect={() => trigger(CHANNEL, "ClosePanel")}>
                     <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
@@ -409,15 +395,10 @@ const MeasurePanel = () => {
                 <div className={styles.row}><span className={styles.measureAreaLabel}>{localize("CivilEngineer.UI.Measure.Area")}</span>
                     <span className={`${styles.value} ${styles.measureAreaValue}`}>{area && Number.isFinite(Number(area)) ? areaText(Number(area)) : "—"}</span></div>
             </SideTooltip>}
-            <Tooltip tooltip={localize(closed ? "CivilEngineer.UI.Measure.PerimeterHint" : "CivilEngineer.UI.Measure.HorizontalHint")}
-                direction="left" alignment="center" anchorElRef={nativeHorizontalAnchor} delayTime={0}
-                hideOnInteraction={true} disabled={nativeTooltipDisabled}>
-                <div className={styles.row} style={nativeTooltipAnchorRowStyle}>
-                    <span ref={nativeHorizontalAnchor} aria-hidden="true" style={nativeTooltipAnchorStyle} />
-                    <span className={styles.label}>{localize(closed ? "CivilEngineer.UI.Measure.Perimeter" : "CivilEngineer.UI.Measure.TotalHorizontal")}</span>
-                    <span className={styles.value}>{valid ? distance(values[0]) : "—"}</span>
-                </div>
-            </Tooltip>
+            <SideTooltip tooltip={localize(closed ? "CivilEngineer.UI.Measure.PerimeterHint" : "CivilEngineer.UI.Measure.HorizontalHint")} side="left">
+                <div className={styles.row}><span className={styles.label}>{localize(closed ? "CivilEngineer.UI.Measure.Perimeter" : "CivilEngineer.UI.Measure.TotalHorizontal")}</span>
+                    <span className={styles.value}>{valid ? distance(values[0]) : "—"}</span></div>
+            </SideTooltip>
             <SideTooltip tooltip={localize(closed ? "CivilEngineer.UI.Measure.Perimeter3DHint" : "CivilEngineer.UI.Measure.ThreeDHint")} side="left">
                 <div className={styles.row}><span className={styles.label}>{localize(closed ? "CivilEngineer.UI.Measure.Perimeter3D" : "CivilEngineer.UI.Measure.Total3D")}</span>
                     <span className={styles.value}>{valid ? distance(values[1]) : "—"}</span></div>
@@ -434,14 +415,9 @@ const MeasurePanel = () => {
                             : pointCount > 0 ? "CivilEngineer.UI.Measure.Resume" : "CivilEngineer.UI.Measure.Start")}</span>
                     </Button>
                 </div>}
-            <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`} style={nativeTooltipAnchorRowStyle}>
-                <span ref={nativeActionsAnchor} aria-hidden="true" style={nativeTooltipActionAnchorStyle} />
-                <Tooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} direction="left" alignment="center"
-                    anchorElRef={nativeActionsAnchor} delayTime={0} hideOnInteraction={true}
-                    disabled={nativeTooltipDisabled || pointCount === 0}>
-                    <Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
-                        onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button>
-                </Tooltip>
+            <div className={`${styles.measureActions} ${styles.measurePrimaryActions}`}>
+                <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.ClearHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
+                    onSelect={() => trigger(CHANNEL, "ClearMeasure")}>{localize("CivilEngineer.UI.Measure.Clear")}</Button></SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.DoneHint")} side="left"><Button className={`${styles.measureAction} ${state !== 1 || pointCount < 2 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={state !== 1 || pointCount < 2}
                     onSelect={() => trigger(CHANNEL, "FinishMeasure")}>{localize("CivilEngineer.UI.Measure.Done")}</Button></SideTooltip>
                 <SideTooltip tooltip={localize("CivilEngineer.UI.Measure.UndoHint")} side="left"><Button className={`${styles.measureAction} ${pointCount === 0 ? styles.controlDisabled : styles.measureActionAvailable}`} variant="icon" disabled={pointCount === 0}
@@ -547,6 +523,8 @@ const MeasurePanel = () => {
             </div>}
         </div>
         <div className={styles.footer}>
+            {showSettings && <Button className={`${styles.resetButton} ${styles.hideSettingsButton}`} variant="icon" focusKey={resolver.FOCUS_DISABLED}
+                onSelect={() => trigger(CHANNEL, "SetRulerSettingsOpen", false)}>{localize("CivilEngineer.UI.RoadEngineer.HideSettings")}</Button>}
             <PanelDragGrip dragging={panelDragging} onDrag={handlePanelDragStart} />
         </div>
         </SideTooltipProvider>
@@ -924,14 +902,14 @@ const RoadEngineerPanel = ({ badge, textColor, cityPanel }: { badge: Color; text
             disabled={picker !== null || panelDragging || confirmOff} preferOppositeSide={true} adaptivePanelWidth={true}>
             <div className={styles.header} onMouseDown={event => panelHeaderDrag(event, handlePanelDragStart)}>
                 <PanelTabs ruler={false} onDrag={handlePanelDragStart} />
-                <SideTooltip tooltip={expanded ? localize("CivilEngineer.UI.RoadEngineer.HideSettings") : localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above">
+                <SideTooltip tooltip={expanded ? localize("CivilEngineer.UI.RoadEngineer.HideSettings") : localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} side="above" align="end">
                     <Button className={`${roundButton} ${styles.iconButton} ${expanded ? styles.gearActive : ""}`}
                         variant="icon" focusKey={focus} onSelect={() => trigger(CHANNEL, "SetRoadEngineerSettingsOpen", !expanded)}
                         aria-label={localize("CivilEngineer.UI.RoadEngineer.ShowSettings")} aria-pressed={expanded}>
                         <img src={gearIconSrc} className={`${styles.icon} ${styles.gearIcon}`} alt="" />
                     </Button>
                 </SideTooltip>
-                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above">
+                <SideTooltip tooltip={localize("CivilEngineer.UI.RoadEngineer.ClosePanelHint")} side="above" align="end">
                     <Button className={`${roundButton} ${styles.iconButton}`} variant="icon" focusKey={focus}
                         onSelect={() => trigger(CHANNEL, "ClosePanel")} aria-label={localize("CivilEngineer.UI.RoadEngineer.ClosePanel")}>
                         <img src={closeIconSrc} className={`${styles.icon} ${styles.closeIcon}`} alt="" />
