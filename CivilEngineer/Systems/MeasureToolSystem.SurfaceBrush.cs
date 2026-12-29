@@ -10,6 +10,7 @@ namespace CivilEngineer.Systems
 {
     using System.Collections.Generic;
     using Colossal.Mathematics;
+    using Game.Common;
     using Game.Input;
     using Game.Rendering;
     using Game.Simulation;
