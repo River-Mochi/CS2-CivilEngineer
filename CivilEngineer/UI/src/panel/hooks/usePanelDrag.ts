@@ -42,7 +42,7 @@ export const usePanelDrag = (
     origin: PanelPosition,
     savedPosition: PanelPosition | null,
     onPositionChanged: (left: number, top: number) => void,
-    layoutRevision?: boolean,
+    layoutRevision?: boolean | number,
 ) => {
     const [panelOffset, setPanelOffset] = useState<PanelOffset>(() => savedPosition === null
         ? sessionPanelOffsets[context]

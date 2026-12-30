@@ -15,6 +15,7 @@ namespace CivilEngineer.Systems
     using Game;
     using Game.Areas;
     using Game.Common;
+    using Game.Notifications;
     using Game.Prefabs;
     using Game.SceneFlow;
     using Game.Tools;
@@ -33,9 +34,11 @@ namespace CivilEngineer.Systems
         private EntityQuery m_SurfaceFillPrefabs;
         private EntityQuery m_SurfaceFillPreviews;
         private EntityQuery m_ToolApplyTargets;
+        private EntityQuery m_SurfaceValidationTags;
         private Entity m_SurfaceFillPrefab;
         private Entity m_SurfaceDefinition;
         private Entity m_AppliedSurface;
+        private bool m_FillWithGrass;
 
         internal string SurfaceFillFeedback => m_SurfaceFillState switch
         {
@@ -61,11 +64,19 @@ namespace CivilEngineer.Systems
             {
                 Any = new[] { ComponentType.ReadOnly<Temp>(), ComponentType.ReadOnly<Warning>(), ComponentType.ReadOnly<Game.Tools.Override>() },
             });
+            m_SurfaceValidationTags = GetEntityQuery(new EntityQueryDesc
+            {
+                Any = new[] { ComponentType.ReadOnly<Error>(), ComponentType.ReadOnly<Warning>(), ComponentType.ReadOnly<Game.Tools.Override>() },
+                None = new[] { ComponentType.ReadOnly<Temp>(), ComponentType.ReadOnly<Deleted>() },
+            });
         }
 
-        internal void RequestSurfaceFill()
+        // material: 0 = concrete, 1 = grass.
+        internal void RequestSurfaceFill(int material)
         {
-            if (CanFillSurface) m_SurfaceFillState = SurfaceFillState.Queued;
+            if (!CanFillSurface || (material != 0 && material != 1)) return;
+            m_FillWithGrass = material == 1;
+            m_SurfaceFillState = SurfaceFillState.Queued;
         }
 
         private void UpdateSurfaceFill()
@@ -123,11 +134,11 @@ namespace CivilEngineer.Systems
             // Built-in prefab IDs can carry an asset hash. Resolve the actual loaded
             // entities by name within the rendered surface prefab archetypes.
             using var candidates = m_SurfaceFillPrefabs.ToEntityArray(Allocator.Temp);
-            Entity grass = Entity.Null;
+            string requested = m_FillWithGrass ? "Grass Surface 01" : "Concrete Surface 01";
             foreach (Entity candidate in candidates)
             {
                 if (!m_PrefabSystem.TryGetPrefab<SurfacePrefab>(candidate, out var prefab) || !prefab.isBuiltin
-                    || (prefab.name != "Concrete Surface 01" && prefab.name != "Grass Surface 01")) continue;
+                    || prefab.name != requested) continue;
 
                 AreaGeometryData geometry = EntityManager.GetComponentData<AreaGeometryData>(candidate);
                 if (geometry.m_Type != AreaType.Surface
@@ -135,10 +146,9 @@ namespace CivilEngineer.Systems
                     || (EntityManager.HasBuffer<Game.Prefabs.SubArea>(candidate)
                         && EntityManager.GetBuffer<Game.Prefabs.SubArea>(candidate, isReadOnly: true).Length != 0)) continue;
 
-                if (prefab.name == "Concrete Surface 01") return candidate;
-                grass = candidate;
+                return candidate;
             }
-            return grass;
+            return Entity.Null;
         }
 
         private void ValidateSurfacePreview()
@@ -146,15 +156,23 @@ namespace CivilEngineer.Systems
             // The previous frame's modification phases have generated, triangulated,
             // and validated the preview. Apply only this specific, complete creation.
             Entity preview = FindSurfaceFillPreview();
-            if (preview == Entity.Null || m_ToolApplyTargets.CalculateEntityCount() != 1
-                || EntityManager.HasComponent<Deleted>(preview) || EntityManager.HasComponent<Error>(preview)
-                || EntityManager.HasComponent<Warning>(preview) || EntityManager.HasComponent<Game.Tools.Override>(preview)
+            if (preview == Entity.Null || !IsIsolatedPreview(preview)
+                // ToolApplySystem deletes a Warning-tagged entity.
+                || EntityManager.HasComponent<Deleted>(preview) || EntityManager.HasComponent<Warning>(preview)
                 || (EntityManager.GetComponentData<Temp>(preview).m_Flags & (TempFlags.Cancel | TempFlags.Delete | TempFlags.Hidden)) != 0
                 || (EntityManager.GetComponentData<Area>(preview).m_Flags & AreaFlags.Complete) == 0
                 || !EntityManager.HasComponent<Geometry>(preview) || !EntityManager.HasBuffer<Triangle>(preview)
                 || EntityManager.GetBuffer<Triangle>(preview, isReadOnly: true).Length != m_SurfaceVertices.Count - 2)
             {
                 RejectSurfaceFill("Vanilla did not produce a valid, isolated surface preview.");
+                return;
+            }
+
+            // Same gate as the vanilla Area tool: errors block, warnings and overrides
+            // do not. Error checks suppressed by the game or Anarchy never appear here.
+            if (!GetAllowApply())
+            {
+                RejectSurfaceFill("Vanilla placement validation blocked the surface.");
                 return;
             }
 
@@ -169,6 +187,40 @@ namespace CivilEngineer.Systems
             m_AppliedSurface = preview;
             m_SurfaceFillState = SurfaceFillState.Applying;
             applyMode = ApplyMode.Apply;
+        }
+
+        // ToolOutputSystem applies every Temp, Warning, and Override entity. Submit
+        // required none, so allow only this preview, its warning icons, and the tags
+        // validation put on permanent objects under it.
+        private bool IsIsolatedPreview(Entity preview)
+        {
+            using var targets = m_ToolApplyTargets.ToEntityArray(Allocator.Temp);
+            foreach (Entity target in targets)
+                if (target != preview && EntityManager.HasComponent<Temp>(target) && !IsPreviewIcon(target, preview))
+                    return false;
+            return true;
+        }
+
+        private bool IsPreviewIcon(Entity entity, Entity preview) => preview != Entity.Null
+            && EntityManager.HasComponent<Icon>(entity) && EntityManager.HasComponent<Owner>(entity)
+            && EntityManager.GetComponentData<Owner>(entity).m_Owner == preview;
+
+        // A rejected preview must not leave tags or icons for another tool to apply.
+        private void DiscardValidationResults(Entity preview)
+        {
+            using (var targets = m_ToolApplyTargets.ToEntityArray(Allocator.Temp))
+                foreach (Entity target in targets)
+                    if (EntityManager.HasComponent<Temp>(target) && IsPreviewIcon(target, preview))
+                        DiscardSurfacePreview(target);
+
+            using var tagged = m_SurfaceValidationTags.ToEntityArray(Allocator.Temp);
+            foreach (Entity entity in tagged)
+            {
+                EntityManager.RemoveComponent<Error>(entity);
+                EntityManager.RemoveComponent<Warning>(entity);
+                EntityManager.RemoveComponent<Game.Tools.Override>(entity);
+                EntityManager.AddComponent<BatchesUpdated>(entity);
+            }
         }
 
         private Entity FindSurfaceFillPreview()
@@ -203,6 +255,7 @@ namespace CivilEngineer.Systems
                 return;
             }
 
+            DiscardValidationResults(surface);
             DiscardSurfacePreview(surface);
             RejectSurfaceFill("The surface was not applied.");
         }
@@ -223,7 +276,10 @@ namespace CivilEngineer.Systems
 
         private void RejectSurfaceFill(string reason, Exception? exception = null)
         {
-            DiscardSurfacePreview(FindSurfaceFillPreview());
+            Entity preview = FindSurfaceFillPreview();
+            // Without a submitted definition, any existing tags belong to someone else.
+            if (m_SurfaceDefinition != Entity.Null) DiscardValidationResults(preview);
+            DiscardSurfacePreview(preview);
             RemoveSurfaceDefinition();
             m_SurfaceFillState = SurfaceFillState.Failed;
             LogUtils.Warn("[Ruler] " + reason, exception);

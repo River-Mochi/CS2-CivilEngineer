@@ -91,6 +91,8 @@ namespace CivilEngineer.Systems
 
         internal MeasuredSegment GetSegment(int index) => index < m_Segments.Length ? m_Segments[index] : m_PreviewSegment;
 
+        private bool m_ClearPreviousTool;
+
         protected override void OnCreate()
         {
             base.OnCreate();
@@ -120,6 +122,7 @@ namespace CivilEngineer.Systems
         {
             base.OnStartRunning();
             applyMode = ApplyMode.None;
+            m_ClearPreviousTool = true;
             applyAction.shouldBeEnabled = true;
             cancelAction.shouldBeEnabled = true;
         }
@@ -337,7 +340,9 @@ namespace CivilEngineer.Systems
         {
             m_AngleTooltips.Clear();
             if (m_ToolSystem.activeTool != this) return inputDeps;
-            applyMode = ApplyMode.None;
+            // Like vanilla tools, drop the previous tool's preview once so it cannot linger.
+            applyMode = m_ClearPreviousTool ? ApplyMode.Clear : ApplyMode.None;
+            m_ClearPreviousTool = false;
             if (cancelAction.WasPressedThisFrame())
             {
                 if (m_Points.Length > 0) Undo();

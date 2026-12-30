@@ -110,9 +110,9 @@ namespace CivilEngineer.UI
             AddBinding(new TriggerBinding<int>(Mod.ModId, "ToggleMeasureOption", ToggleMeasureOption));
             AddBinding(new TriggerBinding(Mod.ModId, "FinishMeasure", () => { if (m_RulerOpen) m_MeasureTool.Finish(); }));
             AddBinding(new TriggerBinding(Mod.ModId, "UndoMeasure", () => { if (m_RulerOpen) m_MeasureTool.Undo(); }));
-            AddBinding(new TriggerBinding(Mod.ModId, "FillSurface", () =>
+            AddBinding(new TriggerBinding<int>(Mod.ModId, "FillSurface", material =>
             {
-                if (m_RulerOpen && Handoff.Acquired) m_MeasureTool.RequestSurfaceFill();
+                if (m_RulerOpen && Handoff.Acquired) m_MeasureTool.RequestSurfaceFill(material);
             }));
             AddBinding(new TriggerBinding<bool>(Mod.ModId, "SetRulerSettingsOpen", SetRulerSettingsPreference));
             AddBinding(new TriggerBinding(Mod.ModId, "ResumeMeasure", ResumeMeasure));

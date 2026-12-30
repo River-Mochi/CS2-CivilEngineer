@@ -1281,10 +1281,62 @@
     align-items: center;
     justify-content: flex-end;
 }
-.measureAction.surfaceFillAction {
-    margin-top: 0;
-    margin-right: 4rem;
-    min-height: calc(32rem + 16rem * var(--fontScaleChange));
+.measureAction.fillToggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    padding-left: 7rem;
+    padding-right: 7rem;
+}
+.fillControls {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+.materialToggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: calc(96rem + 48rem * var(--fontScaleChange));
+    height: calc(26rem + 13rem * var(--fontScaleChange));
+    margin-top: 3rem;
+    padding-left: 7rem;
+    padding-right: 7rem;
+    color: #d7f7fb;
+    background-color: rgba(18, 29, 38, 0.8);
+    border-top-width: 1rem;
+    border-right-width: 1rem;
+    border-bottom-width: 1rem;
+    border-left-width: 1rem;
+    border-top-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-top-color: rgba(164, 215, 228, 0.7);
+    border-right-color: rgba(164, 215, 228, 0.7);
+    border-bottom-color: rgba(164, 215, 228, 0.7);
+    border-left-color: rgba(164, 215, 228, 0.7);
+    border-top-left-radius: 5rem;
+    border-top-right-radius: 5rem;
+    border-bottom-left-radius: 5rem;
+    border-bottom-right-radius: 5rem;
+}
+.measureAction.fillApply {
+    padding-left: 7rem;
+    padding-right: 7rem;
+}
+.measureAction.fillApplyReady {
+    border-top-color: rgba(255,255,255,0.78) !important;
+    border-right-color: rgba(255,255,255,0.78) !important;
+    border-bottom-color: rgba(255,255,255,0.78) !important;
+    border-left-color: rgba(255,255,255,0.78) !important;
 }
 .profileToggle.geometryLauncher {
     width: calc(52rem + 26rem * var(--fontScaleChange));
