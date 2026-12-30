@@ -74,24 +74,29 @@ namespace CivilEngineer
             Settings = setting;
 
             // Register localization before Options UI reads its labels.
-            LocalizationManager localizationManager =
-                GameManager.instance.localizationManager;
-
-            localizationManager.AddSource("en-US", new LocaleEN(setting));
-            localizationManager.AddSource("fr-FR", new LocaleFR(setting));
-            localizationManager.AddSource("es-ES", new LocaleES(setting));
-            localizationManager.AddSource("de-DE", new LocaleDE(setting));
-            localizationManager.AddSource("it-IT", new LocaleIT(setting));
-            localizationManager.AddSource("ja-JP", new LocaleJA(setting));
-            localizationManager.AddSource("ko-KR", new LocaleKO(setting));
-            localizationManager.AddSource("pl-PL", new LocalePL(setting));
-            localizationManager.AddSource("pt-BR", new LocalePT_BR(setting));
-            localizationManager.AddSource("pt-PT", new LocalePT_PT(setting));
-            localizationManager.AddSource("zh-HANS", new LocaleZH_HANS(setting));
-            localizationManager.AddSource("zh-HANT", new LocaleZH_HANT(setting));
-            localizationManager.AddSource("th-TH", new LocaleTH(setting));
-            localizationManager.AddSource("vi-VN", new LocaleVI(setting));
-            localizationManager.AddSource("tr-TR", new LocaleTR(setting));
+            LocalizationManager? localizationManager = GameManager.instance?.localizationManager;
+            if (localizationManager == null)
+            {
+                LogUtils.Warn(s_Log, $"{ModTag} Options localization manager unavailable; skipping locale registration.");
+            }
+            else
+            {
+                TryRegisterLocale(localizationManager, "en-US", () => new LocaleEN(setting));
+                TryRegisterLocale(localizationManager, "fr-FR", () => new LocaleFR(setting));
+                TryRegisterLocale(localizationManager, "es-ES", () => new LocaleES(setting));
+                TryRegisterLocale(localizationManager, "de-DE", () => new LocaleDE(setting));
+                TryRegisterLocale(localizationManager, "it-IT", () => new LocaleIT(setting));
+                TryRegisterLocale(localizationManager, "ja-JP", () => new LocaleJA(setting));
+                TryRegisterLocale(localizationManager, "ko-KR", () => new LocaleKO(setting));
+                TryRegisterLocale(localizationManager, "pl-PL", () => new LocalePL(setting));
+                TryRegisterLocale(localizationManager, "pt-BR", () => new LocalePT_BR(setting));
+                TryRegisterLocale(localizationManager, "pt-PT", () => new LocalePT_PT(setting));
+                TryRegisterLocale(localizationManager, "zh-HANS", () => new LocaleZH_HANS(setting));
+                TryRegisterLocale(localizationManager, "zh-HANT", () => new LocaleZH_HANT(setting));
+                TryRegisterLocale(localizationManager, "th-TH", () => new LocaleTH(setting));
+                TryRegisterLocale(localizationManager, "vi-VN", () => new LocaleVI(setting));
+                TryRegisterLocale(localizationManager, "tr-TR", () => new LocaleTR(setting));
+            }
 
             // Normal CS2 settings startup. If loading fails, do not continue with
             // a partially initialized mod.
@@ -125,6 +130,22 @@ namespace CivilEngineer
             world.GetOrCreateSystemManaged<CivilEngineerUISystem>();
             updateSystem.UpdateAt<CivilEngineerUISystem>(
                 SystemUpdatePhase.UIUpdate);
+        }
+
+        // Isolate source construction and registration for each language.
+        private static void TryRegisterLocale(
+            LocalizationManager localizationManager,
+            string localeId,
+            System.Func<Colossal.IDictionarySource> createSource)
+        {
+            try
+            {
+                localizationManager.AddSource(localeId, createSource());
+            }
+            catch (System.Exception ex)
+            {
+                LogUtils.Warn(s_Log, $"{ModTag} Options locale '{localeId}' registration failed: {ex.GetType().Name}: {ex.Message}", ex);
+            }
         }
 
         public void OnDispose()
