@@ -144,6 +144,7 @@
   "CivilEngineer.UI.Measure.SurfaceFillHint": "Place the chosen surface inside the closed Ruler outline.",
   "CivilEngineer.UI.Measure.SurfaceFillNeedsOutline": "Close a Ruler outline to fill it.",
   "CivilEngineer.UI.Measure.SurfaceFillInvalid": "This outline cannot be filled. Check for crossing or very short edges.",
+  "CivilEngineer.UI.Measure.SurfaceFillCityOnly": "Surface fill works in city games only.",
   "CivilEngineer.UI.Measure.SurfaceFillResume": "Resume the Ruler to place a surface.",
   "CivilEngineer.UI.Measure.SurfaceFillPending": "Placing surface…",
   "CivilEngineer.UI.Measure.SurfaceFilled": "Surface placed.",

@@ -365,7 +365,8 @@ const MeasurePanel = () => {
     const fillStatus = surfaceFillFeedback === "filled" ? "CivilEngineer.UI.Measure.SurfaceFilled"
         : surfaceFillFeedback === "failed" ? "CivilEngineer.UI.Measure.SurfaceFillFailed"
         : surfaceFillFeedback === "pending" ? "CivilEngineer.UI.Measure.SurfaceFillPending" : null;
-    const fillMessage = fillStatus ?? (!closed ? "CivilEngineer.UI.Measure.SurfaceFillNeedsOutline"
+    const fillMessage = fillStatus ?? (surfaceFillFeedback === "cityOnly" ? "CivilEngineer.UI.Measure.SurfaceFillCityOnly"
+        : !closed ? "CivilEngineer.UI.Measure.SurfaceFillNeedsOutline"
         : !measureActive ? "CivilEngineer.UI.Measure.SurfaceFillResume"
         : !canFillSurface ? "CivilEngineer.UI.Measure.SurfaceFillInvalid" : null);
     const fillMaterials = [localize("CivilEngineer.UI.Measure.Concrete"), localize("CivilEngineer.UI.Measure.Grass")];

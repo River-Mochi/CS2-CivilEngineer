@@ -40,7 +40,7 @@ namespace CivilEngineer.Systems
         private Entity m_AppliedSurface;
         private bool m_FillWithGrass;
 
-        internal string SurfaceFillFeedback => m_SurfaceFillState switch
+        internal string SurfaceFillFeedback => !m_ToolSystem.actionMode.IsGame() ? "cityOnly" : m_SurfaceFillState switch
         {
             SurfaceFillState.Queued or SurfaceFillState.Validating or SurfaceFillState.Applying => "pending",
             SurfaceFillState.Filled => "filled",
