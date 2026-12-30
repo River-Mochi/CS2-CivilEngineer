@@ -463,6 +463,14 @@
     flex-shrink: 1;
     font-size: calc(11rem + 11rem * var(--fontScaleChange));
 }
+.resetButton.presetFeedback {
+    color: #c9fbd1 !important;
+    background-color: rgba(45, 110, 66, 0.82) !important;
+    border-top-color: rgba(141, 229, 160, 0.8) !important;
+    border-right-color: rgba(141, 229, 160, 0.8) !important;
+    border-bottom-color: rgba(141, 229, 160, 0.8) !important;
+    border-left-color: rgba(141, 229, 160, 0.8) !important;
+}
 .presetSave, .backupButton {
     margin-left: 4rem;
 }

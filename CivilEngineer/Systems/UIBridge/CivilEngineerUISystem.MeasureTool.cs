@@ -75,12 +75,12 @@ namespace CivilEngineer.UI
             m_SurfaceFillFeedback = AddValueBinding("SurfaceFillFeedback", string.Empty);
             m_MeasureArea = AddValueBinding("MeasureArea", string.Empty);
             m_MeasureSurface = AddValueBinding("MeasureSurface", Mod.Settings?.MeasureSurface ?? true);
-            m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? false);
+            m_MeasureSnapNodes = AddValueBinding("MeasureSnapNodes", Mod.Settings?.MeasureSnapNodes ?? true);
             m_MeasureSegmentSlopes = AddValueBinding("MeasureSegmentSlopes", Mod.Settings?.MeasureSegmentSlopes ?? false);
             m_MeasureExtraHints = AddValueBinding("MeasureExtraHints", Mod.Settings?.MeasureExtraHints ?? true);
             m_HideAreaMouseHints = AddValueBinding("HideAreaMouseHints", Mod.Settings?.HideAreaMouseHints ?? false);
             m_MeasureLiveAngle = AddValueBinding("MeasureLiveAngle", Mod.Settings?.MeasureLiveAngle ?? false);
-            m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? false);
+            m_MeasureFollowNetwork = AddValueBinding("MeasureFollowNetwork", Mod.Settings?.MeasureFollowNetwork ?? true);
             m_MeasureCurvedBoundary = AddValueBinding("MeasureCurvedBoundary", false);
             m_MeasureLineR = AddValueBinding("MeasureLineR", Mod.Settings?.MeasureLineR ?? CivilEngineerSettings.kDefaultMeasureLineR);
             m_MeasureLineG = AddValueBinding("MeasureLineG", Mod.Settings?.MeasureLineG ?? CivilEngineerSettings.kDefaultMeasureLineG);
